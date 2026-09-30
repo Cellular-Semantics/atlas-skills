@@ -71,3 +71,30 @@ def test_broad_and_related_synonyms_never_assign():
 def test_placeholders_are_not_anatomy():
     match = resolve("n/a", INDEX, placeholders=frozenset({"n/a"}))
     assert match.rule == "placeholder"
+
+
+def test_a_sample_qualifier_is_dropped_from_the_query_not_from_the_label():
+    """`adrenal tissue` is a real term and must not collapse onto `adrenal`.
+
+    Found against CELLxGENE's fetal gene expression atlas: the author string
+    `Adrenal` was assigned `adrenal tissue` (UBERON:0018303) on 7 samples and
+    `Muscle` was assigned `muscle tissue` on 8, because "tissue" was being
+    stripped from the *ontology label* as well as from the query. Qualifiers
+    are noise in what an author wrote and meaning in what a term is called.
+    """
+    index = make_index(
+        "UBERON",
+        [
+            ("UBERON:0018303", "adrenal tissue", "label"),
+            ("UBERON:0002369", "adrenal gland", "label"),
+            ("UBERON:0002369", "adrenal", "related"),
+            ("UBERON:0002107", "liver", "label"),
+        ],
+    )
+    # No rule may assign here: `adrenal` is only a *related* synonym of the
+    # gland, and related synonyms never assign. Refusal is the right answer.
+    assert resolve("Adrenal", index).term_id is None
+    # The query side still sheds qualifiers, so this must keep working.
+    assert resolve("fetal liver tissue", index).term_id == "UBERON:0002107"
+    # And an author who writes the qualified label gets the qualified term.
+    assert resolve("adrenal tissue", index).term_id == "UBERON:0018303"

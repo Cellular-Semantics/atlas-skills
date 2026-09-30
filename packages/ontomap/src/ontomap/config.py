@@ -63,6 +63,7 @@ class Config:
     fields: dict[str, list[Source]] = field(default_factory=dict)
     scope_filter: ScopeFilter | None = None
     boundary: str = "during"          # how to read "N weeks"; see stage.parse
+    week_ordinal: str = "window"      # how to read a day; see stage.parse
     placeholders: frozenset[str] = frozenset()
     study_organ: str | None = None
 
@@ -84,6 +85,7 @@ class Config:
             },
             scope_filter=ScopeFilter(scope["column"], scope["include"]) if scope else None,
             boundary=raw.get("boundary", "during"),
+            week_ordinal=raw.get("week_ordinal", "window"),
             placeholders=frozenset(s.lower() for s in raw.get("placeholders", [])),
             study_organ=raw.get("study_organ"),
         )

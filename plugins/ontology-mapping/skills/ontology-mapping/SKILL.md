@@ -130,6 +130,16 @@ What still needs you:
 - **Boundary convention.** Windows abut rather than nest, so day 91 is both the
   end of the 13th week and the start of the 14th. `boundary: "during"` reads
   "N weeks" as *during* the Nth week; `"completed"` reads it as N whole weeks.
+- **Which term a *day* maps to.** `week_ordinal: "window"` (default) follows
+  HsapDv's own day annotations. `"completed_weeks"` reproduces the convention
+  CELLxGENE curators used, where the ordinal is the count of completed weeks.
+  **These differ by one week for any day that is not a multiple of seven**, and
+  systematically: measured over 112 samples of the fetal gene expression atlas,
+  the default scored 0/109 against CELLxGENE's curated values and
+  `completed_weeks` scored 112/112. HsapDv defines the 17th-week term as "over
+  16 and under 17 weeks" with the window 112-119 dpf, so day 117 is the 17th
+  week by the ontology and the 16th by CELLxGENE. Pick deliberately; the
+  default follows the ontology because the ontology is what the id means.
 - HsapDv also has LMP-based terms, so a gestational value may map directly
   rather than being shifted. Also a per-study call.
 

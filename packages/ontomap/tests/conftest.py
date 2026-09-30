@@ -69,10 +69,10 @@ def make_index(prefix: str, entries: list[tuple[str, str, str]]) -> LexicalIndex
         if entry.via == "label":
             index.labels[entry.term_id] = entry.text
     for entry in parsed:
-        key = normalise(entry.text)
+        key = normalise(entry.text, drop_qualifiers=False)
         if key:
             index.by_normalised.setdefault(key, []).append(entry)
-        tokens = token_set(entry.text)
+        tokens = token_set(entry.text, drop_qualifiers=False)
         if tokens:
             index.by_token_set.setdefault(tokens, []).append(entry)
     return index

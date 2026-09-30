@@ -197,12 +197,49 @@ def terms_covering(
     return out
 
 
+def week_term_by_completed_weeks(day: float) -> dict[str, Any] | None:
+    """The week term CELLxGENE curators assign for a day: ordinal = floor(day/7).
+
+    This **disagrees with HsapDv's own axioms** for any day that is not a
+    multiple of seven, and the disagreement is systematic, not occasional.
+    HsapDv defines "17th week post-fertilization stage" as "over 16 and under
+    17 weeks of development" and gives it the window 112-119 dpf, so day 117
+    (16.7 weeks elapsed) is the 17th-week term by both the definition and the
+    annotation. CELLxGENE's curated value for day 117 in the fetal gene
+    expression atlas is the 16th-week term, i.e. the count of *completed*
+    weeks used as the ordinal.
+
+    Neither reading is obviously wrong as English; they are different
+    conventions and one of them has to be chosen per project. The default
+    follows the ontology, because the ontology is what the id means. This
+    function exists so that reproducing an existing curation is possible
+    without pretending the two agree.
+    """
+    ordinal = int(day // DAYS_PER_WEEK)
+    if ordinal < 1:
+        return None
+    start = (ordinal - 1) * DAYS_PER_WEEK
+    for term_id, term in stage_table().items():
+        if (
+            term.get("start_dpf") == start
+            and term.get("end_dpf") == ordinal * DAYS_PER_WEEK
+            and "week post-fertilization" in (term.get("label") or "")
+        ):
+            return {
+                "id": term_id, "label": term.get("label"),
+                "start_dpf": term["start_dpf"], "end_dpf": term["end_dpf"],
+                "width": DAYS_PER_WEEK, "definition": term.get("definition"),
+            }
+    return None
+
+
 def parse(
     raw: str,
     *,
     unit: str | None = None,
     frame: str | None = None,
     boundary: str = "during",
+    week_ordinal: str = "window",
 ) -> StageMatch:
     """Parse one stage or age string into a day window and an HsapDv term.
 
@@ -212,6 +249,11 @@ def parse(
     applied to every row of that study.
     ``boundary`` picks the reading of "N weeks": ``during`` the Nth week (days
     (N-1)*7 to N*7) or ``completed`` N whole weeks (day N*7).
+    ``week_ordinal`` picks which term a *day* maps to: ``window`` follows
+    HsapDv's own day annotations, ``completed_weeks`` reproduces the
+    CELLxGENE curators' convention, which differs by one week for any day
+    that is not a multiple of seven. See
+    :func:`week_term_by_completed_weeks`.
     """
     flags: list[str] = []
     text = (raw or "").strip()
@@ -323,8 +365,27 @@ def parse(
     if detected == UNKNOWN_FRAME:
         flags.append("frame_assumed_post_fertilization")
 
-    covering = terms_covering(start, end)
     canonical = f"{low if low == high else f'{low}-{high}'} {unit_name}(s) {detected}"
+
+    if week_ordinal == "completed_weeks" and unit_name == "day" and start == end:
+        by_ordinal = week_term_by_completed_weeks(start)
+        if by_ordinal is not None:
+            return StageMatch(
+                raw=raw, canonical=canonical, frame=detected, dpf_start=start, dpf_end=end,
+                term_id=by_ordinal["id"], term_name=by_ordinal["label"],
+                rule="completed_weeks", match_type="broad_by_stage_window",
+                candidates=terms_covering(start, end), flags=[*flags, "completed_weeks_convention"],
+                needs_review=False,
+                rationale=(
+                    f"Day {start} is {int(start // DAYS_PER_WEEK)} completed weeks, assigned to "
+                    f"{by_ordinal['id']} ({by_ordinal['label']!r}) under the completed-weeks "
+                    "convention. Note this differs from the term's own window "
+                    f"({by_ordinal['start_dpf']}-{by_ordinal['end_dpf']} dpf), which does not "
+                    f"contain day {start}."
+                ),
+            )
+
+    covering = terms_covering(start, end)
 
     if not covering:
         # A span wider than one week has no granular term by construction. The

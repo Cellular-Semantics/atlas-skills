@@ -100,3 +100,41 @@ def test_an_lmp_term_is_never_assigned_to_a_post_fertilization_value():
 def test_the_narrowest_covering_term_wins_for_a_single_week():
     match = stage.parse("16 pcw")
     assert match.term_name == "16th week post-fertilization stage"
+
+
+def test_the_completed_weeks_convention_differs_from_the_ontology_by_one_week():
+    """Both readings are defensible; they are not the same, and the gap is systematic.
+
+    HsapDv defines the 17th-week term as "over 16 and under 17 weeks" with the
+    window 112-119 dpf, so day 117 is the 17th week by definition *and* by
+    annotation. CELLxGENE's curated value for day 117 in the fetal gene
+    expression atlas is the 16th-week term -- completed weeks used as the
+    ordinal. Evaluated over 112 samples, the default scored 0/109 against that
+    gold and `completed_weeks` scored 112/112.
+    """
+    by_window = stage.parse("117 days")
+    assert by_window.term_name == "17th week post-fertilization stage"
+
+    by_convention = stage.parse("117 days", week_ordinal="completed_weeks")
+    assert by_convention.term_name == "16th week post-fertilization stage"
+    assert by_convention.rule == "completed_weeks"
+    # The rationale has to say the assigned term's own window excludes the day.
+    assert "does not contain" in by_convention.rationale
+
+
+def test_on_an_exact_week_boundary_the_default_declines_and_the_convention_decides():
+    """A day that is a multiple of seven sits in two abutting windows at once.
+
+    The default refuses, which is right: the windows genuinely abut and
+    nothing in the ontology breaks the tie. `completed_weeks` is a stated
+    convention, so it can -- and that is the whole reason to have one.
+    """
+    for day in (77, 84, 112):
+        assert stage.parse(f"{day} days").rule == "boundary_ambiguous"
+        decided = stage.parse(f"{day} days", week_ordinal="completed_weeks")
+        assert decided.term_id is not None
+    # Day 112 is 16 completed weeks, so the 16th-week term (105-112).
+    assert (
+        stage.parse("112 days", week_ordinal="completed_weeks").term_name
+        == "16th week post-fertilization stage"
+    )

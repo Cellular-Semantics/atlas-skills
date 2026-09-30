@@ -72,6 +72,7 @@ def _map_simple(
                 unit=source.get("unit"),
                 frame=source.get("frame"),
                 boundary=config.boundary,
+                week_ordinal=config.week_ordinal,
             )
             extras[source["column"]] = parsed.to_dict()
             per_column[source["column"]] = Match(

@@ -47,9 +47,25 @@ class LexicalIndex:
     by_token_set: dict[frozenset[str], list[Entry]] = field(default_factory=dict)
 
     def normalised(self, text: str) -> list[Entry]:
+        """Strict first, then with sample qualifiers dropped from the *query*.
+
+        The asymmetry is the point. Dropping "tissue" from an ontology label
+        makes `adrenal tissue` collide with the query `Adrenal`, and
+        `adrenal tissue` (UBERON:0018303) is a real term distinct from
+        `adrenal gland` (UBERON:0002369) -- so the collision hands out the
+        wrong id with an exact-looking rule behind it. It did, on 15 samples.
+        Qualifiers are noise in what an author wrote; they are meaning in what
+        the ontology calls a term.
+        """
+        strict = self.by_normalised.get(normalise(text, drop_qualifiers=False), [])
+        if strict:
+            return list(strict)
         return list(self.by_normalised.get(normalise(text), []))
 
     def tokens(self, text: str) -> list[Entry]:
+        strict = self.by_token_set.get(token_set(text, drop_qualifiers=False), [])
+        if strict:
+            return list(strict)
         return list(self.by_token_set.get(token_set(text), []))
 
     def __len__(self) -> int:
@@ -74,10 +90,12 @@ SELECT ?s ?p ?o WHERE {{
             index.labels[term_id] = row["o"]
         entries.append(Entry(term_id=term_id, text=row["o"], via=via))
     for entry in entries:
-        key = normalise(entry.text)
+        # Indexed strictly: an ontology label means what it says. Only the
+        # query side is allowed to shed qualifiers.
+        key = normalise(entry.text, drop_qualifiers=False)
         if key:
             index.by_normalised.setdefault(key, []).append(entry)
-        tokens = token_set(entry.text)
+        tokens = token_set(entry.text, drop_qualifiers=False)
         if tokens:
             index.by_token_set.setdefault(tokens, []).append(entry)
     return index
