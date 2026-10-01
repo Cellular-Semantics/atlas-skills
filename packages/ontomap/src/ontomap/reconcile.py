@@ -18,8 +18,8 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any
 
-from .ladder import Match
-from .ubergraph import PART_OF, SUBCLASS_OF, Ubergraph
+from .match import Match
+from .ubergraph import PART_OF, REDUNDANT, SUBCLASS_OF, Ubergraph
 
 # Rules that record an absence rather than an outcome. When one column is empty
 # and another tried and failed, the failure is the informative result: reporting
@@ -98,7 +98,7 @@ def reconcile(
 
     # Two or more different terms. Ask the ontology whether one is inside another.
     ids = [m.term_id for m in assigned.values()]
-    ancestors = ubergraph.ancestors(ids, via=via)
+    ancestors = ubergraph.closure(ids, via=via, graph=REDUNDANT)
     finest = None
     for name, candidate in assigned.items():
         others = [i for i in ids if i != candidate.term_id]

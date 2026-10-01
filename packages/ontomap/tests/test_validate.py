@@ -63,7 +63,7 @@ def test_broad_is_ancestor_rejects_an_unasserted_subsumption():
     `viscus` was proposed for "internal organs" with liver as the exemplar.
     UBERON does not assert liver under viscus, though it does assert pancreas.
     """
-    graph = FakeUbergraph(ancestors={"UBERON:0002107": {"UBERON:0000062"}})
+    graph = FakeUbergraph(closures={"UBERON:0002107": {"UBERON:0000062"}})
     results = validate.check_broad_matches(
         [{"term_id": "UBERON:0002323", "exemplar_specific_term_id": "UBERON:0002107"}], graph
     )
@@ -71,7 +71,7 @@ def test_broad_is_ancestor_rejects_an_unasserted_subsumption():
 
 
 def test_broad_is_ancestor_passes_a_real_one():
-    graph = FakeUbergraph(ancestors={"UBERON:0002107": {"UBERON:0002323"}})
+    graph = FakeUbergraph(closures={"UBERON:0002107": {"UBERON:0002323"}})
     results = validate.check_broad_matches(
         [{"term_id": "UBERON:0002323", "exemplar_specific_term_id": "UBERON:0002107"}], graph
     )
@@ -79,7 +79,7 @@ def test_broad_is_ancestor_passes_a_real_one():
 
 
 def test_not_self_rejects_a_broad_match_that_is_the_exemplar():
-    graph = FakeUbergraph(ancestors={"UBERON:0002107": {"UBERON:0002107"}})
+    graph = FakeUbergraph(closures={"UBERON:0002107": {"UBERON:0002107"}})
     results = validate.check_broad_matches(
         [{"term_id": "UBERON:0002107", "exemplar_specific_term_id": "UBERON:0002107"}], graph
     )

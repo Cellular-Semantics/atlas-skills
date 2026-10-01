@@ -9,7 +9,7 @@ never meant for it.
 
 from __future__ import annotations
 
-from .ladder import Match
+from .match import Match
 
 HUMAN = "NCBITaxon:9606"
 

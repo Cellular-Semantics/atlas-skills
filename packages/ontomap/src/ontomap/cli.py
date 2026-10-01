@@ -18,12 +18,11 @@ from . import __version__, dossier, evaluate, extract, fold, pipeline, validate
 from .cache import Cache
 from .config import Config
 from .errors import OntomapError
-from .index import LexicalIndex
-from .index import build as build_index
 from .ols import Ols
+from .retrieval import Retriever
 from .ubergraph import Ubergraph
 
-ONTOLOGY_FOR_FIELD = {"tissue": "UBERON", "disease": "MONDO"}
+ONTOLOGY_FOR_FIELD = pipeline.ONTOLOGY_FOR_FIELD
 
 
 def _emit(payload: Any) -> None:
@@ -36,11 +35,20 @@ def _services(args: argparse.Namespace) -> tuple[Ubergraph, Ols]:
     return Ubergraph(cache=cache), Ols(cache=cache)
 
 
-def _indexes(ubergraph: Ubergraph, config: Config) -> dict[str, LexicalIndex]:
+def _retrievers(
+    ubergraph: Ubergraph, ols: Ols | None, config: Config, *, generalise: bool = True
+) -> dict[str, Retriever]:
+    """One retriever per target ontology. No bulk download: the channels are
+    all per-string queries, batched and cached."""
     wanted = {
         ONTOLOGY_FOR_FIELD[name] for name in config.fields if name in ONTOLOGY_FOR_FIELD
     }
-    return {prefix: build_index(ubergraph, prefix=prefix) for prefix in sorted(wanted)}
+    return {
+        prefix: Retriever(
+            ubergraph, ols, prefix=prefix, ontology=prefix.lower(), generalise=generalise
+        )
+        for prefix in sorted(wanted)
+    }
 
 
 def _read_json(path: str) -> Any:
@@ -74,10 +82,13 @@ def cmd_map(args: argparse.Namespace) -> int:
     config = Config.load(args.config)
     ubergraph, ols = _services(args)
     records = _read_json(args.records)["records"]
-    indexes = _indexes(ubergraph, config)
-    mapped = [pipeline.map_record(r, config, ubergraph=ubergraph, indexes=indexes, ols=ols)
+    retrievers = _retrievers(ubergraph, ols, config)
+    distinct = pipeline.prefetch(records, retrievers)
+    mapped = [pipeline.map_record(r, config, ubergraph=ubergraph, retrievers=retrievers, ols=ols)
               for r in records]
-    payload = {"records": mapped, "summary": _summarise(mapped, config)}
+    summary = _summarise(mapped, config)
+    summary["distinct_values_retrieved"] = distinct
+    payload = {"records": mapped, "summary": summary}
     if args.out:
         Path(args.out).write_text(json.dumps(payload, indent=1, default=str), encoding="utf-8")
         _emit(payload["summary"])
@@ -111,11 +122,8 @@ def _summarise(records: list[dict[str, Any]], config: Config) -> dict[str, Any]:
 
 
 def cmd_dossier(args: argparse.Namespace) -> int:
-    config = Config.load(args.config)
     ubergraph, ols = _services(args)
     records = _read_json(args.records)["records"]
-    indexes = _indexes(ubergraph, config)
-
     counts: dict[tuple[str, str], int] = {}
     unresolved: dict[tuple[str, str], dict[str, Any]] = {}
     for record in records:
@@ -136,7 +144,6 @@ def cmd_dossier(args: argparse.Namespace) -> int:
             name, value, unresolved[(name, value)],
             count=counts[(name, value)],
             ubergraph=ubergraph,
-            index=indexes.get(ONTOLOGY_FOR_FIELD.get(name, "")),
             ols=ols if not args.no_search else None,
             ontology=ONTOLOGY_FOR_FIELD.get(name, "UBERON"),
         )
@@ -264,7 +271,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--out")
     p.set_defaults(func=cmd_extract)
 
-    p = sub.add_parser("map", help="run the rule ladders in dependency order")
+    p = sub.add_parser("map", help="map every declared field, in dependency order")
     p.add_argument("records")
     p.add_argument("--config", required=True)
     p.add_argument("--out")

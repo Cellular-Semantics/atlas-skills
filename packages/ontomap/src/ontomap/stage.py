@@ -63,17 +63,17 @@ NULL_VALUES = frozenset(
 )
 
 
-@lru_cache(maxsize=1)
-def stage_table() -> dict[str, dict[str, Any]]:
-    """The vendored HsapDv table: label, synonyms, day window, granular flag.
+_TABLE_OVERRIDE: dict[str, dict[str, Any]] | None = None
 
-    Carnegie terms carry ``start_dpf`` but mostly no ``end_dpf``, so their
-    windows are closed here from the next stage's start. Without it a Carnegie
-    value produces a half-open window that no containment test can use, and
-    there are 24 of them.
-    """
-    raw = resources.files("ontomap.data").joinpath("hsapdv.json").read_text(encoding="utf-8")
-    terms = json.loads(raw)["terms"]
+
+def use_stage_table(table: dict[str, dict[str, Any]] | None) -> None:
+    """Install a stage table fetched live (Q6), replacing the vendored copy."""
+    global _TABLE_OVERRIDE
+    _TABLE_OVERRIDE = _close_open_windows(table) if table else None
+    stage_table.cache_clear()
+
+
+def _close_open_windows(terms: dict[str, dict[str, Any]]) -> dict[str, dict[str, Any]]:
     starts = sorted(
         (t["start_dpf"], k) for k, t in terms.items() if t.get("start_dpf") is not None
     )
@@ -86,6 +86,21 @@ def stage_table() -> dict[str, dict[str, Any]]:
             term["end_dpf"] = later
             term["end_dpf_derived"] = True
     return terms
+
+
+@lru_cache(maxsize=1)
+def stage_table() -> dict[str, dict[str, Any]]:
+    """The vendored HsapDv table: label, synonyms, day window, granular flag.
+
+    Carnegie terms carry ``start_dpf`` but mostly no ``end_dpf``, so their
+    windows are closed here from the next stage's start. Without it a Carnegie
+    value produces a half-open window that no containment test can use, and
+    there are 24 of them.
+    """
+    if _TABLE_OVERRIDE is not None:
+        return _TABLE_OVERRIDE
+    raw = resources.files("ontomap.data").joinpath("hsapdv.json").read_text(encoding="utf-8")
+    return _close_open_windows(json.loads(raw)["terms"])
 
 
 @dataclass

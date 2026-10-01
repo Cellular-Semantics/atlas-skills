@@ -20,12 +20,18 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from . import ehdaa2
-from .index import LexicalIndex
-from .ladder import Match
-from .ladder import resolve as ladder_resolve
 from .lexical import is_grouping_class, is_uninformative, split_composite
+from .match import Match
 from .ols import Ols
-from .ubergraph import PART_OF, SUBCLASS_OF, Ubergraph
+from .retrieval import Retriever
+from .ubergraph import (
+    CONTAINMENT_AND_CLASSIFICATION,
+    OBO,
+    PART_OF,
+    REDUNDANT,
+    SUBCLASS_OF,
+    Ubergraph,
+)
 
 # Roots whose descendants are not places a sample came from. When the deepest
 # thing several parts share is one of these, the parts span organ systems and
@@ -36,6 +42,15 @@ from .ubergraph import PART_OF, SUBCLASS_OF, Ubergraph
 # `endocrine system`, which arrives via `non-connected functional system` and
 # `disconnected anatomical group` instead -- names that say plainly these are
 # sets of things that work together, not contiguous structures.
+# Typed and kept apart: `has developmental contribution from` reaches germ
+# layers constantly, and a germ layer is an upstream source rather than
+# anything a dissection yields.
+PRECURSOR_RELATIONS = {
+    f"{OBO}RO_0002202": "develops_from",
+    f"{OBO}RO_0002207": "directly_develops_from",
+    f"{OBO}RO_0002254": "has_developmental_contribution_from",
+}
+
 NOT_A_PLACE_ROOTS = frozenset(
     {
         "UBERON:0000467",  # anatomical system
@@ -135,12 +150,12 @@ def strip_condition(raw: str) -> tuple[str, str | None]:
 
 def resolve(
     raw: str,
-    index: LexicalIndex,
+    retriever: Retriever,
     ubergraph: Ubergraph,
     context: Context | None = None,
     ols: Ols | None = None,
 ) -> TissueResult:
-    """Run one tissue string through the gate, the ladder and the context modifiers."""
+    """Run one tissue string through the gate, retrieval and the context modifiers."""
     context = context or Context()
     text = (raw or "").strip()
 
@@ -170,11 +185,11 @@ def resolve(
         )
 
     stripped, condition = strip_condition(text)
-    result = _resolve_anatomy(raw, stripped, index, ubergraph)
+    result = _resolve_anatomy(raw, stripped, retriever, ubergraph)
     result.sampled_site_condition = _site_condition(condition, context)
 
     if result.match.assigned:
-        result = _specialise_by_sex(result, stripped, index, ubergraph, context)
+        result = _specialise_by_sex(result, stripped, ubergraph, context)
         result = _substitute_developmental(result, ubergraph, context, ols)
     return result
 
@@ -191,26 +206,26 @@ def _site_condition(condition: str | None, context: Context) -> str | None:
 
 
 def _resolve_anatomy(
-    raw: str, text: str, index: LexicalIndex, ubergraph: Ubergraph
+    raw: str, text: str, retriever: Retriever, ubergraph: Ubergraph
 ) -> TissueResult:
-    direct = ladder_resolve(text, index)
+    direct = retriever.resolve(text)
     if direct.assigned:
         direct.raw = raw
         return TissueResult(match=direct)
 
     parts = split_composite(text)
     if len(parts) > 1:
-        return _resolve_composite(raw, parts, index, ubergraph)
+        return _resolve_composite(raw, parts, retriever, ubergraph)
 
     direct.raw = raw
     return TissueResult(match=direct)
 
 
 def _resolve_composite(
-    raw: str, parts: list[str], index: LexicalIndex, ubergraph: Ubergraph
+    raw: str, parts: list[str], retriever: Retriever, ubergraph: Ubergraph
 ) -> TissueResult:
     """Several sites in one string: roll up to what contains all of them, or refuse."""
-    resolved = {part: ladder_resolve(part, index) for part in parts}
+    resolved = {part: retriever.resolve(part) for part in parts}
     assigned = {p: m for p, m in resolved.items() if m.assigned}
 
     if len(assigned) < len(parts):
@@ -241,7 +256,10 @@ def _resolve_composite(
     # eyeball, while `subdivision of oviduct` -- which only ever arrives by is_a
     # -- drops out, and so does `endocrine gland`, which is a kind of thing
     # rather than a place liver and thymus both sit inside.
-    ancestors = ubergraph.common_ancestors(ids, via=(PART_OF,))
+    ancestors = ubergraph.shared_ancestors({raw: ids}, via=(PART_OF,)).get(raw, [])
+    # Composite roll-up is the full-coverage case of the same query that
+    # generalises over search hits: every named part must sit inside the answer.
+    ancestors = [a for a in ancestors if a["covers"] == len(set(ids))]
     systems = _systems_among([a["id"] for a in ancestors], ubergraph)
     usable = [
         a for a in ancestors
@@ -313,7 +331,9 @@ def _systems_among(ids: list[str], ubergraph: Ubergraph) -> set[str]:
     """
     if not ids:
         return set()
-    ancestors = ubergraph.ancestors(ids, via=(SUBCLASS_OF,), prefix="UBERON")
+    ancestors = ubergraph.closure(
+        ids, via=(SUBCLASS_OF,), graph=REDUNDANT, prefix="UBERON"
+    )
     return {
         term_id
         for term_id in ids
@@ -324,7 +344,6 @@ def _systems_among(ids: list[str], ubergraph: Ubergraph) -> set[str]:
 def _specialise_by_sex(
     result: TissueResult,
     text: str,
-    index: LexicalIndex,
     ubergraph: Ubergraph,
     context: Context,
 ) -> TissueResult:
@@ -356,7 +375,10 @@ def _specialise_by_sex(
     if wanted in label or "female" in label or "male" in label:
         return result  # already sex-specific
 
-    descendants = ubergraph.descendants([current], prefix="UBERON").get(current, set())
+    descendants = ubergraph.closure(
+        [current], via=CONTAINMENT_AND_CLASSIFICATION, graph=REDUNDANT,
+        up=False, prefix="UBERON",
+    ).get(current, set())
     if not descendants:
         return result
     labels = ubergraph.labels(sorted(descendants))
@@ -422,7 +444,12 @@ def _substitute_developmental(
     if any(v is not False for v in verdicts):
         return result  # exists, or cannot be ruled out -- keep the mature term
 
-    from_uberon = ubergraph.develops_from([current]).get(current, [])
+    from_uberon = [
+        {**edge, "germ_layer_prone": edge["relation"] == "has_developmental_contribution_from"}
+        for edge in ubergraph.relations(
+            [current], predicates=PRECURSOR_RELATIONS, prefix="UBERON"
+        ).get(current, [])
+    ]
     from_ehdaa2 = ehdaa2.precursors([current], ubergraph, ols).get(current, [])
     candidate_ids = {p["id"] for p in from_uberon if not p["germ_layer_prone"]}
     candidate_ids |= {p["uberon_id"] for p in from_ehdaa2 if p["uberon_id"]}

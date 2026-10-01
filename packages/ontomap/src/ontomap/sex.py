@@ -13,7 +13,7 @@ for exactly the pooled rows that most need blocking, and lets them through. So
 
 from __future__ import annotations
 
-from .ladder import Match
+from .match import Match
 
 FEMALE = "PATO:0000383"
 MALE = "PATO:0000384"

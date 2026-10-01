@@ -18,14 +18,44 @@ from . import species as species_field
 from . import stage as stage_field
 from . import tissue as tissue_field
 from .config import Config
-from .index import LexicalIndex
-from .ladder import Match
+from .match import Match
 from .ols import Ols
 from .reconcile import Reconciled, reconcile
+from .retrieval import Retriever
 from .ubergraph import Ubergraph
 
 # The order is the dependency graph, flattened. Do not sort this list.
 FIELD_ORDER = ("species", "sex", "stage", "disease", "tissue")
+
+ONTOLOGY_FOR_FIELD = {"tissue": "UBERON", "disease": "MONDO"}
+
+
+def prefetch(
+    records: list[dict[str, Any]], retrievers: dict[str, Retriever]
+) -> dict[str, int]:
+    """Gather candidates for every distinct value before mapping any row.
+
+    Q1 and Q4 are batched over strings; resolving one at a time runs them once
+    per string instead of once per run, which on 21 strings was the difference
+    between two minutes and a few seconds. Composite parts are not known until
+    a string is split, so those still arrive one at a time -- the memo absorbs
+    the repeats.
+    """
+    counts: dict[str, int] = {}
+    for field_name, prefix in ONTOLOGY_FOR_FIELD.items():
+        retriever = retrievers.get(prefix)
+        if retriever is None:
+            continue
+        values = {
+            source["value"]
+            for record in records
+            for source in record["raw"].get(field_name, [])
+            if source["value"]
+        }
+        if values:
+            retriever.prefetch(sorted(values))
+        counts[field_name] = len(values)
+    return counts
 
 
 def map_record(
@@ -33,7 +63,7 @@ def map_record(
     config: Config,
     *,
     ubergraph: Ubergraph,
-    indexes: dict[str, LexicalIndex],
+    retrievers: dict[str, Retriever],
     ols: Ols | None = None,
 ) -> dict[str, Any]:
     """Map every declared field of one extracted record, in dependency order."""
@@ -43,9 +73,9 @@ def map_record(
         if not sources:
             continue
         if name == "tissue":
-            mapped[name] = _map_tissue(record, mapped, config, ubergraph, indexes, ols)
+            mapped[name] = _map_tissue(record, mapped, config, ubergraph, retrievers, ols)
         else:
-            mapped[name] = _map_simple(name, sources, config, ubergraph, indexes)
+            mapped[name] = _map_simple(name, sources, config, ubergraph, retrievers)
     return {**record, "mapped": mapped}
 
 
@@ -54,7 +84,7 @@ def _map_simple(
     sources: list[dict[str, Any]],
     config: Config,
     ubergraph: Ubergraph,
-    indexes: dict[str, LexicalIndex],
+    retrievers: dict[str, Retriever],
 ) -> dict[str, Any]:
     per_column: dict[str, Match] = {}
     extras: dict[str, Any] = {}
@@ -65,7 +95,7 @@ def _map_simple(
         elif name == "sex":
             per_column[source["column"]] = sex_field.resolve(value)
         elif name == "disease":
-            per_column[source["column"]] = disease_field.resolve(value, indexes["MONDO"])
+            per_column[source["column"]] = disease_field.resolve(value, retrievers["MONDO"])
         elif name == "stage":
             parsed = stage_field.parse(
                 value,
@@ -108,7 +138,7 @@ def _map_tissue(
     mapped: dict[str, Any],
     config: Config,
     ubergraph: Ubergraph,
-    indexes: dict[str, LexicalIndex],
+    retrievers: dict[str, Retriever],
     ols: Ols | None = None,
 ) -> dict[str, Any]:
     stage_result = mapped.get("stage", {})
@@ -133,7 +163,7 @@ def _map_tissue(
     details: dict[str, Any] = {}
     for source in record["raw"]["tissue"]:
         result = tissue_field.resolve(
-            source["value"], indexes["UBERON"], ubergraph, context, ols
+            source["value"], retrievers["UBERON"], ubergraph, context, ols
         )
         per_column[source["column"]] = result.match
         details[source["column"]] = result.to_dict()

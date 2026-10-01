@@ -1,5 +1,5 @@
 from conftest import FakeUbergraph
-from ontomap.ladder import Match
+from ontomap.match import Match
 from ontomap.reconcile import reconcile
 
 
@@ -8,7 +8,7 @@ def m(raw, term_id, name, rule="exact_label"):
 
 
 def test_a_refinement_inside_the_primary_is_taken_and_the_edge_proves_it():
-    graph = FakeUbergraph(ancestors={"UBERON:0008952": {"UBERON:0002048"}})
+    graph = FakeUbergraph(closures={"UBERON:0008952": {"UBERON:0002048"}})
     out = reconcile(
         {"Organ": m("lung", "UBERON:0002048", "lung"),
          "Organ_part": m("upper lobe of left lung", "UBERON:0008952", "upper lobe of left lung")},
@@ -20,7 +20,7 @@ def test_a_refinement_inside_the_primary_is_taken_and_the_edge_proves_it():
 
 
 def test_columns_that_do_not_subsume_each_other_are_a_conflict_not_a_tie():
-    graph = FakeUbergraph(ancestors={"UBERON:0002048": set(), "UBERON:0000948": set()})
+    graph = FakeUbergraph(closures={"UBERON:0002048": set(), "UBERON:0000948": set()})
     out = reconcile(
         {"Organ": m("lung", "UBERON:0002048", "lung"),
          "Organ_part": m("heart", "UBERON:0000948", "heart")},

@@ -1,21 +1,25 @@
-"""Ubergraph: structure, axioms and numbers. One SPARQL endpoint, five ontologies.
+"""Ubergraph: structure, axioms and numbers. Six query shapes, nothing else.
 
-Ubergraph holds UBERON, HsapDv, MONDO, PATO, NCBITaxon, CL and EMAPA together
-with a reasoner's closure over them, which is why the whole structural layer can
-talk to one service.
+Retrieval does not live here any more. What remains is what only a reasoned
+triple store can answer: does this term subsume that one, what do several terms
+have in common, what develops from what, and how specific is a term relative to
+the rest of the ontology.
 
-**Every method names its graph explicitly and none of them defaults.** This is
-not fussiness. Ubergraph exposes three graphs and the difference between them is
-invisible in a result set: a query for taxon constraints against ``ontology``
-returns zero rows, and so does a query for existence-window edges, because in
-both cases the axioms are materialised into ``nonredundant`` instead. Zero rows
-reads as "the ontology does not say this" when it means "you asked the wrong
-graph". That mistake was made twice while designing this module, the second time
-by someone who had already written the warning. Hence: no default.
+**Every method names its graph and none defaults.** Ubergraph exposes three and
+the difference is invisible in a result set: taxon constraints and existence
+edges both return *zero rows* from ``ontology`` and thousands from
+``nonredundant``, and zero rows reads as "the ontology does not say this". That
+mistake has been made twice here, the second time by someone who had already
+written the warning down. A live test now asserts it.
 
     ONTOLOGY     asserted axioms, labels, definitions, annotations, xrefs
     NONREDUNDANT closure with redundant edges removed -- direct-ish relations
     REDUNDANT    full reasoner closure -- use for "is X under Y" tests
+
+The other trap, same shape: literals. Xrefs are stored as ``xsd:string`` and
+Ubergraph runs Blazegraph, which predates RDF 1.1 literal unification, so
+``VALUES ?x { "EHDAA2:0000740" }`` matches nothing while the ``^^xsd:string``
+form matches. Use :data:`XSD_STRING` whenever binding a literal.
 """
 
 from __future__ import annotations
@@ -35,9 +39,8 @@ NONREDUNDANT = "http://reasoner.renci.org/nonredundant"
 REDUNDANT = "http://reasoner.renci.org/redundant"
 
 OBO = "http://purl.obolibrary.org/obo/"
+XSD_STRING = "^^<http://www.w3.org/2001/XMLSchema#string>"
 
-# Relations, by their role rather than their number, because RO_0002496 at a
-# call site tells a reader nothing.
 SUBCLASS_OF = "http://www.w3.org/2000/01/rdf-schema#subClassOf"
 PART_OF = f"{OBO}BFO_0000050"
 PRECEDED_BY = f"{OBO}BFO_0000062"
@@ -60,9 +63,10 @@ RDFS_LABEL = "http://www.w3.org/2000/01/rdf-schema#label"
 RDFS_COMMENT = "http://www.w3.org/2000/01/rdf-schema#comment"
 DEPRECATED = "http://www.w3.org/2002/07/owl#deprecated"
 
-# Ubergraph precomputes this per term. It is a far better specificity ranking
-# than graph depth: depth is what makes `subdivision of oviduct` outrank
-# `oviduct` as a common ancestor, which no curator would accept.
+# Precomputed per term. A better specificity ranking than graph depth, which
+# prefers `subdivision of oviduct` over `oviduct`. It is only ever a tie-break:
+# ranking by it with no coverage floor surfaces terms that are an ancestor of
+# exactly one input (`skin` -> `inguinal part of abdomen`, 1/20, ic 77.4).
 INFORMATION_CONTENT = "http://reasoner.renci.org/vocab/normalizedInformationContent"
 
 SYNONYM_SCOPES = {
@@ -71,13 +75,18 @@ SYNONYM_SCOPES = {
     HAS_NARROW_SYNONYM: "narrow",
     HAS_BROAD_SYNONYM: "broad",
 }
+ALL_SCOPES = ("exact", "related", "narrow", "broad")
+
+CONTAINMENT = (PART_OF,)
+CLASSIFICATION = (SUBCLASS_OF,)
+CONTAINMENT_AND_CLASSIFICATION = (SUBCLASS_OF, PART_OF)
 
 
-def curie(iri: str) -> str:
+def curie(term: str) -> str:
     """``http://...UBERON_0002107`` -> ``UBERON:0002107``. Non-OBO IRIs pass through."""
-    if iri.startswith(OBO):
-        return iri[len(OBO) :].replace("_", ":", 1)
-    return iri
+    if term.startswith(OBO):
+        return term[len(OBO) :].replace("_", ":", 1)
+    return term
 
 
 def iri(term: str) -> str:
@@ -104,7 +113,6 @@ class Ubergraph:
     # -- transport -----------------------------------------------------
 
     def query(self, sparql: str) -> list[dict[str, Any]]:
-        """Run SPARQL, return rows as plain dicts of value strings."""
         cached = self.cache.get("ubergraph", sparql)
         if cached is not None:
             return cached
@@ -120,9 +128,9 @@ class Ubergraph:
                 client.close()
         if response.status_code != 200:
             raise OntomapError(
-                f"Ubergraph returned {response.status_code}. "
-                "A 500 here is usually a query the store timed out on; narrow it "
-                "rather than retrying."
+                f"Ubergraph returned {response.status_code}. A 500 here is usually a "
+                "query the store timed out on -- bind what you can rather than "
+                "retrying; an unbound object on a common predicate is a full scan."
             )
         try:
             payload = response.json()
@@ -135,45 +143,94 @@ class Ubergraph:
         self.cache.put("ubergraph", sparql, rows)
         return rows
 
-    # -- helpers -------------------------------------------------------
-
     @staticmethod
     def _values(variable: str, terms: list[str]) -> str:
-        joined = " ".join(f"<{iri(t)}>" for t in terms)
-        return f"VALUES ?{variable} {{ {joined} }}"
+        return f"VALUES ?{variable} {{ {' '.join(f'<{iri(t)}>' for t in terms)} }}"
 
     @staticmethod
     def _prefix_filter(variable: str, prefix: str | None) -> str:
-        """Filter by IRI, which is the only thing that actually says which ontology.
+        """Filter by IRI, the only thing that actually says which ontology a term is from.
 
-        Querying OLS with ``ontology=uberon`` also returns the CL and GO terms
-        UBERON imports: they carry ``ontology_name="uberon"`` and a ``CL:`` ID.
-        That is how a tissue field once acquired a cell type. Here the namespace
-        claim and the identifier cannot disagree, because there is only the IRI.
+        Asking a search API for ``ontology=uberon`` also returns the CL and GO
+        terms UBERON imports: they carry UBERON's name and their own id, which is
+        how a cell type once reached a tissue field. Here the namespace claim and
+        the identifier cannot disagree, because there is only the identifier.
         """
-        if not prefix:
-            return ""
-        return f'FILTER(STRSTARTS(STR(?{variable}), "{OBO}{prefix}_"))'
+        return (
+            f'FILTER(STRSTARTS(STR(?{variable}), "{OBO}{prefix}_"))' if prefix else ""
+        )
 
-    # -- lookup --------------------------------------------------------
+    # -- Q1: strings -> terms, by exact string -------------------------
 
-    def labels(self, ids: list[str]) -> dict[str, str]:
-        """CURIE -> label, for the terms that have one."""
-        if not ids:
+    @staticmethod
+    def _case_variants(text: str) -> set[str]:
+        """The spellings a label or synonym plausibly has, for a bound lookup.
+
+        Binding the literal is what makes this query usable: matching with
+        ``FILTER(LCASE(STR(?o)) = ?needle)`` leaves the object unbound and
+        scans every label and synonym in the store -- 90 s for nine strings,
+        against 2.3 s bound. Case-insensitivity has to come from enumerating
+        spellings instead, which is fine because ontology labels are not
+        arbitrarily cased.
+        """
+        return {text, text.lower(), text.upper(), text.capitalize(), text.title()}
+
+    def terms_for_strings(
+        self, strings: list[str], *, prefix: str, scopes: tuple[str, ...] = ALL_SCOPES
+    ) -> dict[str, list[dict[str, Any]]]:
+        """Every term whose label or synonym equals one of these strings.
+
+        One query for the whole run. The **synonym scope is returned** because
+        it decides what may be done with the hit: a unique exact label or exact
+        synonym can be assigned, while ``related``, ``narrow`` and ``broad`` are
+        evidence for a judge and nothing more.
+
+        This is the highest-precision channel and it beats ranked search on
+        recall for short strings, which is the opposite of what you would
+        guess: `skin` -> `skin of body` (related), `Muscle` -> `muscle organ`
+        (broad), `Adrenal` -> `adrenal gland` (related) are invisible to search
+        at any depth and all one lookup away.
+
+        Literals carry ``xsd:string``: Ubergraph runs Blazegraph, which predates
+        RDF 1.1 literal unification, so an untyped literal matches nothing.
+        """
+        wanted = {s.strip().lower() for s in strings if s and s.strip()}
+        if not wanted:
             return {}
+        predicates = {RDFS_LABEL: "label"}
+        predicates.update({p: s for p, s in SYNONYM_SCOPES.items() if s in scopes})
+        forms = sorted({v for s in wanted for v in self._case_variants(s)})
+        literals = " ".join(f"{json.dumps(f)}{XSD_STRING}" for f in forms)
         rows = self.query(f"""
-SELECT ?s ?l WHERE {{
-  {self._values("s", ids)}
-  GRAPH <{ONTOLOGY}> {{ ?s <{RDFS_LABEL}> ?l }}
+SELECT ?s ?p ?o ?label WHERE {{
+  VALUES ?o {{ {literals} }}
+  VALUES ?p {{ {' '.join(f'<{p}>' for p in predicates)} }}
+  GRAPH <{ONTOLOGY}> {{ ?s ?p ?o . ?s <{RDFS_LABEL}> ?label }}
+  {self._prefix_filter("s", prefix)}
 }}""")
-        return {curie(r["s"]): r["l"] for r in rows}
+        out: dict[str, list[dict[str, Any]]] = {s: [] for s in wanted}
+        for row in rows:
+            key = row["o"].strip().lower()
+            if key not in out:
+                continue
+            out[key].append(
+                {
+                    "id": curie(row["s"]),
+                    "label": row["label"],
+                    "matched_on": row["o"],
+                    "via": predicates[row["p"]],
+                    "channel": "exact_lookup",
+                }
+            )
+        return out
 
-    def term_detail(self, ids: list[str]) -> dict[str, dict[str, Any]]:
-        """Everything a dossier needs about a term, batched.
+    # -- Q2: terms -> annotations --------------------------------------
 
-        Definition and comment are what actually settle most judgement calls --
-        far more often than the label, which is why they are fetched together
-        with it rather than on demand.
+    def annotations(self, ids: list[str]) -> dict[str, dict[str, Any]]:
+        """Everything a dossier needs about a term, batched into one query.
+
+        Definition and comment settle most judgement calls -- far more often
+        than the label -- so they are fetched with it rather than on demand.
         """
         if not ids:
             return {}
@@ -190,17 +247,9 @@ SELECT ?s ?p ?o WHERE {{
         for row in rows:
             term = out.setdefault(
                 curie(row["s"]),
-                {
-                    "id": curie(row["s"]),
-                    "label": None,
-                    "definition": None,
-                    "comment": None,
-                    "xrefs": [],
-                    "subsets": [],
-                    "synonyms": [],
-                    "deprecated": False,
-                    "information_content": None,
-                },
+                {"id": curie(row["s"]), "label": None, "definition": None, "comment": None,
+                 "xrefs": [], "subsets": [], "synonyms": [], "deprecated": False,
+                 "information_content": None},
             )
             predicate, value = row["p"], row["o"]
             if predicate == RDFS_LABEL:
@@ -221,105 +270,43 @@ SELECT ?s ?p ?o WHERE {{
                 term["synonyms"].append({"value": value, "scope": SYNONYM_SCOPES[predicate]})
         return out
 
-    def label_exact(self, strings: list[str], *, prefix: str) -> dict[str, list[dict[str, Any]]]:
-        """Case-insensitive exact label match. Returns *all* matches, never one.
+    def labels(self, ids: list[str]) -> dict[str, str]:
+        return {k: v["label"] for k, v in self.annotations(ids).items() if v["label"]}
 
-        Uniqueness is the caller's decision, so it has to be able to see that
-        there were three. A rule that silently takes the first match is a
-        relevance ranking wearing a different hat.
-        """
-        return self._match_on(strings, prefix=prefix, predicates={RDFS_LABEL: "label"})
+    def xrefs(self, ids: list[str], *, source: str) -> dict[str, list[str]]:
+        """Cross-references to another resource, e.g. ``source="EHDAA2"``."""
+        return {
+            term_id: [x for x in term["xrefs"] if x.startswith(f"{source}:")]
+            for term_id, term in self.annotations(ids).items()
+        }
 
-    def synonym_exact(
-        self, strings: list[str], *, prefix: str, scopes: tuple[str, ...] = ("exact",)
-    ) -> dict[str, list[dict[str, Any]]]:
-        """Case-insensitive exact match against synonyms of the given scopes.
+    # -- Q3: terms -> closure ------------------------------------------
 
-        Scope is carried through to the result and matters: an ``exact`` synonym
-        may assign a term, while ``related``, ``narrow`` and ``broad`` are
-        candidates for a dossier and nothing more. ``related`` in particular is
-        a dumping ground -- it holds lexical variants alongside terms that merely
-        came up in the same conversation.
-        """
-        wanted = {p: s for p, s in SYNONYM_SCOPES.items() if s in scopes}
-        if not wanted:
-            raise OntomapError(f"no known synonym scope in {scopes!r}")
-        return self._match_on(strings, prefix=prefix, predicates=wanted)
-
-    def _match_on(
-        self, strings: list[str], *, prefix: str, predicates: dict[str, str]
-    ) -> dict[str, list[dict[str, Any]]]:
-        wanted = {s.strip().lower() for s in strings if s and s.strip()}
-        if not wanted:
-            return {}
-        literals = " ".join(json.dumps(s) for s in sorted(wanted))
-        predicate_values = " ".join(f"<{p}>" for p in predicates)
-        rows = self.query(f"""
-SELECT ?s ?p ?o ?needle WHERE {{
-  VALUES ?needle {{ {literals} }}
-  VALUES ?p {{ {predicate_values} }}
-  GRAPH <{ONTOLOGY}> {{ ?s ?p ?o }}
-  FILTER(LCASE(STR(?o)) = ?needle)
-  {self._prefix_filter("s", prefix)}
-}}""")
-        matched = [curie(r["s"]) for r in rows]
-        labels = self.labels(matched) if matched else {}
-        out: dict[str, list[dict[str, Any]]] = {s: [] for s in wanted}
-        for row in rows:
-            term_id = curie(row["s"])
-            out[row["needle"]].append(
-                {
-                    "id": term_id,
-                    "label": labels.get(term_id),
-                    "matched_on": row["o"],
-                    "via": predicates[row["p"]],
-                }
-            )
-        return out
-
-    # -- structure -----------------------------------------------------
-
-    @staticmethod
-    def _relation_values(via: tuple[str, ...]) -> str:
-        return " ".join(f"<{v}>" for v in via)
-
-    def ancestors(
+    def closure(
         self,
         ids: list[str],
         *,
-        via: tuple[str, ...] = (SUBCLASS_OF, PART_OF),
-        graph: str = REDUNDANT,
+        via: tuple[str, ...],
+        graph: str,
+        up: bool = True,
         prefix: str | None = None,
     ) -> dict[str, set[str]]:
-        """Closure upwards. Batched: one query however many terms you pass.
+        """Ancestors (``up``) or descendants, batched.
 
-        ``part_of`` belongs in the default alongside ``subClassOf`` because the
-        question a sampled site asks is containment, not classification. Cornea
-        is not a kind of eye; it is part of one, and an is_a-only closure will
-        never find the eye.
+        ``via`` is the whole argument, not a detail. ``CONTAINMENT`` answers
+        "where did this sample come from"; ``CLASSIFICATION`` answers "what kind
+        of thing is it". They disagree in ways that decide answers: for (uterus,
+        cervix, vagina) the combined closure offers `subdivision of oviduct`,
+        a grouping class reached only by is_a, while containment alone gives
+        `oviduct`.
         """
-        return self._closure(ids, via=via, graph=graph, prefix=prefix, up=True)
-
-    def descendants(
-        self,
-        ids: list[str],
-        *,
-        via: tuple[str, ...] = (SUBCLASS_OF, PART_OF),
-        graph: str = REDUNDANT,
-        prefix: str | None = None,
-    ) -> dict[str, set[str]]:
-        return self._closure(ids, via=via, graph=graph, prefix=prefix, up=False)
-
-    def _closure(
-        self, ids: list[str], *, via: tuple[str, ...], graph: str, prefix: str | None, up: bool
-    ) -> dict[str, set[str]]:
         if not ids:
             return {}
         subject, obj = ("s", "o") if up else ("o", "s")
         rows = self.query(f"""
 SELECT ?s ?o WHERE {{
   {self._values(subject, ids)}
-  VALUES ?rel {{ {self._relation_values(via)} }}
+  VALUES ?rel {{ {' '.join(f'<{v}>' for v in via)} }}
   GRAPH <{graph}> {{ ?s ?rel ?o }}
   {self._prefix_filter(obj, prefix)}
 }}""")
@@ -332,151 +319,159 @@ SELECT ?s ?o WHERE {{
         self,
         pairs: list[tuple[str, str]],
         *,
-        via: tuple[str, ...] = (SUBCLASS_OF, PART_OF),
+        via: tuple[str, ...] = CONTAINMENT_AND_CLASSIFICATION,
     ) -> dict[tuple[str, str], bool]:
         """For each (candidate, exemplar), does the subsumption actually hold?
 
-        This is the anti-laundering gate. "Broad match" must not become a licence
-        for an unrelated term: the curator names a specific structure the string
-        certainly covers, and this confirms the generalisation direction holds.
-        It earns its keep on plausible-but-unasserted pairs -- UBERON does not
-        put liver under ``viscus``, though it puts pancreas there.
+        The anti-laundering gate. It earns its keep on plausible-but-unasserted
+        pairs: UBERON does not put liver under `viscus`, though it does put
+        pancreas there, so the term was defensible and the exemplar was wrong.
         """
         if not pairs:
             return {}
-        exemplars = sorted({e for _, e in pairs})
-        ancestors = self.ancestors(exemplars, via=via)
+        ancestors = self.closure(
+            sorted({e for _, e in pairs}), via=via, graph=REDUNDANT
+        )
         return {(c, e): c in ancestors.get(e, set()) for c, e in pairs}
 
-    def common_ancestors(
+    # -- Q4: grouped terms -> shared ancestors with coverage -----------
+
+    def shared_ancestors(
+        self,
+        groups: dict[str, list[str]],
+        *,
+        via: tuple[str, ...] = CONTAINMENT,
+        prefix: str | None = "UBERON",
+        min_coverage: float = 0.0,
+    ) -> dict[str, list[dict[str, Any]]]:
+        """Ancestors of each group's members, with how many members each covers.
+
+        One query for every group in the run: ``VALUES (?grp ?m)`` binds a group
+        label per term, so 6 groups over 114 terms came back in 1.5 s.
+
+        **The threshold is a fraction of a per-group denominator that SPARQL's
+        ``HAVING`` cannot see**, so it is applied here rather than in the query.
+        Pass ``min_coverage`` anyway: twenty search hits in a large ontology
+        share thousands of ancestors, and annotating all of them to then
+        discard most is where the time goes. The counts returned are unaffected.
+
+        One shape, two jobs: at full coverage it is composite roll-up, below
+        that it is generalising over a set of search hits.
+        """
+        pairs = " ".join(
+            f'({json.dumps(name)} <{iri(m)}>)' for name, members in groups.items() for m in members
+        )
+        if not pairs.strip():
+            return {}
+        rows = self.query(f"""
+SELECT ?grp ?anc (COUNT(DISTINCT ?m) AS ?n) WHERE {{
+  VALUES (?grp ?m) {{ {pairs} }}
+  VALUES ?rel {{ {' '.join(f'<{v}>' for v in via)} }}
+  GRAPH <{REDUNDANT}> {{ ?m ?rel ?anc }}
+  {self._prefix_filter("anc", prefix)}
+}} GROUP BY ?grp ?anc""")
+        sizes = {name: len(set(members)) for name, members in groups.items()}
+        kept = [
+            r for r in rows
+            if sizes.get(r["grp"]) and int(r["n"]) / sizes[r["grp"]] >= min_coverage
+        ]
+        found = sorted({curie(r["anc"]) for r in kept})
+        detail = self.annotations(found) if found else {}
+        out: dict[str, list[dict[str, Any]]] = {name: [] for name in groups}
+        for row in kept:
+            term_id = curie(row["anc"])
+            info = detail.get(term_id, {})
+            size = sizes[row["grp"]]
+            out[row["grp"]].append(
+                {
+                    "id": term_id,
+                    "label": info.get("label"),
+                    "definition": info.get("definition"),
+                    "covers": int(row["n"]),
+                    "of": size,
+                    "coverage": int(row["n"]) / size if size else 0.0,
+                    "information_content": info.get("information_content"),
+                }
+            )
+        for candidates in out.values():
+            candidates.sort(
+                key=lambda t: (t["coverage"], t["information_content"] or 0.0), reverse=True
+            )
+        return out
+
+    # -- Q5: terms -> typed relation edges -----------------------------
+
+    def relations(
         self,
         ids: list[str],
         *,
-        via: tuple[str, ...] = (SUBCLASS_OF, PART_OF),
-        prefix: str | None = "UBERON",
-    ) -> list[dict[str, Any]]:
-        """Terms subsuming *every* input, with information content for ranking.
+        predicates: dict[str, str],
+        graph: str = NONREDUNDANT,
+        prefix: str | None = None,
+    ) -> dict[str, list[dict[str, str]]]:
+        """Typed edges, with the predicate returned and never merged.
 
-        One query with a HAVING, rather than fetching each term's closure and
-        intersecting locally. Ranked by information content, not by depth: depth
-        prefers `subdivision of oviduct` over `oviduct` for (uterus, cervix,
-        vagina), and a grouping class is not a place a sample came from.
-        """
-        if not ids:
-            return []
-        count = len({curie(iri(i)) for i in ids})
-        rows = self.query(f"""
-SELECT ?anc (COUNT(DISTINCT ?m) AS ?n) WHERE {{
-  {self._values("m", ids)}
-  VALUES ?rel {{ {self._relation_values(via)} }}
-  GRAPH <{REDUNDANT}> {{ ?m ?rel ?anc }}
-  {self._prefix_filter("anc", prefix)}
-}}
-GROUP BY ?anc
-HAVING (COUNT(DISTINCT ?m) = {count})""")
-        found = [curie(r["anc"]) for r in rows]
-        detail = self.term_detail(found) if found else {}
-        out = [
-            {
-                "id": term_id,
-                "label": detail.get(term_id, {}).get("label"),
-                "definition": detail.get(term_id, {}).get("definition"),
-                "information_content": detail.get(term_id, {}).get("information_content"),
-            }
-            for term_id in found
-        ]
-        out.sort(key=lambda t: (t["information_content"] or 0.0), reverse=True)
-        return out
-
-    def develops_from(self, ids: list[str]) -> dict[str, list[dict[str, str]]]:
-        """Developmental precursors, typed and kept apart.
-
-        Typed matters. ``has developmental contribution from`` reaches germ
-        layers -- mesoderm, endoderm, neural crest -- constantly, and a germ
-        layer is an upstream source, never the structure a dissection yields. A
-        merged relation set makes that distinction unrecoverable, and OLS's
-        per-relation REST endpoints do merge them whatever their route names say.
-
-        Nonredundant graph on purpose: the redundant one mixes real precursors
-        with the precursors' own class ancestors (`tissue`, `epithelium`).
+        Merging matters: ``has developmental contribution from`` reaches germ
+        layers constantly, and a germ layer is an upstream source rather than
+        anything a dissection yields. Some per-relation REST endpoints return
+        the same merged set whichever relation you name, which is why this goes
+        through SPARQL where the predicate is the query.
         """
         if not ids:
             return {}
-        relations = {
-            DEVELOPS_FROM: "develops_from",
-            DIRECTLY_DEVELOPS_FROM: "directly_develops_from",
-            DEVELOPMENTAL_CONTRIBUTION_FROM: "has_developmental_contribution_from",
-        }
         rows = self.query(f"""
 SELECT ?s ?rel ?o WHERE {{
   {self._values("s", ids)}
-  VALUES ?rel {{ {" ".join(f"<{r}>" for r in relations)} }}
-  GRAPH <{NONREDUNDANT}> {{ ?s ?rel ?o }}
-  {self._prefix_filter("o", "UBERON")}
+  VALUES ?rel {{ {' '.join(f'<{p}>' for p in predicates)} }}
+  GRAPH <{graph}> {{ ?s ?rel ?o }}
+  {self._prefix_filter("o", prefix)}
 }}""")
         targets = sorted({curie(r["o"]) for r in rows})
-        labels = self.labels(targets) if targets else {}
+        names = self.labels(targets) if targets else {}
         out: dict[str, list[dict[str, str]]] = {curie(iri(i)): [] for i in ids}
         for row in rows:
             out.setdefault(curie(row["s"]), []).append(
                 {
                     "id": curie(row["o"]),
-                    "label": labels.get(curie(row["o"])),
-                    "relation": relations[row["rel"]],
-                    # The one relation that must never auto-propose a candidate.
-                    "germ_layer_prone": row["rel"] == DEVELOPMENTAL_CONTRIBUTION_FROM,
+                    "label": names.get(curie(row["o"])),
+                    "relation": predicates[row["rel"]],
                 }
             )
         return out
 
-    def existence_bounds(self, ids: list[str]) -> dict[str, list[dict[str, str]]]:
-        """UBERON's own existence edges. Coarse, cross-species, and bounds only.
+    # -- Q6: the stage table, once -------------------------------------
 
-        These say "starts during **or after** X" and "ends during **or before**
-        Y" against cross-species stage terms, so liver reports "starts during or
-        after gastrula stage". Good enough to ask whether a term is prenatal at
-        all and nothing finer. For a human window use :mod:`ontomap.ehdaa2`.
+    def stage_terms(self, *, prefix: str = "HsapDv") -> dict[str, dict[str, Any]]:
+        """Every stage term with its label, synonyms, day window and subsets.
+
+        260 terms in one query. Day-window containment is then arithmetic over a
+        small table rather than a query per lookup.
         """
-        if not ids:
-            return {}
-        relations = {
-            EXISTENCE_STARTS_DURING_OR_AFTER: "starts_during_or_after",
-            EXISTENCE_ENDS_DURING_OR_BEFORE: "ends_during_or_before",
-        }
         rows = self.query(f"""
-SELECT ?s ?rel ?o WHERE {{
-  {self._values("s", ids)}
-  VALUES ?rel {{ {" ".join(f"<{r}>" for r in relations)} }}
-  GRAPH <{NONREDUNDANT}> {{ ?s ?rel ?o }}
+SELECT ?s ?p ?o WHERE {{
+  GRAPH <{ONTOLOGY}> {{ ?s ?p ?o }}
+  VALUES ?p {{ <{RDFS_LABEL}> <{HAS_EXACT_SYNONYM}> <{IN_SUBSET}> <{DEFINITION}>
+              <{OBO}hsapdv#start_dpf> <{OBO}hsapdv#end_dpf> }}
+  FILTER(STRSTARTS(STR(?s), "{OBO}{prefix}_"))
 }}""")
-        targets = sorted({curie(r["o"]) for r in rows})
-        labels = self.labels(targets) if targets else {}
-        out: dict[str, list[dict[str, str]]] = {curie(iri(i)): [] for i in ids}
+        out: dict[str, dict[str, Any]] = {}
         for row in rows:
-            out.setdefault(curie(row["s"]), []).append(
-                {
-                    "id": curie(row["o"]),
-                    "label": labels.get(curie(row["o"])),
-                    "relation": relations[row["rel"]],
-                }
+            term = out.setdefault(
+                curie(row["s"]),
+                {"label": None, "definition": None, "synonyms": [],
+                 "start_dpf": None, "end_dpf": None, "granular": False},
             )
-        return out
-
-    def xrefs(self, ids: list[str], *, source: str) -> dict[str, list[str]]:
-        """Cross-references to another resource, e.g. ``source="EHDAA2"``.
-
-        The join that gets human staging onto UBERON anatomy: 1,835 UBERON terms
-        carry an EHDAA2 xref, and EHDAA2 stages against HsapDv.
-        """
-        if not ids:
-            return {}
-        rows = self.query(f"""
-SELECT ?s ?x WHERE {{
-  {self._values("s", ids)}
-  GRAPH <{ONTOLOGY}> {{ ?s <{HAS_DBXREF}> ?x }}
-  FILTER(STRSTARTS(STR(?x), "{source}:"))
-}}""")
-        out: dict[str, list[str]] = {curie(iri(i)): [] for i in ids}
-        for row in rows:
-            out.setdefault(curie(row["s"]), []).append(row["x"])
+            predicate, value = row["p"], row["o"]
+            if predicate == RDFS_LABEL:
+                term["label"] = value
+            elif predicate == DEFINITION:
+                term["definition"] = value
+            elif predicate == HAS_EXACT_SYNONYM:
+                term["synonyms"].append(value)
+            elif predicate.endswith("start_dpf"):
+                term["start_dpf"] = float(value)
+            elif predicate.endswith("end_dpf"):
+                term["end_dpf"] = float(value)
+            elif predicate == IN_SUBSET and value.endswith("granular_stage"):
+                term["granular"] = True
         return out

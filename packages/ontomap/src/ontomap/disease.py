@@ -13,9 +13,8 @@ happily return something else.
 
 from __future__ import annotations
 
-from .index import LexicalIndex
-from .ladder import Match
-from .ladder import resolve as ladder_resolve
+from .match import Match
+from .retrieval import Retriever
 
 NORMAL = "PATO:0000461"
 
@@ -29,7 +28,7 @@ _NORMAL_STRINGS = frozenset(
 _NOT_A_DIAGNOSIS = frozenset({"unknown", "not reported", "not collected", "nan", "null", ""})
 
 
-def resolve(raw: str, index: LexicalIndex) -> Match:
+def resolve(raw: str, retriever: Retriever) -> Match:
     text = (raw or "").strip().lower()
 
     if text in _NOT_A_DIAGNOSIS:
@@ -49,10 +48,10 @@ def resolve(raw: str, index: LexicalIndex) -> Match:
             ),
         )
 
-    match = ladder_resolve(raw, index)
+    match = retriever.resolve(raw)
     if match.assigned and not match.term_id.startswith("MONDO:"):
-        # The index is built per prefix, so this should not happen; if it ever
-        # does, a non-MONDO id in a disease column is worth refusing over.
+        # Lookups are prefix-filtered by IRI, so this should not happen; if it
+        # ever does, a non-MONDO id in a disease column is worth refusing over.
         return Match(
             raw=raw, rule="wrong_namespace", candidates=[match.to_dict()], needs_review=True,
             rationale=f"Matched {match.term_id}, which is not a MONDO term.",

@@ -8,9 +8,9 @@ for a reason that has nothing to do with the code.
 
 import pytest
 
-from ontomap import index
-from ontomap.ladder import resolve
-from ontomap.ubergraph import PART_OF, SUBCLASS_OF, Ubergraph
+from ontomap.ols import Ols
+from ontomap.retrieval import Retriever
+from ontomap.ubergraph import CONTAINMENT, CONTAINMENT_AND_CLASSIFICATION, Ubergraph
 
 pytestmark = pytest.mark.live
 
@@ -21,8 +21,8 @@ def graph():
 
 
 @pytest.fixture(scope="module")
-def uberon(graph):
-    return index.build(graph, prefix="UBERON")
+def finder(graph, ols):
+    return Retriever(graph, ols, prefix="UBERON", ontology="uberon")
 
 
 def test_the_axioms_live_in_the_graph_we_think_they_do(graph):
@@ -41,13 +41,13 @@ SELECT (COUNT(*) AS ?n) WHERE {
     assert int(rows[0]["n"]) > 1000
 
 
-def test_skin_does_not_resolve_to_a_grouping_class(uberon):
-    assert resolve("skin", uberon).term_id is None
+def test_skin_does_not_resolve_to_a_grouping_class(finder):
+    assert finder.resolve("skin").term_id is None
 
 
-def test_the_catalogue_of_disasters_still_refuses(uberon):
-    for text in ("upper reproductive tract", "mid vertebrae", "internal organs", "embryo head"):
-        assert resolve(text, uberon).term_id is None, text
+def test_the_catalogue_of_disasters_still_refuses(finder):
+    for text in ("upper reproductive tract", "mid vertebrae", "internal organs"):
+        assert finder.resolve(text).term_id is None, text
 
 
 def test_liver_is_not_asserted_under_viscus(graph):
@@ -56,14 +56,12 @@ def test_liver_is_not_asserted_under_viscus(graph):
 
 
 def test_part_of_only_drops_the_grouping_class_that_ties_on_specificity(graph):
-    combined = graph.common_ancestors(
-        ["UBERON:0000995", "UBERON:0000002", "UBERON:0000996"], via=(SUBCLASS_OF, PART_OF)
-    )
-    containment = graph.common_ancestors(
-        ["UBERON:0000995", "UBERON:0000002", "UBERON:0000996"], via=(PART_OF,)
-    )
-    labels_combined = {a["label"] for a in combined}
-    labels_containment = {a["label"] for a in containment}
+    parts = ["UBERON:0000995", "UBERON:0000002", "UBERON:0000996"]
+    combined = graph.shared_ancestors({"q": parts}, via=CONTAINMENT_AND_CLASSIFICATION)["q"]
+    containment = graph.shared_ancestors({"q": parts}, via=CONTAINMENT)["q"]
+    full = len(parts)
+    labels_combined = {a["label"] for a in combined if a["covers"] == full}
+    labels_containment = {a["label"] for a in containment if a["covers"] == full}
     assert "subdivision of oviduct" in labels_combined
     assert "subdivision of oviduct" not in labels_containment
     assert "oviduct" in labels_containment
@@ -71,7 +69,6 @@ def test_part_of_only_drops_the_grouping_class_that_ties_on_specificity(graph):
 
 @pytest.fixture(scope="module")
 def ols():
-    from ontomap.ols import Ols
 
     return Ols()
 

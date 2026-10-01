@@ -1,75 +1,109 @@
 """Offline doubles. No test in this suite touches the network.
 
-The vendored HsapDv and EHDAA2 tables are real data shipped in the package, so
-stage and staging tests run against the genuine ontology content without a
-service. Only the UBERON structural queries need a double, and it is a plain
-lookup table rather than a mock: an assertion about what was called tells you
-nothing about whether the answer was right.
+The fake Ubergraph implements the six query shapes rather than the pipeline's
+own vocabulary, so the real `Retriever` and the real channel-merging logic run
+on top of it. Faking the retriever instead would leave the part most worth
+testing untested.
+
+The vendored HsapDv table is real data shipped in the package, so stage tests
+run against genuine ontology content with no service.
 """
 
 from __future__ import annotations
 
-from ontomap.index import Entry, LexicalIndex
-from ontomap.lexical import normalise, token_set
+from ontomap.ols import Ols  # noqa: F401  (imported so doubles stay in step)
+from ontomap.retrieval import Retriever
+from ontomap.ubergraph import SYNONYM_SCOPES  # noqa: F401
 
 
 class FakeUbergraph:
-    """Answers from fixed tables. Unknown terms answer empty, as the real one does."""
+    """Answers the six shapes from fixed tables. Unknown input answers empty."""
 
     def __init__(
         self,
         *,
-        ancestors: dict[str, set[str]] | None = None,
+        strings: list[tuple[str, str, str]] | None = None,
+        closures: dict[str, set[str]] | None = None,
         descendants: dict[str, set[str]] | None = None,
         labels: dict[str, str] | None = None,
-        common: list[dict] | None = None,
-        develops_from: dict[str, list[dict]] | None = None,
+        shared: dict[str, list[dict]] | None = None,
+        relations: dict[str, list[dict]] | None = None,
         xrefs: dict[str, list[str]] | None = None,
+        annotations: dict[str, dict] | None = None,
     ):
-        self._ancestors = ancestors or {}
+        # (term_id, text, via) where via is "label" or a synonym scope
+        self._strings = strings or []
+        self._closures = closures or {}
         self._descendants = descendants or {}
-        self._labels = labels or {}
-        self._common = common or []
-        self._develops_from = develops_from or {}
+        self._labels = dict(labels or {})
+        for term_id, text, via in self._strings:
+            if via == "label":
+                self._labels.setdefault(term_id, text)
+        self._shared = shared or {}
+        self._relations = relations or {}
         self._xrefs = xrefs or {}
+        self._annotations = annotations or {}
 
-    def ancestors(self, ids, *, via=None, graph=None, prefix=None):
-        return {i: set(self._ancestors.get(i, set())) for i in ids}
+    # Q1
+    def terms_for_strings(self, strings, *, prefix, scopes=None):
+        wanted = {s.strip().lower() for s in strings if s and s.strip()}
+        out = {s: [] for s in wanted}
+        for term_id, text, via in self._strings:
+            key = text.lower()
+            if key in wanted and (via == "label" or scopes is None or via in scopes):
+                out[key].append(
+                    {"id": term_id, "label": self._labels.get(term_id),
+                     "matched_on": text, "via": via, "channel": "exact_lookup"}
+                )
+        return out
 
-    def descendants(self, ids, *, via=None, graph=None, prefix=None):
-        return {i: set(self._descendants.get(i, set())) for i in ids}
+    # Q2
+    def annotations(self, ids):
+        return {
+            i: self._annotations.get(
+                i,
+                {"id": i, "label": self._labels.get(i), "definition": None, "comment": None,
+                 "xrefs": self._xrefs.get(i, []), "subsets": [], "synonyms": [],
+                 "deprecated": False, "information_content": None},
+            )
+            for i in ids
+        }
 
     def labels(self, ids):
         return {i: self._labels[i] for i in ids if i in self._labels}
 
-    def common_ancestors(self, ids, *, via=None, prefix=None):
-        return list(self._common)
-
-    def develops_from(self, ids):
-        return {i: list(self._develops_from.get(i, [])) for i in ids}
-
     def xrefs(self, ids, *, source):
-        return {i: list(self._xrefs.get(i, [])) for i in ids}
+        return {i: [x for x in self._xrefs.get(i, []) if x.startswith(f"{source}:")] for i in ids}
 
-    def term_detail(self, ids):
-        return {i: {"id": i, "label": self._labels.get(i)} for i in ids}
+    # Q3
+    def closure(self, ids, *, via, graph, up=True, prefix=None):
+        table = self._closures if up else self._descendants
+        return {i: set(table.get(i, set())) for i in ids}
 
     def is_ancestor_of(self, pairs, *, via=None):
-        return {(c, e): c in self._ancestors.get(e, set()) for c, e in pairs}
+        return {(c, e): c in self._closures.get(e, set()) for c, e in pairs}
 
-    def query(self, sparql):  # reverse_index in ehdaa2
+    # Q4
+    def shared_ancestors(self, groups, *, via=None, prefix=None, min_coverage=0.0):
+        return {name: list(self._shared.get(name, [])) for name in groups}
+
+    # Q5
+    def relations(self, ids, *, predicates, graph=None, prefix=None):
+        return {i: list(self._relations.get(i, [])) for i in ids}
+
+    # Q6
+    def stage_terms(self, *, prefix="HsapDv"):
+        return {}
+
+    def query(self, sparql):
         return []
 
 
-# Real EHDAA2 axioms, copied from OLS4 responses, so the predicate mapping
-# (starts_at -> RO:0002496, ends_at -> RO:0002497) is pinned by tests rather
-# than by a comment. test_live.py checks OLS4 still serves them this way.
 EHDAA2_AXIOMS = {
     "EHDAA2:0000997": {
         "_label": ["liver"],
         "RO:0002496": ["HsapDv:0000019"],        # starts at Carnegie 12, 26 dpf
         "RO:0002202": ["EHDAA2:0000740", "EHDAA2:0001831"],
-        "BFO:0000050": ["EHDAA2:0000998"],
     },
     "EHDAA2:0001829": {
         "_label": ["septum transversum"],
@@ -83,10 +117,11 @@ EHDAA2_AXIOMS = {
 
 
 class FakeOls:
-    """Answers class_axioms from a table; records what was asked for."""
+    """class_axioms from a table; search from a per-query table, default empty."""
 
-    def __init__(self, axioms: dict | None = None):
+    def __init__(self, axioms: dict | None = None, results: dict | None = None):
         self.axioms = EHDAA2_AXIOMS if axioms is None else axioms
+        self.results = results or {}
         self.calls: list[str] = []
 
     def class_axioms(self, term_id: str):
@@ -94,21 +129,9 @@ class FakeOls:
         return self.axioms.get(term_id)
 
     def search(self, text, *, ontology, rows=10):
-        return []
+        return list(self.results.get(text.lower(), []))[:rows]
 
 
-def make_index(prefix: str, entries: list[tuple[str, str, str]]) -> LexicalIndex:
-    """Build a LexicalIndex from (term_id, text, via) triples."""
-    index = LexicalIndex(prefix=prefix)
-    parsed = [Entry(term_id=t, text=x, via=v) for t, x, v in entries]
-    for entry in parsed:
-        if entry.via == "label":
-            index.labels[entry.term_id] = entry.text
-    for entry in parsed:
-        key = normalise(entry.text, drop_qualifiers=False)
-        if key:
-            index.by_normalised.setdefault(key, []).append(entry)
-        tokens = token_set(entry.text, drop_qualifiers=False)
-        if tokens:
-            index.by_token_set.setdefault(tokens, []).append(entry)
-    return index
+def retriever(graph, ols=None, *, prefix="UBERON", generalise=True) -> Retriever:
+    return Retriever(graph, ols, prefix=prefix, ontology=prefix.lower(),
+                     generalise=generalise)

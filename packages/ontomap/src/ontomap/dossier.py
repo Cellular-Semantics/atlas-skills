@@ -21,10 +21,9 @@ from __future__ import annotations
 from typing import Any
 
 from . import ehdaa2
-from .index import LexicalIndex
 from .ols import Ols
 from .stage import terms_covering
-from .ubergraph import PART_OF, SUBCLASS_OF, Ubergraph
+from .ubergraph import NONREDUNDANT, PART_OF, SUBCLASS_OF, Ubergraph
 
 
 def build(
@@ -34,7 +33,6 @@ def build(
     *,
     count: int,
     ubergraph: Ubergraph,
-    index: LexicalIndex | None = None,
     ols: Ols | None = None,
     ontology: str = "UBERON",
 ) -> dict[str, Any]:
@@ -51,9 +49,11 @@ def build(
                 candidates.append({**found, "assignable": False})
 
     ids = [c["id"] for c in candidates if c.get("id")]
-    detail = ubergraph.term_detail(ids) if ids else {}
-    parents = ubergraph.ancestors(ids, via=(SUBCLASS_OF,), graph="http://reasoner.renci.org/nonredundant") if ids else {}
-    part_of = ubergraph.ancestors(ids, via=(PART_OF,), graph="http://reasoner.renci.org/nonredundant") if ids else {}
+    detail = ubergraph.annotations(ids) if ids else {}
+    parents = (
+        ubergraph.closure(ids, via=(SUBCLASS_OF,), graph=NONREDUNDANT) if ids else {}
+    )
+    part_of = ubergraph.closure(ids, via=(PART_OF,), graph=NONREDUNDANT) if ids else {}
     labels = ubergraph.labels(sorted({p for s in (*parents.values(), *part_of.values()) for p in s})) if ids else {}
 
     enriched = []
