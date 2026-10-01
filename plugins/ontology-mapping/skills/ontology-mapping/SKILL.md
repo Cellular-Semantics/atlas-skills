@@ -159,7 +159,13 @@ Four context modifiers, applied in this order:
 4. **Stage** — the mature term's own EHDAA2 window is asked whether the
    structure existed at the sample's age. Only if it says *no* is a precursor
    looked for, and only a precursor whose window says *yes* is proposed. An open
-   window means "cannot say", which is not "no".
+   window means "cannot say", which is not "no" — EHDAA2 closes only 1,058 of
+   its 2,444 staged terms, and reading an open end as a refutation would swap
+   precursors in for correct mature terms wholesale.
+
+   The window is read from EHDAA2 through OLS4, since EHDAA2 is not in
+   Ubergraph. If OLS is unreachable the check is recorded as **skipped** rather
+   than passing silently.
 
 Specialisation runs **before** substitution. A precursor usually has no
 sex-specific sibling, so the other order drops the sex information every time.

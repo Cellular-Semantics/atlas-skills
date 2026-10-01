@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from . import __version__, dossier, ehdaa2, evaluate, extract, fold, pipeline, validate
+from . import __version__, dossier, evaluate, extract, fold, pipeline, validate
 from .cache import Cache
 from .config import Config
 from .errors import OntomapError
@@ -228,7 +228,6 @@ def cmd_validate(args: argparse.Namespace) -> int:
     results += validate.check_broad_matches(claims, ubergraph)
 
     summary = validate.summarise(results)
-    summary["ehdaa2_data_version"] = ehdaa2.data_version()
     _emit(summary)
     return 2 if summary["failed"] else 0
 

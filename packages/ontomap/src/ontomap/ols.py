@@ -16,12 +16,20 @@ is itself a finding -- usually a stale snapshot, occasionally a real mistake.
 
 from __future__ import annotations
 
+import urllib.parse
 from typing import Any
 
 import httpx
 
 from .cache import Cache
 from .errors import OntomapError
+
+
+def _curie(iri: str) -> str:
+    obo = "http://purl.obolibrary.org/obo/"
+    if iri.startswith(obo):
+        return iri[len(obo) :].replace("_", ":", 1)
+    return iri
 
 BASE = "https://www.ebi.ac.uk/ols4/api"
 
@@ -96,6 +104,45 @@ class Ols:
         return out
 
     # -- validation ----------------------------------------------------
+
+    def class_axioms(self, term_id: str) -> dict[str, list[str]] | None:
+        """Object-property restrictions on a class, keyed by predicate CURIE.
+
+        OLS4 v2 returns them under ``relatedTo`` as {property, value} pairs. This
+        is the only route to EHDAA2's content: EHDAA2 is not loaded in Ubergraph
+        -- its IRIs appear there only as dangling objects with no labels -- and
+        the bulk ``/classes`` listing omits ``relatedTo``, so there is no way to
+        page the relations out. Per-term it is, which is affordable because only
+        the terms reached by xref from the anatomy actually in play are ever
+        fetched: tens per atlas, cached.
+        """
+        ontology = term_id.split(":", 1)[0].lower()
+        quoted = urllib.parse.quote(
+            urllib.parse.quote(f"http://purl.obolibrary.org/obo/{term_id.replace(':', '_', 1)}",
+                               safe=""),
+            safe="",
+        )
+        payload = self._get(
+            f"/v2/ontologies/{ontology}/classes/{quoted}", {}, allow_missing=True
+        )
+        if not payload:
+            return None
+        related = payload.get("relatedTo") or []
+        if isinstance(related, dict):
+            related = [related]
+        out: dict[str, list[str]] = {}
+        for entry in related:
+            if not isinstance(entry, dict):
+                continue
+            prop, value = entry.get("property"), entry.get("value")
+            if not prop or not isinstance(value, str):
+                continue
+            out.setdefault(_curie(prop), []).append(_curie(value))
+        label = payload.get("label")
+        if isinstance(label, list):
+            label = label[0] if label else None
+        out["_label"] = [label] if label else []
+        return out
 
     def lookup(self, term_id: str) -> dict[str, Any] | None:
         """Current label and obsoletion for an id, straight from the live release."""

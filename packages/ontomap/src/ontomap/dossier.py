@@ -93,14 +93,17 @@ def build(
     }
 
     if field == "tissue":
-        dossier["anatomy_notes"] = _tissue_notes(result, enriched, ubergraph)
+        dossier["anatomy_notes"] = _tissue_notes(result, enriched, ubergraph, ols)
     if field == "stage":
         dossier["stage_notes"] = _stage_notes(result)
     return dossier
 
 
 def _tissue_notes(
-    result: dict[str, Any], candidates: list[dict[str, Any]], ubergraph: Ubergraph
+    result: dict[str, Any],
+    candidates: list[dict[str, Any]],
+    ubergraph: Ubergraph,
+    ols: Ols | None,
 ) -> dict[str, Any]:
     notes: dict[str, Any] = {}
     evidence = result.get("evidence") or {}
@@ -108,9 +111,9 @@ def _tissue_notes(
         notes["decomposition"] = evidence["parts"]
     if evidence.get("rejected_ancestors"):
         notes["rejected_common_ancestors"] = evidence["rejected_ancestors"]
-    if result.get("context", {}).get("dpf_start") is not None:
+    if result.get("context", {}).get("dpf_start") is not None and ols is not None:
         ids = [c["id"] for c in candidates if c.get("id", "").startswith("UBERON:")]
-        windows = ehdaa2.windows(ids, ubergraph) if ids else {}
+        windows = ehdaa2.windows(ids, ubergraph, ols) if ids else {}
         dpf_start = result["context"]["dpf_start"]
         dpf_end = result["context"].get("dpf_end")
         notes["stage_windows"] = {

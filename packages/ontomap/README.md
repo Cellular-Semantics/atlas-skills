@@ -26,7 +26,7 @@ ontomap evaluate folded.json --gold gold.json
 | **local label/synonym table** | exact, normalised and token-set matching, offline |
 | **OLS search** | lexical candidates — never an assignment |
 | **OLS lookup** | the validation gates, independently of what assigned the term |
-| **EHDAA2** (vendored) | human stage windows for UBERON anatomy |
+| **EHDAA2 via OLS4** | human stage windows for UBERON anatomy |
 
 Validation deliberately asks a different service from the one that produced the
 answer. Ubergraph is a periodic snapshot; if it both assigns and checks,
@@ -48,16 +48,30 @@ UBERON --hasDbXref--> EHDAA2 --starts_at/ends_at--> HsapDv --dpf--> a day
 HsapDv. So the same day that resolved the stage field decides whether a mature
 organ term or its precursor is right.
 
+## EHDAA2 comes from OLS4
+
+EHDAA2 is **not loaded in Ubergraph** — its IRIs appear there only as dangling
+objects of `hsapdv#has_stage_marker`, with no labels and no axioms. OLS4 has it
+and exposes the relations under `relatedTo`, where the obo-format names map onto
+RO:
+
+| obo | OWL |
+|---|---|
+| `starts_at` | `RO:0002496` existence starts during or after |
+| `ends_at` | `RO:0002497` existence ends during or before |
+| `develops_from` | `RO:0002202` |
+
+OLS4's bulk `/classes` listing omits `relatedTo`, so the relations cannot be
+paged out — it is one request per term, ~0.1 s each, and only the terms reached
+by xref from the anatomy actually in play are ever fetched. A live test pins the
+predicate mapping, because nothing in the data states it.
+
 ## Vendored data
 
-`src/ontomap/data/ehdaa2.json` and `hsapdv.json`, rebuilt by
-`python tools/build_tables.py`.
-
-EHDAA2 is **inactive but not obsolete** in OBO Foundry, frozen at
-`releases/2024-01-11`. Inactive is not withdrawn: it is finished, which makes it
-a pinned data dependency that cannot drift. It is also not loaded in Ubergraph —
-its IRIs appear there only as dangling objects with no labels — so there is no
-live structural route to it.
+`src/ontomap/data/hsapdv.json` only, rebuilt by `python tools/build_tables.py`.
+260 terms; it carries the day windows stage resolution depends on. OLS4 serves
+`hsapdv#start_dpf` too, so this could equally be a cached fetch — see the
+retrieval design notes.
 
 ## Tests
 

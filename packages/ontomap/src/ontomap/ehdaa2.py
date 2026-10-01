@@ -1,50 +1,51 @@
-"""Human stage windows for UBERON anatomy, and a second opinion on precursors.
+"""Human stage windows for UBERON anatomy, read from EHDAA2 through OLS4.
 
 The chain, which closes completely:
 
     UBERON --hasDbXref--> EHDAA2 --starts_at/ends_at--> HsapDv --dpf--> a day
 
-1,835 UBERON terms carry an ``EHDAA2:`` xref; 2,444 of 2,459 EHDAA2 terms have
-``starts_at``, every one of them onto a HsapDv stage term; and HsapDv stage
-terms carry day windows. So the same day value that resolved the stage field can
-be tested against the anatomy, which is the strongest form of "tissue depends on
+1,835 UBERON terms carry an ``EHDAA2:`` xref; 2,444 of 2,459 EHDAA2 terms are
+staged, every one of them onto a HsapDv term; and HsapDv terms carry day
+windows. So the same day value that resolved the stage field can be tested
+against the anatomy, which is the strongest form of "the tissue term depends on
 the other fields" available.
 
 Most terms give a **lower bound only** -- 1,058 of 2,444 have both ends. That is
-the useful direction anyway: a lower bound refutes a precursor as too late for
-an early sample, and refutation is what stops a wrong assignment.
+the useful direction anyway: a lower bound refutes a precursor as too late for an
+early sample, and refutation is what stops a wrong assignment.
 
-EHDAA2 is inactive in OBO Foundry and frozen at releases/2024-01-11. Inactive is
-not obsolete: it is finished, which makes it a pinned data dependency that
-cannot drift. It is vendored (see ``tools/build_tables.py``) because it is also
-not loaded in Ubergraph -- its IRIs appear there only as dangling objects of
-``hsapdv#has_stage_marker``, with no labels and no axioms.
+**Why OLS4 and not Ubergraph.** EHDAA2 is not loaded in Ubergraph; its IRIs
+appear there only as dangling objects of ``hsapdv#has_stage_marker``, with no
+labels and no axioms. OLS4 has it (2,729 classes) and exposes the relations we
+need under ``relatedTo``. The obo-format relation names map onto RO:
+
+    starts_at      ->  RO:0002496  existence starts during or after
+    ends_at        ->  RO:0002497  existence ends during or before
+    develops_from  ->  RO:0002202
+
+Those are the same predicates UBERON uses for its own existence bounds, where
+they point at coarse cross-species stage terms. Here they point at HsapDv, which
+is what makes this route human and precise -- the predicate is the same, the
+source ontology is what makes it worth reading.
+
+OLS4's bulk ``/classes`` listing omits ``relatedTo``, so the relations cannot be
+paged out; it is one request per term. Affordable because only the EHDAA2 terms
+reached by xref from the anatomy in play are ever fetched -- tens per atlas, and
+cached on disk like every other response.
 """
 
 from __future__ import annotations
 
-import json
 from dataclasses import dataclass
-from functools import lru_cache
-from importlib import resources
 from typing import Any
 
+from .ols import Ols
 from .stage import stage_table
 from .ubergraph import Ubergraph
 
-
-@lru_cache(maxsize=1)
-def _table() -> dict[str, Any]:
-    raw = resources.files("ontomap.data").joinpath("ehdaa2.json").read_text(encoding="utf-8")
-    return json.loads(raw)
-
-
-def terms() -> dict[str, dict[str, Any]]:
-    return _table()["terms"]
-
-
-def data_version() -> str | None:
-    return _table()["data_version"]
+STARTS_AT = "RO:0002496"
+ENDS_AT = "RO:0002497"
+DEVELOPS_FROM = "RO:0002202"
 
 
 @dataclass
@@ -66,8 +67,8 @@ class Window:
 
         Returns ``None`` when the window is too open to say, and that is not the
         same as ``False``. Absence of a bound is absence of evidence; treating it
-        as a negative would reject correct precursors for every term EHDAA2
-        never closed.
+        as a negative would reject correct precursors for every term EHDAA2 never
+        closed, which is most of them.
         """
         end = day_start if day_end is None else day_end
         if self.start_dpf is not None and end < self.start_dpf:
@@ -89,7 +90,15 @@ class Window:
             "ends_at_label": self.ends_at_label,
             "start_dpf": self.start_dpf,
             "end_dpf": self.end_dpf,
+            "source": "ehdaa2 via OLS4",
         }
+
+
+def _first(axioms: dict[str, list[str]], predicate: str, prefix: str) -> str | None:
+    for value in axioms.get(predicate, []):
+        if value.startswith(prefix):
+            return value
+    return None
 
 
 def _dpf(hsapdv_id: str | None, which: str) -> float | None:
@@ -104,7 +113,9 @@ def _label(hsapdv_id: str | None) -> str | None:
     return stage_table().get(hsapdv_id, {}).get("label")
 
 
-def windows(uberon_ids: list[str], ubergraph: Ubergraph) -> dict[str, list[Window]]:
+def windows(
+    uberon_ids: list[str], ubergraph: Ubergraph, ols: Ols
+) -> dict[str, list[Window]]:
     """Stage windows for UBERON terms, via their EHDAA2 xrefs.
 
     A UBERON term may carry several EHDAA2 xrefs; all are returned rather than
@@ -113,20 +124,21 @@ def windows(uberon_ids: list[str], ubergraph: Ubergraph) -> dict[str, list[Windo
     if not uberon_ids:
         return {}
     xrefs = ubergraph.xrefs(uberon_ids, source="EHDAA2")
-    table = terms()
     out: dict[str, list[Window]] = {}
     for uberon_id, refs in xrefs.items():
         found = []
         for ref in refs:
-            entry = table.get(ref)
-            if entry is None:
+            axioms = ols.class_axioms(ref)
+            if axioms is None:
                 continue
-            starts, ends = entry.get("starts_at"), entry.get("ends_at")
+            starts = _first(axioms, STARTS_AT, "HsapDv:")
+            ends = _first(axioms, ENDS_AT, "HsapDv:")
+            name = (axioms.get("_label") or [None])[0]
             found.append(
                 Window(
                     uberon_id=uberon_id,
                     ehdaa2_id=ref,
-                    ehdaa2_name=entry.get("name"),
+                    ehdaa2_name=name,
                     starts_at=starts,
                     starts_at_label=_label(starts),
                     ends_at=ends,
@@ -141,60 +153,85 @@ def windows(uberon_ids: list[str], ubergraph: Ubergraph) -> dict[str, list[Windo
     return out
 
 
-@lru_cache(maxsize=1)
-def _reverse_xref_query() -> str:
-    return """
-SELECT ?s ?x WHERE {
-  GRAPH <http://reasoner.renci.org/ontology> {
-    ?s <http://www.geneontology.org/formats/oboInOwl#hasDbXref> ?x
-  }
+def uberon_for(ehdaa2_ids: list[str], ubergraph: Ubergraph) -> dict[str, list[str]]:
+    """EHDAA2 id -> the UBERON terms that xref it, for a *given* set of ids.
+
+    Bound, not scanned. The obvious version of this -- "every UBERON term with
+    an EHDAA2 xref" -- is a filter scan over every ``hasDbXref`` triple in the
+    store, and Ubergraph times out on it server-side at 120 s. Binding the
+    objects with VALUES lets the store use its index instead, and the set we
+    care about is only ever the precursors of the terms in play.
+
+    The datatype on the literal is **required**, not decoration. Xrefs are
+    stored as ``xsd:string``, and while RDF 1.1 says a plain literal and an
+    ``xsd:string``-typed one are the same term, Ubergraph runs Blazegraph, which
+    predates that and treats them as distinct. ``VALUES ?x { "EHDAA2:0000740" }``
+    returns zero rows against data that is plainly there -- the same
+    failure-looks-like-absence trap as querying the wrong named graph.
+    """
+    from .ubergraph import HAS_DBXREF, ONTOLOGY, curie
+
+    if not ehdaa2_ids:
+        return {}
+    xsd_string = "^^<http://www.w3.org/2001/XMLSchema#string>"
+    literals = " ".join(f'"{i}"{xsd_string}' for i in sorted(set(ehdaa2_ids)))
+    rows = ubergraph.query(f"""
+SELECT ?s ?x WHERE {{
+  VALUES ?x {{ {literals} }}
+  GRAPH <{ONTOLOGY}> {{ ?s <{HAS_DBXREF}> ?x }}
   FILTER(STRSTARTS(STR(?s), "http://purl.obolibrary.org/obo/UBERON_"))
-  FILTER(STRSTARTS(STR(?x), "EHDAA2:"))
-}"""
-
-
-def reverse_index(ubergraph: Ubergraph) -> dict[str, list[str]]:
-    """EHDAA2 id -> the UBERON terms that xref it. One query, cached."""
-    from .ubergraph import curie
-
-    rows = ubergraph.query(_reverse_xref_query())
-    out: dict[str, list[str]] = {}
+}}""")
+    out: dict[str, list[str]] = {i: [] for i in set(ehdaa2_ids)}
     for row in rows:
         out.setdefault(row["x"], []).append(curie(row["s"]))
     return out
 
 
-def precursors(uberon_ids: list[str], ubergraph: Ubergraph) -> dict[str, list[dict[str, Any]]]:
+def precursors(
+    uberon_ids: list[str], ubergraph: Ubergraph, ols: Ols
+) -> dict[str, list[dict[str, Any]]]:
     """EHDAA2's own ``develops_from``, mapped back onto UBERON.
 
-    A second, human-specific precursor source independent of UBERON's
+    A second, human-specific precursor source independent of UBERON's own
     ``RO:0002202``. Agreement between the two is evidence; a precursor found by
-    one and not the other is a case for a dossier rather than a silent pick --
-    which is the shape of §9.15, where "45 of 63 organs have no developmental
-    variant" turned out to mean "no lexical match under these patterns".
+    one and not the other is a case for a dossier rather than a silent pick. The
+    two do disagree in practice: for liver, Ubergraph gives septum transversum
+    and liver bud, EHDAA2 gives hepatic diverticulum and septum transversum
+    mesenchyme.
     """
     if not uberon_ids:
         return {}
     xrefs = ubergraph.xrefs(uberon_ids, source="EHDAA2")
-    table = terms()
-    back = reverse_index(ubergraph)
+
+    per_term: dict[str, list[tuple[str, str | None]]] = {}
     wanted: set[str] = set()
-    per_term: dict[str, list[str]] = {}
     for uberon_id, refs in xrefs.items():
-        found = [p for ref in refs for p in table.get(ref, {}).get("develops_from", [])]
+        found: list[tuple[str, str | None]] = []
+        for ref in refs:
+            axioms = ols.class_axioms(ref)
+            if axioms is None:
+                continue
+            for precursor in axioms.get(DEVELOPS_FROM, []):
+                if not precursor.startswith("EHDAA2:"):
+                    continue
+                detail = ols.class_axioms(precursor) or {}
+                found.append((precursor, (detail.get("_label") or [None])[0]))
+                wanted.add(precursor)
         per_term[uberon_id] = found
-        wanted.update(found)
-    uberon_labels = ubergraph.labels(sorted({u for p in wanted for u in back.get(p, [])}))
+
+    back = uberon_for(sorted(wanted), ubergraph)
+    uberon_labels = ubergraph.labels(
+        sorted({u for p in wanted for u in back.get(p, [])})
+    )
     out: dict[str, list[dict[str, Any]]] = {}
     for uberon_id, found in per_term.items():
         rows = []
-        for precursor in found:
-            entry = table.get(precursor, {})
+        for precursor, name in found:
             for mapped in back.get(precursor, []) or [None]:
                 rows.append(
                     {
                         "ehdaa2_id": precursor,
-                        "ehdaa2_name": entry.get("name"),
+                        "ehdaa2_name": name,
                         "uberon_id": mapped,
                         "uberon_label": uberon_labels.get(mapped) if mapped else None,
                         "source": "ehdaa2",

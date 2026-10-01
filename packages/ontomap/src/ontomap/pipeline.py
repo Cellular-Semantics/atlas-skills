@@ -43,7 +43,7 @@ def map_record(
         if not sources:
             continue
         if name == "tissue":
-            mapped[name] = _map_tissue(record, mapped, config, ubergraph, indexes)
+            mapped[name] = _map_tissue(record, mapped, config, ubergraph, indexes, ols)
         else:
             mapped[name] = _map_simple(name, sources, config, ubergraph, indexes)
     return {**record, "mapped": mapped}
@@ -109,6 +109,7 @@ def _map_tissue(
     config: Config,
     ubergraph: Ubergraph,
     indexes: dict[str, LexicalIndex],
+    ols: Ols | None = None,
 ) -> dict[str, Any]:
     stage_result = mapped.get("stage", {})
     sex_result = mapped.get("sex", {})
@@ -131,7 +132,9 @@ def _map_tissue(
     per_column: dict[str, Match] = {}
     details: dict[str, Any] = {}
     for source in record["raw"]["tissue"]:
-        result = tissue_field.resolve(source["value"], indexes["UBERON"], ubergraph, context)
+        result = tissue_field.resolve(
+            source["value"], indexes["UBERON"], ubergraph, context, ols
+        )
         per_column[source["column"]] = result.match
         details[source["column"]] = result.to_dict()
 

@@ -1,6 +1,6 @@
 """Tissue, including the modifiers the other fields drive."""
 
-from conftest import FakeUbergraph, make_index
+from conftest import FakeOls, FakeUbergraph, make_index
 from ontomap import tissue
 
 INDEX = make_index(
@@ -54,18 +54,30 @@ def test_a_pooled_library_is_never_specialised():
 
 
 def test_the_precursor_is_substituted_only_when_the_age_rules_the_organ_out():
-    early = tissue.resolve("liver", INDEX, GRAPH, tissue.Context(dpf_start=20, dpf_end=20))
+    early = tissue.resolve(
+        "liver", INDEX, GRAPH, tissue.Context(dpf_start=20, dpf_end=20), FakeOls()
+    )
     assert early.match.term_id == "UBERON:0004161"
     assert early.match.match_type == "exact_developmental"
     assert early.term_mature_id == "UBERON:0002107"
 
-    later = tissue.resolve("liver", INDEX, GRAPH, tissue.Context(dpf_start=90, dpf_end=90))
+    later = tissue.resolve(
+        "liver", INDEX, GRAPH, tissue.Context(dpf_start=90, dpf_end=90), FakeOls()
+    )
     assert later.match.term_id == "UBERON:0002107"
 
 
 def test_no_age_means_no_substitution():
-    result = tissue.resolve("liver", INDEX, GRAPH)
+    result = tissue.resolve("liver", INDEX, GRAPH, None, FakeOls())
     assert result.match.term_id == "UBERON:0002107"
+
+
+def test_without_an_ols_client_the_stage_check_says_it_was_skipped():
+    """The window lives in EHDAA2, which only OLS4 reaches. Silence would read
+    as "checked and passed", which is the one thing it must not read as."""
+    result = tissue.resolve("liver", INDEX, GRAPH, tissue.Context(dpf_start=20, dpf_end=20))
+    assert result.match.term_id == "UBERON:0002107"
+    assert "skipped" in result.evidence["stage_check"]
 
 
 def test_a_composite_rolls_up_to_what_contains_every_part():

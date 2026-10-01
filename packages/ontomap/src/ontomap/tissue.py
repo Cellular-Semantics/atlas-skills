@@ -24,6 +24,7 @@ from .index import LexicalIndex
 from .ladder import Match
 from .ladder import resolve as ladder_resolve
 from .lexical import is_grouping_class, is_uninformative, split_composite
+from .ols import Ols
 from .ubergraph import PART_OF, SUBCLASS_OF, Ubergraph
 
 # Roots whose descendants are not places a sample came from. When the deepest
@@ -137,6 +138,7 @@ def resolve(
     index: LexicalIndex,
     ubergraph: Ubergraph,
     context: Context | None = None,
+    ols: Ols | None = None,
 ) -> TissueResult:
     """Run one tissue string through the gate, the ladder and the context modifiers."""
     context = context or Context()
@@ -173,7 +175,7 @@ def resolve(
 
     if result.match.assigned:
         result = _specialise_by_sex(result, stripped, index, ubergraph, context)
-        result = _substitute_developmental(result, ubergraph, context)
+        result = _substitute_developmental(result, ubergraph, context, ols)
     return result
 
 
@@ -382,7 +384,7 @@ def _specialise_by_sex(
 
 
 def _substitute_developmental(
-    result: TissueResult, ubergraph: Ubergraph, context: Context
+    result: TissueResult, ubergraph: Ubergraph, context: Context, ols: Ols | None
 ) -> TissueResult:
     """Swap a mature organ term for its precursor, but only when the age says so.
 
@@ -398,9 +400,15 @@ def _substitute_developmental(
     """
     if not context.has_age or not result.match.assigned:
         return result
+    if ols is None:
+        # The stage window lives in EHDAA2, which is only reachable through
+        # OLS4. Without it, say so rather than silently keeping the mature term
+        # as though the check had run and passed.
+        result.evidence["stage_check"] = "skipped: no OLS client, so no EHDAA2 window"
+        return result
 
     current = result.match.term_id
-    windows = ehdaa2.windows([current], ubergraph).get(current, [])
+    windows = ehdaa2.windows([current], ubergraph, ols).get(current, [])
     if not windows:
         result.evidence["stage_check"] = "no EHDAA2 xref: no human window available"
         return result
@@ -415,14 +423,14 @@ def _substitute_developmental(
         return result  # exists, or cannot be ruled out -- keep the mature term
 
     from_uberon = ubergraph.develops_from([current]).get(current, [])
-    from_ehdaa2 = ehdaa2.precursors([current], ubergraph).get(current, [])
+    from_ehdaa2 = ehdaa2.precursors([current], ubergraph, ols).get(current, [])
     candidate_ids = {p["id"] for p in from_uberon if not p["germ_layer_prone"]}
     candidate_ids |= {p["uberon_id"] for p in from_ehdaa2 if p["uberon_id"]}
     candidate_ids.discard(current)
 
     viable = []
     if candidate_ids:
-        precursor_windows = ehdaa2.windows(sorted(candidate_ids), ubergraph)
+        precursor_windows = ehdaa2.windows(sorted(candidate_ids), ubergraph, ols)
         labels = ubergraph.labels(sorted(candidate_ids))
         for term_id in sorted(candidate_ids):
             covering = [

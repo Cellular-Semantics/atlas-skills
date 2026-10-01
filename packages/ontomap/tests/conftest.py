@@ -61,6 +61,42 @@ class FakeUbergraph:
         return []
 
 
+# Real EHDAA2 axioms, copied from OLS4 responses, so the predicate mapping
+# (starts_at -> RO:0002496, ends_at -> RO:0002497) is pinned by tests rather
+# than by a comment. test_live.py checks OLS4 still serves them this way.
+EHDAA2_AXIOMS = {
+    "EHDAA2:0000997": {
+        "_label": ["liver"],
+        "RO:0002496": ["HsapDv:0000019"],        # starts at Carnegie 12, 26 dpf
+        "RO:0002202": ["EHDAA2:0000740", "EHDAA2:0001831"],
+        "BFO:0000050": ["EHDAA2:0000998"],
+    },
+    "EHDAA2:0001829": {
+        "_label": ["septum transversum"],
+        "RO:0002496": ["HsapDv:0000014"],
+        "RO:0002497": ["HsapDv:0000024"],
+    },
+    "EHDAA2:0001844": {"_label": ["skin"], "RO:0002496": ["HsapDv:0000024"]},
+    "EHDAA2:0000740": {"_label": ["hepatic diverticulum"]},
+    "EHDAA2:0001831": {"_label": ["septum transversum mesenchyme"]},
+}
+
+
+class FakeOls:
+    """Answers class_axioms from a table; records what was asked for."""
+
+    def __init__(self, axioms: dict | None = None):
+        self.axioms = EHDAA2_AXIOMS if axioms is None else axioms
+        self.calls: list[str] = []
+
+    def class_axioms(self, term_id: str):
+        self.calls.append(term_id)
+        return self.axioms.get(term_id)
+
+    def search(self, text, *, ontology, rows=10):
+        return []
+
+
 def make_index(prefix: str, entries: list[tuple[str, str, str]]) -> LexicalIndex:
     """Build a LexicalIndex from (term_id, text, via) triples."""
     index = LexicalIndex(prefix=prefix)
