@@ -45,7 +45,9 @@ _FRAME_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     (GESTATIONAL, re.compile(r"\b(gw|ga|gestation\w*|lmp|menstrual)\b", re.I)),
 ]
 
-_CARNEGIE = re.compile(r"\bcarnegie\s*(?:stage)?\s*0*(\d{1,2})\b|\bcs\s*0*(\d{1,2})\b", re.I)
+# "Carnegie Stages 12" occurs in the wild; the plural broke a singular-only
+# pattern and the string fell through to the no-unit branch.
+_CARNEGIE = re.compile(r"\bcarnegie\s*(?:stages?)?\s*0*(\d{1,2})\b|\bcs\s*0*(\d{1,2})\b", re.I)
 _NUMBER = re.compile(r"(\d+(?:\.\d+)?)")
 # The U+2013 alternative is deliberate: an en dash is how a spreadsheet
 # autocorrects "13-14 pcw", and the value arrives that way.
@@ -139,6 +141,28 @@ class StageMatch:
             "needs_review": self.needs_review,
             "flags": self.flags,
         }
+
+
+@lru_cache(maxsize=1)
+def _by_name() -> dict[str, list[str]]:
+    """Lowercased label and exact synonym -> HsapDv term ids.
+
+    Stage mapping is numeric, but plenty of author strings are simply HsapDv
+    labels: `child stage`, `embryo stage`, `late embryonic stage` all appear in
+    real worktables and all parse to no number at all. Without this they reach
+    the arithmetic, find nothing, and report `unmappable` -- which reads as "the
+    ontology has no term for this" when the ontology has exactly that term.
+    """
+    index: dict[str, list[str]] = {}
+    for term_id, term in stage_table().items():
+        for name in [term.get("label"), *term.get("synonyms", [])]:
+            if name:
+                index.setdefault(name.strip().lower(), []).append(term_id)
+    return index
+
+
+def by_name(text: str) -> list[str]:
+    return list(_by_name().get((text or "").strip().lower(), []))
 
 
 def detect_frame(text: str) -> str:
@@ -278,11 +302,31 @@ def parse(
     combined = f"{text} {unit}".strip() if unit else text
     detected = frame or detect_frame(combined)
 
-    # Carnegie first: it is unambiguous, needs no conversion, and the ontology
-    # carries the CS numbers as exact synonyms.
-    carnegie = _CARNEGIE.search(text)
-    if carnegie:
-        number = int(carnegie.group(1) or carnegie.group(2))
+    # Carnegie first: unambiguous, needs no conversion, and the ontology carries
+    # the CS numbers as exact synonyms.
+    carnegie_numbers = [int(a or b) for a, b in _CARNEGIE.findall(text)]
+    # A span is written "Carnegie Stages 13~14", and only the first number is
+    # preceded by the word, so counting Carnegie matches finds one. Count the
+    # numbers instead. Accepting the plural spelling without this turned three
+    # correct refusals into confident wrong answers.
+    distinct_numbers = {n for n in _NUMBER.findall(text)}
+    if carnegie_numbers and len(distinct_numbers) > 1:
+        # "Carnegie Stages 13~14" is a span of stages, so it is pooled and no
+        # single term applies. Accepting the plural spelling without checking
+        # for a second number turned three refusals into confident wrong
+        # answers, which is the exact trade this package exists to avoid.
+        return StageMatch(
+            raw=raw,
+            canonical=", ".join(f"Carnegie stage {n}" for n in sorted(distinct_numbers)),
+            frame=POST_FERTILIZATION, rule="multi_value", needs_review=True,
+            flags=["pooled"],
+            rationale=(
+                f"Names {len(distinct_numbers)} Carnegie stages, so the sample spans "
+                "them and no single term applies. Split the sample or resolve per library."
+            ),
+        )
+    if carnegie_numbers:
+        number = carnegie_numbers[0]
         found = _carnegie_term(number)
         if not found:
             return StageMatch(
@@ -306,10 +350,37 @@ def parse(
             rationale=f"Carnegie stage {number} is {term_id} ({term.get('label')!r}); no conversion needed.",
         )
 
+    # An author string that *is* a stage term's own name needs no parsing.
+    # After Carnegie, because `Carnegie stage 13` is also an HsapDv label and
+    # `carnegie` is the rule name that means something when scoring per path.
+    named = by_name(text)
+    if len(named) == 1:
+        term_id = named[0]
+        term = stage_table()[term_id]
+        return StageMatch(
+            raw=raw, canonical=term.get("label"), frame=POST_FERTILIZATION,
+            dpf_start=term.get("start_dpf"), dpf_end=term.get("end_dpf"),
+            term_id=term_id, term_name=term.get("label"),
+            rule="exact_stage_name", match_type="exact",
+            needs_review=not term.get("granular"),
+            flags=[] if term.get("granular") else ["not_per_sample_resolvable"],
+            rationale=(
+                f"{raw!r} is the {'label' if (term.get('label') or '').lower() == text.lower() else 'exact synonym'} "
+                f"of {term_id}."
+                + ("" if term.get("granular") else
+                   " It names a whole period rather than a per-sample stage, so it is "
+                   "flagged: the term is right and the resolution is coarse.")
+            ),
+        )
+
     # More than one number and not a range: a pooled value, which no single term
     # can represent. Recording that it is pooled matters more than the numbers.
     span = _RANGE.search(combined)
     numbers = _NUMBER.findall(combined)
+    # "10 PCW, 10 PCW" is one value written twice, not a pooled sample. Reading
+    # it as pooled refuses a row that has a perfectly good single answer.
+    if len(set(numbers)) == 1:
+        numbers = numbers[:1]
     if not numbers:
         return StageMatch(
             raw=raw,

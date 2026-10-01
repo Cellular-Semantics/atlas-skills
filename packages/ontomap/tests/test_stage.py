@@ -138,3 +138,51 @@ def test_on_an_exact_week_boundary_the_default_declines_and_the_convention_decid
         stage.parse("112 days", week_ordinal="completed_weeks").term_name
         == "16th week post-fertilization stage"
     )
+
+
+def test_an_author_string_that_is_a_stage_label_needs_no_parsing():
+    """`child stage`, `fetal stage` and `late embryonic stage` are HsapDv labels.
+
+    Stage mapping is numeric, but plenty of real values carry no number at all.
+    Without a lexical path they reach the arithmetic, find nothing, and report
+    `unmappable` -- which reads as "the ontology has no term for this" when the
+    ontology has precisely that term. Found on the HDCA dev slice.
+    """
+    match = stage.parse("child stage")
+    assert match.rule == "exact_stage_name"
+    assert match.term_name == "child stage"
+    # A whole-period label is the right term at the wrong resolution, and the
+    # difference has to be visible rather than silently accepted.
+    assert "not_per_sample_resolvable" in match.flags
+
+
+def test_carnegie_keeps_its_own_rule_name_though_it_is_also_a_label():
+    """Both paths reach the same term; `carnegie` is the one that means
+    something when accuracy is reported per rule path."""
+    assert stage.parse("Carnegie stage 13").rule == "carnegie"
+
+
+def test_a_plural_carnegie_string_still_parses():
+    # "Carnegie Stages 12" occurs in real worktables and fell through to the
+    # no-unit branch against a singular-only pattern.
+    assert stage.parse("Carnegie Stages 12").term_name == "Carnegie stage 12"
+
+
+def test_the_same_value_written_twice_is_not_a_pooled_sample():
+    match = stage.parse("10 PCW, 10 PCW")
+    assert match.rule == "dpf_window"
+    assert match.term_name == "10th week post-fertilization stage"
+
+
+def test_a_span_of_carnegie_stages_is_pooled():
+    """"Carnegie Stages 13~14" names two stages, so no single term applies.
+
+    Only the first number is preceded by the word, so counting Carnegie
+    matches finds one. Accepting the plural spelling without counting the
+    numbers turned three correct refusals into confident wrong answers -- the
+    exact trade this package exists to avoid.
+    """
+    for text in ("Carnegie Stages 13~14", "Carnegie Stages 15-16", "CS13-CS15"):
+        match = stage.parse(text)
+        assert match.term_id is None, text
+        assert match.rule == "multi_value", text

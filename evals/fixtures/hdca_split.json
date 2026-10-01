@@ -1,0 +1,7 @@
+{
+ "source": "worktable.csv, HDCA v2 hand curation, 25 publications / 52 accessions",
+ "split": "deterministic: sha256 of (publication_id, accession, raw_tissue, raw_stage, raw_age)",
+ "rule": "up to 2 rows per stratum into dev; strata are the curator's own tissue_rule and stage_rule values plus the hard-path flags",
+ "dev_rows": 38,
+ "holdout_rows": 416
+}
