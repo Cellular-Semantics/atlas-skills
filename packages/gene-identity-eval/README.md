@@ -43,6 +43,15 @@ the flagged cases apart and counts the passes that needed the allowance.
 
 357 of the 1,441 cases are flagged.
 
+Known small issues in the snapshot (none changes the tier's results materially):
+two inputs carry two different gold answers (`MHC` in nlm-24886643, `Gβγ` in
+nlm-27871326); 12 cases have a `name` that is not verbatim in the evidence (the
+corpus ASCII-ises Greek letters: `TGF-b1` for `TGF-β1`; `AP-2b` in
+nlm-23648511-16 is not explained that way); 171 cases have an evidence sentence
+equal to the whole title, so the `quote` and `quote-title` variants show the
+same text there. The snapshot is not regenerated for these, since that would
+change its hash and counts.
+
 Because `NO_SINGLE_GENE` is accepted for `generic` mentions and families, a policy that
 always refuses scores well above zero (56.5% on the `l4` tier, which over-weights hard
 strata; 30.3% on all 1,441). `summarise` reports it as `refuse_all_accuracy`: read
