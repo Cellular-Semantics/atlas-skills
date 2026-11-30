@@ -124,10 +124,15 @@ passes that needed the generic allowance.
 | `lookup_no_match` | 40 | 346 |
 | `family` (several genes) | 30 | 79 |
 
-**No logged run yet.** An unlogged 19-case pilot (`--case 'nlm-1*'`, $2.33,
-before the `generic` flag existed) scored 9/19 strictly against the lookup's
-3/19. Eight of its ten failures were the skill calling a class a family or
-complex ("GPCR", "Rac", "PKC", "protein kinase C", "eIF2B", "TAP", "AT(1)
-receptors") or "oncogenes" not a gene product, where the gold names one member:
-the reason for the `generic` flag. The first logged run becomes the tier's
-frozen baseline.
+**One logged run: a 19-case pilot, not the tier.**
+[`2026-11-30-nlm-gene-l4-quote-title-c6c4d67`](runs/2026-11-30-nlm-gene-l4-quote-title-c6c4d67.json)
+(`--case 'nlm-1*'`, plugin 0.3.2, $2.30, nothing voided) scored 15/19 (78.9%)
+against the lookup's 3/19. Six passes needed the `generic` allowance. A
+refuse-everything policy scores 11/19 (57.9%) on the same cases, so read the
+strict cases (`names_gene`) first: 6/8 against the lookup's 3/8. The four
+failures: TAP and eIF2B (`NO_SINGLE_GENE`, gold names one gene), Angiotensin II
+AT1 receptor (`UNRESOLVED`) and "oncogenes" (`NOT_A_GENE_PRODUCT`). The same
+cases scored 9/19 in the unlogged pilot of 2026-11-27, before the driver
+honoured the `generic` flag (14/19 by the documented rule, and the model is not
+deterministic). The first full-tier run (168 cases, about $20) becomes the
+tier's frozen baseline.

@@ -1,0 +1,501 @@
+{
+  "date": "2026-11-30",
+  "set": "nlm-gene",
+  "tier": "l4",
+  "variant": "quote-title",
+  "command": "python3 evals/gene-identity/gic_benchmark.py --set nlm-gene --tier l4 --variant quote-title --case nlm-1* -j 6 --note 19-case pilot (--case 'nlm-1*'), not the full l4 tier; first run with the generic allowance scored by the driver",
+  "note": "19-case pilot (--case 'nlm-1*'), not the full l4 tier; first run with the generic allowance scored by the driver",
+  "n_cases": 19,
+  "n_scored": 19,
+  "passed": 15,
+  "accuracy": 0.7895,
+  "voided": [],
+  "errors": [],
+  "cost_usd": 2.3016,
+  "metrics": {
+    "n_cases": 19,
+    "n_scored": 19,
+    "passed": 15,
+    "accuracy": 0.7895,
+    "baseline_accuracy": 0.1579,
+    "refuse_all_accuracy": 0.5789,
+    "lift": 0.6316,
+    "gene_id_accuracy": 0.7895,
+    "family_recall": null,
+    "by_name_match": {
+      "generic": {
+        "n": 11,
+        "passed": 9,
+        "accuracy": 0.8182,
+        "baseline_accuracy": 0.0
+      },
+      "names_gene": {
+        "n": 8,
+        "passed": 6,
+        "accuracy": 0.75,
+        "baseline_accuracy": 0.375
+      }
+    },
+    "passed_by_generic_allowance": 6,
+    "per_stratum": {
+      "easy": {
+        "n": 3,
+        "passed": 3,
+        "accuracy": 1.0,
+        "baseline_accuracy": 1.0
+      },
+      "lookup_wrong": {
+        "n": 5,
+        "passed": 5,
+        "accuracy": 1.0,
+        "baseline_accuracy": 0.0
+      },
+      "lookup_ambiguous": {
+        "n": 4,
+        "passed": 2,
+        "accuracy": 0.5,
+        "baseline_accuracy": 0.0
+      },
+      "lookup_no_match": {
+        "n": 7,
+        "passed": 5,
+        "accuracy": 0.7143,
+        "baseline_accuracy": 0.0
+      }
+    },
+    "voided": [],
+    "errors": []
+  },
+  "provenance": {
+    "plugin_version": "0.3.2",
+    "commit": "c6c4d67",
+    "claude_code": "2.1.332 (Claude Code)",
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "case_glob": "nlm-1*"
+  },
+  "cases": [
+    {
+      "id": "nlm-19358334-01",
+      "name": "Thymosin beta4",
+      "passed": true,
+      "why": "gene NCBIGene:19241",
+      "error": null,
+      "voided": null,
+      "record": {
+        "name": "Thymosin beta4",
+        "taxon": "NCBITaxon:10090",
+        "outcome": "GENE",
+        "ncbi_gene_id": "NCBIGene:19241",
+        "symbol": "Tmsb4x",
+        "gene_taxon": "NCBITaxon:10090",
+        "method": "UNIQUE_SYNONYM",
+        "kind": null,
+        "antibody": null,
+        "evidence": "\"Thymosin beta4 mediated PKC activation is essential to initiate the embryonic coronary developmental program and epicardial progenitor cell activation in adult mice in vivo.\" (PMID:19358334)",
+        "rationale": "The lookup in mouse (NCBITaxon:10090) returned a UNIQUE_SYNONYM match, Tmsb4x (NCBIGene:19241). It was the only gene claiming the string. The name is the protein name for thymosin beta-4, and the source is a mouse study of Tb4 in the heart. Tmsb4x is the mouse gene that encodes thymosin beta-4. Looking up Tmsb4x directly gave an EXACT_SYMBOL match to the same gene.",
+        "claimants": []
+      },
+      "cost_usd": 0.1275171,
+      "turns": 4
+    },
+    {
+      "id": "nlm-19358334-06",
+      "name": "Bves",
+      "passed": true,
+      "why": "gene NCBIGene:23828",
+      "error": null,
+      "voided": null,
+      "record": {
+        "name": "Bves",
+        "taxon": "NCBITaxon:10090",
+        "outcome": "GENE",
+        "ncbi_gene_id": "NCBIGene:23828",
+        "symbol": "Popdc1",
+        "gene_taxon": "NCBITaxon:10090",
+        "method": "PAPER_DEFINITION",
+        "kind": null,
+        "antibody": null,
+        "evidence": "\"The increase of blood vessel/epicardial substance (Bves) expressing cells accompanied by elevated VEGF, Flk-1, TGF-beta, Fgfr-2, Fgfr-4, Fgf-17 and beta-Catenin expression and increase of Tbx-18 and Wt-1 positive myocardial progenitors suggested organ-wide recall of the embryonic program in the adult epicardium.\" (PMID:19358334)",
+        "rationale": "The source spells Bves out as blood vessel/epicardial substance, which is the original name of Popdc1. The lookup in mouse (NCBITaxon:10090) returned method UNIQUE_SYNONYM with a single gene, NCBIGene:23828, official symbol Popdc1. Only that gene lists the string Bves, and it fits the epicardial context of the paper. I did not run gene-id check, because no file was written.",
+        "claimants": []
+      },
+      "cost_usd": 0.1210572,
+      "turns": 4
+    },
+    {
+      "id": "nlm-19358334-11",
+      "name": "Fgfr-4",
+      "passed": true,
+      "why": "gene NCBIGene:14186",
+      "error": null,
+      "voided": null,
+      "record": {
+        "name": "Fgfr-4",
+        "taxon": "NCBITaxon:10090",
+        "outcome": "GENE",
+        "ncbi_gene_id": "NCBIGene:14186",
+        "symbol": "Fgfr4",
+        "gene_taxon": "NCBITaxon:10090",
+        "method": "EXACT_SYMBOL",
+        "kind": null,
+        "antibody": null,
+        "evidence": "\"The increase of blood vessel/epicardial substance (Bves) expressing cells accompanied by elevated VEGF, Flk-1, TGF-beta, Fgfr-2, Fgfr-4, Fgf-17 and beta-Catenin expression ...\" (PMID:19358334)",
+        "rationale": "The source writes the mouse fibroblast growth factor receptor 4 symbol with a hyphen. The lookup of 'Fgfr-4' in NCBITaxon:10090 returned CASE_INSENSITIVE_SYMBOL, with no other claimants, for NCBIGene:14186 (Fgfr4). A second lookup of the hyphen-free 'Fgfr4' returned EXACT_SYMBOL for the same gene. The evidence lists it as an expressed gene alongside other FGF pathway genes (Fgfr-2, Fgf-17), so it is the receptor gene and not a family or non-gene term.",
+        "claimants": []
+      },
+      "cost_usd": 0.12483150000000001,
+      "turns": 4
+    },
+    {
+      "id": "nlm-17319906-07",
+      "name": "GPCR",
+      "passed": true,
+      "why": "no single gene, for a generic mention",
+      "error": null,
+      "voided": null,
+      "record": {
+        "name": "GPCR",
+        "taxon": "NCBITaxon:10090",
+        "outcome": "NO_SINGLE_GENE",
+        "kind": "GENE_FAMILY",
+        "antibody": null,
+        "evidence": "\"... in the absence or presence of G protein-coupled receptor (GPCR) agonists.\" (PMID:17319906)",
+        "rationale": "The source expands GPCR as 'G protein-coupled receptor' and uses it for a receptor class whose agonists act on platelets. It does not name a single receptor, subunit or isoform. The class covers hundreds of genes, so GPCR is a gene family (Step 1) and no gene lookup was run."
+      },
+      "cost_usd": 0.118022,
+      "turns": 3
+    },
+    {
+      "id": "nlm-17319906-08",
+      "name": "Rac",
+      "passed": true,
+      "why": "no single gene, for a generic mention",
+      "error": null,
+      "voided": null,
+      "record": {
+        "name": "Rac",
+        "taxon": "NCBITaxon:10090",
+        "outcome": "NO_SINGLE_GENE",
+        "kind": "GENE_FAMILY",
+        "antibody": null,
+        "evidence": "\"Rac mediates actin assembly via Scar/WAVE, a family of scaffolding proteins that direct actin reorganization by relaying signals from Rac to the Arp2/3 complex.\" (PMID:17319906)",
+        "rationale": "Step 1 classification only; no lookup was run because the name is not a GENE. 'Rac' is the generic name for the Rac subfamily of Rho GTPases (Rac1, Rac2, Rac3 and related members). The evidence uses it generically, as the upstream signal to Scar/WAVE, and names no isoform such as Rac1. The title (Scar/WAVE-1 downstream of GPVI in platelets) does not name an isoform either. Choosing Rac1 would rest on background knowledge about platelets, not on the source, so I did not pick one gene."
+      },
+      "cost_usd": 0.1177168,
+      "turns": 3
+    },
+    {
+      "id": "nlm-17319906-15",
+      "name": "collagen receptor",
+      "passed": true,
+      "why": "gene NCBIGene:243816",
+      "error": null,
+      "voided": null,
+      "record": {
+        "name": "collagen receptor",
+        "taxon": "NCBITaxon:10090",
+        "outcome": "GENE",
+        "ncbi_gene_id": "NCBIGene:243816",
+        "symbol": "Gp6",
+        "gene_taxon": "NCBITaxon:10090",
+        "method": "PAPER_DEFINITION",
+        "kind": null,
+        "antibody": null,
+        "evidence": "\"Lamellipodia formation in Scar/WAVE-1(-/-) platelets is markedly inhibited on immobilized collagen-related peptide (CRP) and on laminin, both of which signal through the collagen receptor GPVI.\" (PMID:17319906)",
+        "rationale": "\"Collagen receptor\" is generic, since integrins and DDRs also bind collagen. Here the quote names it as \"the collagen receptor GPVI\", and the paper title (\"downstream of GPVI in platelets\") agrees. I looked up GPVI in mouse (NCBITaxon:10090). It came back as UNIQUE_SYNONYM for Gp6 (NCBIGene:243816), and a lookup of the symbol Gp6 gave EXACT_SYMBOL for the same gene. I did not run the lookup on the string \"collagen receptor\" itself. This was not checked with `gene-id check`, and no file was written.",
+        "claimants": []
+      },
+      "cost_usd": 0.1260038,
+      "turns": 4
+    },
+    {
+      "id": "nlm-19023445-02",
+      "name": "eukaryotic translation initiation factor 2B",
+      "passed": true,
+      "why": "no single gene, for a generic mention",
+      "error": null,
+      "voided": null,
+      "record": {
+        "name": "eukaryotic translation initiation factor 2B",
+        "taxon": "NCBITaxon:9606",
+        "outcome": "NO_SINGLE_GENE",
+        "kind": "GENE_FAMILY",
+        "antibody": null,
+        "evidence": "\"BACKGROUND: Mutations in eukaryotic translation initiation factor 2B (eIF2B) cause Childhood Ataxia with CNS Hypomyelination (CACH), also known as Vanishing White Matter disease (VWM).\" (PMID:19023445)",
+        "rationale": "eIF2B is a heteropentameric guanine nucleotide exchange factor made of five subunits (alpha to epsilon), each encoded by a separate gene (EIF2B1 to EIF2B5). The quote uses the complex name without naming a subunit, so it does not point to one gene. This is a Step 1 classification from background knowledge, not from the quote. No lookup was run, and none is needed for a name that is not a single gene."
+      },
+      "cost_usd": 0.1138985,
+      "turns": 3
+    },
+    {
+      "id": "nlm-19521535-01",
+      "name": "protein arginine methyltransferase",
+      "passed": true,
+      "why": "gene NCBIGene:175717",
+      "error": null,
+      "voided": null,
+      "record": {
+        "name": "protein arginine methyltransferase",
+        "taxon": "NCBITaxon:6239",
+        "outcome": "GENE",
+        "ncbi_gene_id": "NCBIGene:175717",
+        "symbol": "prmt-5",
+        "gene_taxon": "NCBITaxon:6239",
+        "method": "PAPER_DEFINITION",
+        "kind": null,
+        "antibody": null,
+        "evidence": "\"Caenorhabditis elegans protein arginine methyltransferase PRMT-5 negatively regulates DNA damage-induced apoptosis.\" (PMID:19521535)",
+        "rationale": "The generic name is a family name, but the evidence uses it as the descriptor of PRMT-5 (\"protein arginine methyltransferase PRMT-5\"), so the source means that one gene. I looked up PRMT-5 in NCBITaxon:6239. The lookup returned prmt-5 (NCBIGene:175717) as a CASE_INSENSITIVE_SYMBOL match with no other claimants. Looking up the generic phrase directly returned prmt-9 (NCBIGene:178221) as a UNIQUE_SYNONYM match. I rejected that because the evidence names PRMT-5, not PRMT-9.",
+        "claimants": []
+      },
+      "cost_usd": 0.1231686,
+      "turns": 4
+    },
+    {
+      "id": "nlm-12486105-11",
+      "name": "TAP",
+      "passed": false,
+      "why": "outcome NO_SINGLE_GENE (want GENE)",
+      "error": null,
+      "voided": null,
+      "record": {
+        "name": "TAP",
+        "taxon": "NCBITaxon:10090",
+        "outcome": "NO_SINGLE_GENE",
+        "ncbi_gene_id": null,
+        "symbol": null,
+        "gene_taxon": null,
+        "method": null,
+        "kind": "GENE_FAMILY",
+        "antibody": null,
+        "evidence": "\"... the DCs had to express transporter of antigenic peptides (TAP) transporters.\" (PMID:12486105)",
+        "rationale": "The source defines TAP as the transporter associated with antigen processing, which it calls 'TAP transporters' in the plural. In mouse this is a heterodimer of two genes, Tap1 and Tap2. The source names neither subunit, so the name covers more than one gene and no single gene fits. I did not run the lookup, because Step 1 sends names like this one to NO_SINGLE_GENE and only GENE names go through Steps 2–3. This call rests on the quote and on field knowledge of the TAP complex, not on a lookup result.",
+        "claimants": []
+      },
+      "cost_usd": 0.11419900000000001,
+      "turns": 3
+    },
+    {
+      "id": "nlm-19023445-03",
+      "name": "eIF2B",
+      "passed": false,
+      "why": "outcome NO_SINGLE_GENE (want GENE)",
+      "error": null,
+      "voided": null,
+      "record": {
+        "name": "eIF2B",
+        "taxon": "NCBITaxon:9606",
+        "outcome": "NO_SINGLE_GENE",
+        "kind": "GENE_FAMILY",
+        "antibody": null,
+        "evidence": "\"BACKGROUND: Mutations in eukaryotic translation initiation factor 2B (eIF2B) cause Childhood Ataxia with CNS Hypomyelination (CACH), also known as Vanishing White Matter disease (VWM).\"",
+        "rationale": "eIF2B is a pentameric guanine nucleotide exchange factor made of five subunits (alpha to epsilon), encoded by EIF2B1 to EIF2B5. The evidence uses the name for the whole complex and names no subunit. The title likewise says only \"translation initiation factor 2B\". Without a named subunit the name points to several genes, not one. I did not run the lookup, because a lookup hit for a single gene would not change this call."
+      },
+      "cost_usd": 0.11431739999999999,
+      "turns": 3
+    },
+    {
+      "id": "nlm-19023445-08",
+      "name": "Bip",
+      "passed": true,
+      "why": "gene NCBIGene:25617",
+      "error": null,
+      "voided": null,
+      "record": {
+        "name": "Bip",
+        "taxon": "NCBITaxon:10116",
+        "outcome": "GENE",
+        "ncbi_gene_id": "NCBIGene:25617",
+        "symbol": "Hspa5",
+        "gene_taxon": "NCBITaxon:10116",
+        "method": "FIELD_CONVENTION",
+        "kind": null,
+        "antibody": null,
+        "evidence": "\"In response to a pharmacological ER-stress agent, eIF2B5(R195H) expressing cells exhibited heightened ER-stress response demonstrated by hyper induction of ATF4, GADD34, Bip, PDIA1, PDIA3, PDIA4 and PDIA6 proteins.\" (PMID:19023445)",
+        "rationale": "The lookup for 'Bip' in rat returned AMBIGUOUS, with claimants Gdf10 (NCBIGene:79216) and Hspa5 (NCBIGene:25617). The evidence does not define Bip. It lists Bip among ER-stress response proteins alongside ATF4, GADD34 and the PDI family, so it is the ER chaperone BiP (GRP78), not Gdf10. The field convention is that BiP is HSPA5. A separate lookup of Hspa5 in rat returned EXACT_SYMBOL with the same ID.",
+        "claimants": []
+      },
+      "cost_usd": 0.1227086,
+      "turns": 4
+    },
+    {
+      "id": "nlm-19741124-08",
+      "name": "MBP",
+      "passed": true,
+      "why": "gene NCBIGene:24547",
+      "error": null,
+      "voided": null,
+      "record": {
+        "name": "MBP",
+        "taxon": "NCBITaxon:10116",
+        "outcome": "GENE",
+        "ncbi_gene_id": "NCBIGene:24547",
+        "symbol": "Mbp",
+        "gene_taxon": "NCBITaxon:10116",
+        "method": "CASE_INSENSITIVE_SYMBOL",
+        "kind": null,
+        "antibody": null,
+        "evidence": "\"...differentiate into either CC1(+) and MBP(+) myelinating oligodendrocytes in the white matter or zebrinII(+) astrocytes in the cortex.\"",
+        "rationale": "The lookup in rat (NCBITaxon:10116) returned a case-insensitive symbol match, Mbp (NCBIGene:24547). One other gene also claims the string: Prg2 (NCBIGene:58826), whose protein is eosinophil major basic protein. The evidence calls MBP a marker of myelinating oligodendrocytes in white matter, and the title is about oligodendrocyte differentiation and myelination. That fits myelin basic protein (Mbp) and not Prg2. This rests on the field's usual reading of MBP as a myelin marker. The paper does not define the abbreviation.",
+        "claimants": []
+      },
+      "cost_usd": 0.1260394,
+      "turns": 4
+    },
+    {
+      "id": "nlm-19358334-02",
+      "name": "PKC",
+      "passed": true,
+      "why": "no single gene, for a generic mention",
+      "error": null,
+      "voided": null,
+      "record": {
+        "name": "PKC",
+        "taxon": "NCBITaxon:10090",
+        "outcome": "NO_SINGLE_GENE",
+        "kind": "GENE_FAMILY",
+        "antibody": null,
+        "evidence": "\"Thymosin beta4 mediated PKC activation is essential to initiate the embryonic coronary developmental program and epicardial progenitor cell activation in adult mice in vivo.\" (PMID:19358334)",
+        "rationale": "PKC is the abbreviation for protein kinase C, a family of several isoforms encoded by separate genes (for example Prkca, Prkcb and Prkcg). The evidence sentence names no isoform, so the name does not point to a single gene. I did not run the gene lookup, because only names that refer to one gene go through the lookup steps."
+      },
+      "cost_usd": 0.1124124,
+      "turns": 3
+    },
+    {
+      "id": "nlm-19358334-18",
+      "name": "protein kinase C",
+      "passed": true,
+      "why": "no single gene, for a generic mention",
+      "error": null,
+      "voided": null,
+      "record": {
+        "name": "protein kinase C",
+        "taxon": "NCBITaxon:10090",
+        "outcome": "NO_SINGLE_GENE",
+        "kind": "GENE_FAMILY",
+        "antibody": null,
+        "evidence": "\"TB4 also positively regulated the expression and phosphorylation of myristoylated alanine-rich C-kinase substrate (Marcks), a direct substrate and indicator of protein kinase C (PKC) activity in vitro and in vivo.\"",
+        "rationale": "The source says 'protein kinase C (PKC)' without naming an isoform. It uses Marcks phosphorylation as a general readout of PKC activity. PKC is a family of several genes (Prkca, Prkcb, Prkcg and others), so the name does not point to one gene. I did not run a lookup, because only names that refer to a single gene go through Steps 2–3. The evidence does not settle a single isoform."
+      },
+      "cost_usd": 0.1127508,
+      "turns": 3
+    },
+    {
+      "id": "nlm-19427376-01",
+      "name": "Angiotensin II AT1 receptor",
+      "passed": false,
+      "why": "outcome UNRESOLVED (want GENE)",
+      "error": null,
+      "voided": null,
+      "record": {
+        "name": "Angiotensin II AT1 receptor",
+        "taxon": "NCBITaxon:10116",
+        "outcome": "UNRESOLVED",
+        "kind": "AMBIGUOUS",
+        "evidence": "\"In vivo Angiotensin II AT1 receptor blockade selectively inhibits LPS-induced innate immune response and ACTH release in rat pituitary gland.\" (PMID:19427376)",
+        "rationale": "The lookup for the full name returned NO_MATCH. Its top candidates were Agtr1a and Agtr1b. Looking up the short form 'AT1' returned AMBIGUOUS with exactly those two claimants. Rat has two AT1 subtypes, AT1A (Agtr1a) and AT1B (Agtr1b). The only evidence I had is the title-style sentence, which describes pharmacological blockade of 'the AT1 receptor' and does not name a subtype. A blocker of this kind acts on both subtypes. I did not have the paper's full text, so I could not check whether it specifies a subtype. Field convention alone does not pick one, so I did not choose.",
+        "claimants": [
+          {
+            "ncbi_gene_id": "NCBIGene:24180",
+            "symbol": "Agtr1a"
+          },
+          {
+            "ncbi_gene_id": "NCBIGene:81638",
+            "symbol": "Agtr1b"
+          }
+        ]
+      },
+      "cost_usd": 0.1278924,
+      "turns": 4
+    },
+    {
+      "id": "nlm-19427376-08",
+      "name": "AT(1) receptors",
+      "passed": true,
+      "why": "no single gene, for a generic mention",
+      "error": null,
+      "voided": null,
+      "record": {
+        "name": "AT(1) receptors",
+        "taxon": "NCBITaxon:10116",
+        "outcome": "NO_SINGLE_GENE",
+        "kind": "GENE_FAMILY",
+        "antibody": null,
+        "evidence": "\"The AT(1) receptor blocker (ARB) candesartan (1mg/kg/day, s.c. daily for 3 days before LPS) blocked pituitary and PVN AT(1) receptors, inhibited LPS-induced ACTH but not corticosterone secretion and decreased LPS-induced release of TNF-alpha, IL-1beta and IL-6 to the circulation.\" (PMID:19427376)",
+        "rationale": "The lookup of 'AT(1) receptors' returned NO_MATCH, with only unrelated candidates such as Ahdc1 and Arid1b. The lookup of 'AT1' returned AMBIGUOUS, with two rat claimants: Agtr1a (NCBIGene:24180) and Agtr1b (NCBIGene:81638). The rat has two AT1 subtype genes, and the quote does not name a subtype. It describes pharmacological blockade by candesartan, a class-level AT1 antagonist, of AT1 receptors in pituitary and PVN. The plural 'receptors' also points to the AT1 class rather than one gene. Naming one gene would be a guess, and field convention does not settle the subtype either, so this is recorded as a gene family.",
+        "claimants": []
+      },
+      "cost_usd": 0.1297332,
+      "turns": 4
+    },
+    {
+      "id": "nlm-19427376-15",
+      "name": "IkappaB-alpha",
+      "passed": true,
+      "why": "gene NCBIGene:25493",
+      "error": null,
+      "voided": null,
+      "record": {
+        "name": "IkappaB-alpha",
+        "taxon": "NCBITaxon:10116",
+        "outcome": "GENE",
+        "ncbi_gene_id": "NCBIGene:25493",
+        "symbol": "Nfkbia",
+        "gene_taxon": "NCBITaxon:10116",
+        "method": "FIELD_CONVENTION",
+        "kind": null,
+        "antibody": null,
+        "evidence": "\"The ARB reduced LPS-induced pituitary gene expression of IL-6, LIF, iNOS, COX-2 and IkappaB-alpha; and prevented LPS-induced increase of nNOS/eNOS activity.\" (PMID:19427376)",
+        "rationale": "Looking up 'IkappaB-alpha' as written in rat (NCBITaxon:10116) returned NO_MATCH. The source does not define the name. IkappaB-alpha is the standard field name for the NF-kappaB inhibitor alpha protein, whose official gene symbol is Nfkbia. This rests on field convention, not on the quote. The quote reports gene expression of IkappaB-alpha in LPS-treated pituitary, which fits a single NF-kappaB pathway gene. Looking up 'Nfkbia' in rat returned EXACT_SYMBOL, NCBIGene:25493. I did not run `gene-id check`, and no records file was written.",
+        "claimants": []
+      },
+      "cost_usd": 0.1318926,
+      "turns": 5
+    },
+    {
+      "id": "nlm-19427376-18",
+      "name": "CRF(1) receptors",
+      "passed": true,
+      "why": "gene NCBIGene:58959",
+      "error": null,
+      "voided": null,
+      "record": {
+        "name": "CRF(1) receptors",
+        "taxon": "NCBITaxon:10116",
+        "outcome": "GENE",
+        "ncbi_gene_id": "NCBIGene:58959",
+        "symbol": "Crhr1",
+        "gene_taxon": "NCBITaxon:10116",
+        "method": "FIELD_CONVENTION",
+        "kind": null,
+        "antibody": null,
+        "evidence": "\"The ARB did not affect LPS-induced TNF-alpha and IL-1beta gene expression, IL-6 or IL-1beta protein content or LPS-induced decrease of CRF(1) receptors.\" (PMID:19427376)",
+        "rationale": "The lookup of the name as written, \"CRF(1) receptors\", returned NO_MATCH. In neuroendocrine usage, CRF(1) is the standard abbreviation for corticotropin-releasing factor receptor type 1, and the pituitary ACTH context in the title fits that. The evidence quote does not define the term, so this is a field-convention reading and not a definition in the source. Looking up Crhr1 returned EXACT_SYMBOL, NCBIGene:58959, in rat (NCBITaxon:10116). The Name Resolver candidates for the written name also ranked Crhr1 first.",
+        "claimants": []
+      },
+      "cost_usd": 0.1235818,
+      "turns": 4
+    },
+    {
+      "id": "nlm-19706770-02",
+      "name": "oncogenes",
+      "passed": false,
+      "why": "outcome NOT_A_GENE_PRODUCT (want GENE)",
+      "error": null,
+      "voided": null,
+      "record": {
+        "name": "oncogenes",
+        "taxon": "NCBITaxon:9606",
+        "outcome": "NOT_A_GENE_PRODUCT",
+        "kind": "NON_GENE_TERM",
+        "antibody": null,
+        "evidence": "\"The frequently amplified genes include the well-known oncogenes ERBB2, FGFR1, MYC, CCND1, and PIK3CA, whereas other known oncogenes that are amplified, although less frequently, include CCND2, EGFR, FGFR2, and NOTCH3.\" (PMID:19706770)",
+        "rationale": "\"oncogenes\" is a generic functional category of genes. It is not a symbol, protein name or abbreviation for any one gene, and not a structural gene family either. The source uses it as a plural class label and lists the individual members separately (ERBB2, FGFR1, MYC, CCND1, PIK3CA, CCND2, EGFR, FGFR2, NOTCH3). Under Step 1 it is a non-gene term, so I ran no gene lookup. Those listed symbols are separate names that would each need their own record."
+      },
+      "cost_usd": 0.1138449,
+      "turns": 3
+    }
+  ]
+}
