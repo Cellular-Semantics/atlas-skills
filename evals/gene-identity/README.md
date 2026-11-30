@@ -104,7 +104,7 @@ another check's job.
 
 ```sh
 packages/gene-identity-eval/.venv/bin/python evals/gene-identity/gic_benchmark.py \
-    --set nlm-gene --tier l4 --variant quote-title -j 6        # ~$20, ~10 min
+    --set nlm-gene --tier l4 --variant quote-title -j 6        # ~$43, ~25 min
 packages/gene-identity-eval/.venv/bin/python evals/gene-identity/gic_benchmark.py \
     --set nlm-gene --tier l4 --variant baseline                # free
 ```
@@ -124,15 +124,24 @@ passes that needed the generic allowance.
 | `lookup_no_match` | 40 | 346 |
 | `family` (several genes) | 30 | 79 |
 
-**One logged run: a 19-case pilot, not the tier.**
-[`2026-11-30-nlm-gene-l4-quote-title-c6c4d67`](runs/2026-11-30-nlm-gene-l4-quote-title-c6c4d67.json)
-(`--case 'nlm-1*'`, plugin 0.3.2, $2.30, nothing voided) scored 15/19 (78.9%)
-against the lookup's 3/19. Six passes needed the `generic` allowance. A
-refuse-everything policy scores 11/19 (57.9%) on the same cases, so read the
-strict cases (`names_gene`) first: 6/8 against the lookup's 3/8. The four
-failures: TAP and eIF2B (`NO_SINGLE_GENE`, gold names one gene), Angiotensin II
-AT1 receptor (`UNRESOLVED`) and "oncogenes" (`NOT_A_GENE_PRODUCT`). The same
-cases scored 9/19 in the unlogged pilot of 2026-11-27, before the driver
-honoured the `generic` flag (14/19 by the documented rule, and the model is not
-deterministic). The first full-tier run (168 cases, about $20) becomes the
-tier's frozen baseline.
+**Frozen baseline: the first full l4 run.**
+[`2026-11-30-nlm-gene-l4-quote-title-2ece8fb`](runs/2026-11-30-nlm-gene-l4-quote-title-2ece8fb.json)
+(`quote-title`, plugin 0.3.2, 168 cases, $42.88, nothing voided or errored):
+
+| | Skill | Lookup alone |
+|---|---|---|
+| All 168 cases | **149 (88.7%)** | 30 (17.9%) |
+| Strict cases (the mention names its gene, 73) | **56 (76.7%)** | 30 (41.1%) |
+| `generic` mentions (65) | 63 (96.9%) | 0 |
+| Gene-ID accuracy on cases expecting a gene | 86.2% | |
+| Family recall | 100% (30/30) | |
+
+Always answering `NO_SINGLE_GENE` scores 95/168 (56.5%), and 42 of the skill's
+passes needed the `generic` allowance, so the strict row is the honest
+headline. By stratum: easy 29/30, `lookup_wrong` 24/28, `lookup_ambiguous`
+27/40, `lookup_no_match` 39/40, `family` 30/30. The 19 failures are 14 times the
+skill answering `NO_SINGLE_GENE` where the gold names one member (Akt, NF-kB,
+p38, PI3K, Erk, STAT5, TAP, eIF2B, ...), 2 wrong member of a pair (CD8 → CD8A,
+Rab7 → RAB7A), 1 wrong gene (CXCL4 → Pf4) and `BMP1` left `UNRESOLVED`. The 19-case pilot of the same day
+(15/19, [run](runs/2026-11-30-nlm-gene-l4-quote-title-c6c4d67.json)) is a
+slice of this tier, not a baseline. A single run: no run-to-run variance yet.
