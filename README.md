@@ -112,6 +112,21 @@ Two things worth knowing:
 To add these tools to a repo whose `.claude/settings.json` already exists, merge
 the two keys into it rather than overwriting.
 
+### Installing with cs-plugin
+
+To pin exact plugin versions in a `plugins.toml` instead of calling
+`claude plugin` by hand — handy when a project also uses plugins from
+[cap_skills](https://github.com/Cellular-Semantics/cap_skills) or other repos —
+use [cs-plugin](https://github.com/Cellular-Semantics/cs-plugin):
+
+```sh
+uvx cs-plugin add remote-h5ad-obs author-annotation-columns
+uvx cs-plugin sync
+```
+
+See cs-plugin's own README for `list`, `versions`, `upgrade`, and pinning an
+older release.
+
 ## Use the CLI directly
 
 ```sh
