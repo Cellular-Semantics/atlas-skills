@@ -9,11 +9,11 @@ nothing here decides whether a mapping is right -- it produces mappings and the
 reasoning behind them for a person to review. `check.py` is the scorer, and it
 needs a gold set that this run is meant to help create.
 
-Isolation comes from `evals/author-annotation-columns/runner.py`: a fresh temporary directory per unit, so
-no project CLAUDE.md and no .claude/skills are in scope and the only thing
-answering is the installed plugin. Check which build that is before trusting a
-run -- `claude plugin list` -- because a plugin installed from a marketplace copy
-does not change when the working tree does.
+Isolation is the same idea `claude plugin eval` itself uses: a fresh temporary
+directory per unit, so no project CLAUDE.md and no .claude/skills are in scope
+and the only thing answering is the installed plugin. Check which build that is
+before trusting a run -- `claude plugin list` -- because a plugin installed
+from a marketplace copy does not change when the working tree does.
 """
 from __future__ import annotations
 
@@ -120,8 +120,8 @@ def stream_invoke(prompt: str, name: str, allowed: list[str], timeout: int,
                   model: str | None = None):
     """Run one agent process, writing the transcript as it arrives.
 
-    runner.invoke captures output and writes it only after the process exits,
-    which is fine for a 90-second single record and blind for a batch. Here the
+    A single-record invoke captures output and writes it only after the
+    process exits, which is fine for a 90-second record and blind for a batch. Here the
     transcript is flushed per line and reports are surfaced as they appear, so a
     long batch can be watched and a killed one can still be salvaged.
     """

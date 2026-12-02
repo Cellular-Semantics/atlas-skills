@@ -1,16 +1,17 @@
-"""Deterministic graders for the eval cases.
+"""Deterministic graders, historically for this plugin's `checks.json`-driven
+eval cases.
 
-Pure functions over a captured run, so they are unit-tested without touching the
-network or spending anything. `runner.py` does the subprocess work and calls in
-here to score.
+Pure functions over a captured run, so they are unit-tested without touching
+the network or spending anything. The cases these once scored moved to
+`claude plugin eval` format, in `plugins/author-annotation-columns/evals/behaviour/`
+(#37); `classify_error` and `INFRA_MARKERS` are still used directly, by
+`benchmark.py`, to tell an infrastructure stop apart from a real regression.
 
 Each check is a dict with a `kind` and a `why` explaining what behaviour it pins.
-A check that cannot be expressed deterministically belongs in the case's
-`graders/criteria.md` instead, for an LLM grader to judge.
 
-Keep this in step with the copy in cap_skills: the cases in both repos are
-written for `claude plugin eval`, and a grader that drifts between repos means
-cases stop being portable. Fixes belong in both.
+Keep this in step with the copy in cap_skills, if it still uses the
+`checks.json` format: a grader that drifts between repos means cases stop
+being portable. Fixes belong in both.
 """
 from __future__ import annotations
 

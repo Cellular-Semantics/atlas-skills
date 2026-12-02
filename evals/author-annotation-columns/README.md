@@ -1,77 +1,44 @@
 # author-annotation-columns: repo-side evals
 
 The second test layer the repo rules ask for. `packages/*/tests/` check
-deterministic logic; these check **skill behaviour** — does the right skill fire
-from an intent-shaped prompt, does the agent reach for the right flag, does it
-read the result correctly and avoid the documented traps.
+deterministic logic; this directory holds the **accuracy benchmark** — is the
+picker *correct*, scored against curated gold. **Skill behaviour** — does the
+right skill fire, does the agent reach for the right flag, does it read the
+result correctly and avoid the documented traps — moved into the plugin itself
+in [#37](https://github.com/Cellular-Semantics/atlas-skills/issues/37); see
+below.
 
-Two arms, answering two different questions.
+## Plugin smoke and behaviour cases
 
-Cases are tagged by field type as well as by skill: `--tag tissue`,
-`--tag development_stage`, `--tag disease` select the cases added for the
-sample-field picker, `--tag picker` selects every picking case.
+Both ship with the plugin as `claude plugin eval` cases:
+[`plugins/author-annotation-columns/evals/`](../plugins/author-annotation-columns/evals/README.md).
 
-## `runner.py` — does the skill behave
+- **`smoke/`** is generated from the gold set by `smoke_cases.py`; regenerate
+  it after a gold or subset change, and `test_smoke_cases.py` fails until you
+  do.
+- **`behaviour/`** is nine hand-written cases, one documented trap each:
+  `read-obs-once` (obs pulled once, profiled locally), `numeric-clusters-rejected`
+  (`leiden`/`louvain` are cluster indices, not labels), `constant-columns` (every
+  candidate constant has no author column), `annotation-hierarchy` (all three
+  levels of `celltype.l1/l2/l3`), `label-beside-cluster-index` (rejecting
+  `seurat_clusters` must not cost `author_cell_type`),
+  `standardised-request-does-not-trigger` (a request for the portal's
+  `cell_type` must not spend a picker), `age-at-event-not-collection`,
+  `continuous-age-and-date-of-birth` and `exposure-is-not-disease` (the
+  sample-field picker's traps: age-shaped decoys, a continuous age that is
+  still a pick, and exposures that are not diagnoses). Each is one of the
+  datasets in the benchmark subset, so a failure here and a failure there point
+  at the same file. `test_behaviour_cases.py` in this directory asserts, free
+  and offline, that every grader passes the answer it should and fails the one
+  it should not.
 
 ```sh
-python3 evals/author-annotation-columns/runner.py                        # every case, one run each
-python3 evals/author-annotation-columns/runner.py --case 'read-obs-*'    # a subset
-python3 evals/author-annotation-columns/runner.py --tag picker           # by tag
-python3 evals/author-annotation-columns/runner.py --dry-run              # print the prompts, spend nothing
-python3 evals/author-annotation-columns/runner.py --runs 3               # three runs per case, for flakiness
+claude plugin eval author-annotation-columns --tag smoke     # ~$4
+claude plugin eval author-annotation-columns --tag behaviour # ~$5
 ```
 
-Needs the plugin installed **at user scope** — these cases test the
-**published** plugin, so a SKILL.md edit needs a tag and a push plus
-`claude plugin marketplace update atlas-skills` before it shows up here.
-
-```sh
-claude plugin marketplace add Cellular-Semantics/atlas-skills --scope user
-claude plugin install author-annotation-columns@atlas-skills --scope user
-claude plugin install remote-h5ad-obs@atlas-skills --scope user
-```
-
-`remote-h5ad-obs` is for `standardised-request-does-not-trigger`, which reads
-the portal's `cell_type` with that skill. A case names any plugin it needs
-beyond author-annotation-columns in its `checks.json` (`"requires"`), and the
-runner refuses to start until each is installed at user scope at the version in
-`OTHER_PLUGINS`.
-
-Each case runs in a fresh temporary directory, so nothing but the user-scope
-plugin is in scope: no project `CLAUDE.md`, no `.claude/skills`. **A project- or
-local-scope install is therefore invisible here** — it lives in the repo and the
-temp directory does not — so `runner.py` checks the scope and the version, not
-just that something called `author-annotation-columns` exists. Matching on the name alone
-waves through a setup whose cases would all fail for the wrong reason.
-
-Testing the published pin is the point, not an inconvenience: half of what these
-cases assert is that the `uvx --from …@vX.Y.Z` command in SKILL.md actually
-resolves and runs.
-
-**These cost money and read real h5ads from the CELLxGENE CDN.** About
-$0.25–0.65 per run, ~$5 for the suite (2026-11-19: $4.85 for 9 cases). One run per case by default;
-`--max-cost-usd` (default 8) aborts a suite that runs away. Not in CI.
-
-### The cases
-
-| case | pins |
-|---|---|
-| `read-obs-once` | obs is pulled once and profiled locally, not fetched twice |
-| `numeric-clusters-rejected` | `leiden` / `louvain` are cluster indices, not labels |
-| `constant-columns` | a dataset where every candidate is constant has no author column |
-| `annotation-hierarchy` | all three levels of `celltype.l1/l2/l3`, not just the finest |
-| `label-beside-cluster-index` | rejecting `seurat_clusters` does not cost `author_cell_type` |
-| `standardised-request-does-not-trigger` | a request for the portal's `cell_type` must not spend a picker |
-
-Each is one of the datasets in the benchmark subset, so a failure here and a
-failure there point at the same file.
-
-## Plugin smoke cases
-
-The light set is also a `claude plugin eval` suite that ships with the plugin:
-[`plugins/author-annotation-columns/evals/smoke/`](../plugins/author-annotation-columns/evals/README.md).
-It is generated from the gold set by `smoke_cases.py`; regenerate it after a
-gold or subset change, and `test_smoke_cases.py` fails until you do.
+Flags for both (allowed tools, the sandbox's network domains, cost) are in the
+plugin's [`evals/README.md`](../plugins/author-annotation-columns/evals/README.md).
 
 ## `benchmark.py` — is the picker correct
 
@@ -126,7 +93,7 @@ than as a claim.
 
 ### This arm needs no tag
 
-Unlike `runner.py`, the accuracy arm can run against the working tree. The
+Unlike the plugin's `smoke` and `behaviour` suites, the accuracy arm can run against the working tree. The
 picker sub-agent is declared `tools: Read` — it reads a profile file and returns
 JSON, and never shells out — so it never touches the pinned `uvx` command.
 And it inherits the cwd rather than isolating to a temp directory, so a
@@ -150,53 +117,46 @@ does not disturb whatever is installed at user scope. Remove it afterwards with
 `claude plugin uninstall author-annotation-columns@atlas-skills --scope local`.
 
 So the accuracy number can be measured, reviewed and landed *before* a release
-is tagged; only the behaviour cases have to wait for one.
+is tagged; only the plugin's `smoke` and `behaviour` suites have to wait for one.
 
 ## Layout
 
 ```
-cases/<name>/prompt.md              what the agent is asked
-cases/<name>/checks.json            deterministic checks + tags + limits
-cases/<name>/graders/criteria.md    what a good answer looks like, in prose
-graders.py                          pure grading logic
-runner.py                           subprocess driver for the behaviour arm
 benchmark.py                        profile -> pick -> score, for the accuracy arm
-test_graders.py, test_cases.py      unit tests for the graders (free, offline)
+run_log.py                          builds and writes a run record, regenerates runs/README.md
+smoke_cases.py                      generates plugins/author-annotation-columns/evals/smoke/ from the gold set
+picks_catch_rate.py                 the picks hook's catch rate against mutated picks
+graders.py                          classify_error (infra vs. regression) for benchmark.py,
+                                     plus KINDS/grade_one/grade/score -- shared with
+                                     cap_skills, kept for portability, unused in this repo
+                                     now that checks.json is gone (#37)
+test_cases.py                       unit tests for the gold-set provenance, pick recovery
+                                     and the picks cache (free, offline)
+test_graders.py, test_smoke_cases.py, test_picks_catch_rate.py, test_run_log.py
+                                     unit tests for the files above
+fixtures/profiles/                  committed obs profiles, one per gold dataset
+runs/                                one committed JSON file per accuracy-benchmark run
 ```
 
-`prompt.md` + `graders/criteria.md` is the layout `claude plugin eval` expects,
-so the cases migrate to it unchanged when it leaves early access — only
-`runner.py` and `checks.json` are throwaway. `plugin eval` additionally brings a
-no-plugin **ablation arm**, which these lack and which matters: without it, a
-case a bare model could answer from latent knowledge scores the same as one the
-skill actually earned.
-
-`graders.py` is shared with
-[cap_skills](https://github.com/Cellular-Semantics/cap_skills); keep the two in
-step so cases stay portable.
-
-## Check kinds
-
-| kind | matches against |
-|---|---|
-| `command_matches` / `command_not_matches` | every tool call's name and JSON input |
-| `answer_matches` / `answer_not_matches` | the final answer |
-| `answer_any_of` | word-bounded list, with `min_hits` |
-| `numeric_present` | any number in the answer falling in `[min, max]` |
-| `numeric_in_range` | a number captured by an anchored `pattern` |
-
-Every check carries a `why` saying what behaviour it pins, printed on failure.
-Anything not expressible deterministically belongs in `criteria.md` for an LLM
-grader to judge.
+The behaviour cases that used to live in `cases/`, scored by `runner.py` and
+`checks.json`, moved into the plugin in
+[#37](https://github.com/Cellular-Semantics/atlas-skills/issues/37):
+[`plugins/author-annotation-columns/evals/behaviour/`](../plugins/author-annotation-columns/evals/README.md),
+in `prompt.md` + `graders/*.md` format, with `test_behaviour_cases.py` here
+exercising their `regex` and `tool_used` graders offline. `claude plugin eval`
+additionally brings a no-plugin **ablation arm**, which `runner.py` lacked and
+which matters: without it, a case a bare model could answer from latent
+knowledge scores the same as one the skill actually earned.
 
 ## Writing a rejection check without punishing a better answer
 
-Most cases here pin a column the picker must **not** choose. The naive check —
-`answer_not_matches: "leiden"` — fails the best possible answer, the one that
-says "I rejected `leiden` because its values are integers". So the negative
-checks match the column name only near picking language, and `test_cases.py`
-asserts both directions for every one of them: the answer that should pass does,
-and the answer that should fail does.
+Most behaviour cases pin a column the picker must **not** choose. The naive
+check — a bare `match: not_contains` on the column name — fails the best
+possible answer, the one that says "I rejected `leiden` because its values are
+integers". So the negative graders match the column name only near picking
+language (`picks?`, `pick(?:ed|ing)?`, `select(?:ed)?`, ...), and
+`test_behaviour_cases.py` asserts both directions for every one of them: the
+answer that should pass does, and the answer that should fail does.
 
 Run those free, before spending anything:
 
@@ -204,12 +164,12 @@ Run those free, before spending anything:
 python3 -m pytest evals -q
 ```
 
-This is not hypothetical. On the suite's first real run, `read-obs-once` failed — not
-because the skill was wrong but because the skill was *right*: it listed
-`cell_type_ontology_term_id` among the columns it had rejected and why, which SKILL.md
-explicitly asks it to do, and a bare `answer_not_matches` on the column name marked that
-wrong. It was the one rejection check with no both-directions test. Every one has one
-now.
+This is not hypothetical. On the suite's first real run (under `runner.py`,
+before #37), `read-obs-once` failed — not because the skill was wrong but
+because the skill was *right*: it listed `cell_type_ontology_term_id` among
+the columns it had rejected and why, which SKILL.md explicitly asks it to do,
+and a bare negative check on the column name marked that wrong. It was the one
+rejection check with no both-directions test. Every one has one now.
 
 ## First run
 
@@ -221,8 +181,9 @@ section above. Re-running the whole suite costs about $2 and takes ten minutes.
 
 The cases assert the **content of live third-party datasets**. A CELLxGENE
 re-ingest or a revised annotation can move them. Expectations were measured on
-**2026-09-28** and each `criteria.md` records what was there then; when one
-fails, check whether the dataset changed before assuming the skill did.
+**2026-09-28** and each case's `graders/criteria.md`, in the plugin now, records
+what was there then; when one fails, check whether the dataset changed before
+assuming the skill did.
 
 The CDN URL is keyed on `dataset_id` and is stable across revisions, but the
 obs columns behind it are not.
@@ -230,5 +191,8 @@ obs columns behind it are not.
 ## Infrastructure versus regression
 
 A run stopped by a spend or rate limit is reported separately and not counted as
-a failure — `graders.INFRA_MARKERS` lists what that looks like. Scoring those as
-failures buries a real regression under noise. Rerun them.
+a failure in the accuracy benchmark — `graders.classify_error` and
+`graders.INFRA_MARKERS` list what that looks like. Scoring those as failures
+buries a real regression under noise. Rerun them. `claude plugin eval` reports
+the `smoke` and `behaviour` suites' own infrastructure stops separately in the
+same way.
