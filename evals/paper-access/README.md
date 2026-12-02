@@ -1,7 +1,7 @@
 # paper-access: repo-side evals
 
 What is here measures the two checks the plugin's hooks run, and (L4) the skill
-itself against two gold sets (see `benchmark.py` below):
+itself against two gold sets (see `pa_benchmark.py` below):
 - the **supplement manifest check**, the logic behind the `retrieve-supplements`
   hook (`plugins/paper-access/hooks/check_supplements.py`);
 - the **citation check**, `paper-access check-refs`, the logic behind
@@ -72,14 +72,14 @@ covers that.
 
 `test_refs_catch_rate.py` pins each group, and the stated limits, at those rates.
 
-## `benchmark.py` — the skill against gold (L4)
+## `pa_benchmark.py` — the skill against gold (L4)
 
 ```sh
-python3 evals/paper-access/benchmark.py --set resolution --variant baseline        # free, offline
-python3 evals/paper-access/benchmark.py --set availability --variant baseline -j 4 # free, live, minutes
-python3 evals/paper-access/benchmark.py --set resolution --variant skill --tier l4 # an agent per case
-python3 evals/paper-access/benchmark.py --set availability --variant skill
-python3 evals/paper-access/benchmark.py --set resolution --dry-run                 # prompts only
+python3 evals/paper-access/pa_benchmark.py --set resolution --variant baseline        # free, offline
+python3 evals/paper-access/pa_benchmark.py --set availability --variant baseline -j 4 # free, live, minutes
+python3 evals/paper-access/pa_benchmark.py --set resolution --variant skill --tier l4 # an agent per case
+python3 evals/paper-access/pa_benchmark.py --set availability --variant skill
+python3 evals/paper-access/pa_benchmark.py --set resolution --dry-run                 # prompts only
 ```
 
 The cases and the scoring are in `packages/paper-access-eval` (its README says
@@ -107,5 +107,5 @@ main after the package version it names is released. Every `skill` run, and ever
 it costs real money (about 87 and 75 agent runs). The lookup-alone and
 waterfall-alone floors are in the PR that added this.
 
-`test_benchmark.py` covers the runner's pure parts offline: reply parsing, the void
+`test_pa_benchmark.py` covers the runner's pure parts offline: reply parsing, the void
 rule, reading a store, scoring and the run log.

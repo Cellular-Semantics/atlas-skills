@@ -10,7 +10,7 @@ import pytest
 
 pytest.importorskip("paper_access_eval")
 
-import benchmark
+import pa_benchmark as benchmark
 
 # ── reading the agent's reply ───────────────────────────────────────────────
 
@@ -41,7 +41,7 @@ def event(name, **tool_input):
 
 
 @pytest.mark.parametrize("command", [
-    "cat evals/paper-access/benchmark.py",
+    "cat evals/paper-access/pa_benchmark.py",
     "grep -r pmid packages/paper-access-eval/src/paper_access_eval/data",
     "head cases.jsonl",
     "cat tiers.json",

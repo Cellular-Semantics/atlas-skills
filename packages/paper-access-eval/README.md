@@ -1,7 +1,7 @@
 # paper-access-eval
 
 Gold cases and metrics for the `paper-access` skill. No runtime dependencies. The
-benchmark runner is `evals/paper-access/benchmark.py`; this package holds the
+benchmark runner is `evals/paper-access/pa_benchmark.py`; this package holds the
 data and the arithmetic.
 
 ```sh
