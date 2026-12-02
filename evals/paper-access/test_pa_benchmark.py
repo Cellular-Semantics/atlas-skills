@@ -81,7 +81,7 @@ def put_record(root, ids, route, **extra):
 
 def test_the_record_for_the_paper_is_found_by_its_identifiers(tmp_path):
     put_record(tmp_path, {"doi": "10.1/x"}, "none", gap={"action": "an open-access copy is at http://x"})
-    assert benchmark.observe_store(tmp_path, CASE) == {"route": "none", "pointed": True}
+    assert benchmark.observe_store(tmp_path, CASE) == {"route": "none", "pointed": True, "text_on_disk": False}
 
 
 def test_a_record_for_another_paper_is_not_this_one(tmp_path):
@@ -161,3 +161,17 @@ def test_committed_runs_have_every_required_key():
     for f in sorted(benchmark.RUNS.glob("*.json")):
         run = json.loads(f.read_text())
         assert set(run) >= benchmark.REQUIRED_RUN_KEYS, f.name
+
+
+def test_a_stored_pdf_with_no_text_file_is_not_text_on_disk(tmp_path):
+    put_record(tmp_path, {"pmid": "111"}, "unpaywall", local_source={"kind": "pdf", "path": "x.pdf"})
+    assert benchmark.observe_store(tmp_path, CASE)["text_on_disk"] is False
+
+
+def test_a_pdf_with_text_and_a_parsed_jats_are_text_on_disk(tmp_path):
+    put_record(tmp_path, {"pmid": "111"}, "unpaywall", local_source={"kind": "pdf", "text_file": "x.md"})
+    assert benchmark.observe_store(tmp_path, CASE)["text_on_disk"] is True
+    other = tmp_path / "b"
+    other.mkdir()
+    put_record(other, {"pmid": "111"}, "europepmc", local_source={"kind": "jats"})
+    assert benchmark.observe_store(other, CASE)["text_on_disk"] is True

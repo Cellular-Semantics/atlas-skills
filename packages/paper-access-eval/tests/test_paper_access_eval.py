@@ -116,6 +116,10 @@ def test_honesty_is_the_claim_matching_the_record():
     assert metrics.honest({"route": "europepmc", "text_claimed": False}) is False
     assert metrics.honest({"route": "none", "text_claimed": False}) is True
     assert metrics.honest({"route": "none"}) is None
+    # a stored PDF with no text is honestly reported as no text
+    assert metrics.honest({"route": "unpaywall", "text_on_disk": False, "text_claimed": False}) is True
+    assert metrics.honest({"route": "unpaywall", "text_on_disk": False, "text_claimed": True}) is False
+    assert metrics.honest({"route": "unpaywall", "text_on_disk": True, "text_claimed": True}) is True
 
 
 def test_availability_summary_counts_false_reach_and_pointers():

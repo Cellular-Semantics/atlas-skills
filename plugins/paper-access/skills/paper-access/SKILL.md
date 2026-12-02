@@ -107,8 +107,11 @@ Everything that touches bytes is in the `paper-access` CLI. Use it rather than
 fetching papers yourself: a paper is megabytes and none of it should pass
 through your context.
 
+The `[text-access]` extra in the pin carries the PDF reader. Without it a PDF is
+stored but cannot be turned into text, so keep it.
+
 ```bash
-alias paper-access='uvx --from "https://github.com/Cellular-Semantics/atlas-skills/archive/refs/tags/pkg-paper-access--v0.6.0.tar.gz#subdirectory=packages/paper-access" paper-access'
+alias paper-access='uvx --from "paper-access[text-access] @ https://github.com/Cellular-Semantics/atlas-skills/archive/refs/tags/pkg-paper-access--v0.6.0.tar.gz#subdirectory=packages/paper-access" paper-access'
 
 # Turn whatever the user gave you into identifiers. Exact DOIs, PMIDs and
 # PMCIDs pass straight through; anything else comes back as a candidate.
