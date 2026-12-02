@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://cellular-semantics.org/atlas-skills/paper_resolution.schema.json",
+  "$id": "https://cellular-semantics.org/atlas-skills/resolution.schema.json",
   "title": "PaperResolution",
   "description": "What `paper-access resolve` prints for each input line. An exact identifier is 'confirmed' as given. Free text is never confirmed: it comes back as 'candidates' for a person to choose from, or as 'unresolved'. A candidate's identifiers are search results, not confirmed identifiers, and `fetch` refuses them until the person has confirmed one. No status ever carries an identifier the search did not return.",
   "type": "object",
