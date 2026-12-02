@@ -87,6 +87,64 @@ def select_tier(cases: Iterable[Mapping], caps: Mapping[str, int], seed: int) ->
     return out
 
 
+#: The label for a scored row whose agent produced no record at all.
+NO_RECORD = "NO_RECORD"
+
+
+def outcome_prf(rows: Iterable[Mapping], cases: Mapping[str, Mapping]) -> dict:
+    """Precision, recall and F1 per ``outcome``, in two views.
+
+    Each scored row has a gold label (the expected ``outcome``) and a predicted
+    one (the record's). A prediction is a true positive for its label only when
+    it is correct, so a ``GENE`` with the wrong ID is a false positive *and* a
+    false negative for ``GENE``.
+
+    - ``lenient``: correct means the row passed, as accuracy counts it. A
+      ``generic`` mention answered ``NO_SINGLE_GENE`` passes, so its gold label
+      counts as ``NO_SINGLE_GENE`` too.
+    - ``strict``: correct also needs the predicted outcome to equal the gold
+      one, so every pass that needed the generic allowance is a ``GENE`` miss
+      and a ``NO_SINGLE_GENE`` false positive.
+
+    Labels that occur only as predictions (``UNRESOLVED``, ``NO_RECORD``) are
+    listed with their false positives; ``macro_f1`` averages the labels the gold
+    actually has (``support > 0``).
+    """
+    pairs = []
+    for r in rows:
+        if r.get("passed") is None:
+            continue
+        gold = cases[r["id"]]["expected"]["outcome"]
+        pred = (r.get("record") or {}).get("outcome") or NO_RECORD
+        pairs.append((gold, pred, bool(r["passed"])))
+
+    def view(strict: bool) -> dict:
+        labels = sorted({g for g, _, _ in pairs} | {p for _, p, _ in pairs})
+        out: dict = {"per_outcome": {}}
+        for label in labels:
+            tp = fp = fn = 0
+            for gold, pred, passed in pairs:
+                correct = passed and (pred == gold or not strict)
+                if not strict and passed:
+                    gold = pred
+                if pred == label and correct:
+                    tp += 1
+                    continue
+                fp += pred == label
+                fn += gold == label
+            p = tp / (tp + fp) if tp + fp else 0.0
+            rc = tp / (tp + fn) if tp + fn else 0.0
+            f1 = 2 * p * rc / (p + rc) if p + rc else 0.0
+            out["per_outcome"][label] = {"support": tp + fn, "tp": tp, "fp": fp, "fn": fn,
+                                         "precision": round(p, 4), "recall": round(rc, 4),
+                                         "f1": round(f1, 4)}
+        supported = [v["f1"] for v in out["per_outcome"].values() if v["support"]]
+        out["macro_f1"] = round(sum(supported) / len(supported), 4) if supported else None
+        return out
+
+    return {"lenient": view(strict=False), "strict": view(strict=True)}
+
+
 def summarise(rows: Iterable[Mapping], cases: Mapping[str, Mapping]) -> dict:
     """Metrics over scored rows (``{id, passed, record}``); unscored rows
     (voided, errors) are left out and counted.
@@ -95,6 +153,8 @@ def summarise(rows: Iterable[Mapping], cases: Mapping[str, Mapping]) -> dict:
     - ``gene_id_accuracy``: on cases expecting one gene;
     - ``family_recall``: share of family mentions reported as no single gene;
     - ``baseline_accuracy`` on the same scored cases, and the ``lift``;
+    - ``outcome_prf``: precision, recall and F1 per outcome, lenient and
+      strict (see ``outcome_prf``);
     - ``refuse_all_accuracy``: a policy that answers NO_SINGLE_GENE to everything,
       scored the same way. Accepting that outcome for ``generic`` mentions and
       families means this is well above zero; read ``accuracy`` against it, and
@@ -152,6 +212,7 @@ def summarise(rows: Iterable[Mapping], cases: Mapping[str, Mapping]) -> dict:
                               "baseline_accuracy": rate(v["baseline_passed"], v["n"])}
                           for k, v in sorted(by_name.items())},
         "passed_by_generic_allowance": allowance,
+        "outcome_prf": outcome_prf(scored, cases),
         "per_stratum": {s: {"n": per[s]["n"], "passed": per[s]["passed"],
                             "accuracy": rate(per[s]["passed"], per[s]["n"]),
                             "baseline_accuracy": rate(per[s]["baseline_passed"], per[s]["n"])}

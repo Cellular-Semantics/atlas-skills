@@ -205,6 +205,44 @@ def test_summarise_reports_the_refuse_everything_reference():
     assert s["refuse_all_accuracy"] == 0.5  # the generic one only
 
 
+def test_outcome_prf_lenient_and_strict():
+    generic = {**GENE_EXP, "generic": True}
+    cases = {"ok": _case("ok", GENE_EXP, "NO_MATCH"),        # GENE, right ID
+             "id": _case("id", GENE_EXP, "NO_MATCH"),        # GENE, wrong ID: FP and FN
+             "ref": _case("ref", GENE_EXP, "NO_MATCH"),      # named gene refused
+             "gen": _case("gen", generic, "NO_MATCH"),       # generic refused: the allowance
+             "fam": _case("fam", FAM_EXP, "NO_MATCH"),       # family refused
+             "unr": _case("unr", GENE_EXP, "NO_MATCH"),      # left unresolved
+             "nor": _case("nor", GENE_EXP, "NO_MATCH"),      # no record
+             "v": _case("v", GENE_EXP, "NO_MATCH")}          # voided: not scored
+    gene = {"outcome": "GENE", "ncbi_gene_id": "NCBIGene:1"}
+    nsg = {"outcome": "NO_SINGLE_GENE"}
+    rows = [{"id": "ok", "passed": True, "record": gene},
+            {"id": "id", "passed": False, "record": {**gene, "ncbi_gene_id": "NCBIGene:2"}},
+            {"id": "ref", "passed": False, "record": nsg},
+            {"id": "gen", "passed": True, "record": nsg},
+            {"id": "fam", "passed": True, "record": nsg},
+            {"id": "unr", "passed": False, "record": {"outcome": "UNRESOLVED"}},
+            {"id": "nor", "passed": False, "record": None},
+            {"id": "v", "voided": True}]
+    prf = metrics.outcome_prf(rows, cases)
+
+    def counts(view):
+        return {k: (o["support"], o["tp"], o["fp"], o["fn"])
+                for k, o in prf[view]["per_outcome"].items()}
+
+    assert counts("lenient") == {"GENE": (5, 1, 1, 4), "NO_SINGLE_GENE": (2, 2, 1, 0),
+                                 "UNRESOLVED": (0, 0, 1, 0), "NO_RECORD": (0, 0, 1, 0)}
+    assert counts("strict") == {"GENE": (6, 1, 1, 5), "NO_SINGLE_GENE": (1, 1, 2, 0),
+                                "UNRESOLVED": (0, 0, 1, 0), "NO_RECORD": (0, 0, 1, 0)}
+    g = prf["lenient"]["per_outcome"]["GENE"]
+    assert (g["precision"], g["recall"], g["f1"]) == (0.5, 0.2, round(2 * 0.5 * 0.2 / 0.7, 4))
+    # macro over the gold's labels only: GENE and NO_SINGLE_GENE
+    n = prf["lenient"]["per_outcome"]["NO_SINGLE_GENE"]["f1"]
+    assert prf["lenient"]["macro_f1"] == round((g["f1"] + n) / 2, 4)
+    assert metrics.summarise(rows, cases)["outcome_prf"] == prf
+
+
 # ── The committed snapshot ───────────────────────────────────────────────────
 
 

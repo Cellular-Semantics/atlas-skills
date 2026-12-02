@@ -172,3 +172,38 @@ def test_write_run_never_overwrites(tmp_path, monkeypatch):
     assert a != b and a.name == "2026-11-27-quote-abc.json" and b.name == "2026-11-27-quote-abc-2.json"
     assert hashlib.sha256(a.read_bytes()).digest() == hashlib.sha256(b.read_bytes()).digest()
     assert (tmp_path / "README.md").read_text().count("| quote |") == 2
+
+
+#: The frozen NLM-Gene baseline (README: "Frozen baseline").
+L4_BASELINE = gb.RUNS / "2026-11-30-nlm-gene-l4-quote-title-2ece8fb.json"
+
+
+def test_l4_baseline_f1_is_frozen():
+    """Per-outcome F1 of the frozen baseline, recomputed from its records. A
+    change means the scoring or the snapshot moved under a committed run."""
+    pytest.importorskip("gene_identity_eval")
+    from gene_identity_eval import data, metrics
+
+    run = json.loads(L4_BASELINE.read_text())
+    prf = metrics.outcome_prf(run["cases"], data.cases())
+    counts = {v: {k: (o["tp"], o["fp"], o["fn"]) for k, o in prf[v]["per_outcome"].items()}
+              for v in prf}
+    assert counts["lenient"] == {"GENE": (77, 3, 19), "NO_SINGLE_GENE": (72, 15, 0),
+                                 "UNRESOLVED": (0, 1, 0)}
+    assert counts["strict"] == {"GENE": (77, 3, 61), "NO_SINGLE_GENE": (30, 57, 0),
+                                "UNRESOLVED": (0, 1, 0)}
+    assert (prf["lenient"]["macro_f1"], prf["strict"]["macro_f1"]) == (0.8903, 0.6096)
+    assert gb.run_f1(run) == (0.8903, 0.6096)
+
+
+def test_run_f1_refuses_a_run_whose_cases_left_the_snapshot():
+    pytest.importorskip("gene_identity_eval")
+    run = {"cases": [{"id": "nlm-0-01", "name": "x", "passed": True,
+                      "record": {"outcome": "GENE"}}]}
+    assert gb.run_f1(run) == "cases not in snapshot"
+
+
+def test_committed_index_is_current():
+    """runs/README.md is generated: regenerate it (``--reindex``) rather than edit it."""
+    pytest.importorskip("gene_identity_eval")
+    assert gb.INDEX.read_text() == gb.render_index()
