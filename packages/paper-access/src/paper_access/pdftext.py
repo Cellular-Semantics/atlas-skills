@@ -32,7 +32,7 @@ from .errors import PaperAccessError
 #: text.
 MIN_READABLE_CHARS = 4_000
 
-#: pymupdf4llm brackets figure-internal text with these markers.
+#: pymupdf's markdown converter brackets figure-internal text with these markers.
 _FIGURE_START = re.compile(r"^\s*(?:<!--\s*)?Start of picture text", re.IGNORECASE)
 _FIGURE_END = re.compile(r"^\s*(?:<!--\s*)?End of picture text", re.IGNORECASE)
 _HEADING = re.compile(r"^\s{0,3}(#{1,6})\s+(.*\S)\s*$")
@@ -48,13 +48,14 @@ class Segment:
 
 def _to_markdown(pdf_path: str | Path) -> str:
     try:
-        import pymupdf4llm
+        import pymupdf
     except ImportError as exc:  # pragma: no cover - environment guard
         raise PaperAccessError(
-            "reading a PDF needs the [text-access] extra (pymupdf4llm): "
+            "reading a PDF needs the [text-access] extra (pymupdf): "
             "pip install 'paper-access[text-access]'"
         ) from exc
-    return str(pymupdf4llm.to_markdown(str(pdf_path)))
+    with pymupdf.open(str(pdf_path)) as document:
+        return str(document.to_markdown())
 
 
 def segments_from_markdown(markdown: str) -> list[Segment]:

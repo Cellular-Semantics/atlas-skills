@@ -48,6 +48,9 @@ class Context:
 
     client: httpx.Client
     contact: str | None = None
+    #: False when the caller declined PDFs. A rung that would produce one then
+    #: records where it is and stops, rather than downloading what is thrown away.
+    allow_pdf: bool = True
 
 
 @dataclass
@@ -609,6 +612,17 @@ def rung_unpaywall(record: Availability, ctx: Context) -> Fetched | None:
                 "unavailable",
                 f"{len(locations)} open-access location(s) but none names a PDF "
                 f"({described}); only landing pages are on offer",
+                now(),
+            )
+        )
+        return None
+
+    if not ctx.allow_pdf:
+        record.attempts.append(
+            Attempt(
+                "unpaywall",
+                "skipped",
+                f"a PDF was available at {with_pdf[0]['url_for_pdf']} but PDFs were declined",
                 now(),
             )
         )

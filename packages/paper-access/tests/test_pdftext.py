@@ -90,3 +90,24 @@ def test_a_paper_looks_readable():
     assert looks_readable({"n_chars": MIN_READABLE_CHARS})
     assert not looks_readable({"n_chars": MIN_READABLE_CHARS - 1})
     assert not looks_readable({})
+
+
+def test_a_generated_pdf_is_read_into_markdown_with_the_real_extractor(tmp_path):
+    """The [text-access] extra must actually read a PDF. pymupdf4llm 2.0 was an
+    empty package, and nothing here noticed because no test used the reader."""
+    import pytest
+
+    pymupdf = pytest.importorskip("pymupdf")
+    from paper_access.pdftext import _to_markdown
+
+    pdf = tmp_path / "paper.pdf"
+    document = pymupdf.open()
+    page = document.new_page()
+    page.insert_text((72, 72), "Results")
+    page.insert_text((72, 110), "We identified 5,322 clusters in the mouse brain.")
+    document.save(str(pdf))
+    document.close()
+
+    markdown = _to_markdown(pdf)
+    assert "5,322 clusters" in markdown
+    assert segments_from_markdown(markdown)

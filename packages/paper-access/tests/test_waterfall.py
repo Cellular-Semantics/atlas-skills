@@ -12,7 +12,7 @@ import json
 import httpx
 import pytest
 
-from paper_access import store, waterfall
+from paper_access import sources, store, waterfall
 from paper_access.errors import PaperAccessError
 from paper_access.ids import Identifier
 from paper_access.record import Attempt, Availability
@@ -235,6 +235,44 @@ def test_an_open_access_landing_page_is_where_the_gap_sends_you(net, tmp_path):
     assert record.route == "none"
     assert "https://repo.example/item/1" in record.gap["action"]
     assert record.oa_candidates[0]["host_type"] == "repository"
+
+
+UNPAYWALL_PDF = {
+    "is_oa": True,
+    "best_oa_location": {
+        "url": "https://repo.example/item/1",
+        "url_for_pdf": "https://repo.example/item/1.pdf",
+        "host_type": "repository",
+        "version": "publishedVersion",
+    },
+    "oa_locations": [
+        {
+            "url": "https://repo.example/item/1",
+            "url_for_pdf": "https://repo.example/item/1.pdf",
+            "host_type": "repository",
+            "version": "publishedVersion",
+        }
+    ],
+}
+
+
+def test_declining_pdfs_records_the_open_access_copy_without_downloading_it(
+    net, tmp_path, monkeypatch
+):
+    """#64: Unpaywall offers a PDF and the caller declined PDFs. The record must
+    be written as route 'none', with the location recorded but not marked used,
+    and nothing downloaded."""
+    net(unpaywall=UNPAYWALL_PDF)
+    downloads = []
+    monkeypatch.setattr(
+        sources, "download_pdf", lambda url, ctx: downloads.append(url) or (b"%PDF-1.4", "")
+    )
+    record = waterfall.fetch(DOI, tmp_path, allow_pdf=False)
+    assert record.route == "none"
+    assert downloads == []
+    assert record.oa_candidates and not any(loc.get("used") for loc in record.oa_candidates)
+    assert "https://repo.example/item/1.pdf" in record.gap["action"] + record.gap["reason"]
+    assert store.read(tmp_path, DOI) is not None
 
 
 def test_a_missing_asta_key_is_skipped_not_unindexed(net, tmp_path, monkeypatch):

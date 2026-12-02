@@ -229,7 +229,7 @@ def fetch(
     address = sources.contact_email(contact)
     headers = {"User-Agent": f"paper-access ({address or 'no contact address'})"}
     with httpx.Client(timeout=timeout, headers=headers, follow_redirects=True) as client:
-        ctx = sources.Context(client=client, contact=address)
+        ctx = sources.Context(client=client, contact=address, allow_pdf=allow_pdf)
 
         fetched: sources.Fetched | None = None
         for name, rung in RUNGS:
