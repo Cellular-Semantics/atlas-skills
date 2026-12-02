@@ -2,8 +2,8 @@
 
 These came in with the `onto-mapping` plugin and use their own harness: a
 single JSON file of cases, scored by `check.py` beside them. They are not in
-`claude plugin eval` format, and they do not share author-annotation-columns'
-`runner.py`.
+`claude plugin eval` format, unlike author-annotation-columns' `behaviour`
+cases ([#37](https://github.com/Cellular-Semantics/atlas-skills/issues/37)).
 
 Converting the cases that can be graded without code to
 `plugins/onto-mapping/evals/` is outstanding work (see `docs/evals.md`). Until

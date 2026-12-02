@@ -29,37 +29,41 @@ first.
 not a query, not a function. A result that is true of a mechanical stand-in is
 not a result about the skill.
 
-**Use the harness that already exists.** `evals/author-annotation-columns/runner.py` runs cases against
-the *installed plugin* in a fresh temporary directory, with no project
-`CLAUDE.md` and no `.claude/skills` in scope. Case layout, from
-`evals/author-annotation-columns/cases/read-obs-once/`:
+**Use the harness that already exists.** `claude plugin eval` runs cases
+against the plugin in a fresh sandboxed temporary directory, with no project
+`CLAUDE.md` and no `.claude/skills` in scope, and reports a no-plugin ablation
+arm alongside the score. Case layout, from
+`plugins/author-annotation-columns/evals/behaviour/read-obs-once/`:
 
 ```
-evals/author-annotation-columns/cases/<name>/
-  prompt.md        the user turn, verbatim
-  checks.json      {"tags": [...], "checks": [{"kind": ..., "pattern": ..., "why": ...}]}
-  graders/         criteria for LLM grading where a pattern will not do
+plugins/<plugin>/evals/<dir>/<name>/
+  prompt.md        the user turn, verbatim, with tags/runs/allowed_tools front matter
+  graders/*.md     one grader per file: `type: regex` or `type: tool_used` for a
+                   deterministic pin, plain markdown (no front matter) for an LLM grader
 ```
 
-`checks.json` kinds in use: `command_matches`, `command_not_matches`,
-`answer_any_of`. Each check carries a `why`, and the `why` is the part that
-makes a failing case diagnosable.
+Grader types in use: `regex` (`pattern`, optional `flags`/`match: not_contains`,
+matching the final answer by default or a named tool-call input/file), and
+`tool_used` (`tool`, `input_match`, optional `min`/`max` call counts). Each
+grader's body is its own `why` — what it pins, shown on failure.
 
 ```
-python3 evals/author-annotation-columns/runner.py --dry-run          # prints prompts, spends nothing
-python3 evals/author-annotation-columns/runner.py --case 'rung0-*'
+claude plugin eval plugins/onto-mapping --tag rung0 --dry-run   # prints prompts, spends nothing
+claude plugin eval plugins/onto-mapping --case 'rung0-*'
 ```
 
 Cases cost real money (~$0.20–0.50 each). `--max-cost-usd` aborts a runaway
-suite.
+suite. See [`docs/evals.md`](evals.md) and
+[`plugins/author-annotation-columns/evals/README.md`](../plugins/author-annotation-columns/evals/README.md)
+for a worked example of the layout and its offline tests.
 
 **If that harness cannot run here, say so and stop.** Do not build a substitute
 and measure the substitute. The previous work built a mechanical string matcher,
 measured it, and published "47 refutations, 92% false positive" as though it
 described the method. It described the matcher.
 
-**Name the cases before looking at any result.** Commit `prompt.md` and
-`checks.json` first. Do not add, drop or reword a case after seeing how it went.
+**Name the cases before looking at any result.** Commit `prompt.md` and the
+`graders/` files first. Do not add, drop or reword a case after seeing how it went.
 
 **No percentage on anything that is not the real thing.** A proxy may inform
 judgement; it may not produce a statistic.
