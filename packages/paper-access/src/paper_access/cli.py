@@ -409,7 +409,9 @@ def cmd_supp_check(args: argparse.Namespace) -> int:
         problems = record_module.check(payload)
         kind, value = record.primary_id
         problems += supplements_module.check_on_disk(
-            payload, store_module.paper_dir(args.store, kind, value)
+            payload,
+            store_module.paper_dir(args.store, kind, value),
+            verify_sha=not args.no_hash,
         )
         return {"problems": problems}
 
@@ -428,6 +430,7 @@ def cmd_supp_check(args: argparse.Namespace) -> int:
             "checked": len(targets),
             "errored": errored,
             "with_problems": failing,
+            "sha256_verified": not args.no_hash,
             "problems": sum(len(r.get("problems") or []) for r in results.values()),
         },
     })
@@ -649,6 +652,12 @@ def build_parser() -> argparse.ArgumentParser:
         "check", help="Check manifests against the schema, the rules and the disk"
     )
     with_store_id(s)
+    s.add_argument(
+        "--no-hash",
+        action="store_true",
+        help="check that files exist and have the recorded size, but do not read "
+        "them to verify sha256 (fast on a large store)",
+    )
     s.set_defaults(func=cmd_supp_check)
 
     s = supp.add_parser("report", help="Supplement coverage across the store")

@@ -40,7 +40,8 @@ packages/obs-column-eval/.venv/bin/python -m pytest evals "$@"
 # backwards either wrecks a session or silently disables itself, and nothing
 # else would catch either. Alongside them, the release tooling, against
 # throwaway git repos.
-# The supplement manifest check's catch rate, against mutated manifests.
+# The supplement manifest check and the citation check: their catch rates,
+# against mutated manifests and mutated citations.
 packages/paper-access/.venv/bin/python -m pytest evals/paper-access "$@"
 packages/paper-access/.venv/bin/python -m pytest tests "$@"
 # The gene records check: its catch rate against mutated records, and its

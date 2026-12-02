@@ -64,7 +64,12 @@ that a `listed` file exists at the source.
 the schema, the rules above and the disk: each `present` path stays inside the
 paper directory, exists, and matches `size_bytes` and `sha256`; each extracted
 member exists. A hook runs it after every `supplements fetch`, `unpack` and
-`adopt`. When it fires, re-run the fetch with `--retry` or report the file as
+`adopt`. After a command that names papers with `--id` or `--input`, it checks
+all of it, digests included. After one that sweeps with `--all`, it checks only
+that each file exists and has its recorded size, because hashing every file in a
+large store can outlast the hook's time limit; it says so when it does. Run
+`supplements check --all` yourself (add `--no-hash` for the quick form) when you
+want the digests. When it fires, re-run the fetch with `--retry` or report the file as
 missing; `--retry` re-fetches a file whose stored copy no longer matches. Never
 edit `availability.json`.
 
@@ -78,7 +83,7 @@ record for is a paper to fetch, not a paper with no supplements.
 ## The mechanical half
 
 ```bash
-alias paper-access='uvx --from "https://github.com/Cellular-Semantics/atlas-skills/archive/refs/tags/pkg-paper-access--v0.5.0.tar.gz#subdirectory=packages/paper-access" paper-access'
+alias paper-access='uvx --from "https://github.com/Cellular-Semantics/atlas-skills/archive/refs/tags/pkg-paper-access--v0.6.0.tar.gz#subdirectory=packages/paper-access" paper-access'
 
 # What files does this paper have? Free: reads the XML already on disk.
 paper-access supplements list --store <store> --id <id>

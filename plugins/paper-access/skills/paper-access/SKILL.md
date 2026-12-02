@@ -108,7 +108,7 @@ fetching papers yourself: a paper is megabytes and none of it should pass
 through your context.
 
 ```bash
-alias paper-access='uvx --from "https://github.com/Cellular-Semantics/atlas-skills/archive/refs/tags/pkg-paper-access--v0.5.0.tar.gz#subdirectory=packages/paper-access" paper-access'
+alias paper-access='uvx --from "https://github.com/Cellular-Semantics/atlas-skills/archive/refs/tags/pkg-paper-access--v0.6.0.tar.gz#subdirectory=packages/paper-access" paper-access'
 
 # Turn whatever the user gave you into identifiers. Exact DOIs, PMIDs and
 # PMCIDs pass straight through; anything else comes back as a candidate.
@@ -175,7 +175,11 @@ on the same tissue is the normal case in this literature, not the exotic one.
 **You never write an identifier into a record, and you never write a title,
 author list, year or journal into one either.** The CLI writes the record; you
 read it. A `PreToolUse` hook denies a Write or an Edit to any `availability.json`
-for exactly this reason. If something about a paper needs saying that the CLI
+for exactly this reason, and a Bash command that plainly writes one: a `>` or
+`>>` redirection, `tee`, `sed -i`, `cp`, `mv` or `dd`. It reads the command and
+does not run it, so a script or a `python -c` that opens the file is not seen.
+Do not write one that way either: `paper-access check` flags any record that was
+edited. If something about a paper needs saying that the CLI
 cannot know — that a PDF is the accepted manuscript, that the DOI resolves to a
 correction — use `paper-access note`, which writes the one free-text field the
 record has.
@@ -185,6 +189,21 @@ a report must be copied from a record, not recalled. `paper-access check-refs
 <file> --store <store>` checks a written file's identifiers against the store
 and is worth running before you hand anything over; with `PAPER_ACCESS_STORE`
 set, a hook runs it for you.
+
+**What `check-refs` catches, and what it cannot.** Against mutated citations it
+flags every DOI, PMID or PMCID that is not in the store: a digit out, a DOI
+truncated or extended, a PMID given a `PMC` prefix, a real DOI for a paper you
+never fetched. It does not flag a correct identifier in another form (case, a
+doi.org link, a trailing full stop). It cannot see three things, so check them
+yourself:
+- **The wrong paper.** A real DOI that is in the store but belongs to a
+  different paper than the claim. The store holds it, so it passes.
+- **A bare PMID.** A PMID counts only when written `PMID: n` or `PMID n`. A
+  bare number in a reference list is read as a number.
+- **A candidate.** The identifiers of a candidate that nobody has confirmed are
+  in the store, so a document that states one as fact passes. Confirm it first.
+
+The hook does nothing when `PAPER_ACCESS_STORE` is not set.
 
 ## Reading a store
 
