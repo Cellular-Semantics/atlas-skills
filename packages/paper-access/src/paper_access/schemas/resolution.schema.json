@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cellular-semantics.org/atlas-skills/resolution.schema.json",
+  "title": "PaperResolution",
+  "description": "What `paper-access resolve` prints for each input line. An exact identifier is 'confirmed' as given. Free text is never confirmed: it comes back as 'candidates' for a person to choose from, or as 'unresolved'. A candidate's identifiers are search results, not confirmed identifiers, and `fetch` refuses them until the person has confirmed one. No status ever carries an identifier the search did not return.",
+  "type": "object",
+  "required": ["resolved"],
+  "additionalProperties": false,
+  "properties": {
+    "resolved": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/Resolution" }
+    }
+  },
+  "$defs": {
+    "Resolution": {
+      "type": "object",
+      "required": ["input", "status"],
+      "properties": {
+        "input": { "type": "string", "description": "The line as given, verbatim." },
+        "status": { "enum": ["confirmed", "candidates", "unresolved"] }
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "status": { "const": "confirmed" },
+            "input": {},
+            "kind": { "enum": ["doi", "pmid", "pmcid"] },
+            "value": { "type": "string", "minLength": 1 }
+          },
+          "required": ["kind", "value"],
+          "additionalProperties": false
+        },
+        {
+          "properties": {
+            "status": { "const": "candidates" },
+            "input": {},
+            "candidates": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "$ref": "#/$defs/Candidate" }
+            }
+          },
+          "required": ["candidates"],
+          "additionalProperties": false
+        },
+        {
+          "properties": {
+            "status": { "const": "unresolved" },
+            "input": {},
+            "reason": { "type": "string", "minLength": 1 }
+          },
+          "required": ["reason"],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "Candidate": {
+      "type": "object",
+      "description": "One search hit. At least one identifier, always as the search returned it.",
+      "required": ["source_api"],
+      "additionalProperties": false,
+      "properties": {
+        "source_api": { "type": "string" },
+        "doi": { "type": "string", "minLength": 1 },
+        "pmid": { "type": "string", "minLength": 1 },
+        "pmcid": { "type": "string", "minLength": 1 },
+        "title": { "type": ["string", "null"] },
+        "authors": { "type": "array", "items": { "type": "string" } },
+        "year": { "type": ["integer", "null"] },
+        "journal": { "type": ["string", "null"] }
+      },
+      "anyOf": [
+        { "required": ["doi"] },
+        { "required": ["pmid"] },
+        { "required": ["pmcid"] }
+      ]
+    }
+  }
+}

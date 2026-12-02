@@ -35,7 +35,7 @@ import sys
 from pathlib import Path
 
 # One literal, not two concatenated: the release tooling finds pins by pattern.
-PACKAGE = "https://github.com/Cellular-Semantics/atlas-skills/archive/refs/tags/pkg-paper-access--v0.4.0.tar.gz#subdirectory=packages/paper-access"
+PACKAGE = "https://github.com/Cellular-Semantics/atlas-skills/archive/refs/tags/pkg-paper-access--v0.5.0.tar.gz#subdirectory=packages/paper-access"
 
 WATCHED = {"fetch", "unpack", "adopt"}
 SEPARATORS = {"&&", "||", ";", "|", "&"}

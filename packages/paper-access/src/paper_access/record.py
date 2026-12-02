@@ -32,6 +32,7 @@ SCHEMA_VERSION = 3
 #: and an absent `supplements` block already means "nobody has looked".
 MIN_SCHEMA_VERSION = 1
 SCHEMA_NAME = "paper_availability.schema.json"
+RESOLUTION_SCHEMA_NAME = "resolution.schema.json"
 
 #: Routes that put bytes on disk. 'asta' and 'none' do not, which is the whole
 #: reason route and local_source are separate fields.
@@ -43,6 +44,22 @@ def schema() -> dict[str, Any]:
     """The record schema, read from the package."""
     path = Path(__file__).parent / "schemas" / SCHEMA_NAME
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+@lru_cache(maxsize=1)
+def resolution_schema() -> dict[str, Any]:
+    """The schema of `paper-access resolve` output, read from the package."""
+    path = Path(__file__).parent / "schemas" / RESOLUTION_SCHEMA_NAME
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def validate_resolution(payload: dict[str, Any]) -> None:
+    """Validate `resolve` output against its schema.
+
+    Raises:
+        PaperAccessError: On the first violation, with the JSON path.
+    """
+    _validate(payload, resolution_schema(), "resolution")
 
 
 @dataclass
@@ -349,19 +366,24 @@ def upgraded(payload: dict[str, Any]) -> dict[str, Any]:
     return out
 
 
+def _validate(payload: dict[str, Any], schema_: dict[str, Any], label: str) -> None:
+    """Validate against a schema, naming the first violation by its JSON path."""
+    import jsonschema
+
+    try:
+        jsonschema.validate(payload, schema_)
+    except jsonschema.ValidationError as exc:
+        location = "/".join(str(part) for part in exc.absolute_path) or "(root)"
+        raise PaperAccessError(f"{label} invalid at {location}: {exc.message}") from exc
+
+
 def validate(payload: dict[str, Any]) -> None:
     """Validate a record against the schema.
 
     Raises:
         PaperAccessError: On the first violation, with the JSON path.
     """
-    import jsonschema
-
-    try:
-        jsonschema.validate(payload, schema())
-    except jsonschema.ValidationError as exc:
-        location = "/".join(str(part) for part in exc.absolute_path) or "(root)"
-        raise PaperAccessError(f"record invalid at {location}: {exc.message}") from exc
+    _validate(payload, schema(), "record")
 
 
 def cross_check(payload: dict[str, Any]) -> list[str]:
