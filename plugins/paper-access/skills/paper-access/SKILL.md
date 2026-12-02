@@ -15,6 +15,52 @@ papers, mostly retrieved" is not.
 
 The record schema is the contract and documents its own fields. Print it with
 `paper-access schema` and read that rather than looking for a field list here.
+The section "The record" says what it guarantees.
+
+## The record
+
+What this skill produces is an **availability record**, one `availability.json`
+per paper, written only by the CLI. Its schema is `paper-access schema`.
+`paper-access show` checks a record against that schema and against the rules
+below, and exits 2 if any fails. `fetch` runs the same check before it writes, so
+an inconsistent record is an error, not a file.
+
+What `resolve` prints is declared too: `paper-access schema --resolution`. It
+has three statuses, and `resolve` checks its own output against that schema
+before printing it:
+- `confirmed`: an exact DOI, PMID or PMCID, taken as given.
+- `candidates`: free text matched one or more papers. Every identifier in it is a
+  search result, not a confirmed identifier.
+- `unresolved`: free text matched nothing, with a `reason`. **No identifier
+  exists for it.** Report it as unresolved. Do not look one up from memory, and
+  do not pick the nearest candidate.
+
+**What arrived is passthrough.** The article XML or PDF is stored as the source
+served it. The tagged text of a PDF (`text_file`) is derived from it and says
+how readable it was (`text_quality`). Nothing else about the paper is written
+into a record: the title, authors, year and journal are what an API returned.
+
+What a record guarantees, by `route`:
+
+| route | on disk | guaranteed | never set |
+|---|---|---|---|
+| `europepmc` | article XML | `local_source`, `fetched_at`, one successful `europepmc` attempt | `gap`, `text_file` |
+| `preprint_server` | article XML | `local_source`, `fetched_at`, one successful preprint-server attempt | `gap`, `text_file` |
+| `unpaywall` | PDF | `local_source`, `fetched_at`, one successful `unpaywall` attempt, and at most one `oa_candidates` entry marked `used` | `gap` |
+| `manual` | what the user supplied | `local_source`, `fetched_at` | `gap` |
+| `asta` | **nothing** | `asta.band` of `full` and no attempt that produced bytes. The index holds the paper, but you have no file, so test `local_source` before you say you have the text | `local_source`, `fetched_at`, `gap` |
+| `none` | nothing | a `gap` naming the paper, why every route failed, and the free copy to ask for | `local_source`, `fetched_at`, `used` locations |
+
+Across all routes, a record has at least one confirmed identifier. An identifier
+from the caller carries no lookup time. A candidate's identifiers are never
+confirmed, so a record that holds only candidates is not a record.
+
+**Not guaranteed:** that the file is the paper it was fetched for. A PDF can be
+the accepted manuscript or a correction. `note` is how that gets said. Also not
+guaranteed: that the text is complete, that figure legends are present (they are
+missing on `asta`, and for a PDF the figure text is separate), or that an
+unreachable paper stays unreachable. A paper marked `none` is retried only with
+`--retry`.
 
 ## Requirements
 
@@ -62,7 +108,7 @@ fetching papers yourself: a paper is megabytes and none of it should pass
 through your context.
 
 ```bash
-alias paper-access='uvx --from "https://github.com/Cellular-Semantics/atlas-skills/archive/refs/tags/pkg-paper-access--v0.4.0.tar.gz#subdirectory=packages/paper-access" paper-access'
+alias paper-access='uvx --from "https://github.com/Cellular-Semantics/atlas-skills/archive/refs/tags/pkg-paper-access--v0.5.0.tar.gz#subdirectory=packages/paper-access" paper-access'
 
 # Turn whatever the user gave you into identifiers. Exact DOIs, PMIDs and
 # PMCIDs pass straight through; anything else comes back as a candidate.

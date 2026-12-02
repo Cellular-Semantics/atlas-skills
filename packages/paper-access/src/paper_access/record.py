@@ -32,6 +32,7 @@ SCHEMA_VERSION = 3
 #: and an absent `supplements` block already means "nobody has looked".
 MIN_SCHEMA_VERSION = 1
 SCHEMA_NAME = "paper_availability.schema.json"
+RESOLUTION_SCHEMA_NAME = "resolution.schema.json"
 
 #: Routes that put bytes on disk. 'asta' and 'none' do not, which is the whole
 #: reason route and local_source are separate fields.
@@ -43,6 +44,28 @@ def schema() -> dict[str, Any]:
     """The record schema, read from the package."""
     path = Path(__file__).parent / "schemas" / SCHEMA_NAME
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+@lru_cache(maxsize=1)
+def resolution_schema() -> dict[str, Any]:
+    """The schema of `paper-access resolve` output, read from the package."""
+    path = Path(__file__).parent / "schemas" / RESOLUTION_SCHEMA_NAME
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def validate_resolution(payload: dict[str, Any]) -> None:
+    """Validate `resolve` output against its schema.
+
+    Raises:
+        PaperAccessError: On the first violation, with the JSON path.
+    """
+    import jsonschema
+
+    try:
+        jsonschema.validate(payload, resolution_schema())
+    except jsonschema.ValidationError as exc:
+        location = "/".join(str(part) for part in exc.absolute_path) or "(root)"
+        raise PaperAccessError(f"resolution invalid at {location}: {exc.message}") from exc
 
 
 @dataclass

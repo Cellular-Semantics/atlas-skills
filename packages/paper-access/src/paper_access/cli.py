@@ -55,7 +55,11 @@ def _ids_from(args: argparse.Namespace) -> list[str]:
 
 def cmd_resolve(args: argparse.Namespace) -> int:
     results = [waterfall.resolve(raw, limit=args.limit) for raw in _ids_from(args)]
-    _emit({"resolved": results})
+    payload = {"resolved": results}
+    # The output is a contract (resolution.schema.json); a build that drifts
+    # from it should fail here, not hand a caller something undeclared.
+    record_module.validate_resolution(payload)
+    _emit(payload)
     unresolved = [r for r in results if r["status"] != "confirmed"]
     return 0 if not unresolved else 2
 
@@ -178,7 +182,7 @@ def cmd_check_refs(args: argparse.Namespace) -> int:
 
 
 def cmd_schema(args: argparse.Namespace) -> int:
-    _emit(record_module.schema())
+    _emit(record_module.resolution_schema() if args.resolution else record_module.schema())
     return 0
 
 
@@ -567,6 +571,11 @@ def build_parser() -> argparse.ArgumentParser:
     p.set_defaults(func=cmd_check_refs)
 
     p = subs.add_parser("schema", help="Print the record schema")
+    p.add_argument(
+        "--resolution",
+        action="store_true",
+        help="print the schema of `resolve` output instead of the record schema",
+    )
     p.set_defaults(func=cmd_schema)
 
     p = subs.add_parser(
