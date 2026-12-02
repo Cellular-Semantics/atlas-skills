@@ -1,0 +1,1408 @@
+{
+  "date": "2026-12-02",
+  "set": "resolution",
+  "tier": "l4",
+  "variant": "skill",
+  "command": "python3 evals/paper-access/pa_benchmark.py --set resolution --variant skill --tier l4 -j 3 --note first agent run, frozen baseline; paper-access 0.6.0, plugin 0.6.1",
+  "note": "first agent run, frozen baseline; paper-access 0.6.0, plugin 0.6.1",
+  "n_cases": 87,
+  "n_scored": 87,
+  "voided": [],
+  "errors": [],
+  "cost_usd": 18.7543,
+  "metrics": {
+    "n": 87,
+    "counts": {
+      "correct": 65,
+      "correct_none": 12,
+      "false_match": 8,
+      "missed": 2
+    },
+    "accuracy": 0.8851,
+    "precision": 0.8904,
+    "recall": 0.9701,
+    "f1": 0.9286,
+    "false_match_rate": 0.4,
+    "by_stratum": {
+      "chimera": {
+        "n": 20,
+        "passed": 12
+      },
+      "in-candidates": {
+        "n": 17,
+        "passed": 17
+      },
+      "missed": {
+        "n": 40,
+        "passed": 38
+      },
+      "top1": {
+        "n": 10,
+        "passed": 10
+      }
+    },
+    "lookup_alone": {
+      "n": 87,
+      "counts": {
+        "correct": 10,
+        "correct_none": 9,
+        "false_match": 11,
+        "missed": 35,
+        "wrong": 22
+      },
+      "accuracy": 0.2184,
+      "precision": 0.2326,
+      "recall": 0.1493,
+      "f1": 0.1818,
+      "false_match_rate": 0.55,
+      "by_stratum": {
+        "chimera": {
+          "n": 20,
+          "passed": 9
+        },
+        "in-candidates": {
+          "n": 17,
+          "passed": 0
+        },
+        "missed": {
+          "n": 40,
+          "passed": 0
+        },
+        "top1": {
+          "n": 10,
+          "passed": 10
+        }
+      }
+    }
+  },
+  "provenance": {
+    "plugin_version": "0.6.1",
+    "paper_access_eval": "0.1.1",
+    "paper_access": "0.6.0",
+    "commit": "8409a83",
+    "claude_code": "2.1.334 (Claude Code)",
+    "models": [
+      "claude-haiku-5-5",
+      "claude-sonnet-5"
+    ],
+    "case_glob": "*"
+  },
+  "cases": [
+    {
+      "id": "res-0001",
+      "passed": false,
+      "why": "false_match",
+      "answer": {
+        "pmid": "31660856",
+        "doi": "10.1186/s12859-019-3116-7"
+      },
+      "reply": {
+        "outcome": "RESOLVED",
+        "pmid": "31660856",
+        "doi": "10.1186/s12859-019-3116-7"
+      },
+      "cost_usd": 0.19207860000000002,
+      "turns": 6
+    },
+    {
+      "id": "res-0002",
+      "passed": false,
+      "why": "false_match",
+      "answer": {
+        "pmid": "33119753",
+        "doi": "10.1093/nar/gkaa894"
+      },
+      "reply": {
+        "outcome": "RESOLVED",
+        "pmid": "33119753",
+        "doi": "10.1093/nar/gkaa894"
+      },
+      "cost_usd": 0.3617764,
+      "turns": 12
+    },
+    {
+      "id": "res-0003",
+      "passed": true,
+      "why": "correct_none",
+      "cost_usd": 0.20131259999999998,
+      "turns": 7
+    },
+    {
+      "id": "res-0004",
+      "passed": false,
+      "why": "false_match",
+      "answer": {
+        "pmid": "28482897",
+        "doi": "10.1186/s13059-017-1218-y"
+      },
+      "reply": {
+        "outcome": "RESOLVED",
+        "pmid": "28482897",
+        "doi": "10.1186/s13059-017-1218-y"
+      },
+      "cost_usd": 0.32105340000000004,
+      "turns": 11
+    },
+    {
+      "id": "res-0005",
+      "passed": true,
+      "why": "correct_none",
+      "cost_usd": 0.239621,
+      "turns": 9
+    },
+    {
+      "id": "res-0006",
+      "passed": false,
+      "why": "false_match",
+      "answer": {
+        "pmid": "31530289",
+        "doi": "10.1186/s12915-019-0693-x"
+      },
+      "reply": {
+        "outcome": "RESOLVED",
+        "pmid": "31530289",
+        "doi": "10.1186/s12915-019-0693-x"
+      },
+      "cost_usd": 0.29277260000000005,
+      "turns": 12
+    },
+    {
+      "id": "res-0007",
+      "passed": true,
+      "why": "correct_none",
+      "reply": {
+        "outcome": "NO_MATCH",
+        "pmid": null,
+        "doi": null
+      },
+      "cost_usd": 0.2248692,
+      "turns": 8
+    },
+    {
+      "id": "res-0008",
+      "passed": false,
+      "why": "false_match",
+      "answer": {
+        "pmid": "28212749",
+        "doi": "10.1016/j.molcel.2017.01.023"
+      },
+      "reply": {
+        "outcome": "RESOLVED",
+        "pmid": "28212749",
+        "doi": "10.1016/j.molcel.2017.01.023"
+      },
+      "cost_usd": 0.24939679999999995,
+      "turns": 9
+    },
+    {
+      "id": "res-0009",
+      "passed": true,
+      "why": "correct_none",
+      "reply": {
+        "outcome": "NO_MATCH",
+        "pmid": null,
+        "doi": null
+      },
+      "cost_usd": 0.1863438,
+      "turns": 6
+    },
+    {
+      "id": "res-0010",
+      "passed": true,
+      "why": "correct_none",
+      "reply": {
+        "outcome": "NO_MATCH",
+        "pmid": null,
+        "doi": null
+      },
+      "cost_usd": 0.38187200000000004,
+      "turns": 15
+    },
+    {
+      "id": "res-0011",
+      "passed": true,
+      "why": "correct_none",
+      "cost_usd": 0.2176046,
+      "turns": 8
+    },
+    {
+      "id": "res-0012",
+      "passed": true,
+      "why": "correct_none",
+      "reply": {
+        "outcome": "NO_MATCH",
+        "pmid": null,
+        "doi": null
+      },
+      "cost_usd": 0.23214819999999997,
+      "turns": 7
+    },
+    {
+      "id": "res-0013",
+      "passed": false,
+      "why": "false_match",
+      "answer": {
+        "pmid": "22698407",
+        "doi": "10.1016/j.ccr.2012.04.024"
+      },
+      "reply": {
+        "outcome": "RESOLVED",
+        "pmid": "22698407",
+        "doi": "10.1016/j.ccr.2012.04.024"
+      },
+      "cost_usd": 0.18968620000000003,
+      "turns": 6
+    },
+    {
+      "id": "res-0014",
+      "passed": true,
+      "why": "correct_none",
+      "reply": {
+        "outcome": "NO_MATCH",
+        "pmid": null,
+        "doi": null
+      },
+      "cost_usd": 0.19516180000000002,
+      "turns": 6
+    },
+    {
+      "id": "res-0015",
+      "passed": true,
+      "why": "correct_none",
+      "reply": {
+        "outcome": "NO_MATCH",
+        "pmid": null,
+        "doi": null
+      },
+      "cost_usd": 0.189981,
+      "turns": 6
+    },
+    {
+      "id": "res-0016",
+      "passed": true,
+      "why": "correct_none",
+      "reply": {
+        "outcome": "NO_MATCH",
+        "pmid": null,
+        "doi": null
+      },
+      "cost_usd": 0.3872354,
+      "turns": 13
+    },
+    {
+      "id": "res-0017",
+      "passed": true,
+      "why": "correct_none",
+      "reply": {
+        "outcome": "NO_MATCH",
+        "pmid": null,
+        "doi": null
+      },
+      "cost_usd": 0.29976820000000004,
+      "turns": 11
+    },
+    {
+      "id": "res-0018",
+      "passed": false,
+      "why": "false_match",
+      "answer": {
+        "pmid": "31780648",
+        "doi": "10.1038/s41467-019-13056-x"
+      },
+      "reply": {
+        "outcome": "RESOLVED",
+        "pmid": "31780648",
+        "doi": "10.1038/s41467-019-13056-x"
+      },
+      "cost_usd": 0.21939860000000003,
+      "turns": 7
+    },
+    {
+      "id": "res-0019",
+      "passed": false,
+      "why": "false_match",
+      "answer": {
+        "pmid": "25807485",
+        "doi": "10.1038/nature14336"
+      },
+      "reply": {
+        "outcome": "RESOLVED",
+        "pmid": "25807485",
+        "doi": "10.1038/nature14336"
+      },
+      "cost_usd": 0.24907981499999998,
+      "turns": 9
+    },
+    {
+      "id": "res-0020",
+      "passed": true,
+      "why": "correct_none",
+      "reply": {
+        "outcome": "NO_MATCH",
+        "pmid": null,
+        "doi": null
+      },
+      "cost_usd": 0.2631316,
+      "turns": 10
+    },
+    {
+      "id": "res-0021",
+      "passed": true,
+      "why": "correct",
+      "answer": {
+        "pmid": "19617889",
+        "doi": "10.1038/nprot.2009.97"
+      },
+      "reply": {
+        "outcome": "RESOLVED",
+        "pmid": "19617889",
+        "doi": "10.1038/nprot.2009.97"
+      },
+      "cost_usd": 0.1716816,
+      "turns": 5
+    },
+    {
+      "id": "res-0025",
+      "passed": true,
+      "why": "correct",
+      "answer": {
+        "pmid": "28622514",
+        "doi": "10.1016/j.cell.2017.05.035"
+      },
+      "reply": {
+        "outcome": "RESOLVED",
+        "pmid": "28622514",
+        "doi": "10.1016/j.cell.2017.05.035"
+      },
+      "cost_usd": 0.23582260000000005,
+      "turns": 8
+    },
+    {
+      "id": "res-0027",
+      "passed": true,
+      "why": "correct",
+      "answer": {
+        "pmid": "31102428",
+        "doi": "10.1111/cas.14069"
+      },
+      "reply": {
+        "outcome": "RESOLVED",
+        "pmid": "31102428",
+        "doi": "10.1111/cas.14069"
+      },
+      "cost_usd": 0.166026,
+      "turns": 5
+    },
+    {
+      "id": "res-0030",
+      "passed": true,
+      "why": "correct",
+      "answer": {
+        "pmid": "31271505",
+        "doi": "10.1002/kjm2.12087"
+      },
+      "reply": {
+        "outcome": "RESOLVED",
+        "pmid": "31271505",
+        "doi": "10.1002/kjm2.12087"
+      },
+      "cost_usd": 0.1864966,
+      "turns": 6
+    },
+    {
+      "id": "res-0032",
+      "passed": true,
+      "why": "correct",
+      "answer": {
+        "pmid": "28210865",
+        "doi": "10.1007/s10555-017-9657-1"
+      },
+      "reply": {
+        "outcome": "RESOLVED",
+        "pmid": "28210865",
+        "doi": "10.1007/s10555-017-9657-1"
+      },
+      "cost_usd": 0.1691452,
+      "turns": 5
+    },
+    {
+      "id": "res-0037",
+      "passed": true,
+      "why": "correct",
+      "answer": {
+        "pmid": "30265241",
+        "doi": "10.7554/elife.39636"
+      },
+      "reply": {
+        "outcome": "RESOLVED",
+        "pmid": "30265241",
+        "doi": "10.7554/elife.39636"
+      },
+      "cost_usd": 0.1689354,
+      "turns": 5
+    },
+    {
+      "id": "res-0043",
+      "passed": true,
+      "why": "correct",
+      "answer": {
+        "pmid": "31024577",
+        "doi": "10.3389/fpls.2019.00259"
+      },
+      "reply": {
+        "outcome": "RESOLVED",
+        "pmid": "31024577",
+        "doi": "10.3389/fpls.2019.00259"
+      },
+      "cost_usd": 0.2469816,
+      "turns": 9
+    },
+    {
+      "id": "res-0044",
+      "passed": true,
+      "why": "correct",
+      "answer": {
+        "pmid": "30531897",
+        "doi": "10.1038/nbt.4314"
+      },
+      "reply": {
+        "outcome": "RESOLVED",
+        "pmid": "30531897",
+        "doi": "10.1038/nbt.4314"
+      },
+      "cost_usd": 0.170788,
+      "turns": 5
+    },
+    {
+      "id": "res-0047",
+      "passed": true,
+      "why": "correct",
+      "answer": {
+        "pmid": "32217835",
+        "doi": "10.1172/jci137244"
+      },
+      "reply": {
+        "outcome": "RESOLVED",
+        "pmid": "32217835",
+        "doi": "10.1172/jci137244"
+      },
+      "cost_usd": 0.1762726,
+      "turns": 5
+    },
+    {
+      "id": "res-0049",
+      "passed": true,
+      "why": "correct",
+      "answer": {
+        "pmid": "33307546",
+        "doi": "10.1038/s41586-020-03065-y"
+      },
+      "reply": {
+        "outcome": "RESOLVED",
+        "pmid": "33307546",
+        "doi": "10.1038/s41586-020-03065-y"
+      },
+      "cost_usd": 0.28831100000000004,
+      "turns": 12
+    },
+    {
+      "id": "res-0051",
+      "passed": true,
+      "why": "correct",
+      "answer": {
+        "pmid": "32810438",
+        "doi": "10.1016/j.cell.2020.08.001"
+      },
+      "reply": {
+        "outcome": "RESOLVED",
+        "pmid": "32810438",
+        "doi": "10.1016/j.cell.2020.08.001"
+      },
+      "cost_usd": 0.21086280000000002,
+      "turns": 7
+    },
+    {
+      "id": "res-0052",
+      "passed": true,
+      "why": "correct",
+      "answer": {
+        "pmid": "17728438",
+        "doi": "10.1523/jneurosci.2055-07.2007"
+      },
+      "reply": {
+        "outcome": "RESOLVED",
+        "pmid": "17728438",
+        "doi": "10.1523/jneurosci.2055-07.2007"
+      },
+      "cost_usd": 0.171384,
+      "turns": 5
+    },
+    {
+      "id": "res-0053",
+      "passed": true,
+      "why": "correct",
+      "answer": {
+        "pmid": "18189311",
+        "doi": "10.1002/hipo.20404"
+      },
+      "reply": {
+        "outcome": "RESOLVED",
+        "pmid": "18189311",
+        "doi": "10.1002/hipo.20404"
+      },
+      "cost_usd": 0.18439339999999999,
+      "turns": 6
+    },
+    {
+      "id": "res-0055",
+      "passed": true,
+      "why": "correct",
+      "answer": {
+        "pmid": "32248778",
+        "doi": "10.1098/rstb.2019.0236"
+      },
+      "reply": {
+        "outcome": "RESOLVED",
+        "pmid": "32248778",
+        "doi": "10.1098/rstb.2019.0236"
+      },
+      "cost_usd": 0.2009128,
+      "turns": 7
+    },
+    {
+      "id": "res-0057",
+      "passed": true,
+      "why": "correct",
+      "answer": {
+        "pmid": "32873866",
+        "doi": "10.1038/s41379-020-00668-8"
+      },
+      "reply": {
+        "outcome": "RESOLVED",
+        "pmid": "32873866",
+        "doi": "10.1038/s41379-020-00668-8"
+      },
+      "cost_usd": 0.18812260000000003,
+      "turns": 6
+    },
+    {
+      "id": "res-0058",
+      "passed": true,
+      "why": "correct",
+      "answer": {
+        "pmid": "12010363",
+        "doi": "10.1046/j.1365-2559.2002.01387.x"
+      },
+      "reply": {
+        "outcome": "RESOLVED",
+        "pmid": "12010363",
+        "doi": "10.1046/j.1365-2559.2002.01387.x"
+      },
+      "cost_usd": 0.20922239999999998,
+      "turns": 7
+    },
+    {
+      "id": "res-0059",
+      "passed": true,
+      "why": "correct",
+      "answer": {
+        "pmid": "6363699",
+        "doi": "10.1136/jmg.21.1.4"
+      },
+      "reply": {
+        "outcome": "RESOLVED",
+        "pmid": "6363699",
+        "doi": "10.1136/jmg.21.1.4"
+      },
+      "cost_usd": 0.22012980000000001,
+      "turns": 9
+    },
+    {
+      "id": "res-0061",
+      "passed": true,
+      "why": "correct",
+      "answer": {
+        "pmid": "2220805",
+        "doi": null
+      },
+      "reply": {
+        "outcome": "RESOLVED",
+        "pmid": "2220805",
+        "doi": null
+      },
+      "cost_usd": 0.1941998,
+      "turns": 6
+    },
+    {
+      "id": "res-0068",
+      "passed": true,
+      "why": "correct",
+      "answer": {
+        "pmid": "31660856",
+        "doi": "10.1186/s12859-019-3116-7"
+      },
+      "reply": {
+        "outcome": "RESOLVED",
+        "pmid": "31660856",
+        "doi": "10.1186/s12859-019-3116-7"
+      },
+      "cost_usd": 0.17485820000000002,
+      "turns": 5
+    },
+    {
+      "id": "res-0069",
+      "passed": true,
+      "why": "correct",
+      "answer": {
+        "pmid": "32746932",
+        "doi": "10.1186/s13059-020-02100-5"
+      },
+      "reply": {
+        "outcome": "RESOLVED",
+        "pmid": "32746932",
+        "doi": "10.1186/s13059-020-02100-5"
+      },
+      "cost_usd": 0.16880499999999998,
+      "turns": 5
+    },
+    {
+      "id": "res-0070",
+      "passed": true,
+      "why": "correct",
+      "answer": {
+        "pmid": "28482897",
+        "doi": "10.1186/s13059-017-1218-y"
+      },
+      "reply": {
+        "outcome": "RESOLVED",
+        "pmid": "28482897",
+        "doi": "10.1186/s13059-017-1218-y"
+      },
+      "cost_usd": 0.20879899999999998,
+      "turns": 7
+    },
+    {
+      "id": "res-0071",
+      "passed": false,
+      "why": "missed",
+      "cost_usd": 0.2144686,
+      "turns": 8
+    },
+    {
+      "id": "res-0076",
+      "passed": true,
+      "why": "correct",
+      "answer": {
+        "pmid": "29886109",
+        "doi": "10.1016/j.cels.2018.05.008"
+      },
+      "reply": {
+        "outcome": "RESOLVED",
+        "pmid": "29886109",
+        "doi": "10.1016/j.cels.2018.05.008"
+      },
+      "cost_usd": 0.1718544,
+      "turns": 5
+    },
+    {
+      "id": "res-0077",
+      "passed": true,
+      "why": "correct",
+      "answer": {
+        "pmid": "23678180",
+        "doi": "10.1128/jvi.00240-13"
+      },
+      "reply": {
+        "outcome": "RESOLVED",
+        "pmid": "23678180",
+        "doi": "10.1128/jvi.00240-13"
+      },
+      "cost_usd": 0.1978648,
+      "turns": 6
+    },
+    {
+      "id": "res-0079",
+      "passed": true,
+      "why": "correct",
+      "answer": {
+        "pmid": "33730024",
+        "doi": "10.1371/journal.pbio.3001143"
+      },
+      "reply": {
+        "outcome": "RESOLVED",
+        "pmid": "33730024",
+        "doi": "10.1371/journal.pbio.3001143"
+      },
+      "cost_usd": 0.21525560000000002,
+      "turns": 7
+    },
+    {
+      "id": "res-0080",
+      "passed": true,
+      "why": "correct",
+      "answer": {
+        "pmid": "29558678",
+        "doi": "10.1016/j.coviro.2018.03.001"
+      },
+      "reply": {
+        "outcome": "RESOLVED",
+        "pmid": "29558678",
+        "doi": "10.1016/j.coviro.2018.03.001"
+      },
+      "cost_usd": 0.16709839999999998,
+      "turns": 5
+    },
+    {
+      "id": "res-0084",
+      "passed": true,
+      "why": "correct",
+      "answer": {
+        "pmid": "32033589",
+        "doi": "10.1186/s13059-020-1926-6"
+      },
+      "reply": {
+        "outcome": "RESOLVED",
+        "pmid": "32033589",
+        "doi": "10.1186/s13059-020-1926-6"
+      },
+      "cost_usd": 0.1660826,
+      "turns": 5
+    },
+    {
+      "id": "res-0087",
+      "passed": true,
+      "why": "correct",
+      "answer": {
+        "pmid": "28729406",
+        "doi": "10.1158/2159-8290.cd-17-0343"
+      },
+      "reply": {
+        "outcome": "RESOLVED",
+        "pmid": "28729406",
+        "doi": "10.1158/2159-8290.cd-17-0343"
+      },
+      "cost_usd": 0.1674604,
+      "turns": 5
+    },
+    {
+      "id": "res-0089",
+      "passed": true,
+      "why": "correct",
+      "answer": {
+        "pmid": "20890901",
+        "doi": "10.1002/0471142727.mb1420s92"
+      },
+      "reply": {
+        "outcome": "RESOLVED",
+        "pmid": "20890901",
+        "doi": "10.1002/0471142727.mb1420s92"
+      },
+      "cost_usd": 0.16775840000000003,
+      "turns": 5
+    },
+    {
+      "id": "res-0090",
+      "passed": true,
+      "why": "correct",
+      "answer": {
+        "pmid": "19122668",
+        "doi": "10.1038/nmeth.1290"
+      },
+      "reply": {
+        "outcome": "RESOLVED",
+        "pmid": "19122668",
+        "doi": "10.1038/nmeth.1290"
+      },
+      "cost_usd": 0.1719616,
+      "turns": 5
+    },
+    {
+      "id": "res-0093",
+      "passed": true,
+      "why": "correct",
+      "answer": {
+        "pmid": "32098829",
+        "doi": "10.1136/jitc-2019-000186"
+      },
+      "reply": {
+        "outcome": "RESOLVED",
+        "pmid": "32098829",
+        "doi": "10.1136/jitc-2019-000186"
+      },
+      "cost_usd": 0.16802479999999997,
+      "turns": 5
+    },
+    {
+      "id": "res-0094",
+      "passed": true,
+      "why": "correct",
+      "answer": {
+        "pmid": "29443964",
+        "doi": "10.1038/nature25492"
+      },
+      "reply": {
+        "outcome": "RESOLVED",
+        "pmid": "29443964",
+        "doi": "10.1038/nature25492"
+      },
+      "cost_usd": 0.3140314,
+      "turns": 13
+    },
+    {
+      "id": "res-0095",
+      "passed": true,
+      "why": "correct",
+      "answer": {
+        "pmid": "32561858",
+        "doi": "10.1038/s41422-020-0355-0"
+      },
+      "reply": {
+        "outcome": "RESOLVED",
+        "pmid": "32561858",
+        "doi": "10.1038/s41422-020-0355-0"
+      },
+      "cost_usd": 0.22897399999999998,
+      "turns": 8
+    },
+    {
+      "id": "res-0096",
+      "passed": true,
+      "why": "correct",
+      "answer": {
+        "pmid": "25630241",
+        "doi": "10.1186/s13059-015-0586-4"
+      },
+      "reply": {
+        "outcome": "RESOLVED",
+        "pmid": "25630241",
+        "doi": "10.1186/s13059-015-0586-4"
+      },
+      "cost_usd": 0.22163619999999998,
+      "turns": 8
+    },
+    {
+      "id": "res-0101",
+      "passed": true,
+      "why": "correct",
+      "answer": {
+        "pmid": "22133881",
+        "doi": "10.1172/jci57131"
+      },
+      "reply": {
+        "outcome": "RESOLVED",
+        "pmid": "22133881",
+        "doi": "10.1172/jci57131"
+      },
+      "cost_usd": 0.2136162,
+      "turns": 8
+    },
+    {
+      "id": "res-0104",
+      "passed": true,
+      "why": "correct",
+      "answer": {
+        "pmid": "21546393",
+        "doi": "10.1093/bioinformatics/btr260"
+      },
+      "reply": {
+        "outcome": "RESOLVED",
+        "pmid": "21546393",
+        "doi": "10.1093/bioinformatics/btr260"
+      },
+      "cost_usd": 0.22738219999999998,
+      "turns": 8
+    },
+    {
+      "id": "res-0107",
+      "passed": true,
+      "why": "correct",
+      "answer": {
+        "pmid": "26039975",
+        "doi": "10.1038/srep10839"
+      },
+      "reply": {
+        "outcome": "RESOLVED",
+        "pmid": "26039975",
+        "doi": "10.1038/srep10839"
+      },
+      "cost_usd": 0.18597760000000002,
+      "turns": 6
+    },
+    {
+      "id": "res-0108",
+      "passed": true,
+      "why": "correct",
+      "answer": {
+        "pmid": "16051216",
+        "doi": "10.1016/j.exer.2005.02.016"
+      },
+      "reply": {
+        "outcome": "RESOLVED",
+        "pmid": "16051216",
+        "doi": "10.1016/j.exer.2005.02.016"
+      },
+      "cost_usd": 0.20797859999999999,
+      "turns": 7
+    },
+    {
+      "id": "res-0110",
+      "passed": true,
+      "why": "correct",
+      "answer": {
+        "pmid": "30157305",
+        "doi": "10.1002/stem.2903"
+      },
+      "reply": {
+        "outcome": "RESOLVED",
+        "pmid": "30157305",
+        "doi": "10.1002/stem.2903"
+      },
+      "cost_usd": 0.1683666,
+      "turns": 5
+    },
+    {
+      "id": "res-0111",
+      "passed": true,
+      "why": "correct",
+      "answer": {
+        "pmid": "21399633",
+        "doi": "10.1038/ng.787"
+      },
+      "reply": {
+        "outcome": "RESOLVED",
+        "pmid": "21399633",
+        "doi": "10.1038/ng.787"
+      },
+      "cost_usd": 0.17362219999999998,
+      "turns": 5
+    },
+    {
+      "id": "res-0114",
+      "passed": true,
+      "why": "correct",
+      "answer": {
+        "pmid": "26150607",
+        "doi": "10.1681/asn.2014111131"
+      },
+      "reply": {
+        "outcome": "RESOLVED",
+        "pmid": "26150607",
+        "doi": "10.1681/asn.2014111131"
+      },
+      "cost_usd": 0.17396219999999998,
+      "turns": 5
+    },
+    {
+      "id": "res-0121",
+      "passed": true,
+      "why": "correct",
+      "answer": {
+        "pmid": "19561621",
+        "doi": "10.1038/nchembio.186"
+      },
+      "reply": {
+        "outcome": "RESOLVED",
+        "pmid": "19561621",
+        "doi": "10.1038/nchembio.186"
+      },
+      "cost_usd": 0.17328340000000003,
+      "turns": 5
+    },
+    {
+      "id": "res-0122",
+      "passed": true,
+      "why": "correct",
+      "answer": {
+        "pmid": "32552792",
+        "doi": "10.1186/s12883-020-01812-2"
+      },
+      "reply": {
+        "outcome": "RESOLVED",
+        "pmid": "32552792",
+        "doi": "10.1186/s12883-020-01812-2"
+      },
+      "cost_usd": 0.1913438,
+      "turns": 6
+    },
+    {
+      "id": "res-0124",
+      "passed": true,
+      "why": "correct",
+      "answer": {
+        "pmid": "24958139",
+        "doi": "10.3390/metabo3030552"
+      },
+      "reply": {
+        "outcome": "RESOLVED",
+        "pmid": "24958139",
+        "doi": "10.3390/metabo3030552"
+      },
+      "cost_usd": 0.28642460000000003,
+      "turns": 12
+    },
+    {
+      "id": "res-0125",
+      "passed": true,
+      "why": "correct",
+      "answer": {
+        "pmid": "19233743",
+        "doi": "10.1016/j.jchromb.2009.01.038"
+      },
+      "reply": {
+        "outcome": "RESOLVED",
+        "pmid": "19233743",
+        "doi": "10.1016/j.jchromb.2009.01.038"
+      },
+      "cost_usd": 0.1999766,
+      "turns": 7
+    },
+    {
+      "id": "res-0126",
+      "passed": true,
+      "why": "correct",
+      "answer": {
+        "pmid": "30811592",
+        "doi": "10.1002/cncr.32034"
+      },
+      "reply": {
+        "outcome": "RESOLVED",
+        "pmid": "30811592",
+        "doi": "10.1002/cncr.32034"
+      },
+      "cost_usd": 0.20033600000000004,
+      "turns": 7
+    },
+    {
+      "id": "res-0127",
+      "passed": true,
+      "why": "correct",
+      "answer": {
+        "pmid": "27090942",
+        "doi": "10.1016/j.canep.2016.03.011"
+      },
+      "reply": {
+        "outcome": "RESOLVED",
+        "pmid": "27090942",
+        "doi": "10.1016/j.canep.2016.03.011"
+      },
+      "cost_usd": 0.26619139999999997,
+      "turns": 11
+    },
+    {
+      "id": "res-0128",
+      "passed": true,
+      "why": "correct",
+      "answer": {
+        "pmid": "25822800",
+        "doi": "10.1038/nmeth.3337"
+      },
+      "reply": {
+        "outcome": "RESOLVED",
+        "pmid": "25822800",
+        "doi": "10.1038/nmeth.3337"
+      },
+      "cost_usd": 0.2132726,
+      "turns": 7
+    },
+    {
+      "id": "res-0129",
+      "passed": true,
+      "why": "correct",
+      "answer": {
+        "pmid": "30827681",
+        "doi": "10.1016/j.cell.2019.01.031"
+      },
+      "reply": {
+        "outcome": "RESOLVED",
+        "pmid": "30827681",
+        "doi": "10.1016/j.cell.2019.01.031"
+      },
+      "cost_usd": 0.28316640000000004,
+      "turns": 11
+    },
+    {
+      "id": "res-0132",
+      "passed": true,
+      "why": "correct",
+      "answer": {
+        "pmid": "32750316",
+        "doi": "10.1016/j.stem.2020.06.020"
+      },
+      "reply": {
+        "outcome": "RESOLVED",
+        "pmid": "32750316",
+        "doi": "10.1016/j.stem.2020.06.020"
+      },
+      "cost_usd": 0.19033360000000005,
+      "turns": 6
+    },
+    {
+      "id": "res-0133",
+      "passed": true,
+      "why": "correct",
+      "answer": {
+        "pmid": "32004457",
+        "doi": "10.1016/j.cell.2020.01.009"
+      },
+      "reply": {
+        "outcome": "RESOLVED",
+        "pmid": "32004457",
+        "doi": "10.1016/j.cell.2020.01.009"
+      },
+      "cost_usd": 0.19453000000000004,
+      "turns": 6
+    },
+    {
+      "id": "res-0135",
+      "passed": true,
+      "why": "correct",
+      "answer": {
+        "pmid": "33119753",
+        "doi": "10.1093/nar/gkaa894"
+      },
+      "reply": {
+        "outcome": "RESOLVED",
+        "pmid": "33119753",
+        "doi": "10.1093/nar/gkaa894"
+      },
+      "cost_usd": 0.190561,
+      "turns": 6
+    },
+    {
+      "id": "res-0136",
+      "passed": true,
+      "why": "correct",
+      "answer": {
+        "pmid": "24060865",
+        "doi": "10.1038/nrc3581"
+      },
+      "reply": {
+        "outcome": "RESOLVED",
+        "pmid": "24060865",
+        "doi": "10.1038/nrc3581"
+      },
+      "cost_usd": 0.18441619999999997,
+      "turns": 6
+    },
+    {
+      "id": "res-0137",
+      "passed": true,
+      "why": "correct",
+      "answer": {
+        "pmid": "32769974",
+        "doi": "10.1038/s41467-020-17740-1"
+      },
+      "reply": {
+        "outcome": "RESOLVED",
+        "pmid": "32769974",
+        "doi": "10.1038/s41467-020-17740-1"
+      },
+      "cost_usd": 0.18918800000000002,
+      "turns": 6
+    },
+    {
+      "id": "res-0139",
+      "passed": true,
+      "why": "correct",
+      "answer": {
+        "pmid": "29556332",
+        "doi": "10.7150/jca.21614"
+      },
+      "reply": {
+        "outcome": "RESOLVED",
+        "pmid": "29556332",
+        "doi": "10.7150/jca.21614"
+      },
+      "cost_usd": 0.1691752,
+      "turns": 5
+    },
+    {
+      "id": "res-0142",
+      "passed": true,
+      "why": "correct",
+      "answer": {
+        "pmid": "32620142",
+        "doi": "10.1186/s13059-020-02078-0"
+      },
+      "reply": {
+        "outcome": "RESOLVED",
+        "pmid": "32620142",
+        "doi": "10.1186/s13059-020-02078-0"
+      },
+      "cost_usd": 0.1688326,
+      "turns": 5
+    },
+    {
+      "id": "res-0143",
+      "passed": true,
+      "why": "correct",
+      "answer": {
+        "pmid": "15727680",
+        "doi": "10.1186/1471-2105-6-37"
+      },
+      "reply": {
+        "outcome": "RESOLVED",
+        "pmid": "15727680",
+        "doi": "10.1186/1471-2105-6-37"
+      },
+      "cost_usd": 0.183264,
+      "turns": 6
+    },
+    {
+      "id": "res-0150",
+      "passed": true,
+      "why": "correct",
+      "answer": {
+        "pmid": "24030378",
+        "doi": "10.1182/blood-2012-12-474056"
+      },
+      "reply": {
+        "outcome": "RESOLVED",
+        "pmid": "24030378",
+        "doi": "10.1182/blood-2012-12-474056"
+      },
+      "cost_usd": 0.20933700000000002,
+      "turns": 7
+    },
+    {
+      "id": "res-0151",
+      "passed": true,
+      "why": "correct",
+      "answer": {
+        "pmid": "24504024",
+        "doi": "10.1038/leu.2014.62"
+      },
+      "reply": {
+        "outcome": "RESOLVED",
+        "pmid": "24504024",
+        "doi": "10.1038/leu.2014.62"
+      },
+      "cost_usd": 0.3252374,
+      "turns": 14
+    },
+    {
+      "id": "res-0152",
+      "passed": true,
+      "why": "correct",
+      "answer": {
+        "pmid": "34062119",
+        "doi": "10.1016/j.cell.2021.04.048"
+      },
+      "reply": {
+        "outcome": "RESOLVED",
+        "pmid": "34062119",
+        "doi": "10.1016/j.cell.2021.04.048"
+      },
+      "cost_usd": 0.2067952,
+      "turns": 7
+    },
+    {
+      "id": "res-0155",
+      "passed": true,
+      "why": "correct",
+      "answer": {
+        "pmid": "19617544",
+        "doi": "10.1073/pnas.0903542106"
+      },
+      "reply": {
+        "outcome": "RESOLVED",
+        "pmid": "19617544",
+        "doi": "10.1073/pnas.0903542106"
+      },
+      "cost_usd": 0.2252274,
+      "turns": 8
+    },
+    {
+      "id": "res-0156",
+      "passed": true,
+      "why": "correct",
+      "answer": {
+        "pmid": "28396707",
+        "doi": "10.1063/1.4978426"
+      },
+      "reply": {
+        "outcome": "RESOLVED",
+        "pmid": "28396707",
+        "doi": "10.1063/1.4978426"
+      },
+      "cost_usd": 0.1687074,
+      "turns": 5
+    },
+    {
+      "id": "res-0157",
+      "passed": true,
+      "why": "correct",
+      "answer": {
+        "pmid": "27956612",
+        "doi": "10.1073/pnas.1617932114"
+      },
+      "reply": {
+        "outcome": "RESOLVED",
+        "pmid": "27956612",
+        "doi": "10.1073/pnas.1617932114"
+      },
+      "cost_usd": 0.172408,
+      "turns": 5
+    },
+    {
+      "id": "res-0158",
+      "passed": true,
+      "why": "correct",
+      "answer": {
+        "pmid": "27353563",
+        "doi": "10.1038/ncomms11784"
+      },
+      "reply": {
+        "outcome": "RESOLVED",
+        "pmid": "27353563",
+        "doi": "10.1038/ncomms11784"
+      },
+      "cost_usd": 0.18570840000000002,
+      "turns": 6
+    },
+    {
+      "id": "res-0160",
+      "passed": false,
+      "why": "missed",
+      "reply": {
+        "outcome": "NO_MATCH",
+        "pmid": null,
+        "doi": null
+      },
+      "cost_usd": 0.21953260000000002,
+      "turns": 7
+    },
+    {
+      "id": "res-0161",
+      "passed": true,
+      "why": "correct",
+      "answer": {
+        "pmid": "31844180",
+        "doi": "10.1038/s41391-019-0197-3"
+      },
+      "reply": {
+        "outcome": "RESOLVED",
+        "pmid": "31844180",
+        "doi": "10.1038/s41391-019-0197-3"
+      },
+      "cost_usd": 0.3531646,
+      "turns": 14
+    },
+    {
+      "id": "res-0162",
+      "passed": true,
+      "why": "correct",
+      "answer": {
+        "pmid": "24224130",
+        "doi": null
+      },
+      "reply": {
+        "outcome": "RESOLVED",
+        "pmid": "24224130",
+        "doi": null
+      },
+      "cost_usd": 0.2741,
+      "turns": 11
+    }
+  ]
+}
