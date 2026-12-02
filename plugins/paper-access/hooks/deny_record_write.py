@@ -68,9 +68,13 @@ def _redirects_to_record(tokens: list[str]) -> bool:
     for i, token in enumerate(tokens[:-1]):
         # ">", ">>", ">|", "&>", and a numbered one like "2>" (which shlex
         # splits as "2" then ">"): all of them end in a run of '>' characters.
-        if token and set(token) <= {">", "|", "&"} and ">" in token:
-            if _is_record(tokens[i + 1]):
-                return True
+        if (
+            token
+            and set(token) <= {">", "|", "&"}
+            and ">" in token
+            and _is_record(tokens[i + 1])
+        ):
+            return True
     return False
 
 
