@@ -113,8 +113,10 @@ packages/gene-identity-eval/.venv/bin/python evals/gene-identity/gic_benchmark.p
 are built, the strata, the `generic` flag and the CC0 source). Run it with a
 Python that has `gene-identity-eval` installed. The run file adds `metrics`:
 accuracy against the lookup's own, per stratum, gene-ID accuracy, family
-recall, accuracy for mentions that name their gene vs `generic` ones, and the
-passes that needed the generic allowance.
+recall, accuracy for mentions that name their gene vs `generic` ones, the
+passes that needed the generic allowance, and precision, recall and F1 per
+outcome (`outcome_prf`, lenient and strict; see below). `runs/README.md` lists
+each run's macro-F1; `gic_benchmark.py --reindex` rebuilds it.
 
 | Stratum (the lookup alone...) | In the tier | Of 1,441 cases |
 |---|---|---|
@@ -139,9 +141,27 @@ passes that needed the generic allowance.
 Always answering `NO_SINGLE_GENE` scores 95/168 (56.5%), and 42 of the skill's
 passes needed the `generic` allowance, so the strict row is the honest
 headline. By stratum: easy 29/30, `lookup_wrong` 24/28, `lookup_ambiguous`
-27/40, `lookup_no_match` 39/40, `family` 30/30. The 19 failures are 14 times the
+27/40, `lookup_no_match` 39/40, `family` 30/30. The 19 failures are 15 times the
 skill answering `NO_SINGLE_GENE` where the gold names one member (Akt, NF-kB,
 p38, PI3K, Erk, STAT5, TAP, eIF2B, ...), 2 wrong member of a pair (CD8 → CD8A,
 Rab7 → RAB7A), 1 wrong gene (CXCL4 → Pf4) and `BMP1` left `UNRESOLVED`. The 19-case pilot of the same day
 (15/19, [run](runs/2026-11-30-nlm-gene-l4-quote-title-c6c4d67.json)) is a
 slice of this tier, not a baseline. A single run: no run-to-run variance yet.
+
+**Per outcome.** Each case has a gold outcome and the skill's; a `GENE` counts
+as a true positive only with an accepted ID, so a wrong ID is a false positive
+and a false negative. *Lenient* scores as accuracy does: a `generic` mention
+answered `NO_SINGLE_GENE` is correct. *Strict* holds the gold outcome as
+annotated, so those 42 passes become `GENE` misses.
+
+| Outcome | Lenient: support | P | R | F1 | Strict: support | P | R | F1 |
+|---|---|---|---|---|---|---|---|---|
+| `GENE` | 96 | 0.963 | 0.802 | **0.875** | 138 | 0.963 | 0.558 | 0.706 |
+| `NO_SINGLE_GENE` | 72 | 0.828 | 1.000 | **0.906** | 30 | 0.345 | 1.000 | 0.513 |
+| Macro-F1 | | | | **0.890** | | | | 0.610 |
+
+The one `UNRESOLVED` (BMP1) is a false positive with no gold support, so it is
+left out of the macro average. The shape is the failure list above: when the
+skill names a gene it is right (precision 0.963, 3 wrong IDs of 80); its misses
+are all over-refusal, the 15 named genes answered `NO_SINGLE_GENE`.
+`test_gic_benchmark.py` freezes these counts.
