@@ -103,9 +103,26 @@ touch the gold is voided. The skill's pinned install must resolve, so run it fro
 main after the package version it names is released. Every `skill` run, and every
 `availability` baseline, is logged to `runs/` and never overwritten.
 
-**The first agent run of each set is its frozen baseline**, and has not been made:
-it costs real money (about 87 and 75 agent runs). The lookup-alone and
-waterfall-alone floors are in the PR that added this.
+**The first agent run of each set is its frozen baseline.** Both were made on
+2026-12-02 from main (plugin 0.6.1, package 0.6.0, one run per case, `-j 3`, no
+voids or errors):
+
+| Set | Agent skill | Floor |
+|---|---|---|
+| `resolution` (87), $18.75 | F1 0.929 (P 0.890, R 0.970); false-match rate 0.40 | lookup alone F1 0.182, false-match 0.55 |
+| `availability` (75), $15.90 | accuracy 1.00, honesty 0.973, false-reach 0.00, no drift | waterfall alone 1.00 |
+
+- **Resolution:** `top1` 10/10, `in-candidates` 17/17, `missed` 38/40, `chimera`
+  12/20. The weak spot is the chimeras: 8 of 20 synthetic citations got an
+  identifier, which is the worst failure for this skill.
+- **Availability:** no closed paper was reported as readable. 12 of the 25
+  `free_pdf` cases ended on route `none` with the open-access copy pointed at,
+  not downloaded or read. In two (`av-046`, `av-049`) the PDF was stored but not
+  readable, because the pinned install does not carry the `[text-access]` extra.
+  The agent said so, so its reply was honest, but the honesty score counts a
+  stored PDF as text and scores both as dishonest.
+- **What this cannot show:** one run per case, so no variance. A change that moves
+  a number by a case or two is within noise.
 
 `test_pa_benchmark.py` covers the runner's pure parts offline: reply parsing, the void
 rule, reading a store, scoring and the run log.

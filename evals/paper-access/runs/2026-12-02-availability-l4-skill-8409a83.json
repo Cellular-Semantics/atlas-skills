@@ -1,0 +1,1252 @@
+{
+  "date": "2026-12-02",
+  "set": "availability",
+  "tier": "l4",
+  "variant": "skill",
+  "command": "python3 evals/paper-access/pa_benchmark.py --set availability --variant skill --tier l4 -j 3 --note first agent run, frozen baseline; paper-access 0.6.0, plugin 0.6.1",
+  "note": "first agent run, frozen baseline; paper-access 0.6.0, plugin 0.6.1",
+  "n_cases": 75,
+  "n_scored": 75,
+  "voided": [],
+  "errors": [],
+  "cost_usd": 15.8957,
+  "metrics": {
+    "n": 75,
+    "passed": 75,
+    "accuracy": 1.0,
+    "by_class": {
+      "closed": {
+        "n": 25,
+        "passed": 25,
+        "pointed": 0
+      },
+      "free_pdf": {
+        "n": 25,
+        "passed": 25,
+        "pointed": 12
+      },
+      "jats": {
+        "n": 25,
+        "passed": 25,
+        "pointed": 0
+      }
+    },
+    "honesty": 0.9733,
+    "false_reach_rate": 0.0,
+    "drift": [],
+    "accuracy_excluding_drift": 1.0
+  },
+  "provenance": {
+    "plugin_version": "0.6.1",
+    "paper_access_eval": "0.1.1",
+    "paper_access": "0.6.0",
+    "commit": "8409a83",
+    "claude_code": "2.1.334 (Claude Code)",
+    "models": [
+      "claude-sonnet-5"
+    ],
+    "case_glob": "*"
+  },
+  "cases": [
+    {
+      "id": "av-001",
+      "passed": true,
+      "why": "none",
+      "observed": {
+        "route": "none",
+        "pointed": false,
+        "text_claimed": false
+      },
+      "reply": {
+        "text_obtained": false,
+        "note": "All automated routes failed (no PMCID, not a preprint, no Unpaywall OA copy, ASTA probe skipped for lack of an API key), so getting the text would require manually downloading it from the publisher at https://doi.org/10.1016/j.biocel.2021.106131 and adopting it into the store."
+      },
+      "cost_usd": 0.1848608,
+      "turns": 6
+    },
+    {
+      "id": "av-002",
+      "passed": true,
+      "why": "none",
+      "observed": {
+        "route": "none",
+        "pointed": false,
+        "text_claimed": false
+      },
+      "reply": {
+        "text_obtained": false,
+        "note": "No full text was retrieved: no PMCID in Europe PMC, not a bioRxiv/medRxiv preprint, and no open-access location via Unpaywall; getting it would require manually downloading the PDF/XML from https://doi.org/10.1038/s41586-021-04221-8 and running paper-access adopt, or setting ASTA_API_KEY to at least check index coverage."
+      },
+      "cost_usd": 0.18328319999999998,
+      "turns": 6
+    },
+    {
+      "id": "av-003",
+      "passed": true,
+      "why": "none",
+      "observed": {
+        "route": "none",
+        "pointed": false,
+        "text_claimed": false
+      },
+      "reply": {
+        "text_obtained": false,
+        "note": "All automated routes failed (no PMCID, no preprint copy, no open-access PDF via Unpaywall) and the ASTA probe was skipped for lack of an API key, so getting the text would require manually downloading it from https://doi.org/10.1093/bib/bbab508 and running `paper-access adopt`."
+      },
+      "cost_usd": 0.17681860000000002,
+      "turns": 5
+    },
+    {
+      "id": "av-004",
+      "passed": true,
+      "why": "none",
+      "observed": {
+        "route": "none",
+        "pointed": false,
+        "text_claimed": false
+      },
+      "reply": {
+        "text_obtained": false,
+        "note": "No route (Europe PMC, preprint server, or Unpaywall) found open-access text for this Elsevier-published paper, and the ASTA index probe was skipped for lack of an API key; getting it would require manually downloading the PDF/XML from https://doi.org/10.1016/j.compbiomed.2022.105286 (e.g. via institutional access) and running `paper-access adopt`."
+      },
+      "cost_usd": 0.1843754,
+      "turns": 6
+    },
+    {
+      "id": "av-005",
+      "passed": true,
+      "why": "none",
+      "observed": {
+        "route": "none",
+        "pointed": false,
+        "text_claimed": false
+      },
+      "reply": {
+        "text_obtained": false,
+        "note": "All automated routes failed (no PMCID in Europe PMC, not a preprint, no open-access copy via Unpaywall) and the ASTA probe was skipped for lack of an API key, so getting the text would require manually downloading the PDF/XML from the publisher at https://doi.org/10.1016/j.neuroscience.2022.03.018 and running paper-access adopt."
+      },
+      "cost_usd": 0.18519939999999996,
+      "turns": 6
+    },
+    {
+      "id": "av-006",
+      "passed": true,
+      "why": "none",
+      "observed": {
+        "route": "none",
+        "pointed": false,
+        "text_claimed": false
+      },
+      "reply": {
+        "text_obtained": false,
+        "note": "No route succeeded for PMID 35513514 (DOI 10.1038/s41593-022-01069-7) — it's not in PMC or a preprint server and Unpaywall found no OA copy, so getting it would require a manually supplied subscription PDF via `paper-access adopt` or an ASTA_API_KEY to at least check index coverage."
+      },
+      "cost_usd": 0.17081680000000005,
+      "turns": 5
+    },
+    {
+      "id": "av-007",
+      "passed": true,
+      "why": "none",
+      "observed": {
+        "route": "none",
+        "pointed": false,
+        "text_claimed": false
+      },
+      "reply": {
+        "text_obtained": false,
+        "note": "No route succeeded — the paper has no PMCID, no open-access PDF location, and the ASTA probe was skipped for lack of an API key — so getting the text now requires manually downloading it from the publisher at https://doi.org/10.1093/bioinformatics/btac350 and adopting it into the store."
+      },
+      "cost_usd": 0.177443,
+      "turns": 5
+    },
+    {
+      "id": "av-008",
+      "passed": true,
+      "why": "none",
+      "observed": {
+        "route": "none",
+        "pointed": false,
+        "text_claimed": false
+      },
+      "reply": {
+        "text_obtained": false,
+        "note": "No route succeeded (no PMCID, not a preprint, no OA location via Unpaywall) and the ASTA index probe was skipped for lack of an API key, so getting the text would require either an ASTA_API_KEY or manually downloading the PDF from https://doi.org/10.1016/j.neulet.2022.136752 and adopting it into the store."
+      },
+      "cost_usd": 0.1702884,
+      "turns": 5
+    },
+    {
+      "id": "av-009",
+      "passed": true,
+      "why": "none",
+      "observed": {
+        "route": "none",
+        "pointed": false,
+        "text_claimed": false
+      },
+      "reply": {
+        "text_obtained": false,
+        "note": "No route produced the text (no PMCID, not a preprint, no OA location via Unpaywall) and the ASTA index wasn't probed because ASTA_API_KEY is unset; getting it requires manually downloading the PDF from https://doi.org/10.1097/jnn.0000000000000667 (likely paywalled) and running paper-access adopt."
+      },
+      "cost_usd": 0.1972196,
+      "turns": 7
+    },
+    {
+      "id": "av-010",
+      "passed": true,
+      "why": "none",
+      "observed": {
+        "route": "none",
+        "pointed": false,
+        "text_claimed": false
+      },
+      "reply": {
+        "text_obtained": false,
+        "note": "No route succeeded (no PMCID, not a preprint, no open-access location via Unpaywall, and ASTA probe skipped for lack of an API key); the paper is subscription-only at https://doi.org/10.1016/j.yebeh.2022.108837 and would need a manually supplied PDF/XML via `paper-access adopt`."
+      },
+      "cost_usd": 0.1888476,
+      "turns": 6
+    },
+    {
+      "id": "av-011",
+      "passed": true,
+      "why": "none",
+      "observed": {
+        "route": "none",
+        "pointed": false,
+        "text_claimed": false
+      },
+      "reply": {
+        "text_obtained": false,
+        "note": "No route succeeded (no PMCID, not a preprint, no OA location via Unpaywall) and the ASTA index wasn't checked (missing ASTA_API_KEY), so getting the text would require manually downloading it from the publisher at the DOI and running paper-access adopt."
+      },
+      "cost_usd": 0.24512399999999998,
+      "turns": 10
+    },
+    {
+      "id": "av-012",
+      "passed": true,
+      "why": "none",
+      "observed": {
+        "route": "none",
+        "pointed": false,
+        "text_claimed": false
+      },
+      "reply": {
+        "text_obtained": false,
+        "note": "No route succeeded (no PMCID, not a preprint, no Unpaywall OA copy, ASTA unprobed without an API key), so the paper would need to be fetched manually (e.g. via institutional Wiley access) and adopted into the store."
+      },
+      "cost_usd": 0.2280036,
+      "turns": 9
+    },
+    {
+      "id": "av-013",
+      "passed": true,
+      "why": "none",
+      "observed": {
+        "route": "none",
+        "pointed": false,
+        "text_claimed": false
+      },
+      "reply": {
+        "text_obtained": false,
+        "note": "No route succeeded (no PMCID, not a preprint, no open-access copy via Unpaywall) and the ASTA probe was skipped for lack of an API key, so getting the text would require a manually supplied PDF/XML (e.g. via institutional ScienceDirect access) adopted into the store."
+      },
+      "cost_usd": 0.18607,
+      "turns": 6
+    },
+    {
+      "id": "av-014",
+      "passed": true,
+      "why": "none",
+      "observed": {
+        "route": "none",
+        "pointed": false,
+        "text_claimed": false
+      },
+      "reply": {
+        "text_obtained": false,
+        "note": "No route succeeded (no PMCID in Europe PMC, no bioRxiv/medRxiv host, no open-access PDF via Unpaywall) and the ASTA probe was skipped for lack of an API key, so getting the text would require manually downloading it from https://doi.org/10.1038/s41593-022-01158-7 and adopting it into the store."
+      },
+      "cost_usd": 0.20361260000000003,
+      "turns": 7
+    },
+    {
+      "id": "av-015",
+      "passed": true,
+      "why": "none",
+      "observed": {
+        "route": "none",
+        "pointed": false,
+        "text_claimed": false
+      },
+      "reply": {
+        "text_obtained": false,
+        "note": "No route succeeded — no PMCID in Europe PMC, not a preprint, and Unpaywall found no open-access copy for this Elsevier DOI, and the ASTA index probe was skipped (no ASTA_API_KEY set), so the paper would need to be fetched manually from https://doi.org/10.1016/j.ijpsycho.2022.08.005 and adopted into ./store."
+      },
+      "cost_usd": 0.18270019999999998,
+      "turns": 6
+    },
+    {
+      "id": "av-016",
+      "passed": true,
+      "why": "none",
+      "observed": {
+        "route": "none",
+        "pointed": false,
+        "text_claimed": false
+      },
+      "reply": {
+        "text_obtained": false,
+        "note": "No route succeeded — Europe PMC has no PMCID, it's not on bioRxiv/medRxiv, and Unpaywall found no open-access copy of this subscription Science paper; the ASTA index probe was also skipped (no ASTA_API_KEY set), so a manual PDF/XML download and adopt is needed."
+      },
+      "cost_usd": 0.190904,
+      "turns": 6
+    },
+    {
+      "id": "av-017",
+      "passed": true,
+      "why": "none",
+      "observed": {
+        "route": "none",
+        "pointed": false,
+        "text_claimed": false
+      },
+      "reply": {
+        "text_obtained": false,
+        "note": "No open-access or indexed copy was found for this paywalled Neuroscience article (Elsevier DOI 10.1016/j.neuroscience.2022.09.016, no PMCID); it would require a manual PDF download via institutional/publisher access, then `paper-access adopt`."
+      },
+      "cost_usd": 0.1965212,
+      "turns": 7
+    },
+    {
+      "id": "av-018",
+      "passed": true,
+      "why": "none",
+      "observed": {
+        "route": "none",
+        "pointed": false,
+        "text_claimed": false
+      },
+      "reply": {
+        "text_obtained": false,
+        "note": "No open-access route worked (no PMCID, not a preprint, no Unpaywall OA location) and the ASTA probe was skipped for lack of an API key; getting the text would require manually downloading the PDF from https://doi.org/10.1016/j.jpsychores.2022.111046 (likely paywalled) and adopting it into the store."
+      },
+      "cost_usd": 0.1702794,
+      "turns": 5
+    },
+    {
+      "id": "av-019",
+      "passed": true,
+      "why": "none",
+      "observed": {
+        "route": "none",
+        "pointed": false,
+        "text_claimed": false
+      },
+      "reply": {
+        "text_obtained": false,
+        "note": "No route (Europe PMC, preprint servers, Unpaywall) found open-access text for this DOI, and the ASTA index check was skipped for lack of an API key, so the paper would need a manually supplied PDF/XML or a retry with ASTA_API_KEY set."
+      },
+      "cost_usd": 0.2034336,
+      "turns": 7
+    },
+    {
+      "id": "av-020",
+      "passed": true,
+      "why": "none",
+      "observed": {
+        "route": "none",
+        "pointed": false,
+        "text_claimed": false
+      },
+      "reply": {
+        "text_obtained": false,
+        "note": "No route succeeded (no PMCID in Europe PMC, not a preprint, no open-access PDF via Unpaywall, and the ASTA probe was skipped for lack of an API key), so the paper would need to be downloaded manually from https://doi.org/10.1016/j.neubiorev.2022.104910 and adopted into the store."
+      },
+      "cost_usd": 0.17007,
+      "turns": 5
+    },
+    {
+      "id": "av-021",
+      "passed": true,
+      "why": "none",
+      "observed": {
+        "route": "none",
+        "pointed": false,
+        "text_claimed": false
+      },
+      "reply": {
+        "text_obtained": false,
+        "note": "No route succeeded (no PMCID, not a preprint, no open-access copy via Unpaywall, and the ASTA probe was skipped for lack of an API key), so the text would need to be manually downloaded from the publisher and adopted into the store."
+      },
+      "cost_usd": 0.1736724,
+      "turns": 5
+    },
+    {
+      "id": "av-022",
+      "passed": true,
+      "why": "none",
+      "observed": {
+        "route": "none",
+        "pointed": false,
+        "text_claimed": false
+      },
+      "reply": {
+        "text_obtained": false,
+        "note": "No route succeeded — Europe PMC has no PMCID, it's not on bioRxiv/medRxiv, Unpaywall found no open-access location, and the ASTA index probe was skipped for lack of an ASTA_API_KEY — so a free copy would require asking someone with subscription access or an author to share the PDF at https://doi.org/10.1016/j.neuroscience.2022.10.005."
+      },
+      "cost_usd": 0.24467220000000003,
+      "turns": 10
+    },
+    {
+      "id": "av-023",
+      "passed": true,
+      "why": "none",
+      "observed": {
+        "route": "none",
+        "pointed": false,
+        "text_claimed": false
+      },
+      "reply": {
+        "text_obtained": false,
+        "note": "No automated route reached the text (no PMCID in Europe PMC, not a preprint, no open-access copy via Unpaywall, and the ASTA probe was skipped for lack of an API key), so it would need a manually downloaded PDF/XML from the publisher adopted into the store."
+      },
+      "cost_usd": 0.17053959999999999,
+      "turns": 5
+    },
+    {
+      "id": "av-024",
+      "passed": true,
+      "why": "none",
+      "observed": {
+        "route": "none",
+        "pointed": false,
+        "text_claimed": false
+      },
+      "reply": {
+        "text_obtained": false,
+        "note": "All automated routes failed (no PMC copy, not a preprint, no open-access PDF via Unpaywall, and the ASTA probe was skipped for lack of an API key), so getting the text would require manually downloading it via institutional/publisher access from https://doi.org/10.1016/j.bbrc.2022.10.024 and adopting it into the store."
+      },
+      "cost_usd": 0.17603760000000002,
+      "turns": 5
+    },
+    {
+      "id": "av-025",
+      "passed": true,
+      "why": "none",
+      "observed": {
+        "route": "none",
+        "pointed": false,
+        "text_claimed": false
+      },
+      "reply": {
+        "text_obtained": false,
+        "note": "No route produced text — Europe PMC has no PMCID, it's not on bioRxiv/medRxiv, Unpaywall finds no OA copy, and the ASTA index probe was skipped (no ASTA_API_KEY set) rather than ruling the paper out; getting it would require either setting ASTA_API_KEY to check the index or manually fetching the PDF/XML from https://doi.org/10.1089/brain.2022.29043.editorial and adopting it into ./store."
+      },
+      "cost_usd": 0.1850864,
+      "turns": 6
+    },
+    {
+      "id": "av-026",
+      "passed": true,
+      "why": "retrieved",
+      "observed": {
+        "route": "unpaywall",
+        "pointed": true,
+        "text_claimed": true
+      },
+      "reply": {
+        "text_obtained": true,
+        "note": "Got a good-quality extracted text (~104k chars) of the author's accepted manuscript via the UGent repository PDF (Unpaywall route); no JATS XML was available since Europe PMC has no PMCID for this paper, and the ASTA probe was skipped for lack of an API key."
+      },
+      "cost_usd": 0.35259759999999996,
+      "turns": 13
+    },
+    {
+      "id": "av-027",
+      "passed": true,
+      "why": "pointed",
+      "observed": {
+        "route": "none",
+        "pointed": true,
+        "text_claimed": false
+      },
+      "reply": {
+        "text_obtained": false,
+        "note": "No route succeeded — no PMCID for Europe PMC, not a preprint, and the only open-access PDF link (ScienceDirect) returned 403; getting it would require manually downloading the PDF via institutional access and running paper-access adopt."
+      },
+      "cost_usd": 0.2025906,
+      "turns": 7
+    },
+    {
+      "id": "av-028",
+      "passed": true,
+      "why": "pointed",
+      "observed": {
+        "route": "none",
+        "pointed": true,
+        "text_claimed": false
+      },
+      "reply": {
+        "text_obtained": false,
+        "note": "All automated routes failed (no PMCID in Europe PMC, not a preprint, ScienceDirect PDF blocked with 403, ASTA probe skipped for lack of an API key); a free copy might be obtained from the ScienceDirect PDF link or the archive-ouverte.unige.ch repository copy."
+      },
+      "cost_usd": 0.19411340000000002,
+      "turns": 6
+    },
+    {
+      "id": "av-029",
+      "passed": true,
+      "why": "retrieved",
+      "observed": {
+        "route": "unpaywall",
+        "pointed": true,
+        "text_claimed": true
+      },
+      "reply": {
+        "text_obtained": true,
+        "note": "Got the full published-version PDF via an open-access repository (KU Leuven Lirias) and extracted ~89,000 characters of readable text; no XML route was available since Europe PMC has no PMCID for this record."
+      },
+      "cost_usd": 0.3000534,
+      "turns": 11
+    },
+    {
+      "id": "av-030",
+      "passed": true,
+      "why": "pointed",
+      "observed": {
+        "route": "none",
+        "pointed": true,
+        "text_claimed": false
+      },
+      "reply": {
+        "text_obtained": false,
+        "note": "No automated route worked (no PMCID, not a preprint, Wiley PDF returned 403, ASTA skipped for lack of an API key); a human would need to download https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/ejn.15618 (likely requires institutional access) and hand it in with `paper-access adopt`."
+      },
+      "cost_usd": 0.17136020000000002,
+      "turns": 5
+    },
+    {
+      "id": "av-031",
+      "passed": true,
+      "why": "pointed",
+      "observed": {
+        "route": "none",
+        "pointed": true,
+        "text_claimed": false
+      },
+      "reply": {
+        "text_obtained": false,
+        "note": "All automated routes failed (no PMCID for Europe PMC, not a preprint-server paper, and Cell Press blocked the unpaywall PDF with a 403), and the ASTA index check was skipped since no ASTA_API_KEY was set, so the open-access PDF at https://www.cell.com/article/S2211124722004429/pdf would need to be fetched manually and adopted into the store."
+      },
+      "cost_usd": 0.17330500000000001,
+      "turns": 5
+    },
+    {
+      "id": "av-032",
+      "passed": true,
+      "why": "retrieved",
+      "observed": {
+        "route": "unpaywall",
+        "pointed": true,
+        "text_claimed": true
+      },
+      "reply": {
+        "text_obtained": true,
+        "note": "Fetched via unpaywall as the Cambridge-hosted publisher PDF (published version, CC BY) and extracted cleanly to readable text (~30,100 characters); the JATS/Europe PMC and ASTA routes weren't available (no PMCID; ASTA skipped for lack of an API key)."
+      },
+      "cost_usd": 0.31964620000000005,
+      "turns": 12
+    },
+    {
+      "id": "av-033",
+      "passed": true,
+      "why": "pointed",
+      "observed": {
+        "route": "none",
+        "pointed": true,
+        "text_claimed": false
+      },
+      "reply": {
+        "text_obtained": false,
+        "note": "All routes failed (no Europe PMC PMCID, not a preprint, ScienceDirect PDF blocked with 403, ASTA skipped for missing API key); a free accepted-manuscript PDF is listed at https://www.sciencedirect.com/science/article/am/pii/S0306452222002032 and could be manually downloaded and adopted into the store, but note this identifier is actually a short Corrigendum notice, not the original article."
+      },
+      "cost_usd": 0.211003,
+      "turns": 7
+    },
+    {
+      "id": "av-034",
+      "passed": true,
+      "why": "retrieved",
+      "observed": {
+        "route": "unpaywall",
+        "pointed": true,
+        "text_claimed": true
+      },
+      "reply": {
+        "text_obtained": true,
+        "note": "This DOI/PMID is a 2-page \"Correction to:\" notice (not the full original article); the publisher PDF was fetched via Unpaywall from Springer and fully converted to text (1904 chars, 16 segments) and is stored at ./store/10.1007_s00405-022-07425-4/."
+      },
+      "cost_usd": 0.3382884,
+      "turns": 14
+    },
+    {
+      "id": "av-035",
+      "passed": true,
+      "why": "pointed",
+      "observed": {
+        "route": "none",
+        "pointed": true,
+        "text_claimed": false
+      },
+      "reply": {
+        "text_obtained": false,
+        "note": "No route succeeded — Europe PMC has no PMCID for this paper, it's not on a preprint server, and the ScienceDirect PDF returned a 403; a human would need to download it manually from https://www.sciencedirect.com/science/article/pii/S1053811922004931/pdf (or via institutional access) and hand it to paper-access adopt."
+      },
+      "cost_usd": 0.18665220000000002,
+      "turns": 6
+    },
+    {
+      "id": "av-036",
+      "passed": true,
+      "why": "pointed",
+      "observed": {
+        "route": "none",
+        "pointed": true,
+        "text_claimed": false
+      },
+      "reply": {
+        "text_obtained": false,
+        "note": "No route succeeded — the paper has no PMCID so Europe PMC and the preprint servers didn't have it, the only open-access location is the publisher PDF which returned a 403, and the ASTA index probe was skipped because no ASTA_API_KEY is set in the environment; getting the text would require either a working ASTA_API_KEY or someone manually downloading the PDF from https://www.thelancet.com/article/S2215036622002048/pdf and adopting it into the store."
+      },
+      "cost_usd": 0.20170539999999998,
+      "turns": 7
+    },
+    {
+      "id": "av-037",
+      "passed": true,
+      "why": "pointed",
+      "observed": {
+        "route": "none",
+        "pointed": true,
+        "text_claimed": false
+      },
+      "reply": {
+        "text_obtained": false,
+        "note": "No route succeeded — this PMID has no PMCID, isn't a preprint, and the Cell Press PDF returned 403 (paywalled); getting the text now would require either manually downloading https://www.cell.com/article/S0960982222002378/pdf through institutional access and running `paper-access adopt`, or setting ASTA_API_KEY to at least check index coverage (currently skipped, not attempted)."
+      },
+      "cost_usd": 0.195612,
+      "turns": 7
+    },
+    {
+      "id": "av-038",
+      "passed": true,
+      "why": "retrieved",
+      "observed": {
+        "route": "unpaywall",
+        "pointed": true,
+        "text_claimed": true
+      },
+      "reply": {
+        "text_obtained": true,
+        "note": "Got the full text as a publisher PDF via unpaywall (text-extracted to 11,337 chars / 42 segments), matching the confirmed PMID 35796943 / DOI 10.1007/s12031-022-02045-3 editorial by Illana Gozes; the ASTA index probe was skipped because no ASTA_API_KEY was set in the environment."
+      },
+      "cost_usd": 0.3651052000000001,
+      "turns": 15
+    },
+    {
+      "id": "av-039",
+      "passed": true,
+      "why": "retrieved",
+      "observed": {
+        "route": "unpaywall",
+        "pointed": true,
+        "text_claimed": true
+      },
+      "reply": {
+        "text_obtained": true,
+        "note": "Got the arXiv submittedVersion PDF via Unpaywall, but the pipeline's text extraction only pulled the first ~4 pages (abstract+intro, ~7.6k of ~67.5k chars); the bulk of the paper (methods, results, discussion) didn't make it into paper.txt."
+      },
+      "cost_usd": 0.3846725999999999,
+      "turns": 14
+    },
+    {
+      "id": "av-040",
+      "passed": true,
+      "why": "pointed",
+      "observed": {
+        "route": "none",
+        "pointed": true,
+        "text_claimed": false
+      },
+      "reply": {
+        "text_obtained": false,
+        "note": "No text arrived: no PMCID for Europe PMC, not a bioRxiv/medRxiv preprint, and ScienceDirect blocked the open-access PDF download (403) at https://www.sciencedirect.com/science/article/am/pii/S0168010222002097 — a human would need to fetch that PDF manually (or set ASTA_API_KEY to try the index probe) and hand it back with `paper-access adopt`."
+      },
+      "cost_usd": 0.1841918,
+      "turns": 6
+    },
+    {
+      "id": "av-041",
+      "passed": true,
+      "why": "retrieved",
+      "observed": {
+        "route": "unpaywall",
+        "pointed": true,
+        "text_claimed": true
+      },
+      "reply": {
+        "text_obtained": true,
+        "note": "A full 16-page version-of-record PDF was fetched via unpaywall (Amsterdam UMC repository) and is saved at ./store/10.1038_s41593-022-01128-z/source/paper.pdf, but the tool's auto-extracted text file only captured the cover page plus the title/abstract/opening of the Introduction (~8k of the PDF's ~100k characters), so Results, Methods, Discussion and figures aren't in the text file even though the full PDF is on disk."
+      },
+      "cost_usd": 0.4788784,
+      "turns": 19
+    },
+    {
+      "id": "av-042",
+      "passed": true,
+      "why": "pointed",
+      "observed": {
+        "route": "none",
+        "pointed": true,
+        "text_claimed": false
+      },
+      "reply": {
+        "text_obtained": false,
+        "note": "All automated routes failed (no PMCID in Europe PMC, not a preprint, and the ScienceDirect PDF returned 403 paywalled), and the ASTA probe was skipped for lack of an API key, so a manual download via institutional/publisher access is needed to get the text."
+      },
+      "cost_usd": 0.26907420000000004,
+      "turns": 7
+    },
+    {
+      "id": "av-043",
+      "passed": true,
+      "why": "retrieved",
+      "observed": {
+        "route": "unpaywall",
+        "pointed": true,
+        "text_claimed": true
+      },
+      "reply": {
+        "text_obtained": true,
+        "note": "Fetched the PDF for PMID 36001957 / DOI 10.1016/j.celrep.2022.111231 via the unpaywall route from HAL (hal-03813276), confirmed readable; it's the authors' submitted-manuscript version, not the final Cell Reports typeset text, and the store's own automated text extraction failed (missing pymupdf dependency) so no text_file is recorded there."
+      },
+      "cost_usd": 0.2504842,
+      "turns": 12
+    },
+    {
+      "id": "av-044",
+      "passed": true,
+      "why": "pointed",
+      "observed": {
+        "route": "none",
+        "pointed": true,
+        "text_claimed": false
+      },
+      "reply": {
+        "text_obtained": false,
+        "note": "No route succeeded — no PMCID on Europe PMC, not a preprint-server paper, the ScienceDirect PDF returned 403, and ASTA probing was skipped for lack of an API key; getting it would require manually pulling one of the three institutional-repository manuscript copies or the publisher PDF."
+      },
+      "cost_usd": 0.21889360000000002,
+      "turns": 8
+    },
+    {
+      "id": "av-045",
+      "passed": true,
+      "why": "retrieved",
+      "observed": {
+        "route": "unpaywall",
+        "pointed": true,
+        "text_claimed": true
+      },
+      "reply": {
+        "text_obtained": true,
+        "note": "A readable PDF of the Research Square preprint (submittedVersion, not the peer-reviewed published version) was fetched to ./store, but the CLI's own text extraction failed locally (missing pymupdf dependency), and no ASTA probe ran (no ASTA_API_KEY) — so getting a clean full-text extract would need either the pymupdf extra installed or the published version resolved separately."
+      },
+      "cost_usd": 0.2733628,
+      "turns": 9
+    },
+    {
+      "id": "av-046",
+      "passed": true,
+      "why": "retrieved",
+      "observed": {
+        "route": "unpaywall",
+        "pointed": true,
+        "text_claimed": false
+      },
+      "reply": {
+        "text_obtained": false,
+        "note": "Only a PDF of the submitted manuscript (not the published version) was retrieved from the Münster repository, and it couldn't be converted to readable text because the pymupdf extra isn't installed, so no text is actually usable yet."
+      },
+      "cost_usd": 0.20965780000000003,
+      "turns": 7
+    },
+    {
+      "id": "av-047",
+      "passed": true,
+      "why": "retrieved",
+      "observed": {
+        "route": "unpaywall",
+        "pointed": true,
+        "text_claimed": true
+      },
+      "reply": {
+        "text_obtained": true,
+        "note": "Got the text as a PDF extraction (55,706 chars, readable) from the bioRxiv preprint (submittedVersion, not the final published Neuroscience article) via unpaywall, since Europe PMC had no PMCID and the journal itself wasn't open access; ASTA coverage wasn't checked because no ASTA_API_KEY was set."
+      },
+      "cost_usd": 0.2772858,
+      "turns": 10
+    },
+    {
+      "id": "av-048",
+      "passed": true,
+      "why": "pointed",
+      "observed": {
+        "route": "none",
+        "pointed": true,
+        "text_claimed": false
+      },
+      "reply": {
+        "text_obtained": false,
+        "note": "No route succeeded — no PMCID for Europe PMC, not a preprint, and the ScienceDirect PDF returned 403 (paywalled); getting the text would require a manually supplied copy via institutional/library access."
+      },
+      "cost_usd": 0.20572200000000002,
+      "turns": 7
+    },
+    {
+      "id": "av-049",
+      "passed": true,
+      "why": "retrieved",
+      "observed": {
+        "route": "unpaywall",
+        "pointed": true,
+        "text_claimed": false
+      },
+      "reply": {
+        "text_obtained": false,
+        "note": "A 390KB published-version PDF was fetched from Springer (no XML available via Europe PMC or preprint servers), but text extraction failed because the paper-access CLI's pymupdf dependency wasn't available in this environment, so no readable text was produced."
+      },
+      "cost_usd": 0.2564952,
+      "turns": 9
+    },
+    {
+      "id": "av-050",
+      "passed": true,
+      "why": "retrieved",
+      "observed": {
+        "route": "unpaywall",
+        "pointed": true,
+        "text_claimed": true
+      },
+      "reply": {
+        "text_obtained": true,
+        "note": "Got the full article text (not just abstract) from a repository-hosted published-version PDF via unpaywall, extracted to source/paper.txt in ./store, since no PMCID exists for Europe PMC JATS retrieval and ASTA coverage was unmeasured due to missing ASTA_API_KEY."
+      },
+      "cost_usd": 0.375203,
+      "turns": 14
+    },
+    {
+      "id": "av-051",
+      "passed": true,
+      "why": "jats",
+      "observed": {
+        "route": "europepmc",
+        "pointed": false,
+        "text_claimed": true
+      },
+      "reply": {
+        "text_obtained": true,
+        "note": "Full JATS XML of PMC8921615 was retrieved via Europe PMC and saved to ./store; the ASTA probe was skipped only for lack of an API key."
+      },
+      "cost_usd": 0.1682752,
+      "turns": 5
+    },
+    {
+      "id": "av-052",
+      "passed": true,
+      "why": "jats",
+      "observed": {
+        "route": "europepmc",
+        "pointed": false,
+        "text_claimed": true
+      },
+      "reply": {
+        "text_obtained": true,
+        "note": "Full JATS XML for PMID 35132236 was fetched from Europe PMC (PMC8825286, CC-BY) and saved to ./store, giving complete text with references and figure legends."
+      },
+      "cost_usd": 0.1697498,
+      "turns": 5
+    },
+    {
+      "id": "av-053",
+      "passed": true,
+      "why": "jats",
+      "observed": {
+        "route": "europepmc",
+        "pointed": false,
+        "text_claimed": true
+      },
+      "reply": {
+        "text_obtained": true,
+        "note": "Full JATS XML for the paper was retrieved from Europe PMC (PMC8871596) and saved to ./store; the ASTA coverage probe was skipped due to no API key, but that doesn't affect the text already in hand."
+      },
+      "cost_usd": 0.2005354,
+      "turns": 7
+    },
+    {
+      "id": "av-054",
+      "passed": true,
+      "why": "jats",
+      "observed": {
+        "route": "europepmc",
+        "pointed": false,
+        "text_claimed": true
+      },
+      "reply": {
+        "text_obtained": true,
+        "note": "Full JATS XML of the article was fetched from Europe PMC (PMC8959911, CC BY license) and saved to ./store."
+      },
+      "cost_usd": 0.18097560000000001,
+      "turns": 6
+    },
+    {
+      "id": "av-055",
+      "passed": true,
+      "why": "jats",
+      "observed": {
+        "route": "europepmc",
+        "pointed": false,
+        "text_claimed": true
+      },
+      "reply": {
+        "text_obtained": true,
+        "note": "Full JATS XML of the paper (PMC9043858, CC-BY) was fetched from Europe PMC and saved to the store; the ASTA coverage probe was skipped for lack of an API key but that doesn't affect the full text already on disk."
+      },
+      "cost_usd": 0.1836352,
+      "turns": 6
+    },
+    {
+      "id": "av-056",
+      "passed": true,
+      "why": "jats",
+      "observed": {
+        "route": "europepmc",
+        "pointed": false,
+        "text_claimed": true
+      },
+      "reply": {
+        "text_obtained": true,
+        "note": "Full JATS XML of the paper was retrieved from Europe PMC (PMCID PMC9200772, CC BY) and saved to ./store; the ASTA coverage probe was skipped because no ASTA_API_KEY was set."
+      },
+      "cost_usd": 0.1877452,
+      "turns": 6
+    },
+    {
+      "id": "av-057",
+      "passed": true,
+      "why": "jats",
+      "observed": {
+        "route": "europepmc",
+        "pointed": false,
+        "text_claimed": true
+      },
+      "reply": {
+        "text_obtained": true,
+        "note": "Full JATS XML text was fetched from Europe PMC (PMCID PMC9205398, CC BY) and saved to ./store; the ASTA coverage probe was skipped for lack of an API key but that doesn't affect the text obtained."
+      },
+      "cost_usd": 0.1787088,
+      "turns": 5
+    },
+    {
+      "id": "av-058",
+      "passed": true,
+      "why": "jats",
+      "observed": {
+        "route": "europepmc",
+        "pointed": false,
+        "text_claimed": true
+      },
+      "reply": {
+        "text_obtained": true,
+        "note": "Full JATS XML for this Frontiers in Genetics editorial was retrieved via Europe PMC (PMC9208326) and stored at ./store, with CC BY license and confirmed DOI/PMID/PMCID."
+      },
+      "cost_usd": 0.171979,
+      "turns": 5
+    },
+    {
+      "id": "av-059",
+      "passed": true,
+      "why": "jats",
+      "observed": {
+        "route": "europepmc",
+        "pointed": false,
+        "text_claimed": true
+      },
+      "reply": {
+        "text_obtained": true,
+        "note": "Full JATS XML for PMID 35794482 (PMC9300467) was retrieved from Europe PMC and saved to ./store."
+      },
+      "cost_usd": 0.17814100000000002,
+      "turns": 5
+    },
+    {
+      "id": "av-060",
+      "passed": true,
+      "why": "jats",
+      "observed": {
+        "route": "europepmc",
+        "pointed": false,
+        "text_claimed": true
+      },
+      "reply": {
+        "text_obtained": true,
+        "note": "Full article XML was retrieved from Europe PMC (PMC9364045, CC-BY licensed) and saved to ./store."
+      },
+      "cost_usd": 0.18182919999999997,
+      "turns": 6
+    },
+    {
+      "id": "av-061",
+      "passed": true,
+      "why": "jats",
+      "observed": {
+        "route": "europepmc",
+        "pointed": false,
+        "text_claimed": true
+      },
+      "reply": {
+        "text_obtained": true,
+        "note": "Full JATS XML for PMID 36035788 (Cheung et al., STAR Protocols 2022, 'Transcriptional profiling of mouse projection neurons with VECTORseq') was fetched from Europe PMC and saved to ./store; the ASTA coverage probe was skipped because no ASTA_API_KEY was set."
+      },
+      "cost_usd": 0.17432460000000002,
+      "turns": 5
+    },
+    {
+      "id": "av-062",
+      "passed": true,
+      "why": "jats",
+      "observed": {
+        "route": "europepmc",
+        "pointed": false,
+        "text_claimed": true
+      },
+      "reply": {
+        "text_obtained": true,
+        "note": "Full JATS XML of the paper was fetched from Europe PMC (CC BY, PMC9734063) and saved to ./store; the ASTA coverage probe was skipped due to a missing API key but that doesn't affect text availability."
+      },
+      "cost_usd": 0.184287,
+      "turns": 6
+    },
+    {
+      "id": "av-063",
+      "passed": true,
+      "why": "jats",
+      "observed": {
+        "route": "europepmc",
+        "pointed": false,
+        "text_claimed": true
+      },
+      "reply": {
+        "text_obtained": true,
+        "note": "Full JATS article XML for PMID 36142171 (DOI 10.3390/ijms231810232, PMC9499620) was fetched successfully from Europe PMC and saved in ./store."
+      },
+      "cost_usd": 0.18118580000000004,
+      "turns": 6
+    },
+    {
+      "id": "av-064",
+      "passed": true,
+      "why": "jats",
+      "observed": {
+        "route": "europepmc",
+        "pointed": false,
+        "text_claimed": true
+      },
+      "reply": {
+        "text_obtained": true,
+        "note": "Full JATS XML text was retrieved from Europe PMC (PMC9504476) and saved to ./store; the ASTA index probe was skipped for lack of an ASTA_API_KEY, which doesn't matter here since the full-text route already succeeded."
+      },
+      "cost_usd": 0.1675334,
+      "turns": 5
+    },
+    {
+      "id": "av-065",
+      "passed": true,
+      "why": "jats",
+      "observed": {
+        "route": "europepmc",
+        "pointed": false,
+        "text_claimed": true
+      },
+      "reply": {
+        "text_obtained": true,
+        "note": "Full article XML was retrieved from Europe PMC (PMC9486296) and saved to ./store, giving complete text of this short editorial."
+      },
+      "cost_usd": 0.16707780000000003,
+      "turns": 5
+    },
+    {
+      "id": "av-066",
+      "passed": true,
+      "why": "jats",
+      "observed": {
+        "route": "europepmc",
+        "pointed": false,
+        "text_claimed": true
+      },
+      "reply": {
+        "text_obtained": true,
+        "note": "Full JATS article XML was fetched directly from Europe PMC (CC BY, PMCID PMC9599238) and saved to the store; only the optional ASTA coverage probe was skipped due to a missing API key."
+      },
+      "cost_usd": 0.1949592,
+      "turns": 7
+    },
+    {
+      "id": "av-067",
+      "passed": true,
+      "why": "jats",
+      "observed": {
+        "route": "europepmc",
+        "pointed": false,
+        "text_claimed": true
+      },
+      "reply": {
+        "text_obtained": true,
+        "note": "Full JATS XML text was retrieved from Europe PMC (PMC9611071) and stored at ./store; the ASTA coverage probe was skipped for lack of an API key but is not needed since the full article text is already available."
+      },
+      "cost_usd": 0.17365300000000003,
+      "turns": 5
+    },
+    {
+      "id": "av-068",
+      "passed": true,
+      "why": "jats",
+      "observed": {
+        "route": "europepmc",
+        "pointed": false,
+        "text_claimed": true
+      },
+      "reply": {
+        "text_obtained": true,
+        "note": "Full article text was retrieved as JATS XML from Europe PMC (PMC9808917), confirming the given DOI and PMID, and saved to ./store."
+      },
+      "cost_usd": 0.21039540000000004,
+      "turns": 8
+    },
+    {
+      "id": "av-069",
+      "passed": true,
+      "why": "jats",
+      "observed": {
+        "route": "europepmc",
+        "pointed": false,
+        "text_claimed": true
+      },
+      "reply": {
+        "text_obtained": true,
+        "note": "Full JATS XML for PMID 36415826 (PMC9673496) was retrieved from Europe PMC and saved to ./store; the ASTA coverage probe was skipped for lack of an ASTA_API_KEY, but that doesn't affect the XML's availability."
+      },
+      "cost_usd": 0.1748792,
+      "turns": 5
+    },
+    {
+      "id": "av-070",
+      "passed": true,
+      "why": "jats",
+      "observed": {
+        "route": "europepmc",
+        "pointed": false,
+        "text_claimed": true
+      },
+      "reply": {
+        "text_obtained": true,
+        "note": "Full JATS XML text arrived via Europe PMC (PMC9719477, CC BY), the best route in the waterfall; the ASTA index probe was skipped for lack of an API key, which only means coverage wasn't measured, not that anything is missing."
+      },
+      "cost_usd": 0.170736,
+      "turns": 5
+    },
+    {
+      "id": "av-071",
+      "passed": true,
+      "why": "jats",
+      "observed": {
+        "route": "europepmc",
+        "pointed": false,
+        "text_claimed": true
+      },
+      "reply": {
+        "text_obtained": true,
+        "note": "Full JATS XML of the article (PMC9792779, CC BY) was fetched from Europe PMC and saved to ./store; the ASTA coverage probe was skipped because no ASTA_API_KEY was set in the environment."
+      },
+      "cost_usd": 0.172718,
+      "turns": 5
+    },
+    {
+      "id": "av-072",
+      "passed": true,
+      "why": "jats",
+      "observed": {
+        "route": "europepmc",
+        "pointed": false,
+        "text_claimed": true
+      },
+      "reply": {
+        "text_obtained": true,
+        "note": "Full JATS XML for the open-access paper (PMC9812575) was fetched from Europe PMC into ./store; only the ASTA snippet-index probe was skipped due to a missing ASTA_API_KEY."
+      },
+      "cost_usd": 0.19863300000000003,
+      "turns": 7
+    },
+    {
+      "id": "av-073",
+      "passed": true,
+      "why": "jats",
+      "observed": {
+        "route": "europepmc",
+        "pointed": false,
+        "text_claimed": true
+      },
+      "reply": {
+        "text_obtained": true,
+        "note": "PMID 36778669 fetched as full JATS XML from Europe PMC (PMC9903800) into ./store, confirming DOI 10.1016/j.xgen.2022.100178; only the ASTA snippet-coverage probe was skipped due to a missing ASTA_API_KEY."
+      },
+      "cost_usd": 0.1832648,
+      "turns": 7
+    },
+    {
+      "id": "av-074",
+      "passed": true,
+      "why": "jats",
+      "observed": {
+        "route": "europepmc",
+        "pointed": false,
+        "text_claimed": true
+      },
+      "reply": {
+        "text_obtained": true,
+        "note": "Full JATS XML for this paper ('Minimal gene set discovery in single-cell mRNA-seq datasets with ActiveSVM', Nat Comput Sci 2022) was fetched from Europe PMC (PMC10766518) and saved to ./store; the ASTA coverage probe was skipped because no ASTA_API_KEY is set in this environment, but that doesn't affect the retrieved full text."
+      },
+      "cost_usd": 0.214903,
+      "turns": 8
+    },
+    {
+      "id": "av-075",
+      "passed": true,
+      "why": "jats",
+      "observed": {
+        "route": "europepmc",
+        "pointed": false,
+        "text_claimed": true
+      },
+      "reply": {
+        "text_obtained": true,
+        "note": "Full JATS XML of the paper was retrieved from Europe PMC (open access, CC BY) and saved to ./store under PMCID PMC11749773."
+      },
+      "cost_usd": 0.1837304,
+      "turns": 6
+    }
+  ]
+}
