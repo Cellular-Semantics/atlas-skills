@@ -313,6 +313,34 @@ def test_a_gap_on_a_present_file_is_flagged():
     assert any("a gap still asks for it" in p for p in cross_check_supplements(payload))
 
 
+def still_deferred(file_id: str = "other.xlsx") -> SupplementFile:
+    return SupplementFile(
+        file_id=file_id, status="deferred",
+        retrieval=SupplementRetrieval(route="europepmc_bundle", note="too big"),
+    )
+
+
+def test_drop_stale_gaps_clears_a_gap_left_by_an_older_build():
+    """What `migrate` calls to clean up a 0.3.1 store (#47)."""
+    stale = {"what": "t", "reason": "too big", "action": "a", "file_id": "table1.xlsx"}
+    live = {"what": "u", "reason": "too big", "action": "a", "file_id": "other.xlsx"}
+    found = Supplements(files=[present(), still_deferred()], gaps=[stale, live])
+
+    dropped = found.drop_stale_gaps()
+
+    assert dropped == [stale]
+    assert found.gaps == [live]
+    assert cross_check_supplements(found.to_dict()) == []
+
+
+def test_drop_stale_gaps_is_a_no_op_with_nothing_stale():
+    live = {"what": "u", "reason": "r", "action": "a", "file_id": "other.xlsx"}
+    found = Supplements(files=[still_deferred()], gaps=[live])
+
+    assert found.drop_stale_gaps() == []
+    assert found.gaps == [live]
+
+
 def test_bytes_transferred_on_a_present_file_is_flagged():
     entry = present()
     entry.bytes_transferred = 0

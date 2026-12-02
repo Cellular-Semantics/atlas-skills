@@ -14,6 +14,6 @@ of those rows is what a project pinned to that tag actually runs.
 | `author-annotation-columns` | 0.6.5 (main) | `obs-column-eval` | `pkg-obs-column-eval--v0.5.0` |
 | `gene-identity` | 0.3.2 (main) | `gene-identity` | `pkg-gene-identity--v0.3.1` |
 | `onto-mapping` | 0.5.1 (main) | `onto-query` | `pkg-onto-query--v0.4.0` |
-| `paper-access` | 0.6.2 (main) | `paper-access` | `pkg-paper-access--v0.6.0` |
-| `paper-access` | 0.6.2 (main) | `paper-access` | `pkg-paper-access--v0.6.0` |
+| `paper-access` | 0.6.3 (main) | `paper-access` | `pkg-paper-access--v0.6.1` |
+| `paper-access` | 0.6.3 (main) | `paper-access` | `pkg-paper-access--v0.6.1` |
 | `remote-h5ad-obs` | 0.3.4 (main) | `h5ad-obs` | `pkg-h5ad-obs--v0.3.2` |
