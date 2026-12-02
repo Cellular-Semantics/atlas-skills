@@ -354,6 +354,17 @@ def test_report_reads_git_pin(repo: Path) -> None:
     assert "| `tool` | `pkg-tool--v0.1.0` |" in run(repo, "report").stdout
 
 
+def test_report_dedupes_different_pin_forms_for_the_same_tag(repo: Path) -> None:
+    """A hook pins the bare URL; a skill's alias pins `name[extra] @ ...`.
+    Different pins, same package and tag -- the table is about tags, not
+    extras, so one row is enough."""
+    write(repo, "plugins/thing/hooks/check.py", f'PACKAGE = "{PIN.format(v="0.1.0")}"\n')
+    write(repo, "plugins/thing/skills/thing/SKILL.md",
+          f'uvx --from "tool[fast] @ {PIN.format(v="0.1.0")}" tool\n')
+    out = run(repo, "report").stdout
+    assert out.count("pkg-tool--v0.1.0") == 1
+
+
 # --- ref -------------------------------------------------------------------------
 
 @pytest.mark.parametrize("pin,want", [
