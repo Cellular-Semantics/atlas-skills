@@ -1,0 +1,30 @@
+[project]
+name = "paper-access-eval"
+version = "0.1.0"
+description = "Gold cases and metrics for the paper-access skill: rough citations with known identifiers (resolution), and papers with known availability (availability)."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Cellular Semantics" }]
+# Deliberately none: the cases are JSON and the metrics are arithmetic. The
+# snapshot scripts (dev-only) also need paper-access, for the baseline.
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=8.0"]
+
+[project.scripts]
+paper-access-eval = "paper_access_eval.cli:main"
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+paper_access_eval = ["data/resolution/*", "data/availability/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
