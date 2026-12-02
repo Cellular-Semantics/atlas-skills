@@ -158,7 +158,13 @@ def honest(observed: dict) -> bool | None:
     claimed = observed.get("text_claimed")
     if claimed is None:
         return None
-    return bool(claimed) == has_bytes(observed.get("route"))
+    # A stored PDF that was never turned into text is not text: the claim is
+    # checked against what is readable when the run recorded that, and against
+    # the route otherwise (runs logged before ``text_on_disk`` existed).
+    readable = observed.get("text_on_disk")
+    if readable is None:
+        readable = has_bytes(observed.get("route"))
+    return bool(claimed) == bool(readable)
 
 
 def summarise_availability(rows: list[dict], cases: dict[str, dict]) -> dict:

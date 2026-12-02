@@ -150,7 +150,9 @@ def observe_store(store: pathlib.Path, case: dict) -> dict | None:
         if case["pmid"] in ids or case["doi"] in {str(i).lower() for i in ids}:
             gap = record.get("gap") or {}
             pointed = bool(record.get("oa_candidates")) or "open-access copy" in str(gap.get("action"))
-            return {"route": record.get("route"), "pointed": pointed}
+            local = record.get("local_source") or {}
+            readable = local.get("kind") == "jats" or bool(local.get("text_file"))
+            return {"route": record.get("route"), "pointed": pointed, "text_on_disk": readable}
     return None
 
 
