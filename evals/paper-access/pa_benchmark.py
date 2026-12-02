@@ -97,16 +97,35 @@ def prompt_for(set_name: str, case: dict) -> str:
     return AVAILABILITY_PROMPT.format(pmid=case["pmid"], doi=case["doi"])
 
 
-def extract_json(text: str) -> dict | None:
-    """The last JSON object in a reply: a ```json block, else a bare object."""
-    blocks = re.findall(r"```json\s*(\{.*?\})\s*```", text, re.DOTALL)
-    for chunk in reversed(blocks or re.findall(r"\{[^{}]*\}", text, re.DOTALL)):
+def _json_objects(text: str) -> list[dict]:
+    """Every top-level JSON object in ``text``, in order.
+
+    Uses ``json.JSONDecoder.raw_decode`` rather than a brace-matching regex, so
+    a brace inside a quoted string (a ``note`` mentioning "via {unpaywall}",
+    say) does not truncate or misparse the object around it.
+    """
+    decoder = json.JSONDecoder()
+    found: list[dict] = []
+    pos = 0
+    while (start := text.find("{", pos)) != -1:
         try:
-            obj = json.loads(chunk)
+            obj, end = decoder.raw_decode(text, start)
         except json.JSONDecodeError:
+            pos = start + 1
             continue
         if isinstance(obj, dict):
-            return obj
+            found.append(obj)
+        pos = end
+    return found
+
+
+def extract_json(text: str) -> dict | None:
+    """The last JSON object in a reply: a ```json block, else a bare object."""
+    blocks = re.findall(r"```json\s*(.*?)```", text, re.DOTALL)
+    for chunk in (reversed(blocks) if blocks else [text]):
+        objs = _json_objects(chunk)
+        if objs:
+            return objs[-1]
     return None
 
 
@@ -392,7 +411,12 @@ def main(argv: list[str] | None = None) -> int:
             futures = {i: pool.submit(run_case, args.case_set, c, max_turns=args.max_turns,
                                       timeout=args.timeout, model=args.model)
                        for i, c in cases.items()}
-            rows = [futures[i].result() for i in cases]
+            rows = []
+            for i in cases:
+                try:
+                    rows.append(futures[i].result())
+                except Exception as exc:  # a crashed case is a row, not a crash
+                    rows.append({"id": i, "error": f"{type(exc).__name__}: {exc}"})
 
     metrics_out = score_rows(args.case_set, rows, cases)
     summary = {**totals(rows), "metrics": metrics_out}

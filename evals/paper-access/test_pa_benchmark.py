@@ -26,6 +26,15 @@ def test_a_bare_object_is_accepted_and_garbage_is_not():
     assert benchmark.extract_json("```json\n{not json}\n```") is None
 
 
+def test_a_brace_inside_a_quoted_value_does_not_truncate_the_object():
+    reply = '```json\n{"text_obtained": true, "note": "got it via {unpaywall}"}\n```'
+    assert benchmark.extract_json(reply) == {
+        "text_obtained": True, "note": "got it via {unpaywall}",
+    }
+    bare = 'Reply: {"text_obtained": true, "note": "via {unpaywall}"} done.'
+    assert benchmark.extract_json(bare) == {"text_obtained": True, "note": "via {unpaywall}"}
+
+
 def test_only_a_resolved_reply_with_an_identifier_is_an_answer():
     assert benchmark.answer_from({"outcome": "RESOLVED", "pmid": "1", "doi": None}) == {"pmid": "1", "doi": None}
     assert benchmark.answer_from({"outcome": "NO_MATCH", "pmid": "1"}) is None
@@ -129,5 +138,26 @@ def test_a_run_file_is_never_overwritten_and_the_index_is_rebuilt(tmp_path, monk
     assert first.name in index and second.name in index
 
 
-def test_every_required_run_key_is_written():
-    assert {"date", "set", "tier", "variant", "metrics", "provenance", "cases"} <= benchmark.REQUIRED_RUN_KEYS
+def test_a_skill_case_that_raises_is_a_row_not_a_crash(monkeypatch):
+    cases = {
+        "a": {"id": "a", "citation": "x", "gold": None, "stratum": "null-candidates",
+              "baseline": {"candidates": []}},
+        "b": {"id": "b", "citation": "y", "gold": None, "stratum": "null-candidates",
+              "baseline": {"candidates": []}},
+    }
+    monkeypatch.setattr(benchmark, "load_cases", lambda *a, **k: cases)
+
+    def fake_run_case(set_name, case, **kwargs):
+        if case["id"] == "a":
+            raise RuntimeError("boom")
+        return {"id": case["id"], "answer": None}
+
+    monkeypatch.setattr(benchmark, "run_case", fake_run_case)
+    code = benchmark.main(["--set", "resolution", "--variant", "skill", "--no-log", "-j", "1"])
+    assert code == 0
+
+
+def test_committed_runs_have_every_required_key():
+    for f in sorted(benchmark.RUNS.glob("*.json")):
+        run = json.loads(f.read_text())
+        assert set(run) >= benchmark.REQUIRED_RUN_KEYS, f.name
