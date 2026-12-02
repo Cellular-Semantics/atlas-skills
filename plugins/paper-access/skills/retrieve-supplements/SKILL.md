@@ -83,7 +83,7 @@ record for is a paper to fetch, not a paper with no supplements.
 ## The mechanical half
 
 ```bash
-alias paper-access='uvx --from "paper-access[text-access] @ https://github.com/Cellular-Semantics/atlas-skills/archive/refs/tags/pkg-paper-access--v0.6.0.tar.gz#subdirectory=packages/paper-access" paper-access'
+alias paper-access='uvx --from "paper-access[text-access] @ https://github.com/Cellular-Semantics/atlas-skills/archive/refs/tags/pkg-paper-access--v0.6.1.tar.gz#subdirectory=packages/paper-access" paper-access'
 
 # What files does this paper have? Free: reads the XML already on disk.
 paper-access supplements list --store <store> --id <id>
@@ -118,7 +118,10 @@ paper-access supplements report --store <store> [--json]
 
 `fetch` runs `list` for you if nothing has been listed yet, and is cheap to
 re-run: a file already here is not re-fetched, and one recorded as missing or
-deferred is left alone until `--retry`.
+deferred is left alone until `--retry`. A store built before package 0.6.1 can
+have a gap left over from before a file arrived, which `--retry` will not
+touch for the same reason; run `paper-access migrate --store <store>` once to
+clear it.
 
 **Use `--all` or `--input` for a corpus.** A sweep reports per paper with a
 summary naming what errored and what needs a decision, and its exit code is

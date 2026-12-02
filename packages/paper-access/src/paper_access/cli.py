@@ -356,6 +356,12 @@ def cmd_migrate(args: argparse.Namespace) -> int:
     Reading tolerates an older version, so this is only needed to stop the
     upgrade happening lazily one paper at a time — but it is what makes a
     schema bump something other than "re-fetch your whole corpus".
+
+    Also clears stale supplement gaps: up to 0.3.1, a gap written for a
+    deferred or missing supplement was never retracted once the file arrived
+    by some other route, and `fetch --retry` does not reach it because an
+    intact `present` file is never re-fetched. A store already on the current
+    schema is rewritten too, when that is the only thing to fix.
     """
     from .record import SCHEMA_VERSION
 
@@ -367,15 +373,23 @@ def cmd_migrate(args: argparse.Namespace) -> int:
             failed.append({"path": str(path), "error": str(exc)})
             continue
         was = payload.get("schema_version")
-        if was == SCHEMA_VERSION:
-            continue
         try:
             record = record_module.Availability.from_dict(payload)
+        except PaperAccessError as exc:
+            failed.append({"path": str(path), "from": was, "error": str(exc)})
+            continue
+        dropped_gaps = record.supplements.drop_stale_gaps() if record.supplements else []
+        if was == SCHEMA_VERSION and not dropped_gaps:
+            continue
+        try:
             write_record(args.store, record)
         except PaperAccessError as exc:
             failed.append({"path": str(path), "from": was, "error": str(exc)})
             continue
-        changed.append({"path": str(path), "from": was, "to": SCHEMA_VERSION})
+        entry: dict[str, Any] = {"path": str(path), "from": was, "to": SCHEMA_VERSION}
+        if dropped_gaps:
+            entry["dropped_gaps"] = [g.get("file_id") for g in dropped_gaps]
+        changed.append(entry)
     _emit({"migrated": changed, "failed": failed, "schema_version": SCHEMA_VERSION})
     return 1 if failed else 0
 
@@ -582,7 +596,8 @@ def build_parser() -> argparse.ArgumentParser:
     p.set_defaults(func=cmd_schema)
 
     p = subs.add_parser(
-        "migrate", help="Bring a store's records up to the current schema"
+        "migrate",
+        help="Bring a store's records up to the current schema and clear stale supplement gaps",
     )
     p.add_argument("--store", required=True)
     p.set_defaults(func=cmd_migrate)

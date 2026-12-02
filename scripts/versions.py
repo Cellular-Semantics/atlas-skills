@@ -371,13 +371,20 @@ def report_text(n_tags: int) -> str:
             found = sorted(pins_at(ref, rel))
             if not found:
                 lines.append(f"| `{rel.name}` | {label} | — | — |")
+                continue
+            # Two pins naming the same package tag but different extras --
+            # the hooks pin the bare URL, the skill's alias pins `name[extra] @
+            # ...` -- answer "which tag" identically, and the table is about
+            # tags, not extras, so they collapse to one row.
+            rows_seen: set[tuple[str, str]] = set()
             for pin in found:
                 parts = pin_parts(pin)
                 pkg = pin.rsplit("subdirectory=packages/", 1)[1]
-                if parts is None or parts.ref is None:
-                    lines.append(f"| `{rel.name}` | {label} | `{pkg}` | **no tag** |")
-                else:
-                    lines.append(f"| `{rel.name}` | {label} | `{pkg}` | `{parts.ref}` |")
+                tag_cell = "**no tag**" if parts is None or parts.ref is None else f"`{parts.ref}`"
+                if (pkg, tag_cell) in rows_seen:
+                    continue
+                rows_seen.add((pkg, tag_cell))
+                lines.append(f"| `{rel.name}` | {label} | `{pkg}` | {tag_cell} |")
     return "\n".join(lines) + "\n"
 
 

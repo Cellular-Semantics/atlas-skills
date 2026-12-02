@@ -312,6 +312,23 @@ class Supplements:
             existing.media_type = entry.media_type
         return existing
 
+    def drop_stale_gaps(self) -> list[dict[str, Any]]:
+        """Remove gaps that name a file now `present`, and return what was dropped.
+
+        Up to 0.3.1, a gap written for a deferred or missing supplement was
+        never retracted once the file arrived by some other route: `_accept`
+        retracts a file's own gap on arrival, but nothing revisited a gap
+        belonging to a file that was already `present` when the record was
+        written by an older build. `fetch --retry` does not reach these either,
+        because an intact `present` file is never re-fetched. `migrate` is what
+        clears them.
+        """
+        present_ids = {f.file_id for f in self.files if f.status == "present"}
+        dropped = [g for g in self.gaps if g.get("file_id") in present_ids]
+        if dropped:
+            self.gaps = [g for g in self.gaps if g.get("file_id") not in present_ids]
+        return dropped
+
     @property
     def counts(self) -> dict[str, int]:
         out: dict[str, int] = {}

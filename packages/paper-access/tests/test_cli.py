@@ -323,6 +323,47 @@ def test_migrate_on_an_already_current_store_changes_nothing(capsys, populated):
     assert code == 0 and result["migrated"] == []
 
 
+def test_migrate_clears_a_stale_gap_left_by_0_3_1_stores(capsys, tmp_path):
+    """Up to 0.3.1, a supplement that was deferred or missing and later
+    fetched kept its old gap after becoming `present`, because nothing but
+    the fetch that lands a file retracts its gap — and `fetch --retry` does
+    not re-fetch an intact `present` file, so it never reaches that code.
+    `migrate` is the documented fix (#47)."""
+    from paper_access.supplements import SupplementFile, SupplementRetrieval, Supplements
+
+    record = a_record()
+    record.supplements = Supplements(files=[
+        SupplementFile(
+            file_id="table_s1.xlsx", status="present",
+            size_bytes=42, path="supplements/files/table_s1.xlsx", sha256="b" * 64,
+            retrieval=SupplementRetrieval(
+                route="europepmc_bundle", retrieved_at="2026-01-01T00:00:00+00:00"
+            ),
+        )
+    ])
+    payload = record.to_dict()
+    # A 0.3.1 store's stale gap: the file above is `present`, but the gap
+    # written while it was still `deferred` was never retracted.
+    payload["supplements"]["gaps"] = [{
+        "what": "table_s1.xlsx",
+        "reason": "213,456 bytes without --yes-large; re-run with --yes-large to fetch it",
+        "action": "re-run with --yes-large",
+        "file_id": "table_s1.xlsx",
+    }]
+    directory = tmp_path / "10.1038_s41586-023-06812-z"
+    directory.mkdir()
+    (directory / "availability.json").write_text(json.dumps(payload))
+
+    assert any("gap still asks for it" in p for p in record_module.check(payload))
+
+    code, result = run(capsys, "migrate", "--store", str(tmp_path))
+    assert code == 0
+    assert result["migrated"] and result["migrated"][0]["dropped_gaps"] == ["table_s1.xlsx"]
+
+    again = json.loads((directory / "availability.json").read_text())
+    assert record_module.check(again) == []
+
+
 def test_large_bytes_help_shows_the_real_default(capsys):
     from paper_access import supp_flow
 
