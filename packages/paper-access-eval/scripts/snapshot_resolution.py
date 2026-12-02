@@ -232,9 +232,15 @@ def main() -> int:
                       "gold": None})
 
     pool = [c for c in cases if c["kind"] == "linked"]
-    for _ in range(N_CHIMERA):
+    made = 0
+    attempts = 0
+    max_attempts = N_CHIMERA * 20
+    while made < N_CHIMERA and attempts < max_attempts:
+        attempts += 1
         a, b = rng.sample(pool, 2)
         if render.surname(a["reference"]["authors"]) == render.surname(b["reference"]["authors"]):
+            # A same-surname pair reads as one real paper, not a chimera: resampled,
+            # not skipped, so a collision never silently shrinks the chimera count.
             continue
         ref = dict(b["reference"])
         ref["authors"] = a["reference"]["authors"].split(",")[0].strip() + "."
@@ -242,6 +248,10 @@ def main() -> int:
         cases.append({"kind": "chimera", "citing": None, "cited_order": None,
                       "reference": ref, "gold": None,
                       "made_from": [a["gold"]["pmid"], b["gold"]["pmid"]]})
+        made += 1
+    if made < N_CHIMERA:
+        print(f"warning: only {made}/{N_CHIMERA} chimera cases made "
+              f"({max_attempts} attempts exhausted by surname collisions)", file=sys.stderr)
 
     cases.sort(key=lambda c: (c["kind"], str(c["citing"]), c["cited_order"] or 0,
                               c["reference"]["title"]))

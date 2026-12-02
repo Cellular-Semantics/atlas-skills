@@ -3,7 +3,7 @@
   "set": "availability",
   "tier": "l4",
   "variant": "baseline",
-  "command": "python3 evals/paper-access/benchmark.py --set availability --variant baseline -j 4 --note waterfall alone, index probe off; truth frozen 2026-12-02",
+  "command": "python3 evals/paper-access/pa_benchmark.py --set availability --variant baseline -j 4 --note waterfall alone, index probe off; truth frozen 2026-12-02",
   "note": "waterfall alone, index probe off; truth frozen 2026-12-02",
   "n_cases": 75,
   "n_scored": 75,

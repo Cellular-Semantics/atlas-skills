@@ -1,6 +1,6 @@
 [project]
 name = "paper-access-eval"
-version = "0.1.0"
+version = "0.1.1"
 description = "Gold cases and metrics for the paper-access skill: rough citations with known identifiers (resolution), and papers with known availability (availability)."
 readme = "README.md"
 requires-python = ">=3.11"
