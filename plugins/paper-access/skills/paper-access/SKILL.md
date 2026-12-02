@@ -176,8 +176,10 @@ on the same tissue is the normal case in this literature, not the exotic one.
 author list, year or journal into one either.** The CLI writes the record; you
 read it. A `PreToolUse` hook denies a Write or an Edit to any `availability.json`
 for exactly this reason, and a Bash command that plainly writes one: a `>` or
-`>>` redirection, `tee`, `sed -i`, `cp`, `mv` or `dd`. It reads the command and
-does not run it, so a script or a `python -c` that opens the file is not seen.
+`>>` redirection, `tee`, `sed -i`, `cp`, `mv`, `rsync`, `install` or `dd`, also
+into a directory that would take a record with it, and inside `find -exec`,
+`xargs` or `sh -c`. It reads the command and does not run it, so a script or a
+`python -c` that opens the file is not seen.
 Do not write one that way either: `paper-access check` flags any record that was
 edited. If something about a paper needs saying that the CLI
 cannot know — that a PDF is the accepted manuscript, that the DOI resolves to a

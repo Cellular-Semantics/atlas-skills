@@ -145,6 +145,81 @@ def test_reading_or_naming_a_record_in_a_shell_command_is_allowed(command):
     assert result.stderr == ""
 
 
+@pytest.fixture
+def tree(tmp_path):
+    """A working directory with a store, a tree that holds a record, and one that does not."""
+    (tmp_path / "edited").mkdir()
+    (tmp_path / "edited" / "availability.json").write_text("{}")
+    (tmp_path / "store" / "x").mkdir(parents=True)
+    (tmp_path / "store" / "x" / "availability.json").write_text("{}")
+    (tmp_path / "other").mkdir()
+    (tmp_path / "other" / "notes.txt").write_text("n")
+    (tmp_path / "file1.txt").write_text("a")
+    return tmp_path
+
+
+def bash_in(cwd, command):
+    return {"tool_name": "Bash", "cwd": str(cwd), "tool_input": {"command": command}}
+
+
+@pytest.mark.parametrize(
+    "command",
+    [
+        # a directory destination: what is copied in may be a record
+        "cp -r edited/ store/x/",
+        "cp -r edited store/x",
+        "cp -a edited/. store/x/",
+        "rsync -a edited/ store/x/",
+        "mv edited store/x",
+        "cp -r ed* store/x/",
+        "cp availability.json store/x/",
+        # find and xargs wrapping a writer
+        "find . -name x.json -exec cp {} availability.json \\;",
+        "find . -name x.json -execdir cp {} availability.json +",
+        "echo x.json | xargs -I{} cp {} availability.json",
+        "find . -fprint availability.json",
+        # -t DIR, with the record in either position
+        "cp -t store/x availability.json file1.txt",
+        "cp -t store/x file1.txt availability.json",
+        "install -t store/x availability.json",
+        # a shell, a prefix
+        "bash -c 'echo {} > availability.json'",
+        "sh -c \"cp a availability.json\"",
+        "nice cp a availability.json",
+    ],
+)
+def test_the_shell_idioms_the_review_found_are_denied(tree, command):
+    result = run(DENY, bash_in(tree, command))
+    assert result.returncode == 2, command
+
+
+@pytest.mark.parametrize(
+    "command",
+    [
+        "cp -t store/x file1.txt",
+        "cp -r other/ store/x/",
+        "cp file1.txt store/x/",
+        "cp store/x/availability.json backup.json",
+        "cp store/x/availability.json other/backup.json",
+        "rsync -a other/ store/x/",
+        "find . -name x.json -exec ls {} \\;",
+        "find . -name '*.json' -print",
+        "echo x | xargs echo availability.json",
+        "xargs -n1 cat",
+        "bash -c 'cat availability.json'",
+    ],
+)
+def test_copies_and_wrappers_that_write_no_record_are_allowed(tree, command):
+    result = run(DENY, bash_in(tree, command))
+    assert result.returncode == 0, command
+
+
+def test_a_copy_into_a_directory_without_a_cwd_is_judged_on_the_names_alone():
+    """No cwd, no looking inside: a source named as the record is still caught."""
+    assert run(DENY, bash_command("cp -t store/x availability.json file1.txt")).returncode == 2
+    assert run(DENY, bash_command("cp -r edited/ store/x/")).returncode == 0
+
+
 def test_a_shell_command_the_hook_cannot_parse_is_allowed():
     """Fail open: an unbalanced quote must not block every Bash call."""
     assert run(DENY, bash_command("echo 'unterminated > availability.json")).returncode == 0
