@@ -35,7 +35,7 @@ import sys
 from pathlib import Path
 
 # One literal, not two concatenated: the release tooling finds pins by pattern.
-PACKAGE = "https://github.com/Cellular-Semantics/atlas-skills/archive/refs/tags/pkg-paper-access--v0.5.0.tar.gz#subdirectory=packages/paper-access"
+PACKAGE = "https://github.com/Cellular-Semantics/atlas-skills/archive/refs/tags/pkg-paper-access--v0.6.0.tar.gz#subdirectory=packages/paper-access"
 
 WATCHED = {"fetch", "unpack", "adopt"}
 SEPARATORS = {"&&", "||", ";", "|", "&"}
@@ -129,9 +129,15 @@ def main() -> int:
 
     local = os.environ.get("PAPER_ACCESS_BIN", "").strip()
     base = [local] if local else ["uvx", "--from", PACKAGE, "paper-access"]
+    # A sweep over the whole store would hash every stored file, which on a
+    # large store runs past the hook's timeout and leaves the whole run
+    # unchecked. So `--all` checks that each file exists and has its recorded
+    # size, which is quick, and says plainly that digests were not read.
+    quick = "--all" in selection
     try:
         proc = subprocess.run(
-            [*base, "supplements", "check", "--store", store, *selection],
+            [*base, "supplements", "check", "--store", store, *selection,
+             *(["--no-hash"] if quick else [])],
             capture_output=True,
             text=True,
             timeout=120,
@@ -142,7 +148,16 @@ def main() -> int:
               f"manifests in {store} are unchecked", file=sys.stderr)
         return 0
 
+    skipped = (
+        "\nsha256 was not verified, because --all would read every file: existence and "
+        f"size only. For the digests, run `paper-access supplements check --store {store} "
+        "--all` yourself."
+        if quick else ""
+    )
     if proc.returncode == 0:
+        if skipped:
+            print(f"paper-access supplements check passed for {store} (quick check){skipped}",
+                  file=sys.stderr)
         return 0
     try:
         report = json.loads(proc.stdout)
@@ -172,7 +187,7 @@ def main() -> int:
                      + "\n".join(lines) + "\n"
                      "Re-run the fetch for these papers with --retry, or report the "
                      "file as missing. Do not describe a file that is not on disk. "
-                     "Never edit availability.json: only the CLI writes it.\n")
+                     "Never edit availability.json: only the CLI writes it." + skipped + "\n")
     return 2
 
 

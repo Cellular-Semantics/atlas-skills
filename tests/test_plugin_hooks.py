@@ -95,6 +95,142 @@ def test_an_edit_carrying_a_path_under_another_key():
     assert run(DENY, {"tool_input": {"path": "/x/availability.json"}}).returncode == 2
 
 
+def bash_command(command: str) -> dict:
+    return {"tool_name": "Bash", "tool_input": {"command": command}}
+
+
+@pytest.mark.parametrize(
+    "command",
+    [
+        "echo '{}' > papers/10.1038_x/availability.json",
+        "echo '{}' >> availability.json",
+        "echo '{}' >availability.json",
+        "jq .ids a.json > store/x/availability.json",
+        "cat edited.json | tee /store/x/availability.json",
+        "sed -i '' 's/a/b/' store/x/availability.json",
+        "sed -i.bak s/a/b/ availability.json",
+        "cp edited.json store/x/availability.json",
+        "mv /tmp/new.json availability.json",
+        "dd if=edited.json of=availability.json",
+        "cd store/x && echo '{}' > availability.json",
+        "echo hi && sudo tee availability.json",
+    ],
+)
+def test_a_shell_write_to_a_record_is_denied(command):
+    """The file tools were covered; `echo ... > availability.json` was not."""
+    result = run(DENY, bash_command(command))
+    assert result.returncode == 2, command
+    assert "paper-access note" in result.stderr
+
+
+@pytest.mark.parametrize(
+    "command",
+    [
+        "cat store/x/availability.json",
+        "jq .route store/x/availability.json > route.txt",
+        "paper-access show --store store --id 10.1038/x",
+        "cp store/x/availability.json backup.json",
+        "grep -n doi availability.json",
+        "sed 's/a/b/' availability.json",
+        "echo availability.json > list.txt",
+        "ls store/x/availability.json",
+        "echo 'a > availability.json'",
+        "tee notes.txt",
+        "paper-access fetch --store store --id 10.1038/x",
+    ],
+)
+def test_reading_or_naming_a_record_in_a_shell_command_is_allowed(command):
+    result = run(DENY, bash_command(command))
+    assert result.returncode == 0, command
+    assert result.stderr == ""
+
+
+@pytest.fixture
+def tree(tmp_path):
+    """A working directory with a store, a tree that holds a record, and one that does not."""
+    (tmp_path / "edited").mkdir()
+    (tmp_path / "edited" / "availability.json").write_text("{}")
+    (tmp_path / "store" / "x").mkdir(parents=True)
+    (tmp_path / "store" / "x" / "availability.json").write_text("{}")
+    (tmp_path / "other").mkdir()
+    (tmp_path / "other" / "notes.txt").write_text("n")
+    (tmp_path / "file1.txt").write_text("a")
+    return tmp_path
+
+
+def bash_in(cwd, command):
+    return {"tool_name": "Bash", "cwd": str(cwd), "tool_input": {"command": command}}
+
+
+@pytest.mark.parametrize(
+    "command",
+    [
+        # a directory destination: what is copied in may be a record
+        "cp -r edited/ store/x/",
+        "cp -r edited store/x",
+        "cp -a edited/. store/x/",
+        "rsync -a edited/ store/x/",
+        "mv edited store/x",
+        "cp -r ed* store/x/",
+        "cp availability.json store/x/",
+        # find and xargs wrapping a writer
+        "find . -name x.json -exec cp {} availability.json \\;",
+        "find . -name x.json -execdir cp {} availability.json +",
+        "echo x.json | xargs -I{} cp {} availability.json",
+        "find . -fprint availability.json",
+        # -t DIR, with the record in either position
+        "cp -t store/x availability.json file1.txt",
+        "cp -t store/x file1.txt availability.json",
+        "install -t store/x availability.json",
+        # a shell, a prefix
+        "bash -c 'echo {} > availability.json'",
+        "sh -c \"cp a availability.json\"",
+        "nice cp a availability.json",
+    ],
+)
+def test_the_shell_idioms_the_review_found_are_denied(tree, command):
+    result = run(DENY, bash_in(tree, command))
+    assert result.returncode == 2, command
+
+
+@pytest.mark.parametrize(
+    "command",
+    [
+        "cp -t store/x file1.txt",
+        "cp -r other/ store/x/",
+        "cp file1.txt store/x/",
+        "cp store/x/availability.json backup.json",
+        "cp store/x/availability.json other/backup.json",
+        "rsync -a other/ store/x/",
+        "find . -name x.json -exec ls {} \\;",
+        "find . -name '*.json' -print",
+        "echo x | xargs echo availability.json",
+        "xargs -n1 cat",
+        "bash -c 'cat availability.json'",
+    ],
+)
+def test_copies_and_wrappers_that_write_no_record_are_allowed(tree, command):
+    result = run(DENY, bash_in(tree, command))
+    assert result.returncode == 0, command
+
+
+def test_a_copy_into_a_directory_without_a_cwd_is_judged_on_the_names_alone():
+    """No cwd, no looking inside: a source named as the record is still caught."""
+    assert run(DENY, bash_command("cp -t store/x availability.json file1.txt")).returncode == 2
+    assert run(DENY, bash_command("cp -r edited/ store/x/")).returncode == 0
+
+
+def test_a_shell_command_the_hook_cannot_parse_is_allowed():
+    """Fail open: an unbalanced quote must not block every Bash call."""
+    assert run(DENY, bash_command("echo 'unterminated > availability.json")).returncode == 0
+
+
+def test_the_record_write_ban_is_wired_to_bash_too():
+    manifest = json.loads((HOOKS / "hooks.json").read_text())
+    (entry,) = [e for e in manifest["hooks"]["PreToolUse"] if "deny_record_write" in json.dumps(e)]
+    assert "Bash" in entry["matcher"].split("|")
+
+
 # -- the citation check -------------------------------------------------
 
 
@@ -388,10 +524,41 @@ def test_a_path_escaping_the_store_is_flagged(tmp_path):
 
 @needs_paper_access
 def test_all_is_handled_and_every_failing_paper_is_named(tmp_path):
-    store = supp_store(tmp_path, sha256="b" * 64)
+    store = supp_store(tmp_path)
+    (store / "10.1038_x1" / "supplements" / "files" / "t1.csv").unlink()
     result = run_supp(bash_of(f"paper-access supplements fetch --store {store} --all --retry"))
     assert result.returncode == 2
     assert DOI in result.stderr
+
+
+@needs_paper_access
+def test_all_is_a_quick_check_and_says_digests_were_not_read(tmp_path):
+    """#46: --all would hash every file in the store and can run out of the
+    hook's time. It checks existence and size, and says what it skipped."""
+    store = supp_store(tmp_path, sha256="b" * 64)  # wrong digest, right size
+    result = run_supp(bash_of(f"paper-access supplements fetch --store {store} --all"))
+    assert result.returncode == 0
+    assert "sha256 was not verified" in result.stderr
+    assert "supplements check" in result.stderr
+
+
+@needs_paper_access
+def test_all_still_catches_a_missing_file_and_names_the_skipped_digests(tmp_path):
+    store = supp_store(tmp_path)
+    (store / "10.1038_x1" / "supplements" / "files" / "t1.csv").unlink()
+    result = run_supp(bash_of(f"paper-access supplements fetch --store {store} --all"))
+    assert result.returncode == 2
+    assert "not on disk" in result.stderr
+    assert "sha256 was not verified" in result.stderr
+
+
+@needs_paper_access
+def test_a_named_paper_is_still_checked_with_its_digest(tmp_path):
+    store = supp_store(tmp_path, sha256="b" * 64)
+    result = run_supp(bash_of(f"paper-access supplements fetch --store {store} --id {DOI}"))
+    assert result.returncode == 2
+    assert "sha256 does not match" in result.stderr
+    assert "was not verified" not in result.stderr
 
 
 @needs_paper_access

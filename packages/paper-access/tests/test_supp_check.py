@@ -96,6 +96,21 @@ def test_a_wrong_digest_at_the_same_size_is_flagged(pdir):
     assert "sha256" in problem
 
 
+def test_a_quick_check_does_not_read_the_files_for_a_digest(pdir):
+    """#46: on a large store the sha256 pass is what runs out of time. With the
+    digest skipped, a same-size corruption goes through, and a missing file or a
+    wrong size is still caught."""
+    flipped = bytes([BODY[0] ^ 1]) + BODY[1:]
+    (pdir / "supplements/files/t1.csv").write_bytes(flipped)
+    assert check_on_disk(manifest(), pdir, verify_sha=False) == []
+    (pdir / "supplements/files/t1.csv").write_bytes(BODY + b"x")
+    (problem,) = check_on_disk(manifest(), pdir, verify_sha=False)
+    assert "size_bytes" in problem
+    (pdir / "supplements/files/t1.csv").unlink()
+    (problem,) = check_on_disk(manifest(), pdir, verify_sha=False)
+    assert "not on disk" in problem
+
+
 def test_no_digest_means_no_digest_check(pdir):
     block = manifest()
     del block["files"][0]["sha256"]
@@ -207,6 +222,17 @@ def test_a_clean_store_exits_0(tmp_path, capsys):
     assert code == 0
     assert out["papers"][DOI] == {"problems": []}
     assert out["summary"]["with_problems"] == []
+
+
+def test_no_hash_is_reported_in_the_summary_and_skips_the_digest(tmp_path, capsys):
+    pd = seed(tmp_path, block=manifest())
+    fill(pd)
+    (pd / "supplements/files/t1.csv").write_bytes(bytes([BODY[0] ^ 1]) + BODY[1:])
+    args = ("supplements", "check", "--store", str(tmp_path), "--all")
+    code, out = run(capsys, *args)
+    assert code == 2 and out["summary"]["sha256_verified"] is True
+    code, out = run(capsys, *args, "--no-hash")
+    assert code == 0 and out["summary"]["sha256_verified"] is False
 
 
 def test_a_paper_with_no_supplements_block_exits_0(tmp_path, capsys):

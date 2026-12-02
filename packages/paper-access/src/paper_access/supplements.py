@@ -469,11 +469,14 @@ def _sha256_of(path: Path) -> str:
     return digest.hexdigest()
 
 
-def file_problems(entry: dict[str, Any], paper_dir: str | Path) -> list[str]:
+def file_problems(
+    entry: dict[str, Any], paper_dir: str | Path, *, verify_sha: bool = True
+) -> list[str]:
     """Why a ``present`` entry's stored file does not match, or ``[]``.
 
     The per-file rules, shared by the check and by ``fetch --retry``, which
-    resets an entry that fails them.
+    resets an entry that fails them. ``verify_sha=False`` skips the digest, the
+    one rule that reads the whole file, for a quick pass over a large store.
     """
     if entry.get("status") != "present" or entry.get("path") is None:
         return []
@@ -487,16 +490,19 @@ def file_problems(entry: dict[str, Any], paper_dir: str | Path) -> list[str]:
     declared = entry.get("size_bytes")
     if declared is not None and size != declared:
         out.append(f"size_bytes is {declared} but {entry['path']} is {size} bytes")
-    if entry.get("sha256") and _sha256_of(target) != entry["sha256"]:
+    if verify_sha and entry.get("sha256") and _sha256_of(target) != entry["sha256"]:
         out.append(f"sha256 does not match {entry['path']}")
     return out
 
 
-def check_on_disk(payload: dict[str, Any], paper_dir: str | Path) -> list[str]:
+def check_on_disk(
+    payload: dict[str, Any], paper_dir: str | Path, *, verify_sha: bool = True
+) -> list[str]:
     """What the manifest says is stored, against what is stored.
 
     ``payload`` is a whole availability record, or a bare supplements block. A
-    paper with no supplements has nothing to check.
+    paper with no supplements has nothing to check. With ``verify_sha=False``
+    the files are checked for existence and size only, so nothing is read.
     """
     block = payload.get("supplements", payload) if isinstance(payload, dict) else None
     if not block:
@@ -505,7 +511,7 @@ def check_on_disk(payload: dict[str, Any], paper_dir: str | Path) -> list[str]:
     problems: list[str] = []
     for entry in block.get("files") or []:
         file_id = entry.get("file_id", "?")
-        problems += [f"{file_id}: {reason}" for reason in file_problems(entry, root)]
+        problems += [f"{file_id}: {reason}" for reason in file_problems(entry, root, verify_sha=verify_sha)]
         for member in entry.get("members") or []:
             if not member.get("extracted") or not member.get("path"):
                 continue

@@ -1,9 +1,9 @@
 {
-  "description": "Keeps identifiers, publication metadata and supplement manifests honest. Denies any direct write to a paper availability record, because every value in one has to carry the provenance of the API that returned it. Checks the identifiers in a document against the store when PAPER_ACCESS_STORE is set. After a supplements fetch, unpack or adopt, checks the manifest against its schema and against the files on disk.",
+  "description": "Keeps identifiers, publication metadata and supplement manifests honest. Denies any direct write to a paper availability record (a file tool, or a plain shell redirection, tee, sed -i or cp/mv), because every value in one has to carry the provenance of the API that returned it. Checks the identifiers in a document against the store when PAPER_ACCESS_STORE is set. After a supplements fetch, unpack or adopt, checks the manifest against its schema and against the files on disk.",
   "hooks": {
     "PreToolUse": [
       {
-        "matcher": "Write|Edit|MultiEdit|NotebookEdit",
+        "matcher": "Write|Edit|MultiEdit|NotebookEdit|Bash",
         "hooks": [
           {
             "type": "command",
