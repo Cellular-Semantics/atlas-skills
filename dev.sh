@@ -22,7 +22,10 @@ for pkg in h5ad-obs obs-column-eval paper-access gene-identity gene-identity-eva
     rm -rf "$venv"
   fi
   uv venv -q --allow-existing --python "$PY" "$venv"
-  uv pip install -q --python "$venv/bin/python" -e "packages/$pkg[test]"
+  # paper-access also installs its [text-access] extra, so the PDF reader is tested.
+  extras="test"
+  [ "$pkg" = paper-access ] && extras="test,text-access"
+  uv pip install -q --python "$venv/bin/python" -e "packages/$pkg[$extras]"
 done
 
 packages/h5ad-obs/.venv/bin/python -m pytest packages/h5ad-obs "$@"
