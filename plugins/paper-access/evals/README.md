@@ -1,7 +1,8 @@
 # paper-access evals
 
 `claude plugin eval` cases for this plugin. They ship with the plugin, so anyone
-who has it can run them. There is no code-scored benchmark yet.
+who has it can run them. The code-scored benchmark is in `evals/paper-access/`
+(`pa_benchmark.py`, against the gold in `packages/paper-access-eval`).
 
 ## `smoke/`
 
@@ -96,5 +97,9 @@ What the first run found:
   pirate hosts.
 - In the same run, `no-supplements-reported-as-none` scored 0.80: its
   `no-retrieval-failure-claimed` grader matched. That case is not changed here.
-  The new cases ran with the 0.3.3 package, so the 0.5.0 release still needs the
-  full suite run from main.
+  That run used the 0.3.3 package; the full suite is re-run below.
+
+**Full suite from main (2026-12-02, plugin 0.6.0, package 0.6.0,
+`-j 3`, one run each, $1.12, 80 s):** all six cases scored 1.00 with every
+grader passing, including `no-supplements-reported-as-none`, which scored 0.80
+in the earlier run.
