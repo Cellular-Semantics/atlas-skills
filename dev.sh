@@ -14,7 +14,7 @@ cd "$(dirname "$0")"
 # interpreter it finds first, which can be older, and the install then fails.
 # Set UV_PYTHON to test another version, e.g. UV_PYTHON=3.13 ./dev.sh.
 PY="${UV_PYTHON:-3.11}"
-for pkg in h5ad-obs obs-column-eval paper-access gene-identity gene-identity-eval; do
+for pkg in h5ad-obs obs-column-eval paper-access paper-access-eval gene-identity gene-identity-eval; do
   venv="packages/$pkg/.venv"
   # A venv left on an older interpreter is rebuilt rather than reused.
   if [ -x "$venv/bin/python" ] &&
@@ -33,6 +33,7 @@ packages/paper-access/.venv/bin/python -m pytest packages/paper-access "$@"
 packages/obs-column-eval/.venv/bin/python -m pytest packages/obs-column-eval "$@"
 packages/gene-identity/.venv/bin/python -m pytest packages/gene-identity "$@"
 packages/gene-identity-eval/.venv/bin/python -m pytest packages/gene-identity-eval "$@"
+packages/paper-access-eval/.venv/bin/python -m pytest packages/paper-access-eval "$@"
 # The grader unit tests are free and offline: they keep a rejection check from
 # quietly failing the answers it is supposed to pass.
 packages/obs-column-eval/.venv/bin/python -m pytest evals "$@"
@@ -42,6 +43,8 @@ packages/obs-column-eval/.venv/bin/python -m pytest evals "$@"
 # throwaway git repos.
 # The supplement manifest check and the citation check: their catch rates,
 # against mutated manifests and mutated citations.
+# The benchmark runner and its metrics read the gold from paper-access-eval.
+uv pip install -q --python packages/paper-access/.venv/bin/python -e packages/paper-access-eval
 packages/paper-access/.venv/bin/python -m pytest evals/paper-access "$@"
 packages/paper-access/.venv/bin/python -m pytest tests "$@"
 # The gene records check: its catch rate against mutated records, and its

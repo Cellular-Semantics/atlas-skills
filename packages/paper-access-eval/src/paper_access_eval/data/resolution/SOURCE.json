@@ -1,0 +1,179 @@
+{
+  "snapshot_date": "2026-12-02",
+  "source": "Europe PMC REST API (references, search)",
+  "citing_query": "OPEN_ACCESS:Y AND HAS_REFLIST:Y AND SRC:MED AND PUB_YEAR:2021 AND (\"single-cell\" OR \"transcriptomic\" OR \"cell type\")",
+  "seed": 20261202,
+  "citing_papers": [
+    {
+      "pmcid": "PMC7867095",
+      "pmid": "33535416",
+      "title": "Melanoma Single-Cell Biology in Experimental and Clinical Settings."
+    },
+    {
+      "pmcid": "PMC8262198",
+      "pmid": "34257564",
+      "title": "Single Cell Gene Transcriptome Analysis of Ovarian Mature Teratomas."
+    },
+    {
+      "pmcid": "PMC8585743",
+      "pmid": "34778322",
+      "title": "Glomerular Kidney Diseases in the Single-Cell Era."
+    },
+    {
+      "pmcid": "PMC7890272",
+      "pmid": "33244879",
+      "title": "Single-cell RNA sequencing and lipidomics reveal cell and lipid dynamics of fat infiltration in skeletal muscle."
+    },
+    {
+      "pmcid": "PMC8633313",
+      "pmid": "34869351",
+      "title": "Deconvolution of Bulk Gene Expression Profiles with Single-Cell Transcriptomics to Develop a Cell Type Composition-Based Prognostic Model for Acute Myeloid Leukemia."
+    },
+    {
+      "pmcid": "PMC8716389",
+      "pmid": "34975912",
+      "title": "Single-Cell Analysis of Target Antigens of CAR-T Reveals a Potential Landscape of \"On-Target, Off-Tumor Toxicity\"."
+    },
+    {
+      "pmcid": "PMC8623150",
+      "pmid": "34835019",
+      "title": "Single-Cell RNAseq Profiling of Human γδ T Lymphocytes in Virus-Related Cancers and COVID-19 Disease."
+    },
+    {
+      "pmcid": "PMC8448449",
+      "pmid": "34533995",
+      "title": "Massively parallel quantification of phenotypic heterogeneity in single-cell drug responses."
+    },
+    {
+      "pmcid": "PMC8533545",
+      "pmid": "34681087",
+      "title": "Single-Cell RNA-Seq Reveals Heterogeneous lncRNA Expression in Xenografted Triple-Negative Breast Cancer Cells."
+    },
+    {
+      "pmcid": "PMC8494216",
+      "pmid": "34548323",
+      "title": "A single-cell tumor immune atlas for precision oncology."
+    },
+    {
+      "pmcid": "PMC8130934",
+      "pmid": "33956790",
+      "title": "An update to Hippocampome.org by integrating single-cell phenotypes with circuit function in vivo."
+    },
+    {
+      "pmcid": "PMC8623556",
+      "pmid": "34822387",
+      "title": "Single-Cell Multiomics Analysis for Drug Discovery."
+    },
+    {
+      "pmcid": "PMC7854640",
+      "pmid": "33531485",
+      "title": "Tumour heterogeneity and intercellular networks of nasopharyngeal carcinoma at single cell resolution."
+    },
+    {
+      "pmcid": "PMC8650955",
+      "pmid": "34876692",
+      "title": "A single-cell transcriptomic landscape of the lungs of patients with COVID-19."
+    },
+    {
+      "pmcid": "PMC8566471",
+      "pmid": "34732701",
+      "title": "Single-cell RNA transcriptome reveals the intra-tumoral heterogeneity and regulators underlying tumor progression in metastatic pancreatic ductal adenocarcinoma."
+    },
+    {
+      "pmcid": "PMC8662819",
+      "pmid": "34900703",
+      "title": "Single-Cell RNA Sequencing Reveals Multiple Pathways and the Tumor Microenvironment Could Lead to Chemotherapy Resistance in Cervical Cancer."
+    },
+    {
+      "pmcid": "PMC8402812",
+      "pmid": "34452433",
+      "title": "Virus Infection Variability by Single-Cell Profiling."
+    },
+    {
+      "pmcid": "PMC8119457",
+      "pmid": "33986447",
+      "title": "BABEL: using deep learning to translate between single-cell datasets."
+    },
+    {
+      "pmcid": "PMC9398107",
+      "pmid": "34131070",
+      "title": "The Prognostic Potential of Human Prostate Cancer-Associated Macrophage Subtypes as Revealed by Single-Cell Transcriptomics."
+    },
+    {
+      "pmcid": "PMC8024345",
+      "pmid": "33824350",
+      "title": "Single-cell transcriptome atlas and chromatin accessibility landscape reveal differentiation trajectories in the rice root."
+    },
+    {
+      "pmcid": "PMC7778907",
+      "pmid": "33179754",
+      "title": "TISCH: a comprehensive web resource enabling interactive single-cell transcriptome visualization of tumor microenvironment."
+    },
+    {
+      "pmcid": "PMC8428276",
+      "pmid": "34512717",
+      "title": "LISA2: Learning Complex Single-Cell Trajectory and Expression Trends."
+    },
+    {
+      "pmcid": "PMC8306972",
+      "pmid": "34356114",
+      "title": "The Trifecta of Single-Cell, Systems-Biology, and Machine-Learning Approaches."
+    },
+    {
+      "pmcid": "PMC8701051",
+      "pmid": "34946896",
+      "title": "A Comprehensive Survey of Statistical Approaches for Differential Expression Analysis in Single-Cell RNA Sequencing Studies."
+    },
+    {
+      "pmcid": "PMC8382293",
+      "pmid": "34424199",
+      "title": "Integrated single-cell analysis unveils diverging immune features of COVID-19, influenza, and other community-acquired pneumonia."
+    },
+    {
+      "pmcid": "PMC8121667",
+      "pmid": "33879890",
+      "title": "Single-cell multi-omics analysis of the immune response in COVID-19."
+    },
+    {
+      "pmcid": "PMC8696108",
+      "pmid": "34499096",
+      "title": "PsiNorm: a scalable normalization for single-cell RNA-seq data."
+    },
+    {
+      "pmcid": "PMC8864243",
+      "pmid": "34952209",
+      "title": "Integration of Droplet Microfluidic Tools for Single-Cell Functional Metagenomics: An Engineering Head Start."
+    },
+    {
+      "pmcid": "PMC8304014",
+      "pmid": "34357088",
+      "title": "Single-Cell Transcriptome Profiling Simulation Reveals the Impact of Sequencing Parameters and Algorithms on Clustering."
+    },
+    {
+      "pmcid": "PMC8571304",
+      "pmid": "34741068",
+      "title": "Single cell transcriptomics reveals the heterogeneity of the human cornea to identify novel markers of the limbus and stroma."
+    }
+  ],
+  "per_paper": {
+    "linked": 5,
+    "unlinked": 2
+  },
+  "n_chimera": 20,
+  "n_cases": 164,
+  "by_kind": {
+    "chimera": 20,
+    "linked": 144
+  },
+  "by_stratum": {
+    "chimera": 20,
+    "in-candidates": 17,
+    "missed": 117,
+    "top1": 10
+  },
+  "excluded": {
+    "duplicate gold PMID": 2
+  },
+  "licence": "Reference metadata from Europe PMC (open-access articles); bibliographic facts. The cases are derived, not copied articles.",
+  "limits": "Gold is Europe PMC's own reference linkage (match=Y), not a manual annotation. The /references endpoint returns matched references only, so there are no unlinked gold-null cases and the gold-null cases are the synthetic chimeras alone."
+}

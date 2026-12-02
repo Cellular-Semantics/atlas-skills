@@ -20,6 +20,7 @@ packages/obs-column-eval/          gold sets and metrics for the picker benchmar
 packages/paper-access/             paper retrieval + `paper-access` CLI
 packages/gene-identity/            gene name → NCBI Gene claimants + `gene-id` CLI
 packages/gene-identity-eval/       NLM-Gene gold cases and metrics for the gene-id-curation benchmark
+packages/paper-access-eval/       gold cases and metrics for the paper-access benchmark (resolution, availability)
 plugins/remote-h5ad-obs/           one skill
 plugins/author-annotation-columns/ one skill + the two picker sub-agents
 plugins/paper-access/              one skill + the identifier-provenance hooks

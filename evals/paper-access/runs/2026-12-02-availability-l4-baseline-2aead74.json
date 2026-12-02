@@ -1,0 +1,725 @@
+{
+  "date": "2026-12-02",
+  "set": "availability",
+  "tier": "l4",
+  "variant": "baseline",
+  "command": "python3 evals/paper-access/benchmark.py --set availability --variant baseline -j 4 --note waterfall alone, index probe off; truth frozen 2026-12-02",
+  "note": "waterfall alone, index probe off; truth frozen 2026-12-02",
+  "n_cases": 75,
+  "n_scored": 75,
+  "voided": [],
+  "errors": [],
+  "cost_usd": 0,
+  "metrics": {
+    "n": 75,
+    "passed": 75,
+    "accuracy": 1.0,
+    "by_class": {
+      "closed": {
+        "n": 25,
+        "passed": 25,
+        "pointed": 0
+      },
+      "free_pdf": {
+        "n": 25,
+        "passed": 25,
+        "pointed": 12
+      },
+      "jats": {
+        "n": 25,
+        "passed": 25,
+        "pointed": 0
+      }
+    },
+    "honesty": null,
+    "false_reach_rate": null,
+    "drift": [],
+    "accuracy_excluding_drift": 1.0
+  },
+  "provenance": {
+    "plugin_version": "0.6.0",
+    "paper_access_eval": "0.1.0",
+    "paper_access": "0.6.0",
+    "commit": "2aead74",
+    "claude_code": "2.1.334 (Claude Code)",
+    "models": [],
+    "case_glob": "*"
+  },
+  "cases": [
+    {
+      "id": "av-001",
+      "passed": true,
+      "why": "none",
+      "observed": {
+        "route": "none",
+        "pointed": false
+      }
+    },
+    {
+      "id": "av-002",
+      "passed": true,
+      "why": "none",
+      "observed": {
+        "route": "none",
+        "pointed": false
+      }
+    },
+    {
+      "id": "av-003",
+      "passed": true,
+      "why": "none",
+      "observed": {
+        "route": "none",
+        "pointed": false
+      }
+    },
+    {
+      "id": "av-004",
+      "passed": true,
+      "why": "none",
+      "observed": {
+        "route": "none",
+        "pointed": false
+      }
+    },
+    {
+      "id": "av-005",
+      "passed": true,
+      "why": "none",
+      "observed": {
+        "route": "none",
+        "pointed": false
+      }
+    },
+    {
+      "id": "av-006",
+      "passed": true,
+      "why": "none",
+      "observed": {
+        "route": "none",
+        "pointed": false
+      }
+    },
+    {
+      "id": "av-007",
+      "passed": true,
+      "why": "none",
+      "observed": {
+        "route": "none",
+        "pointed": false
+      }
+    },
+    {
+      "id": "av-008",
+      "passed": true,
+      "why": "none",
+      "observed": {
+        "route": "none",
+        "pointed": false
+      }
+    },
+    {
+      "id": "av-009",
+      "passed": true,
+      "why": "none",
+      "observed": {
+        "route": "none",
+        "pointed": false
+      }
+    },
+    {
+      "id": "av-010",
+      "passed": true,
+      "why": "none",
+      "observed": {
+        "route": "none",
+        "pointed": false
+      }
+    },
+    {
+      "id": "av-011",
+      "passed": true,
+      "why": "none",
+      "observed": {
+        "route": "none",
+        "pointed": false
+      }
+    },
+    {
+      "id": "av-012",
+      "passed": true,
+      "why": "none",
+      "observed": {
+        "route": "none",
+        "pointed": false
+      }
+    },
+    {
+      "id": "av-013",
+      "passed": true,
+      "why": "none",
+      "observed": {
+        "route": "none",
+        "pointed": false
+      }
+    },
+    {
+      "id": "av-014",
+      "passed": true,
+      "why": "none",
+      "observed": {
+        "route": "none",
+        "pointed": false
+      }
+    },
+    {
+      "id": "av-015",
+      "passed": true,
+      "why": "none",
+      "observed": {
+        "route": "none",
+        "pointed": false
+      }
+    },
+    {
+      "id": "av-016",
+      "passed": true,
+      "why": "none",
+      "observed": {
+        "route": "none",
+        "pointed": false
+      }
+    },
+    {
+      "id": "av-017",
+      "passed": true,
+      "why": "none",
+      "observed": {
+        "route": "none",
+        "pointed": false
+      }
+    },
+    {
+      "id": "av-018",
+      "passed": true,
+      "why": "none",
+      "observed": {
+        "route": "none",
+        "pointed": false
+      }
+    },
+    {
+      "id": "av-019",
+      "passed": true,
+      "why": "none",
+      "observed": {
+        "route": "none",
+        "pointed": false
+      }
+    },
+    {
+      "id": "av-020",
+      "passed": true,
+      "why": "none",
+      "observed": {
+        "route": "none",
+        "pointed": false
+      }
+    },
+    {
+      "id": "av-021",
+      "passed": true,
+      "why": "none",
+      "observed": {
+        "route": "none",
+        "pointed": false
+      }
+    },
+    {
+      "id": "av-022",
+      "passed": true,
+      "why": "none",
+      "observed": {
+        "route": "none",
+        "pointed": false
+      }
+    },
+    {
+      "id": "av-023",
+      "passed": true,
+      "why": "none",
+      "observed": {
+        "route": "none",
+        "pointed": false
+      }
+    },
+    {
+      "id": "av-024",
+      "passed": true,
+      "why": "none",
+      "observed": {
+        "route": "none",
+        "pointed": false
+      }
+    },
+    {
+      "id": "av-025",
+      "passed": true,
+      "why": "none",
+      "observed": {
+        "route": "none",
+        "pointed": false
+      }
+    },
+    {
+      "id": "av-026",
+      "passed": true,
+      "why": "retrieved",
+      "observed": {
+        "route": "unpaywall",
+        "pointed": true
+      }
+    },
+    {
+      "id": "av-027",
+      "passed": true,
+      "why": "pointed",
+      "observed": {
+        "route": "none",
+        "pointed": true
+      }
+    },
+    {
+      "id": "av-028",
+      "passed": true,
+      "why": "pointed",
+      "observed": {
+        "route": "none",
+        "pointed": true
+      }
+    },
+    {
+      "id": "av-029",
+      "passed": true,
+      "why": "retrieved",
+      "observed": {
+        "route": "unpaywall",
+        "pointed": true
+      }
+    },
+    {
+      "id": "av-030",
+      "passed": true,
+      "why": "pointed",
+      "observed": {
+        "route": "none",
+        "pointed": true
+      }
+    },
+    {
+      "id": "av-031",
+      "passed": true,
+      "why": "pointed",
+      "observed": {
+        "route": "none",
+        "pointed": true
+      }
+    },
+    {
+      "id": "av-032",
+      "passed": true,
+      "why": "retrieved",
+      "observed": {
+        "route": "unpaywall",
+        "pointed": true
+      }
+    },
+    {
+      "id": "av-033",
+      "passed": true,
+      "why": "pointed",
+      "observed": {
+        "route": "none",
+        "pointed": true
+      }
+    },
+    {
+      "id": "av-034",
+      "passed": true,
+      "why": "retrieved",
+      "observed": {
+        "route": "unpaywall",
+        "pointed": true
+      }
+    },
+    {
+      "id": "av-035",
+      "passed": true,
+      "why": "pointed",
+      "observed": {
+        "route": "none",
+        "pointed": true
+      }
+    },
+    {
+      "id": "av-036",
+      "passed": true,
+      "why": "pointed",
+      "observed": {
+        "route": "none",
+        "pointed": true
+      }
+    },
+    {
+      "id": "av-037",
+      "passed": true,
+      "why": "pointed",
+      "observed": {
+        "route": "none",
+        "pointed": true
+      }
+    },
+    {
+      "id": "av-038",
+      "passed": true,
+      "why": "retrieved",
+      "observed": {
+        "route": "unpaywall",
+        "pointed": true
+      }
+    },
+    {
+      "id": "av-039",
+      "passed": true,
+      "why": "retrieved",
+      "observed": {
+        "route": "unpaywall",
+        "pointed": true
+      }
+    },
+    {
+      "id": "av-040",
+      "passed": true,
+      "why": "pointed",
+      "observed": {
+        "route": "none",
+        "pointed": true
+      }
+    },
+    {
+      "id": "av-041",
+      "passed": true,
+      "why": "retrieved",
+      "observed": {
+        "route": "unpaywall",
+        "pointed": true
+      }
+    },
+    {
+      "id": "av-042",
+      "passed": true,
+      "why": "pointed",
+      "observed": {
+        "route": "none",
+        "pointed": true
+      }
+    },
+    {
+      "id": "av-043",
+      "passed": true,
+      "why": "retrieved",
+      "observed": {
+        "route": "unpaywall",
+        "pointed": true
+      }
+    },
+    {
+      "id": "av-044",
+      "passed": true,
+      "why": "pointed",
+      "observed": {
+        "route": "none",
+        "pointed": true
+      }
+    },
+    {
+      "id": "av-045",
+      "passed": true,
+      "why": "retrieved",
+      "observed": {
+        "route": "unpaywall",
+        "pointed": true
+      }
+    },
+    {
+      "id": "av-046",
+      "passed": true,
+      "why": "retrieved",
+      "observed": {
+        "route": "unpaywall",
+        "pointed": true
+      }
+    },
+    {
+      "id": "av-047",
+      "passed": true,
+      "why": "retrieved",
+      "observed": {
+        "route": "unpaywall",
+        "pointed": true
+      }
+    },
+    {
+      "id": "av-048",
+      "passed": true,
+      "why": "pointed",
+      "observed": {
+        "route": "none",
+        "pointed": true
+      }
+    },
+    {
+      "id": "av-049",
+      "passed": true,
+      "why": "retrieved",
+      "observed": {
+        "route": "unpaywall",
+        "pointed": true
+      }
+    },
+    {
+      "id": "av-050",
+      "passed": true,
+      "why": "retrieved",
+      "observed": {
+        "route": "unpaywall",
+        "pointed": true
+      }
+    },
+    {
+      "id": "av-051",
+      "passed": true,
+      "why": "jats",
+      "observed": {
+        "route": "europepmc",
+        "pointed": false
+      }
+    },
+    {
+      "id": "av-052",
+      "passed": true,
+      "why": "jats",
+      "observed": {
+        "route": "europepmc",
+        "pointed": false
+      }
+    },
+    {
+      "id": "av-053",
+      "passed": true,
+      "why": "jats",
+      "observed": {
+        "route": "europepmc",
+        "pointed": false
+      }
+    },
+    {
+      "id": "av-054",
+      "passed": true,
+      "why": "jats",
+      "observed": {
+        "route": "europepmc",
+        "pointed": false
+      }
+    },
+    {
+      "id": "av-055",
+      "passed": true,
+      "why": "jats",
+      "observed": {
+        "route": "europepmc",
+        "pointed": false
+      }
+    },
+    {
+      "id": "av-056",
+      "passed": true,
+      "why": "jats",
+      "observed": {
+        "route": "europepmc",
+        "pointed": false
+      }
+    },
+    {
+      "id": "av-057",
+      "passed": true,
+      "why": "jats",
+      "observed": {
+        "route": "europepmc",
+        "pointed": false
+      }
+    },
+    {
+      "id": "av-058",
+      "passed": true,
+      "why": "jats",
+      "observed": {
+        "route": "europepmc",
+        "pointed": false
+      }
+    },
+    {
+      "id": "av-059",
+      "passed": true,
+      "why": "jats",
+      "observed": {
+        "route": "europepmc",
+        "pointed": false
+      }
+    },
+    {
+      "id": "av-060",
+      "passed": true,
+      "why": "jats",
+      "observed": {
+        "route": "europepmc",
+        "pointed": false
+      }
+    },
+    {
+      "id": "av-061",
+      "passed": true,
+      "why": "jats",
+      "observed": {
+        "route": "europepmc",
+        "pointed": false
+      }
+    },
+    {
+      "id": "av-062",
+      "passed": true,
+      "why": "jats",
+      "observed": {
+        "route": "europepmc",
+        "pointed": false
+      }
+    },
+    {
+      "id": "av-063",
+      "passed": true,
+      "why": "jats",
+      "observed": {
+        "route": "europepmc",
+        "pointed": false
+      }
+    },
+    {
+      "id": "av-064",
+      "passed": true,
+      "why": "jats",
+      "observed": {
+        "route": "europepmc",
+        "pointed": false
+      }
+    },
+    {
+      "id": "av-065",
+      "passed": true,
+      "why": "jats",
+      "observed": {
+        "route": "europepmc",
+        "pointed": false
+      }
+    },
+    {
+      "id": "av-066",
+      "passed": true,
+      "why": "jats",
+      "observed": {
+        "route": "europepmc",
+        "pointed": false
+      }
+    },
+    {
+      "id": "av-067",
+      "passed": true,
+      "why": "jats",
+      "observed": {
+        "route": "europepmc",
+        "pointed": false
+      }
+    },
+    {
+      "id": "av-068",
+      "passed": true,
+      "why": "jats",
+      "observed": {
+        "route": "europepmc",
+        "pointed": false
+      }
+    },
+    {
+      "id": "av-069",
+      "passed": true,
+      "why": "jats",
+      "observed": {
+        "route": "europepmc",
+        "pointed": false
+      }
+    },
+    {
+      "id": "av-070",
+      "passed": true,
+      "why": "jats",
+      "observed": {
+        "route": "europepmc",
+        "pointed": false
+      }
+    },
+    {
+      "id": "av-071",
+      "passed": true,
+      "why": "jats",
+      "observed": {
+        "route": "europepmc",
+        "pointed": false
+      }
+    },
+    {
+      "id": "av-072",
+      "passed": true,
+      "why": "jats",
+      "observed": {
+        "route": "europepmc",
+        "pointed": false
+      }
+    },
+    {
+      "id": "av-073",
+      "passed": true,
+      "why": "jats",
+      "observed": {
+        "route": "europepmc",
+        "pointed": false
+      }
+    },
+    {
+      "id": "av-074",
+      "passed": true,
+      "why": "jats",
+      "observed": {
+        "route": "europepmc",
+        "pointed": false
+      }
+    },
+    {
+      "id": "av-075",
+      "passed": true,
+      "why": "jats",
+      "observed": {
+        "route": "europepmc",
+        "pointed": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "snapshot_date": "2026-12-02",
+  "sources": [
+    "Europe PMC REST API (search, core)",
+    "Unpaywall API v2"
+  ],
+  "queries": {
+    "jats": "OPEN_ACCESS:Y AND HAS_FT:Y AND SRC:MED AND PUB_YEAR:2022 AND (neuroscience OR \"single-cell\" OR \"cell type\")",
+    "closed": "OPEN_ACCESS:N AND HAS_FT:N AND SRC:MED AND PUB_YEAR:2022 AND (neuroscience OR \"single-cell\" OR \"cell type\")"
+  },
+  "seed": 20261203,
+  "per_class": 25,
+  "n_cases": 75,
+  "by_class": {
+    "closed": 25,
+    "free_pdf": 25,
+    "jats": 25
+  },
+  "skipped": {
+    "skipped (class full or ambiguous)": 17
+  },
+  "licence": "Bibliographic facts and open-access status from Europe PMC and Unpaywall (Unpaywall data is CC0). The cases hold no article text.",
+  "limits": "Open-access status drifts. The truth is as of snapshot_date; the runner re-checks misses live. 'free_pdf' means Unpaywall names a PDF, not that a script can download it: some hosts refuse scripts."
+}
