@@ -1,0 +1,39 @@
+{
+  "description": "Keeps spatial conversions honest. Denies direct writes to a converted h5ad or a dataset manifest (only `cell-positions convert` writes them). After a conversion spec is written, checks it against its schema and rules and checks every column it names is in the source file's header. After `cell-positions convert`, validates the output (CCF bounds, round trip against the source's parcellation index, placeholders, accessions) and sends any failure back to the model.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit|NotebookEdit|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/deny_output_write.py\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/check_spec.py\"",
+            "timeout": 130
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/check_output.py\"",
+            "timeout": 620
+          }
+        ]
+      }
+    ]
+  }
+}

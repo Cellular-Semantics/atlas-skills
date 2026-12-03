@@ -1,0 +1,54 @@
+[project]
+name = "cell-positions"
+version = "0.1.0"
+description = "Convert per-cell spatial transcriptomics tables (MERFISH and similar) to one AnnData layout with native and CCF coordinates, validate it, and score spatial co-location between cell types."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Cellular Semantics" }]
+keywords = ["spatial", "merfish", "anndata", "spatialdata", "ccf", "cell-atlas"]
+# Patch releases only: `uvx` resolves fresh on every cold cache and ignores
+# uv.lock, so these ranges are what hold a released tag to what was tested.
+# pandas stays on 2.x: anndata from 0.12.7 requires pandas<3. That keeps this
+# package out of the shared CI venv, where h5ad-obs pins pandas 3.1; it is
+# tested in its own.
+dependencies = [
+    "anndata~=0.12.19",
+    "h5py~=3.16.0",
+    "jsonschema~=4.26.0",
+    "nibabel~=5.5.0",
+    "numpy~=2.4.6",
+    "pandas~=2.3.3",
+    "scipy~=1.17.1",
+]
+
+[project.optional-dependencies]
+# The interop checks (squidpy neighbours, a SpatialData round trip). Large
+# installs, and nothing in the conversion or the validator needs them.
+interop = [
+    "spatialdata~=0.7.3",
+    "squidpy~=1.8.2",
+]
+test = [
+    "pytest>=8.0",
+]
+
+[project.scripts]
+cell-positions = "cell_positions.cli:main"
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+cell_positions = ["schemas/*.schema.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "interop: needs the [interop] extra (squidpy, spatialdata); deselected by default",
+]
+addopts = "-m 'not interop'"

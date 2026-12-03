@@ -14,7 +14,7 @@ cd "$(dirname "$0")"
 # interpreter it finds first, which can be older, and the install then fails.
 # Set UV_PYTHON to test another version, e.g. UV_PYTHON=3.13 ./dev.sh.
 PY="${UV_PYTHON:-3.11}"
-for pkg in h5ad-obs obs-column-eval paper-access paper-access-eval gene-identity gene-identity-eval; do
+for pkg in h5ad-obs obs-column-eval paper-access paper-access-eval gene-identity gene-identity-eval cell-positions; do
   venv="packages/$pkg/.venv"
   # A venv left on an older interpreter is rebuilt rather than reused.
   if [ -x "$venv/bin/python" ] &&
@@ -50,6 +50,10 @@ packages/paper-access/.venv/bin/python -m pytest tests "$@"
 # The gene records check: its catch rate against mutated records, and its
 # hook end to end. Both need gene-identity, which only its own venv has.
 packages/gene-identity/.venv/bin/python -m pytest evals/gene-identity tests/test_plugin_hooks.py "$@"
+# cell-positions needs pandas 2 (anndata), so it has its own venv; its hooks
+# are run again there so the real-CLI test is not skipped. The real-data tests
+# and the catch rate need the converted ABC Atlas files: see datasets/README.md.
+packages/cell-positions/.venv/bin/python -m pytest packages/cell-positions tests/test_spatial_hooks.py tests/test_datasets.py "$@"
 python3 scripts/versions.py report --check docs/pins.md
 if command -v claude >/dev/null; then
   claude plugin validate . && for p in plugins/*/; do claude plugin validate "$p"; done

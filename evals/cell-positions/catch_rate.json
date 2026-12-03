@@ -1,0 +1,576 @@
+{
+  "tool_version": "0.1.0",
+  "datasets": [
+    {
+      "dataset": "yao2023-wmb-merfish",
+      "n_cells": 3739961,
+      "false_positives": [],
+      "baseline_self_recovery": 0.8287,
+      "mutants": {
+        "swapped AP/ML": {
+          "catcher": "ccf.roundtrip",
+          "caught": true,
+          "also_failed": [
+            "ccf.bounds",
+            "ccf.painted"
+          ]
+        },
+        "CCF left in mm": {
+          "catcher": "ccf.roundtrip",
+          "caught": true,
+          "also_failed": [
+            "ccf.painted"
+          ]
+        },
+        "section coordinates as CCF": {
+          "catcher": "ccf.roundtrip",
+          "caught": true,
+          "also_failed": [
+            "ccf.bounds",
+            "ccf.painted",
+            "obsm.spatial_ccf"
+          ]
+        },
+        "native left in mm": {
+          "catcher": "obsm.spatial",
+          "caught": true,
+          "also_failed": []
+        },
+        "cell_id replaced by row number": {
+          "catcher": "obs.cell_id",
+          "caught": true,
+          "also_failed": []
+        },
+        "cell_id renamed": {
+          "catcher": "obs.cell_id",
+          "caught": true,
+          "also_failed": []
+        },
+        "accession out of range": {
+          "catcher": "taxonomy.resolve",
+          "caught": true,
+          "also_failed": []
+        },
+        "accession at the wrong level": {
+          "catcher": "taxonomy.resolve",
+          "caught": true,
+          "also_failed": []
+        },
+        "spatialdata attrs dropped": {
+          "catcher": "spatialdata.attrs",
+          "caught": true,
+          "also_failed": []
+        },
+        "a type dropped after conversion": {
+          "catcher": "manifest.consistent",
+          "caught": true,
+          "also_failed": []
+        },
+        "origin placeholder kept": {
+          "catcher": "ccf.placeholder",
+          "caught": true,
+          "also_failed": []
+        },
+        "NaN CCF without has_ccf": {
+          "catcher": "obsm.spatial_ccf",
+          "caught": true,
+          "also_failed": []
+        },
+        "type-specific filter": {
+          "catcher": "manifest.consistent",
+          "caught": true,
+          "also_failed": []
+        },
+        "unresolved assumption": {
+          "catcher": "manifest.consistent",
+          "caught": true,
+          "also_failed": []
+        },
+        "manifest missing": {
+          "catcher": "manifest.schema",
+          "caught": true,
+          "also_failed": []
+        },
+        "valid labels on the wrong cells": {
+          "catcher": "qc.self_recovery",
+          "caught": true,
+          "value": 0.0011,
+          "validator_ok": true
+        }
+      }
+    },
+    {
+      "dataset": "zhuang-abca-1",
+      "n_cells": 2846908,
+      "false_positives": [],
+      "baseline_self_recovery": 0.7554,
+      "mutants": {
+        "swapped AP/ML": {
+          "catcher": "ccf.roundtrip",
+          "caught": true,
+          "also_failed": [
+            "ccf.bounds",
+            "ccf.painted"
+          ]
+        },
+        "CCF left in mm": {
+          "catcher": "ccf.roundtrip",
+          "caught": true,
+          "also_failed": [
+            "ccf.painted"
+          ]
+        },
+        "section coordinates as CCF": {
+          "catcher": "ccf.roundtrip",
+          "caught": true,
+          "also_failed": [
+            "ccf.bounds",
+            "ccf.painted",
+            "obsm.spatial_ccf"
+          ]
+        },
+        "native left in mm": {
+          "catcher": "obsm.spatial",
+          "caught": true,
+          "also_failed": []
+        },
+        "cell_id replaced by row number": {
+          "catcher": "obs.cell_id",
+          "caught": true,
+          "also_failed": []
+        },
+        "cell_id renamed": {
+          "catcher": "obs.cell_id",
+          "caught": true,
+          "also_failed": []
+        },
+        "accession out of range": {
+          "catcher": "taxonomy.resolve",
+          "caught": true,
+          "also_failed": []
+        },
+        "accession at the wrong level": {
+          "catcher": "taxonomy.resolve",
+          "caught": true,
+          "also_failed": []
+        },
+        "spatialdata attrs dropped": {
+          "catcher": "spatialdata.attrs",
+          "caught": true,
+          "also_failed": []
+        },
+        "a type dropped after conversion": {
+          "catcher": "manifest.consistent",
+          "caught": true,
+          "also_failed": []
+        },
+        "origin placeholder kept": {
+          "catcher": "ccf.placeholder",
+          "caught": true,
+          "also_failed": []
+        },
+        "NaN CCF without has_ccf": {
+          "catcher": "obsm.spatial_ccf",
+          "caught": true,
+          "also_failed": []
+        },
+        "type-specific filter": {
+          "catcher": "manifest.consistent",
+          "caught": true,
+          "also_failed": []
+        },
+        "unresolved assumption": {
+          "catcher": "manifest.consistent",
+          "caught": true,
+          "also_failed": []
+        },
+        "manifest missing": {
+          "catcher": "manifest.schema",
+          "caught": true,
+          "also_failed": []
+        },
+        "valid labels on the wrong cells": {
+          "catcher": "qc.self_recovery",
+          "caught": true,
+          "value": 0.002,
+          "validator_ok": true
+        }
+      }
+    },
+    {
+      "dataset": "zhuang-abca-2",
+      "n_cells": 1227408,
+      "false_positives": [],
+      "baseline_self_recovery": 0.7156,
+      "mutants": {
+        "swapped AP/ML": {
+          "catcher": "ccf.roundtrip",
+          "caught": true,
+          "also_failed": [
+            "ccf.painted"
+          ]
+        },
+        "CCF left in mm": {
+          "catcher": "ccf.roundtrip",
+          "caught": true,
+          "also_failed": [
+            "ccf.painted"
+          ]
+        },
+        "section coordinates as CCF": {
+          "catcher": "ccf.roundtrip",
+          "caught": true,
+          "also_failed": [
+            "ccf.bounds",
+            "ccf.painted",
+            "obsm.spatial_ccf"
+          ]
+        },
+        "native left in mm": {
+          "catcher": "obsm.spatial",
+          "caught": true,
+          "also_failed": []
+        },
+        "cell_id replaced by row number": {
+          "catcher": "obs.cell_id",
+          "caught": true,
+          "also_failed": []
+        },
+        "cell_id renamed": {
+          "catcher": "obs.cell_id",
+          "caught": true,
+          "also_failed": []
+        },
+        "accession out of range": {
+          "catcher": "taxonomy.resolve",
+          "caught": true,
+          "also_failed": []
+        },
+        "accession at the wrong level": {
+          "catcher": "taxonomy.resolve",
+          "caught": true,
+          "also_failed": []
+        },
+        "spatialdata attrs dropped": {
+          "catcher": "spatialdata.attrs",
+          "caught": true,
+          "also_failed": []
+        },
+        "a type dropped after conversion": {
+          "catcher": "manifest.consistent",
+          "caught": true,
+          "also_failed": []
+        },
+        "origin placeholder kept": {
+          "catcher": "ccf.placeholder",
+          "caught": true,
+          "also_failed": []
+        },
+        "NaN CCF without has_ccf": {
+          "catcher": "obsm.spatial_ccf",
+          "caught": true,
+          "also_failed": []
+        },
+        "type-specific filter": {
+          "catcher": "manifest.consistent",
+          "caught": true,
+          "also_failed": []
+        },
+        "unresolved assumption": {
+          "catcher": "manifest.consistent",
+          "caught": true,
+          "also_failed": []
+        },
+        "manifest missing": {
+          "catcher": "manifest.schema",
+          "caught": true,
+          "also_failed": []
+        },
+        "valid labels on the wrong cells": {
+          "catcher": "qc.self_recovery",
+          "caught": true,
+          "value": 0.0033,
+          "validator_ok": true
+        }
+      }
+    },
+    {
+      "dataset": "zhuang-abca-3",
+      "n_cells": 1585843,
+      "false_positives": [],
+      "baseline_self_recovery": 0.7175,
+      "mutants": {
+        "swapped AP/ML": {
+          "catcher": "ccf.roundtrip",
+          "caught": true,
+          "also_failed": [
+            "ccf.bounds",
+            "ccf.painted"
+          ]
+        },
+        "CCF left in mm": {
+          "catcher": "ccf.roundtrip",
+          "caught": true,
+          "also_failed": [
+            "ccf.painted"
+          ]
+        },
+        "section coordinates as CCF": {
+          "catcher": "ccf.roundtrip",
+          "caught": true,
+          "also_failed": [
+            "ccf.bounds",
+            "obsm.spatial_ccf"
+          ]
+        },
+        "native left in mm": {
+          "catcher": "obsm.spatial",
+          "caught": true,
+          "also_failed": []
+        },
+        "cell_id replaced by row number": {
+          "catcher": "obs.cell_id",
+          "caught": true,
+          "also_failed": []
+        },
+        "cell_id renamed": {
+          "catcher": "obs.cell_id",
+          "caught": true,
+          "also_failed": []
+        },
+        "accession out of range": {
+          "catcher": "taxonomy.resolve",
+          "caught": true,
+          "also_failed": []
+        },
+        "accession at the wrong level": {
+          "catcher": "taxonomy.resolve",
+          "caught": true,
+          "also_failed": []
+        },
+        "spatialdata attrs dropped": {
+          "catcher": "spatialdata.attrs",
+          "caught": true,
+          "also_failed": []
+        },
+        "a type dropped after conversion": {
+          "catcher": "manifest.consistent",
+          "caught": true,
+          "also_failed": []
+        },
+        "origin placeholder kept": {
+          "catcher": "ccf.placeholder",
+          "caught": true,
+          "also_failed": []
+        },
+        "NaN CCF without has_ccf": {
+          "catcher": "obsm.spatial_ccf",
+          "caught": true,
+          "also_failed": []
+        },
+        "type-specific filter": {
+          "catcher": "manifest.consistent",
+          "caught": true,
+          "also_failed": []
+        },
+        "unresolved assumption": {
+          "catcher": "manifest.consistent",
+          "caught": true,
+          "also_failed": []
+        },
+        "manifest missing": {
+          "catcher": "manifest.schema",
+          "caught": true,
+          "also_failed": []
+        },
+        "valid labels on the wrong cells": {
+          "catcher": "qc.self_recovery",
+          "caught": true,
+          "value": 0.0014,
+          "validator_ok": true
+        }
+      }
+    },
+    {
+      "dataset": "zhuang-abca-4",
+      "n_cells": 162578,
+      "false_positives": [],
+      "baseline_self_recovery": 0.7662,
+      "mutants": {
+        "swapped AP/ML": {
+          "catcher": "ccf.roundtrip",
+          "caught": true,
+          "also_failed": [
+            "ccf.bounds",
+            "ccf.painted"
+          ]
+        },
+        "CCF left in mm": {
+          "catcher": "ccf.roundtrip",
+          "caught": true,
+          "also_failed": [
+            "ccf.painted"
+          ]
+        },
+        "section coordinates as CCF": {
+          "catcher": "ccf.roundtrip",
+          "caught": true,
+          "also_failed": [
+            "ccf.bounds",
+            "ccf.painted",
+            "obsm.spatial_ccf"
+          ]
+        },
+        "native left in mm": {
+          "catcher": "obsm.spatial",
+          "caught": true,
+          "also_failed": []
+        },
+        "cell_id replaced by row number": {
+          "catcher": "obs.cell_id",
+          "caught": true,
+          "also_failed": []
+        },
+        "cell_id renamed": {
+          "catcher": "obs.cell_id",
+          "caught": true,
+          "also_failed": []
+        },
+        "accession out of range": {
+          "catcher": "taxonomy.resolve",
+          "caught": true,
+          "also_failed": []
+        },
+        "accession at the wrong level": {
+          "catcher": "taxonomy.resolve",
+          "caught": true,
+          "also_failed": []
+        },
+        "spatialdata attrs dropped": {
+          "catcher": "spatialdata.attrs",
+          "caught": true,
+          "also_failed": []
+        },
+        "a type dropped after conversion": {
+          "catcher": "manifest.consistent",
+          "caught": true,
+          "also_failed": []
+        },
+        "origin placeholder kept": {
+          "catcher": "ccf.placeholder",
+          "caught": true,
+          "also_failed": []
+        },
+        "NaN CCF without has_ccf": {
+          "catcher": "obsm.spatial_ccf",
+          "caught": true,
+          "also_failed": []
+        },
+        "type-specific filter": {
+          "catcher": "manifest.consistent",
+          "caught": true,
+          "also_failed": []
+        },
+        "unresolved assumption": {
+          "catcher": "manifest.consistent",
+          "caught": true,
+          "also_failed": []
+        },
+        "manifest missing": {
+          "catcher": "manifest.schema",
+          "caught": true,
+          "also_failed": []
+        },
+        "valid labels on the wrong cells": {
+          "catcher": "qc.self_recovery",
+          "caught": true,
+          "value": 0.013,
+          "validator_ok": true
+        }
+      }
+    }
+  ],
+  "recall_by_class": {
+    "swapped AP/ML": {
+      "catcher": "ccf.roundtrip",
+      "caught": 5,
+      "of": 5
+    },
+    "CCF left in mm": {
+      "catcher": "ccf.roundtrip",
+      "caught": 5,
+      "of": 5
+    },
+    "section coordinates as CCF": {
+      "catcher": "ccf.roundtrip",
+      "caught": 5,
+      "of": 5
+    },
+    "native left in mm": {
+      "catcher": "obsm.spatial",
+      "caught": 5,
+      "of": 5
+    },
+    "cell_id replaced by row number": {
+      "catcher": "obs.cell_id",
+      "caught": 5,
+      "of": 5
+    },
+    "cell_id renamed": {
+      "catcher": "obs.cell_id",
+      "caught": 5,
+      "of": 5
+    },
+    "accession out of range": {
+      "catcher": "taxonomy.resolve",
+      "caught": 5,
+      "of": 5
+    },
+    "accession at the wrong level": {
+      "catcher": "taxonomy.resolve",
+      "caught": 5,
+      "of": 5
+    },
+    "spatialdata attrs dropped": {
+      "catcher": "spatialdata.attrs",
+      "caught": 5,
+      "of": 5
+    },
+    "a type dropped after conversion": {
+      "catcher": "manifest.consistent",
+      "caught": 5,
+      "of": 5
+    },
+    "origin placeholder kept": {
+      "catcher": "ccf.placeholder",
+      "caught": 5,
+      "of": 5
+    },
+    "NaN CCF without has_ccf": {
+      "catcher": "obsm.spatial_ccf",
+      "caught": 5,
+      "of": 5
+    },
+    "type-specific filter": {
+      "catcher": "manifest.consistent",
+      "caught": 5,
+      "of": 5
+    },
+    "unresolved assumption": {
+      "catcher": "manifest.consistent",
+      "caught": 5,
+      "of": 5
+    },
+    "manifest missing": {
+      "catcher": "manifest.schema",
+      "caught": 5,
+      "of": 5
+    },
+    "valid labels on the wrong cells": {
+      "catcher": "qc.self_recovery",
+      "caught": 5,
+      "of": 5
+    }
+  },
+  "false_positive_datasets": []
+}

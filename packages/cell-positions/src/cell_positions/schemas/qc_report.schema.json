@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Cellular-Semantics/atlas-skills/packages/cell-positions/qc_report.schema.json",
+  "title": "cell-positions validation and QC report",
+  "description": "What `cell-positions validate` and `cell-positions qc` print (and write with --out). One entry per check. A check that could not run, because a reference file is missing or an optional dependency is not installed, is `unchecked`, never `pass`. `ok` is false when any check failed; `complete` is false when any was unchecked.",
+  "type": "object",
+  "required": ["report", "tool_version", "file", "ok", "complete", "checks"],
+  "additionalProperties": false,
+  "properties": {
+    "report": { "enum": ["validate", "qc"] },
+    "tool_version": { "type": "string" },
+    "file": { "type": "string", "description": "The h5ad checked." },
+    "dataset_id": { "type": ["string", "null"] },
+    "ok": { "type": "boolean" },
+    "complete": { "type": "boolean" },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "status", "message"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "description": "Stable check identifier, e.g. obs.cell_id, ccf.roundtrip, qc.self_recovery." },
+          "status": { "enum": ["pass", "fail", "warn", "unchecked"], "description": "warn: the check ran and the value is outside its expected range, but not by enough to call the file wrong (used for QC values that depend on the biology)." },
+          "message": { "type": "string" },
+          "value": { "description": "The measured quantity, when there is one (a fraction, a count)." },
+          "threshold": { "description": "The threshold it was compared with." },
+          "details": { "type": "object", "description": "Check-specific numbers." }
+        }
+      }
+    }
+  }
+}

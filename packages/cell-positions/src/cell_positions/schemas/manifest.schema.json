@@ -1,0 +1,159 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Cellular-Semantics/atlas-skills/packages/cell-positions/manifest.schema.json",
+  "title": "cell-positions dataset manifest",
+  "description": "Where a converted dataset came from and what was done to it. Written by `cell-positions convert` and nothing else, in two places with the same content: as a JSON string in the AnnData's uns['manifest'] (AnnData cannot store lists of objects or nulls in uns, so the string is the lossless form), and as manifest.json beside the spec under datasets/<id>/, which is committed to git so the data can be rebuilt from it. Every number in it is computed by the conversion.",
+  "type": "object",
+  "required": ["manifest_version", "dataset", "coordinate_spaces", "accession", "source_files", "filters_applied", "n_cells_source", "n_cells_output", "coverage", "assumptions", "spec_sha256", "converted_by", "converted_on"],
+  "additionalProperties": false,
+  "$defs": {
+    "Space": {
+      "type": "object",
+      "required": ["description", "unit", "axes", "source_columns", "source_unit"],
+      "additionalProperties": false,
+      "properties": {
+        "description": { "type": "string" },
+        "unit": { "const": "um", "description": "Always µm in the output." },
+        "axes": { "type": "array", "items": { "type": "string" }, "description": "Axis names of the obsm columns, in column order." },
+        "source_columns": { "type": "array", "items": { "type": "string" }, "description": "The source columns each axis came from, in the same order." },
+        "source_unit": { "enum": ["mm", "um"] }
+      }
+    }
+  },
+  "properties": {
+    "manifest_version": { "const": "0.1" },
+    "dataset": {
+      "type": "object",
+      "description": "Copied from the spec's dataset block.",
+      "required": ["id", "title", "species", "taxonomy_id"],
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "doi": { "type": ["string", "null"] },
+        "species": { "type": "string" },
+        "taxonomy_id": { "type": "string" },
+        "abc_dataset": { "type": "string" }
+      }
+    },
+    "ccf": {
+      "type": ["object", "null"],
+      "description": "The reference atlas the CCF coordinates and parcellation indices refer to. Null when the dataset has no CCF coordinates. The volume and term tables are not embedded; they are fetched once per CCF version and referenced here.",
+      "required": ["ccf_version", "annotation_volume", "parcellation_terms", "parcellation_index_source"],
+      "additionalProperties": false,
+      "properties": {
+        "ccf_version": { "type": "string" },
+        "annotation_volume": {
+          "type": "object",
+          "required": ["path", "resolution_um"],
+          "properties": {
+            "path": { "type": "string" },
+            "release": { "type": "string" },
+            "resolution_um": { "type": "number" },
+            "md5": { "type": ["string", "null"] }
+          }
+        },
+        "parcellation_terms": { "type": "object", "required": ["release"] },
+        "parcellation_index_source": { "enum": ["source", "computed"], "description": "source: the dataset's own value. computed: looked up in the annotation volume at each cell's spatial_ccf (round(coord_um / resolution_um))." }
+      }
+    },
+    "coordinate_spaces": {
+      "type": "object",
+      "description": "What each obsm coordinate array is.",
+      "required": ["spatial"],
+      "additionalProperties": false,
+      "properties": {
+        "spatial": { "$ref": "#/$defs/Space" },
+        "spatial_ccf": { "$ref": "#/$defs/Space" },
+        "section_z": {
+          "type": "object",
+          "description": "The obs column section_z_um, when present.",
+          "properties": { "source_column": { "type": "string" }, "source_unit": { "enum": ["mm", "um"] } }
+        }
+      }
+    },
+    "accession": {
+      "type": "object",
+      "required": ["method", "column", "level", "n_unresolved"],
+      "properties": {
+        "method": { "type": "string" },
+        "column": { "type": "string" },
+        "level": { "type": "string" },
+        "n_unresolved": { "type": "integer", "minimum": 0, "description": "Cells whose label mapped to no accession. Conversion fails when this is not 0." },
+        "cross_check": {
+          "type": ["object", "null"],
+          "properties": { "method": { "type": "string" }, "column": { "type": "string" }, "n_disagree": { "type": "integer", "minimum": 0 } }
+        },
+        "n_accessions": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "source_files": {
+      "type": "array",
+      "description": "Every file the conversion read, sources and reference tables alike.",
+      "items": {
+        "type": "object",
+        "required": ["role", "path", "size"],
+        "additionalProperties": false,
+        "properties": {
+          "role": { "type": "string", "description": "The spec's source name, or taxonomy_membership, taxonomy_terms, annotation_volume, parcellation." },
+          "path": { "type": "string" },
+          "release": { "type": ["string", "null"] },
+          "size": { "type": "integer", "minimum": 0, "description": "Bytes on disk at conversion time." },
+          "md5": { "type": ["string", "null"], "description": "MD5 from the ABC Atlas release manifest, when the file is listed in it. Null otherwise." },
+          "size_matches_release": { "type": ["boolean", "null"], "description": "Whether the size on disk equals the release manifest's. Null when the file is not listed." }
+        }
+      }
+    },
+    "filters_applied": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["source", "column", "op", "n_removed"],
+        "properties": {
+          "source": { "type": "string" },
+          "column": { "type": "string" },
+          "op": { "type": "string" },
+          "value": {},
+          "reason": { "type": "string" },
+          "n_removed": { "type": "integer", "minimum": 0, "description": "Cells removed by this filter, counted after the filters before it." }
+        }
+      }
+    },
+    "n_cells_source": { "type": "integer", "minimum": 0, "description": "Rows in the primary source." },
+    "n_cells_output": { "type": "integer", "minimum": 0, "description": "Rows in the output. Equals n_cells_source minus the filters' n_removed." },
+    "n_cells_joined_missing": {
+      "type": "object",
+      "description": "Per joined source: primary cells with no row in it.",
+      "additionalProperties": { "type": "integer", "minimum": 0 }
+    },
+    "n_cells_joined_unused": {
+      "type": "object",
+      "description": "Per joined source: rows in it matching no primary cell.",
+      "additionalProperties": { "type": "integer", "minimum": 0 }
+    },
+    "ccf_missing": { "type": ["integer", "null"], "minimum": 0, "description": "Output cells without CCF coordinates (has_ccf False). Null when the dataset has no CCF." },
+    "n_parcellation_unassigned": { "type": ["integer", "null"], "minimum": 0, "description": "Cells with parcellation_index 0 (outside any painted region). Kept, not dropped." },
+    "coverage": {
+      "type": "object",
+      "description": "How much of the brain was sampled, for density normalisation downstream.",
+      "required": ["n_sections", "n_specimens"],
+      "properties": {
+        "n_sections": { "type": "integer" },
+        "n_specimens": { "type": "integer" },
+        "ap_extent_um": { "type": ["array", "null"], "items": { "type": "number" }, "minItems": 2, "maxItems": 2, "description": "Min and max CCF AP of cells with CCF coordinates." },
+        "ml_extent_um": { "type": ["array", "null"], "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+        "midline_ml_um": { "type": ["number", "null"], "description": "The CCF midline used for the hemisphere split (5700 µm)." },
+        "fraction_below_midline": { "type": ["number", "null"], "description": "Fraction of CCF-registered cells with ML below the midline." },
+        "hemispheres": { "enum": ["both", "below_midline", "above_midline", null], "description": "both when each side of the midline holds at least 20% of CCF-registered cells; otherwise the side holding most of them." }
+      }
+    },
+    "assumptions": { "type": "array", "description": "Copied from the spec." },
+    "spec_path": { "type": ["string", "null"] },
+    "spec_sha256": { "type": "string", "description": "SHA-256 of the spec file the conversion ran from." },
+    "converted_by": {
+      "type": "object",
+      "required": ["tool", "version"],
+      "properties": { "tool": { "const": "cell-positions" }, "version": { "type": "string" } }
+    },
+    "converted_on": { "type": "string", "format": "date", "description": "UTC date of conversion." }
+  }
+}
