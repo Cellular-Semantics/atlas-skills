@@ -1,0 +1,20 @@
+{
+  "name": "spatial-cell-positions",
+  "version": "0.1.0",
+  "description": "Convert per-cell spatial transcriptomics tables (MERFISH and similar) into one AnnData layout with native and CCF coordinates in µm and taxonomy accessions, settling coordinate space, axis order, units and label mapping from measured evidence, and checking the result.",
+  "author": {
+    "name": "Cellular Semantics",
+    "url": "https://github.com/Cellular-Semantics"
+  },
+  "homepage": "https://github.com/Cellular-Semantics/atlas-skills",
+  "repository": "https://github.com/Cellular-Semantics/atlas-skills",
+  "license": "MIT",
+  "keywords": [
+    "spatial",
+    "merfish",
+    "ccf",
+    "anndata",
+    "spatialdata",
+    "co-location"
+  ]
+}

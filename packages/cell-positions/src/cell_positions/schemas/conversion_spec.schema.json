@@ -1,0 +1,232 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Cellular-Semantics/atlas-skills/packages/cell-positions/conversion_spec.schema.json",
+  "title": "cell-positions conversion spec",
+  "description": "What each column of a spatial source means, written down before any conversion runs. The convert-cell-positions skill writes one per dataset after inspecting the sources; `cell-positions convert` reads it and does nothing the spec does not say. Every judgement the conversion depends on (which columns are which coordinate space, their axis order and units, how labels become taxonomy accessions, which cells are filtered) is a field here, and every judgement that was not settled by evidence is an entry in `assumptions`. File paths are relative to the data root (`--data-root`, default `datasets/data`), laid out to mirror the Allen Brain Cell Atlas S3 bucket.",
+  "type": "object",
+  "required": ["spec_version", "dataset", "sources", "cell_id", "specimen_id", "section_id", "spatial", "accession", "taxonomy", "assumptions"],
+  "additionalProperties": false,
+  "$defs": {
+    "ColumnRef": {
+      "type": "object",
+      "description": "One column of one source.",
+      "required": ["source", "column"],
+      "additionalProperties": false,
+      "properties": {
+        "source": { "type": "string", "description": "A key of `sources`." },
+        "column": { "type": "string", "minLength": 1, "description": "The column's header exactly as the file writes it." }
+      }
+    },
+    "Unit": {
+      "enum": ["mm", "um"],
+      "description": "The unit the source column is in. Output is always µm; mm is multiplied by 1000 on ingest. Not a guess: if neither the source documentation nor `cell-positions inspect` settles it, record an unresolved assumption instead."
+    },
+    "FileRef": {
+      "type": "object",
+      "required": ["path"],
+      "additionalProperties": false,
+      "properties": {
+        "path": { "type": "string", "minLength": 1, "description": "Relative to the data root." },
+        "release": { "type": "string", "description": "The ABC Atlas file version (the directory date in the path, e.g. 20230630), where there is one." }
+      }
+    }
+  },
+  "properties": {
+    "spec_version": { "const": "0.1", "description": "Version of this schema the spec was written against." },
+    "dataset": {
+      "type": "object",
+      "required": ["id", "title", "species", "taxonomy_id"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$", "description": "Short stable identifier, used as the directory name under datasets/ and in the output file name. Lower case." },
+        "title": { "type": "string", "description": "Human-readable name: lab, year, technology, specimen." },
+        "doi": { "type": ["string", "null"], "pattern": "^10\\.", "description": "DOI of the paper the data comes from, bare (10.xxxx/...), or null when there is none." },
+        "species": { "type": "string", "pattern": "^NCBITaxon:[0-9]+$", "description": "NCBITaxon CURIE of the species. Only mouse (NCBITaxon:10090) has a CCF in this version." },
+        "taxonomy_id": { "type": "string", "description": "Identifier of the cell-type taxonomy the accessions belong to, e.g. CCN20230722 for the Allen whole mouse brain taxonomy." },
+        "abc_dataset": { "type": "string", "description": "The ABC Atlas dataset directory name(s), e.g. MERFISH-C57BL6J-638850-CCF. Informational." }
+      }
+    },
+    "release_manifests": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^releases/[0-9]{8}/manifest\\.json$" },
+      "description": "ABC Atlas release manifests (releases/<date>/manifest.json), searched in order: each file's size and MD5 come from the first that lists it, and are recorded in the output manifest; `cell-positions fetch` downloads by them. More than one is needed when a dataset's files were last listed in different releases (the Zhuang 20231215 cell tables are in 20240831 but not later releases, the 25 µm volume only from 20250331 on). Omit for files that do not come from the ABC Atlas."
+    },
+    "sources": {
+      "type": "object",
+      "description": "The input files, by a name the rest of the spec refers to. Exactly one has no `join_on`: that is the primary table, and it sets the cells and their order. Each other source is joined onto it.",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "required": ["path"],
+        "additionalProperties": false,
+        "properties": {
+          "path": { "type": "string", "description": "CSV file, relative to the data root." },
+          "release": { "type": "string", "description": "The file version (ABC Atlas directory date)." },
+          "join_on": {
+            "type": "object",
+            "description": "How this source joins onto the primary one. Absent on the primary source. The join is a left join: every primary cell is kept, and a cell missing here gets NaN for this source's columns. Duplicate keys in either file are an error, not resolved silently.",
+            "required": ["primary_column", "column"],
+            "additionalProperties": false,
+            "properties": {
+              "primary_column": { "type": "string", "description": "Key column in the primary source." },
+              "column": { "type": "string", "description": "Key column in this source." }
+            }
+          }
+        }
+      }
+    },
+    "cell_id": { "$ref": "#/$defs/ColumnRef", "description": "The cell identifier. Becomes the obs index, named cell_id. Must be unique and come from the primary source." },
+    "specimen_id": { "$ref": "#/$defs/ColumnRef", "description": "Specimen (donor / animal) identifier." },
+    "section_id": { "$ref": "#/$defs/ColumnRef", "description": "Physical section identifier. Becomes the categorical obs column section_id, squidpy's library_key and the SpatialData region." },
+    "spatial": {
+      "type": "object",
+      "description": "Native section coordinates: the cell's position within its own section, before any registration. Never reconstructed or CCF coordinates.",
+      "required": ["source", "columns", "unit"],
+      "additionalProperties": false,
+      "properties": {
+        "source": { "type": "string" },
+        "columns": { "type": "array", "items": { "type": "string" }, "minItems": 2, "maxItems": 2, "description": "The two in-plane columns, x then y." },
+        "unit": { "$ref": "#/$defs/Unit" }
+      }
+    },
+    "section_z": {
+      "type": "object",
+      "description": "Optional. A column giving the section's nominal position along the cutting axis (constant within a section), e.g. Yao z_section. Stored as obs section_z_um.",
+      "required": ["source", "column", "unit"],
+      "additionalProperties": false,
+      "properties": {
+        "source": { "type": "string" },
+        "column": { "type": "string" },
+        "unit": { "$ref": "#/$defs/Unit" }
+      }
+    },
+    "spatial_ccf": {
+      "type": "object",
+      "description": "Optional. Coordinates registered to the Allen CCF. `columns` lists the source columns in CCF axis order (AP, DV, ML), which is not necessarily their order in the file. Settle the order with `cell-positions inspect --coords`, never by name or position.",
+      "required": ["source", "columns", "unit"],
+      "additionalProperties": false,
+      "properties": {
+        "source": { "type": "string" },
+        "columns": { "type": "array", "items": { "type": "string" }, "minItems": 3, "maxItems": 3, "description": "Source columns for AP, DV, ML, in that order." },
+        "unit": { "$ref": "#/$defs/Unit" },
+        "missing_value": { "type": "number", "description": "Optional. A placeholder the source writes in all three columns for a cell it could not register (Yao writes 0, 0, 0 for 15 cells). Such cells get NaN and has_ccf False instead of a position in the corner of the volume. Compared in source units, before conversion." }
+      }
+    },
+    "parcellation_index": { "$ref": "#/$defs/ColumnRef", "description": "Optional. The source's own CCF parcellation index per cell. When absent and spatial_ccf is given, it is computed from the annotation volume." },
+    "confidence": { "$ref": "#/$defs/ColumnRef", "description": "Optional. The source's per-cell mapping-confidence score for the accession given (e.g. Yao average_correlation_score, Zhuang cluster_confidence_score). Stored as obs confidence; not used to filter unless a filter says so." },
+    "accession": {
+      "type": "object",
+      "description": "How a cell's label becomes a taxonomy accession at the finest level the source gives. Coarser levels are not stored; they come from the taxonomy.",
+      "required": ["source", "method", "column", "level"],
+      "additionalProperties": false,
+      "properties": {
+        "source": { "type": "string" },
+        "method": {
+          "enum": ["alias_membership", "label_name", "label_prefix", "column"],
+          "description": "alias_membership: the column holds the taxonomy's integer cluster_alias, looked up in the membership table. label_name: the column holds the term's full name (e.g. '0709 Lamp5 Gaba_1'), matched exactly. label_prefix: the leading number of the label is the term's number at `level` (e.g. 0709 → CS20230722_CLUS_0709). column: the column already holds accessions."
+        },
+        "column": { "type": "string" },
+        "level": { "type": "string", "description": "Taxonomy level name as the membership table writes it (cluster_annotation_term_set_name), e.g. cluster." },
+        "cross_check": {
+          "type": "object",
+          "description": "Optional second route to the same accession. Every cell is mapped both ways and any disagreement fails the conversion. Use it when two columns could carry the label (Zhuang cluster_alias and cluster).",
+          "required": ["method", "column"],
+          "additionalProperties": false,
+          "properties": {
+            "method": { "enum": ["alias_membership", "label_name", "label_prefix", "column"] },
+            "column": { "type": "string" }
+          }
+        }
+      }
+    },
+    "taxonomy": {
+      "type": "object",
+      "description": "The taxonomy files accessions are resolved against. Allen-style: a membership table (cluster_alias, term label, term name, term set name) and a term table (label, parent_term_label, term set name).",
+      "required": ["membership", "terms"],
+      "additionalProperties": false,
+      "properties": {
+        "membership": { "$ref": "#/$defs/FileRef" },
+        "terms": { "$ref": "#/$defs/FileRef" }
+      }
+    },
+    "extra_obs": {
+      "type": "array",
+      "description": "Optional source columns carried into obs unchanged, so a consumer can filter on them later instead of the conversion dropping cells (e.g. Zhuang high_quality_transfer).",
+      "items": {
+        "type": "object",
+        "required": ["source", "column", "name"],
+        "additionalProperties": false,
+        "properties": {
+          "source": { "type": "string" },
+          "column": { "type": "string" },
+          "name": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$", "description": "obs column name to write. Must not collide with a standard column." }
+        }
+      }
+    },
+    "filters": {
+      "type": "array",
+      "description": "Optional. Cells to drop, applied to all cell types alike. A filter on the label or accession column, or on any column in `type_columns`, is refused: sampled-volume normalisation downstream needs every type's cells kept. Prefer extra_obs to filtering.",
+      "items": {
+        "type": "object",
+        "required": ["source", "column", "op"],
+        "additionalProperties": false,
+        "properties": {
+          "source": { "type": "string" },
+          "column": { "type": "string" },
+          "op": { "enum": ["eq", "ne", "ge", "gt", "le", "lt", "notna"], "description": "Keep cells where `column op value` holds." },
+          "value": { "description": "Comparison value; omitted for notna." },
+          "reason": { "type": "string" }
+        }
+      }
+    },
+    "type_columns": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Optional. Source columns holding cell-type labels at any level (class, subclass, supertype, cluster...). Filters on these are refused."
+    },
+    "ccf": {
+      "type": "object",
+      "description": "The reference atlas. Required when spatial_ccf is given: the validator checks bounds and parcellation agreement against this volume.",
+      "required": ["version", "annotation_volume", "parcellation_terms"],
+      "additionalProperties": false,
+      "properties": {
+        "version": { "type": "string", "description": "e.g. Allen-CCF-2020." },
+        "annotation_volume": {
+          "type": "object",
+          "required": ["path", "resolution_um"],
+          "additionalProperties": false,
+          "properties": {
+            "path": { "type": "string" },
+            "release": { "type": "string" },
+            "resolution_um": { "type": "number", "exclusiveMinimum": 0, "description": "Voxel edge in µm. The array is indexed directly as round(coord_um / resolution_um) on axes (AP, DV, ML); the NIfTI affine is not used." }
+          }
+        },
+        "parcellation_terms": {
+          "type": "object",
+          "description": "The tables mapping parcellation_index to region terms. Recorded, not embedded.",
+          "required": ["release"],
+          "additionalProperties": false,
+          "properties": {
+            "release": { "type": "string" },
+            "parcellation": { "type": "string", "description": "parcellation.csv path; when given, the validator checks every index is in it." }
+          }
+        }
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "description": "Every judgement the spec makes that a reader cannot check from the column names alone, with the evidence for it. An entry with status unresolved blocks `convert`.",
+      "items": {
+        "type": "object",
+        "required": ["about", "statement", "evidence", "status"],
+        "additionalProperties": false,
+        "properties": {
+          "about": { "enum": ["coordinate_space", "axis_order", "units", "label_mapping", "join", "filter", "other"] },
+          "statement": { "type": "string", "minLength": 1, "description": "What is assumed, in one sentence." },
+          "evidence": { "type": "string", "minLength": 1, "description": "What settles it: an inspect result with its numbers, a documentation page, or the user's answer. 'Column name' alone is not evidence for coordinate space or axis order." },
+          "status": { "enum": ["confirmed", "user_confirmed", "unresolved"], "description": "confirmed: settled by measurement or documentation. user_confirmed: the user decided. unresolved: still open; convert refuses to run." }
+        }
+      }
+    }
+  }
+}

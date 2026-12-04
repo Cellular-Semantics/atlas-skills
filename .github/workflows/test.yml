@@ -64,6 +64,15 @@ jobs:
       # The plugin hooks, invoked as subprocesses the way the harness calls them,
       # and the release tooling, against throwaway git repos.
       - run: uv run pytest tests -q
+      # cell-positions needs pandas 2 (anndata requires pandas<3), so it cannot
+      # share the venv above, where h5ad-obs pins pandas 3. Its own venv, and
+      # its hooks again there so the real-CLI hook test runs too, and the
+      # committed dataset records (specs, manifests, QC; no data is read).
+      # The squidpy/SpatialData interop test needs the large [interop] extra
+      # and is deselected by its addopts.
+      - run: uv venv --python ${{ matrix.python }} .venv-cell-positions
+      - run: uv pip install --python .venv-cell-positions/bin/python -e "packages/cell-positions[test]"
+      - run: .venv-cell-positions/bin/python -m pytest packages/cell-positions tests/test_spatial_hooks.py tests/test_datasets.py -q
 
   pins-report:
     # Python-independent, so not in the matrix above.

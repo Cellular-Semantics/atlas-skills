@@ -35,3 +35,9 @@ evals/onto-mapping/runs/*.json
 # slices (slice-20.txt, slice-50.txt) are the ones worth keeping.
 evals/onto-mapping/s50-*.txt
 evals/onto-mapping/slice-*-p[0-9].txt
+
+# Spatial datasets: specs, manifests and QC reports under datasets/<id>/ are
+# committed; the downloaded ABC Atlas files and converted h5ad are not.
+datasets/data/
+# cell-positions: a second venv for the [interop] extra (squidpy, spatialdata)
+packages/cell-positions/.venv-interop/
