@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "Portal-agnostic agentic skills for working with published single-cell atlases and the literature behind them. Each skill installs on its own.",
-    "version": "0.9.0"
+    "version": "0.10.0"
   },
   "plugins": [
     {
@@ -37,7 +37,7 @@
     {
       "name": "spatial-cell-positions",
       "source": "./plugins/spatial-cell-positions",
-      "description": "Convert per-cell spatial transcriptomics tables (MERFISH and similar) into one AnnData layout with native and CCF coordinates and taxonomy accessions, settling coordinate space, axis order, units and label mapping from measured evidence."
+      "description": "Convert per-cell spatial transcriptomics tables into one AnnData layout, and test literature claims about where cell types sit relative to each other at a stated scale, with checked evidence records."
     },
     {
       "name": "atlas-tools",

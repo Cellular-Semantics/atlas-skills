@@ -47,11 +47,14 @@ def bhattacharyya(p: sparse.csr_matrix) -> np.ndarray:
 
 
 def split_half(coords_um: np.ndarray, labels: np.ndarray, voxel_um: float = 100.0,
-               min_cells: int = 200, seed: int = 0) -> tuple[pd.DataFrame, dict]:
+               min_cells: int = 200, seed: int = 0,
+               origin: np.ndarray | None = None) -> tuple[pd.DataFrame, dict]:
     """Split each type with ≥ ``min_cells`` cells into random halves A and B, and ask
     whether each half's nearest neighbour by BC is its own other half.
 
     Types under ``min_cells`` are left out entirely, as in the reference run.
+    ``origin`` anchors the grid (default: the data's minimum corner, as in the
+    reference run; the scoring passes the CCF origin so datasets share a grid).
     Returns one row per half, and a summary.
     """
     labels = np.asarray(labels).astype(str)
@@ -63,20 +66,27 @@ def split_half(coords_um: np.ndarray, labels: np.ndarray, voxel_um: float = 100.
     if len(keep_types) < 2:
         return pd.DataFrame(), {"n_types": len(keep_types), "top1_recovery": None,
                                 "both_halves_top1": None}
-    keep = np.isin(labels, keep_types)
-    coords_um, labels = coords_um[keep], labels[keep]
+    # Integer codes: string isin and == over millions of cells dominated the runtime.
+    # Same types, same sorted order, same draws: the results are unchanged.
+    names_all, codes = np.unique(labels, return_inverse=True)
+    keep_codes = np.flatnonzero(np.isin(names_all, keep_types))
+    keep = np.isin(codes, keep_codes)
+    coords_um, labels, codes = coords_um[keep], labels[keep], codes[keep]
 
     rng = np.random.default_rng(seed)
     half = np.empty(len(labels), dtype="<U1")
-    for t in np.sort(keep_types):
-        idx = np.flatnonzero(labels == t)
+    order = np.argsort(codes, kind="stable")
+    bounds = np.searchsorted(codes[order], keep_codes)
+    ends = np.r_[bounds[1:], len(order)]
+    for start, end in zip(bounds, ends, strict=True):
+        idx = np.sort(order[start:end])
         rng.shuffle(idx)
         mid = len(idx) // 2
         half[idx[:mid]] = "A"
         half[idx[mid:]] = "B"
     pseudo = np.char.add(np.char.add(labels, "__"), half)
 
-    vidx, n_vox = voxelise(coords_um, voxel_um)
+    vidx, n_vox = voxelise(coords_um, voxel_um, origin)
     names, p = occupancy(pseudo, vidx, n_vox)
     bc = bhattacharyya(p)
     np.fill_diagonal(bc, -np.inf)

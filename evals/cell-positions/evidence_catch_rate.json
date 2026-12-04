@@ -1,0 +1,79 @@
+{
+ "dataset": "yao2023-wmb-merfish",
+ "n_records": 6,
+ "false_positives": [],
+ "classes": [
+  {
+   "class": "label is a sibling type's name",
+   "catchable": true,
+   "applied": 6,
+   "caught": 6
+  },
+  {
+   "class": "accession is a sibling type's",
+   "catchable": true,
+   "applied": 6,
+   "caught": 6
+  },
+  {
+   "class": "number perturbed",
+   "catchable": true,
+   "applied": 6,
+   "caught": 6
+  },
+  {
+   "class": "number rounded",
+   "catchable": true,
+   "applied": 5,
+   "caught": 5
+  },
+  {
+   "class": "number not from the row",
+   "catchable": true,
+   "applied": 6,
+   "caught": 6
+  },
+  {
+   "class": "profile_id from another run",
+   "catchable": true,
+   "applied": 6,
+   "caught": 6
+  },
+  {
+   "class": "category not the row's",
+   "catchable": true,
+   "applied": 6,
+   "caught": 6
+  },
+  {
+   "class": "verdict overstated",
+   "catchable": true,
+   "applied": 4,
+   "caught": 4
+  },
+  {
+   "class": "scale finer than tested",
+   "catchable": true,
+   "applied": 4,
+   "caught": 4
+  },
+  {
+   "class": "results file not there",
+   "catchable": true,
+   "applied": 6,
+   "caught": 6
+  },
+  {
+   "class": "required field dropped",
+   "catchable": true,
+   "applied": 6,
+   "caught": 6
+  },
+  {
+   "class": "relation misread, consistently",
+   "catchable": false,
+   "applied": 5,
+   "caught": 0
+  }
+ ]
+}

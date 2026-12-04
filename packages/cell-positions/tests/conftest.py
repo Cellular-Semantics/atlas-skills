@@ -134,6 +134,26 @@ def joined_spec() -> dict:
     return spec
 
 
+def write_ccf_terms(root: Path) -> None:
+    """CCF term tables for the synthetic volume: each label 10..25 is a structure
+    S<i> (MBA:<1000+i>); structures with the same AP block share a division
+    D<block> (MBA:<2000+block>), which the volume never paints directly."""
+    d = root / "metadata/Allen-CCF-2020/test"
+    d.mkdir(parents=True)
+    terms = [{"label": "T-brain", "acronym": "brain", "identifier": "MBA:997"}]
+    members = []
+    for i in range(10, 26):
+        block = (i - 10) // 4
+        terms.append({"label": f"T-S{i}", "acronym": f"S{i}", "identifier": f"MBA:{1000 + i}"})
+        for level, lab in (("organ", "T-brain"), ("division", f"T-D{block}"), ("structure", f"T-S{i}"),
+                           ("substructure", f"T-S{i}")):
+            members.append({"parcellation_index": i, "parcellation_term_label": lab, "parcellation_term_set_name": level})
+    for block in range(4):
+        terms.append({"label": f"T-D{block}", "acronym": f"D{block}", "identifier": f"MBA:{2000 + block}"})
+    pd.DataFrame(terms).to_csv(d / "parcellation_term.csv", index=False)
+    pd.DataFrame(members).to_csv(d / "parcellation_to_parcellation_term_membership.csv", index=False)
+
+
 @pytest.fixture
 def data_root(tmp_path: Path) -> Path:
     root = tmp_path / "data"
@@ -143,6 +163,7 @@ def data_root(tmp_path: Path) -> Path:
         root / "parcellation.csv", index=False)
     write_taxonomy(root)
     write_cells(root)
+    write_ccf_terms(root)
     return root
 
 

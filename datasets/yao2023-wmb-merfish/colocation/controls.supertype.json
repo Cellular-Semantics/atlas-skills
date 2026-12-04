@@ -1,0 +1,675 @@
+{
+ "kind": "cell-positions controls",
+ "tool_version": "0.2.0",
+ "dataset_id": "yao2023-wmb-merfish",
+ "data_sha256": "9b977f4fb1dc42d1ce0607d72fb7fa59a92a2db216a15d6ae892ee362364b720",
+ "level": "supertype",
+ "profile": {
+  "dataset_id": "yao2023-wmb-merfish",
+  "data_sha256": "9b977f4fb1dc42d1ce0607d72fb7fa59a92a2db216a15d6ae892ee362364b720",
+  "level": "supertype",
+  "coordinate_space": "ccf",
+  "ladder_um": [
+   50.0,
+   100.0,
+   200.0,
+   400.0
+  ],
+  "territory_fraction": 0.9,
+  "ceiling_splits": 10,
+  "ceiling_min_cells": 40,
+  "reliable_self_bc": 0.5,
+  "diffuse_self_bc": 0.2,
+  "diffuse_territory_share": 0.5,
+  "contain_high": 0.8,
+  "contain_low": 0.3,
+  "ci_alpha": 0.05,
+  "seed": 0,
+  "knn_k": 10,
+  "radius_um": 30.0,
+  "shift_um": 100.0,
+  "n_shifts": 20,
+  "min_pairs": 50,
+  "z_call": 3.0,
+  "clq_effect": 1.2,
+  "region_level": "structure",
+  "bin_edges_um": [
+   -1000,
+   -900,
+   -800,
+   -700,
+   -600,
+   -500,
+   -475,
+   -450,
+   -425,
+   -400,
+   -375,
+   -350,
+   -325,
+   -300,
+   -275,
+   -250,
+   -225,
+   -200,
+   -175,
+   -150,
+   -125,
+   -100,
+   -75,
+   -50,
+   -25,
+   0,
+   25,
+   50,
+   75,
+   100,
+   125,
+   150,
+   175,
+   200,
+   225,
+   250,
+   275,
+   300,
+   325,
+   350,
+   375,
+   400,
+   425,
+   450,
+   475,
+   500,
+   600,
+   700,
+   800,
+   900,
+   1000,
+   1100,
+   1200,
+   1300,
+   1400,
+   1500,
+   1600,
+   1700,
+   1800,
+   1900,
+   2000,
+   2100,
+   2200,
+   2300,
+   2400,
+   2500,
+   2600,
+   2700,
+   2800,
+   2900,
+   3000
+  ],
+  "tail_max_um": 500.0,
+  "background_min_um": 1000.0,
+  "secondary_min_cells": 30,
+  "secondary_fold": 5.0,
+  "region_min_cells": 50,
+  "component_share": 0.05,
+  "region_diffuse_fold": 3.0
+ },
+ "profile_id": "5f98faa4e6eb",
+ "pairs": [
+  {
+   "control": "1153 CBX Purkinje Gaba_2 | 1157 Bergmann NN_1",
+   "type_a": "CS20230722_SUPT_1153",
+   "type_b": "CS20230722_SUPT_1157",
+   "label_a": "1153 CBX Purkinje Gaba_2",
+   "label_b": "1157 Bergmann NN_1",
+   "layer1_category": "≈",
+   "layer1_expected": [
+    "≈"
+   ],
+   "layer1_ok": true,
+   "scale_um": 50.0,
+   "layer1": {
+    "type_a": "CS20230722_SUPT_1153",
+    "type_b": "CS20230722_SUPT_1157",
+    "label_a": "1153 CBX Purkinje Gaba_2",
+    "label_b": "1157 Bergmann NN_1",
+    "profile_id": "5f98faa4e6eb",
+    "dataset_id": "yao2023-wmb-merfish",
+    "level": "supertype",
+    "layer": 1,
+    "scale_um": 50.0,
+    "n_a": 15123,
+    "n_b": 29613,
+    "bhattacharyya": 0.61475,
+    "BC_norm": 1.0548,
+    "ceil_a": 0.5003,
+    "ceil_b": 0.58279,
+    "contain_a_in_b": 0.70449,
+    "contain_a_in_b_ci": [
+     0.69717,
+     0.71171
+    ],
+    "contain_b_in_a": 0.4519,
+    "contain_b_in_a_ci": [
+     0.44623,
+     0.45757
+    ],
+    "contain_floor_a": 0.01498,
+    "contain_floor_b": 0.0222,
+    "contain_ceil_a": 0.46574,
+    "contain_ceil_b": 0.54056,
+    "norm_contain_a_in_b": 1.3162,
+    "norm_contain_b_in_a": 0.9693,
+    "diffuse_a": false,
+    "diffuse_b": false,
+    "ceiling_source_a": "own",
+    "ceiling_source_b": "own",
+    "category": "≈",
+    "top_shared_regions": [
+     {
+      "region": "AN",
+      "fraction_a": 0.1924,
+      "fraction_b": 0.1846,
+      "shared": 0.1846
+     },
+     {
+      "region": "CUL",
+      "fraction_a": 0.1727,
+      "fraction_b": 0.1313,
+      "shared": 0.1313
+     },
+     {
+      "region": "SIM",
+      "fraction_a": 0.1798,
+      "fraction_b": 0.1307,
+      "shared": 0.1307
+     }
+    ]
+   },
+   "layer2_category": "enriched",
+   "layer2_expected": [
+    "enriched"
+   ],
+   "layer2_ok": true,
+   "layer2": {
+    "type_a": "CS20230722_SUPT_1153",
+    "type_b": "CS20230722_SUPT_1157",
+    "label_a": "1153 CBX Purkinje Gaba_2",
+    "label_b": "1157 Bergmann NN_1",
+    "profile_id": "5f98faa4e6eb",
+    "dataset_id": "yao2023-wmb-merfish",
+    "level": "supertype",
+    "layer": 2,
+    "scale_um": 30.0,
+    "knn_k": 10,
+    "radius_um": 30.0,
+    "baseline": "random shift ≤100 µm",
+    "clq_a_to_b": 1.5093,
+    "clq_b_to_a": 1.5628,
+    "null_z": 110.746,
+    "null_z_b_to_a": 125.933,
+    "n_pairs_observed": 44907,
+    "n_pairs_observed_b_to_a": 46736,
+    "null_mean_pairs": 26953.3,
+    "frac_a_with_b_within_r": 0.93606,
+    "frac_b_with_a_within_r": 0.70232,
+    "n_a": 15123,
+    "n_b": 29612,
+    "n_sections": 14,
+    "section_clq_iqr": [
+     1.3597,
+     1.5479
+    ],
+    "category": "enriched",
+    "q_value": 0.0
+   }
+  },
+  {
+   "control": "0267 STR D1 Gaba_3 | 0277 STR D2 Gaba_4",
+   "type_a": "CS20230722_SUPT_0267",
+   "type_b": "CS20230722_SUPT_0277",
+   "label_a": "0267 STR D1 Gaba_3",
+   "label_b": "0277 STR D2 Gaba_4",
+   "layer1_category": "≈",
+   "layer1_expected": [
+    "≈"
+   ],
+   "layer1_ok": true,
+   "scale_um": 100.0,
+   "layer1": {
+    "type_a": "CS20230722_SUPT_0267",
+    "type_b": "CS20230722_SUPT_0277",
+    "label_a": "0267 STR D1 Gaba_3",
+    "label_b": "0277 STR D2 Gaba_4",
+    "profile_id": "5f98faa4e6eb",
+    "dataset_id": "yao2023-wmb-merfish",
+    "level": "supertype",
+    "layer": 1,
+    "scale_um": 100.0,
+    "n_a": 48856,
+    "n_b": 69731,
+    "bhattacharyya": 0.88011,
+    "BC_norm": 1.0177,
+    "ceil_a": 0.83626,
+    "ceil_b": 0.86477,
+    "contain_a_in_b": 0.84497,
+    "contain_a_in_b_ci": [
+     0.84174,
+     0.84816
+    ],
+    "contain_b_in_a": 0.70464,
+    "contain_b_in_a_ci": [
+     0.70124,
+     0.70801
+    ],
+    "contain_floor_a": 0.04032,
+    "contain_floor_b": 0.04926,
+    "contain_ceil_a": 0.72648,
+    "contain_ceil_b": 0.76388,
+    "norm_contain_a_in_b": 1.1135,
+    "norm_contain_b_in_a": 0.9682,
+    "diffuse_a": false,
+    "diffuse_b": false,
+    "ceiling_source_a": "own",
+    "ceiling_source_b": "own",
+    "category": "≈",
+    "top_shared_regions": [
+     {
+      "region": "CP",
+      "fraction_a": 0.9918,
+      "fraction_b": 0.9694,
+      "shared": 0.9694
+     },
+     {
+      "region": "cc",
+      "fraction_a": 0.0033,
+      "fraction_b": 0.0126,
+      "shared": 0.0033
+     },
+     {
+      "region": "VL-unassigned",
+      "fraction_a": 0.0021,
+      "fraction_b": 0.0024,
+      "shared": 0.0021
+     }
+    ]
+   }
+  },
+  {
+   "control": "1187 VLMC NN_1 | 1186 ABC NN_1",
+   "type_a": "CS20230722_SUPT_1187",
+   "type_b": "CS20230722_SUPT_1186",
+   "label_a": "1187 VLMC NN_1",
+   "label_b": "1186 ABC NN_1",
+   "layer1_category": "b⊂a",
+   "layer1_expected": [
+    "partial",
+    "≈"
+   ],
+   "layer1_ok": false,
+   "scale_um": 100.0,
+   "layer1": {
+    "type_a": "CS20230722_SUPT_1187",
+    "type_b": "CS20230722_SUPT_1186",
+    "label_a": "1187 VLMC NN_1",
+    "label_b": "1186 ABC NN_1",
+    "profile_id": "5f98faa4e6eb",
+    "dataset_id": "yao2023-wmb-merfish",
+    "level": "supertype",
+    "layer": 1,
+    "scale_um": 100.0,
+    "n_a": 53602,
+    "n_b": 19080,
+    "bhattacharyya": 0.54435,
+    "BC_norm": 0.7599,
+    "ceil_a": 0.7163,
+    "ceil_b": 0.57242,
+    "contain_a_in_b": 0.37206,
+    "contain_a_in_b_ci": [
+     0.36797,
+     0.37616
+    ],
+    "contain_b_in_a": 0.65723,
+    "contain_b_in_a_ci": [
+     0.65047,
+     0.66394
+    ],
+    "contain_floor_a": 0.04873,
+    "contain_floor_b": 0.02315,
+    "contain_ceil_a": 0.66258,
+    "contain_ceil_b": 0.5369,
+    "norm_contain_a_in_b": 0.6791,
+    "norm_contain_b_in_a": 0.9913,
+    "diffuse_a": false,
+    "diffuse_b": false,
+    "ceiling_source_a": "own",
+    "ceiling_source_b": "own",
+    "category": "b⊂a",
+    "top_shared_regions": [
+     {
+      "region": "unassigned",
+      "fraction_a": 0.238,
+      "fraction_b": 0.3608,
+      "shared": 0.238
+     },
+     {
+      "region": "brain-unassigned",
+      "fraction_a": 0.0566,
+      "fraction_b": 0.0492,
+      "shared": 0.0492
+     },
+     {
+      "region": "OLF-unassigned",
+      "fraction_a": 0.0272,
+      "fraction_b": 0.0211,
+      "shared": 0.0211
+     }
+    ]
+   }
+  },
+  {
+   "control": "<largest Vip supertype> | 0030 L2/3 IT CTX Glut_2",
+   "type_a": "CS20230722_SUPT_0177",
+   "type_b": "CS20230722_SUPT_0030",
+   "label_a": "0177 Vip Gaba_5",
+   "label_b": "0030 L2/3 IT CTX Glut_2",
+   "layer1_category": "b⊂a",
+   "layer1_expected": [
+    "a⊂b"
+   ],
+   "layer1_ok": false,
+   "scale_um": 400.0,
+   "layer1": {
+    "type_a": "CS20230722_SUPT_0177",
+    "type_b": "CS20230722_SUPT_0030",
+    "label_a": "0177 Vip Gaba_5",
+    "label_b": "0030 L2/3 IT CTX Glut_2",
+    "profile_id": "5f98faa4e6eb",
+    "dataset_id": "yao2023-wmb-merfish",
+    "level": "supertype",
+    "layer": 1,
+    "scale_um": 400.0,
+    "n_a": 3285,
+    "n_b": 79882,
+    "bhattacharyya": 0.5977,
+    "BC_norm": 0.6037,
+    "ceil_a": 0.51888,
+    "ceil_b": 0.99003,
+    "contain_a_in_b": 0.39482,
+    "contain_a_in_b_ci": [
+     0.37824,
+     0.41165
+    ],
+    "contain_b_in_a": 0.72422,
+    "contain_b_in_a_ci": [
+     0.72111,
+     0.72731
+    ],
+    "contain_floor_a": 0.1922,
+    "contain_floor_b": 0.08917,
+    "contain_ceil_a": 0.48344,
+    "contain_ceil_b": 0.89327,
+    "norm_contain_a_in_b": 0.3801,
+    "norm_contain_b_in_a": 1.8267,
+    "diffuse_a": false,
+    "diffuse_b": false,
+    "ceiling_source_a": "own",
+    "ceiling_source_b": "own",
+    "category": "b⊂a",
+    "top_shared_regions": [
+     {
+      "region": "MOs",
+      "fraction_a": 0.1093,
+      "fraction_b": 0.1337,
+      "shared": 0.1093
+     },
+     {
+      "region": "MOp",
+      "fraction_a": 0.0709,
+      "fraction_b": 0.1314,
+      "shared": 0.0709
+     },
+     {
+      "region": "VISp",
+      "fraction_a": 0.0508,
+      "fraction_b": 0.0846,
+      "shared": 0.0508
+     }
+    ]
+   }
+  },
+  {
+   "control": "1194 Microglia NN_1 | 0030 L2/3 IT CTX Glut_2",
+   "type_a": "CS20230722_SUPT_1194",
+   "type_b": "CS20230722_SUPT_0030",
+   "label_a": "1194 Microglia NN_1",
+   "label_b": "0030 L2/3 IT CTX Glut_2",
+   "layer1_category": "diffuse",
+   "layer1_expected": [
+    "diffuse"
+   ],
+   "layer1_ok": true,
+   "scale_um": 400.0,
+   "layer1": {
+    "type_a": "CS20230722_SUPT_1194",
+    "type_b": "CS20230722_SUPT_0030",
+    "label_a": "1194 Microglia NN_1",
+    "label_b": "0030 L2/3 IT CTX Glut_2",
+    "profile_id": "5f98faa4e6eb",
+    "dataset_id": "yao2023-wmb-merfish",
+    "level": "supertype",
+    "layer": 1,
+    "scale_um": 400.0,
+    "n_a": 48745,
+    "n_b": 79882,
+    "bhattacharyya": 0.37641,
+    "BC_norm": 0.3802,
+    "ceil_a": 0.88565,
+    "ceil_b": 0.99003,
+    "contain_a_in_b": 0.11437,
+    "contain_a_in_b_ci": [
+     0.11158,
+     0.11723
+    ],
+    "contain_b_in_a": 0.88544,
+    "contain_b_in_a_ci": [
+     0.88322,
+     0.88763
+    ],
+    "contain_floor_a": 0.73885,
+    "contain_floor_b": 0.08917,
+    "contain_ceil_a": 0.78181,
+    "contain_ceil_b": 0.89327,
+    "norm_contain_a_in_b": 0.0313,
+    "norm_contain_b_in_a": 3.4123,
+    "diffuse_a": true,
+    "diffuse_b": false,
+    "ceiling_source_a": "own",
+    "ceiling_source_b": "own",
+    "category": "diffuse",
+    "top_shared_regions": [
+     {
+      "region": "MOs",
+      "fraction_a": 0.0356,
+      "fraction_b": 0.1337,
+      "shared": 0.0356
+     },
+     {
+      "region": "MOp",
+      "fraction_a": 0.032,
+      "fraction_b": 0.1314,
+      "shared": 0.032
+     },
+     {
+      "region": "SSs",
+      "fraction_a": 0.0238,
+      "fraction_b": 0.0815,
+      "shared": 0.0238
+     }
+    ]
+   }
+  },
+  {
+   "control": "0030 L2/3 IT CTX Glut_2 | 1153 CBX Purkinje Gaba_2",
+   "type_a": "CS20230722_SUPT_0030",
+   "type_b": "CS20230722_SUPT_1153",
+   "label_a": "0030 L2/3 IT CTX Glut_2",
+   "label_b": "1153 CBX Purkinje Gaba_2",
+   "layer1_category": "disjoint",
+   "layer1_expected": [
+    "disjoint"
+   ],
+   "layer1_ok": true,
+   "scale_um": 50.0,
+   "layer1": {
+    "type_a": "CS20230722_SUPT_0030",
+    "type_b": "CS20230722_SUPT_1153",
+    "label_a": "0030 L2/3 IT CTX Glut_2",
+    "label_b": "1153 CBX Purkinje Gaba_2",
+    "profile_id": "5f98faa4e6eb",
+    "dataset_id": "yao2023-wmb-merfish",
+    "level": "supertype",
+    "layer": 1,
+    "scale_um": 50.0,
+    "n_a": 79882,
+    "n_b": 15123,
+    "bhattacharyya": 0.0,
+    "BC_norm": 0.0,
+    "ceil_a": 0.6652,
+    "ceil_b": 0.5003,
+    "contain_a_in_b": 0.0,
+    "contain_a_in_b_ci": [
+     0.0,
+     5e-05
+    ],
+    "contain_b_in_a": 0.0,
+    "contain_b_in_a_ci": [
+     0.0,
+     0.00025
+    ],
+    "contain_floor_a": 0.03776,
+    "contain_floor_b": 0.01498,
+    "contain_ceil_a": 0.61161,
+    "contain_ceil_b": 0.46574,
+    "norm_contain_a_in_b": -0.0332,
+    "norm_contain_b_in_a": -0.0658,
+    "diffuse_a": false,
+    "diffuse_b": false,
+    "ceiling_source_a": "own",
+    "ceiling_source_b": "own",
+    "category": "disjoint",
+    "top_shared_regions": [
+     {
+      "region": "unassigned",
+      "fraction_a": 0.0004,
+      "fraction_b": 0.0417,
+      "shared": 0.0004
+     }
+    ]
+   }
+  }
+ ],
+ "regions": [
+  {
+   "control": "0633 MH Tac2 Glut_2 in MH",
+   "verdict": "confined_with_registration_tail",
+   "expected": [
+    "confined",
+    "confined_with_registration_tail"
+   ],
+   "ok": true,
+   "profile": {
+    "type": "CS20230722_SUPT_0633",
+    "label": "0633 MH Tac2 Glut_2",
+    "profile_id": "5f98faa4e6eb",
+    "region": "MBA:483",
+    "region_acronym": "MH",
+    "region_how": "painted",
+    "target_was_main_region": false,
+    "n_total": 1664,
+    "n_inside": 1509,
+    "fraction_inside": 0.9069,
+    "n_registration_tail": 513,
+    "n_background": 0,
+    "n_secondary": 0,
+    "tail_decay_um": 16.1,
+    "background_density_per_mm3": 0.0,
+    "inside_enrichment": 1335.315,
+    "main_region": "MH",
+    "main_region_enrichment": 977.053,
+    "secondary_regions": [],
+    "verdict": "confined_with_registration_tail",
+    "confidence_inside_median": 0.6955,
+    "confidence_far_median": 0.5063
+   }
+  },
+  {
+   "control": "0267 STR D1 Gaba_3 in CP",
+   "verdict": "confined",
+   "expected": [
+    "confined",
+    "confined_with_registration_tail"
+   ],
+   "ok": true,
+   "profile": {
+    "type": "CS20230722_SUPT_0267",
+    "label": "0267 STR D1 Gaba_3",
+    "profile_id": "5f98faa4e6eb",
+    "region": "MBA:672",
+    "region_acronym": "CP",
+    "region_how": "painted",
+    "target_was_main_region": false,
+    "n_total": 48856,
+    "n_inside": 48413,
+    "fraction_inside": 0.9909,
+    "n_registration_tail": 1471,
+    "n_background": 0,
+    "n_secondary": 0,
+    "tail_decay_um": 13.9,
+    "background_density_per_mm3": 0.0,
+    "inside_enrichment": 16.627,
+    "main_region": "CP",
+    "main_region_enrichment": 15.641,
+    "secondary_regions": [],
+    "verdict": "confined",
+    "confidence_inside_median": 0.7723,
+    "confidence_far_median": 0.7056
+   }
+  },
+  {
+   "control": "1194 Microglia NN_1 in CP",
+   "verdict": "diffuse",
+   "expected": [
+    "diffuse"
+   ],
+   "ok": true,
+   "profile": {
+    "type": "CS20230722_SUPT_1194",
+    "label": "1194 Microglia NN_1",
+    "profile_id": "5f98faa4e6eb",
+    "region": "MBA:672",
+    "region_acronym": "CP",
+    "region_how": "painted",
+    "target_was_main_region": false,
+    "n_total": 48745,
+    "n_inside": 3099,
+    "fraction_inside": 0.0636,
+    "n_registration_tail": 1662,
+    "n_background": 43984,
+    "n_secondary": 0,
+    "tail_decay_um": 466.8,
+    "background_density_per_mm3": 1461.057,
+    "inside_enrichment": 1.067,
+    "main_region": "CP",
+    "main_region_enrichment": 0.996,
+    "secondary_regions": [],
+    "verdict": "diffuse",
+    "confidence_inside_median": 0.5623,
+    "confidence_far_median": 0.5699
+   }
+  }
+ ],
+ "n_checked": 10,
+ "n_unexpected": 2,
+ "profile_ok": false
+}

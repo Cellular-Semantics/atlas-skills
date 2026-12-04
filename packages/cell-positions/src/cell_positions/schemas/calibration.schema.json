@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Cellular-Semantics/atlas-skills/packages/cell-positions/calibration.schema.json",
+  "title": "cell-positions calibration",
+  "description": "Per-type territory statistics for one dataset conversion, one taxonomy level and one profile, written by `cell-positions calibrate` and read by `score` and `controls`, which refuse a calibration whose profile_id or data_sha256 differs from theirs. Every number is computed from the data: split-half ceilings, the share of all cells inside each territory (floor), and the finest grid size at which the type's own split halves still resemble each other.",
+  "type": "object",
+  "required": ["kind", "tool_version", "profile", "profile_id", "dataset_id", "data_sha256", "level", "parent_level", "n_cells_ccf", "rungs", "types"],
+  "properties": {
+    "kind": { "const": "cell-positions calibration" },
+    "tool_version": { "type": "string" },
+    "profile": { "type": "object", "description": "Every parameter the numbers depend on (cell_positions.profile.Profile)." },
+    "profile_id": { "type": "string", "pattern": "^[0-9a-f]{12}$", "description": "First 12 hex characters of the SHA-256 of the profile's canonical JSON." },
+    "dataset_id": { "type": "string" },
+    "data_sha256": { "type": "string", "description": "spec_sha256 of the conversion the calibration was made on." },
+    "level": { "type": "string", "description": "Taxonomy level the types are taken at." },
+    "parent_level": { "type": ["string", "null"], "description": "The level small types borrow normalisation ceilings from." },
+    "n_cells_ccf": { "type": "integer", "description": "CCF-registered cells used." },
+    "rungs": {
+      "type": "object",
+      "description": "Per grid size (µm, as a string key): sampled voxels and the top-1 split-half recovery over all types with at least ceiling_min_cells (for comparison with the reference run, which used 200 cells at 100 µm).",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["n_sampled_voxels"],
+        "properties": {
+          "n_sampled_voxels": { "type": "integer" },
+          "top1_recovery_all_types": { "type": ["number", "null"] }
+        }
+      }
+    },
+    "types": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["accession", "name", "n_cells", "parent", "ceiling_source", "reliable_um", "diffuse", "rungs"],
+        "properties": {
+          "accession": { "type": "string", "description": "Taxonomy accession at `level`." },
+          "name": { "type": "string", "description": "The taxonomy's name for it." },
+          "n_cells": { "type": "integer", "description": "CCF-registered cells of the type." },
+          "parent": { "type": ["string", "null"], "description": "Accession at parent_level." },
+          "ceiling_source": { "enum": ["own", "parent", "none"], "description": "own: ceilings from the type's own split halves. parent: fewer than ceiling_min_cells, so normalisation uses the parent's ceilings (higher, so conservative). none: neither; the type is not assessable." },
+          "reliable_um": { "type": ["number", "null"], "description": "Finest grid size at which the type's own split halves overlap at least reliable_self_bc. Null: no rung of the ladder is reliable, and the type is not assessable at territory scale." },
+          "diffuse": { "type": "boolean", "description": "Territory at the coarsest rung covers more than diffuse_territory_share of the sampled voxels: spread through the brain (microglia, astrocytes). Pairs with it are reported but not categorised." },
+          "rungs": {
+            "type": "object",
+            "description": "Per grid size: territory_share (territory voxels over sampled voxels), floor (share of all cells inside the territory), self_overlap (the type's own split-half Bhattacharyya), ceil_overlap and ceil_contain (the ceilings used for normalisation: own, or the parent's).",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "territory_share": { "type": ["number", "null"] },
+                "floor": { "type": ["number", "null"] },
+                "self_overlap": { "type": ["number", "null"] },
+                "ceil_overlap": { "type": ["number", "null"] },
+                "ceil_contain": { "type": ["number", "null"] }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

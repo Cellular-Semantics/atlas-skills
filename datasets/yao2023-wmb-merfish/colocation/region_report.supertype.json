@@ -1,0 +1,436 @@
+{
+ "dataset_id": "yao2023-wmb-merfish",
+ "profile_id": "5f98faa4e6eb",
+ "level": "supertype",
+ "n_types": 1144,
+ "verdicts": {
+  "multi_region": 256,
+  "confined_with_registration_tail": 811,
+  "confined": 15,
+  "confined_with_noise": 44,
+  "diffuse": 15,
+  "elsewhere": 3
+ },
+ "tail_decay_um": {
+  "n_types": 824,
+  "median": 112.3,
+  "q25": 68.1,
+  "q75": 171.3,
+  "by_division": [
+   {
+    "division": "HY",
+    "n": 155,
+    "median": 95.5,
+    "q25": 61.8,
+    "q75": 144.4
+   },
+   {
+    "division": "?",
+    "n": 140,
+    "median": 114.8,
+    "q25": 67.4,
+    "q75": 166.1
+   },
+   {
+    "division": "MB",
+    "n": 130,
+    "median": 105.9,
+    "q25": 73.2,
+    "q75": 176.5
+   },
+   {
+    "division": "STR",
+    "n": 82,
+    "median": 114.6,
+    "q25": 78.7,
+    "q75": 177.9
+   },
+   {
+    "division": "MY",
+    "n": 79,
+    "median": 126.2,
+    "q25": 92.8,
+    "q75": 203.8
+   },
+   {
+    "division": "P",
+    "n": 72,
+    "median": 119.6,
+    "q25": 59.8,
+    "q75": 204.4
+   },
+   {
+    "division": "TH",
+    "n": 46,
+    "median": 42.0,
+    "q25": 23.2,
+    "q75": 95.2
+   },
+   {
+    "division": "HPF",
+    "n": 32,
+    "median": 142.2,
+    "q25": 90.3,
+    "q75": 189.2
+   },
+   {
+    "division": "PAL",
+    "n": 30,
+    "median": 151.4,
+    "q25": 116.4,
+    "q75": 226.6
+   },
+   {
+    "division": "CTXsp",
+    "n": 18,
+    "median": 121.6,
+    "q25": 105.7,
+    "q75": 150.5
+   },
+   {
+    "division": "OLF",
+    "n": 14,
+    "median": 165.8,
+    "q25": 103.6,
+    "q75": 203.5
+   },
+   {
+    "division": "Isocortex",
+    "n": 7,
+    "median": 55.9,
+    "q25": 46.4,
+    "q75": 146.4
+   },
+   {
+    "division": "lfbs",
+    "n": 5,
+    "median": 114.6,
+    "q25": 77.9,
+    "q75": 137.4
+   }
+  ]
+ },
+ "multi_region_spot_check": [
+  {
+   "type": "CS20230722_SUPT_1155",
+   "label": "1155 CB Granule Glut_2",
+   "main_region": "CUL",
+   "fraction_inside": 0.1691,
+   "secondary": [
+    {
+     "region": "AN",
+     "fraction_of_type": 0.1413,
+     "in_type_name": false
+    },
+    {
+     "region": "PFL",
+     "fraction_of_type": 0.0825,
+     "in_type_name": false
+    },
+    {
+     "region": "SIM",
+     "fraction_of_type": 0.0646,
+     "in_type_name": false
+    },
+    {
+     "region": "CENT",
+     "fraction_of_type": 0.0613,
+     "in_type_name": false
+    }
+   ],
+   "main_in_type_name": false,
+   "any_secondary_in_type_name": false,
+   "confidence_inside_median": 0.7182,
+   "confidence_far_median": 0.7018
+  },
+  {
+   "type": "CS20230722_SUPT_1160",
+   "label": "1160 Astro-NT NN_2",
+   "main_region": "MB-unassigned",
+   "fraction_inside": 0.2741,
+   "secondary": [
+    {
+     "region": "HY-unassigned",
+     "fraction_of_type": 0.0238,
+     "in_type_name": false
+    },
+    {
+     "region": "MV",
+     "fraction_of_type": 0.0214,
+     "in_type_name": false
+    },
+    {
+     "region": "GPe",
+     "fraction_of_type": 0.0196,
+     "in_type_name": false
+    },
+    {
+     "region": "SI",
+     "fraction_of_type": 0.0182,
+     "in_type_name": false
+    }
+   ],
+   "main_in_type_name": false,
+   "any_secondary_in_type_name": false,
+   "confidence_inside_median": 0.6216,
+   "confidence_far_median": 0.6382
+  },
+  {
+   "type": "CS20230722_SUPT_1161",
+   "label": "1161 Astro-TE NN_1",
+   "main_region": "cc",
+   "fraction_inside": 0.0869,
+   "secondary": [
+    {
+     "region": "DG",
+     "fraction_of_type": 0.0533,
+     "in_type_name": false
+    },
+    {
+     "region": "PIR",
+     "fraction_of_type": 0.0386,
+     "in_type_name": false
+    },
+    {
+     "region": "ENTm",
+     "fraction_of_type": 0.0323,
+     "in_type_name": false
+    },
+    {
+     "region": "CA3",
+     "fraction_of_type": 0.0307,
+     "in_type_name": false
+    }
+   ],
+   "main_in_type_name": false,
+   "any_secondary_in_type_name": false,
+   "confidence_inside_median": 0.686,
+   "confidence_far_median": 0.628
+  },
+  {
+   "type": "CS20230722_SUPT_1149",
+   "label": "1149 CBX MLI Megf11 Gaba_1",
+   "main_region": "AN",
+   "fraction_inside": 0.1985,
+   "secondary": [
+    {
+     "region": "CUL",
+     "fraction_of_type": 0.1322,
+     "in_type_name": false
+    },
+    {
+     "region": "CENT",
+     "fraction_of_type": 0.1006,
+     "in_type_name": false
+    },
+    {
+     "region": "SIM",
+     "fraction_of_type": 0.0568,
+     "in_type_name": false
+    },
+    {
+     "region": "PFL",
+     "fraction_of_type": 0.0576,
+     "in_type_name": false
+    }
+   ],
+   "main_in_type_name": false,
+   "any_secondary_in_type_name": false,
+   "confidence_inside_median": 0.7628,
+   "confidence_far_median": 0.7621
+  },
+  {
+   "type": "CS20230722_SUPT_0024",
+   "label": "0024 L4/5 IT CTX Glut_2",
+   "main_region": "SSp-bfd",
+   "fraction_inside": 0.1842,
+   "secondary": [
+    {
+     "region": "SSp-m",
+     "fraction_of_type": 0.16,
+     "in_type_name": false
+    },
+    {
+     "region": "SSs",
+     "fraction_of_type": 0.0944,
+     "in_type_name": false
+    },
+    {
+     "region": "SSp-ul",
+     "fraction_of_type": 0.0458,
+     "in_type_name": false
+    },
+    {
+     "region": "SSp-n",
+     "fraction_of_type": 0.0325,
+     "in_type_name": false
+    }
+   ],
+   "main_in_type_name": false,
+   "any_secondary_in_type_name": false,
+   "confidence_inside_median": 0.7222,
+   "confidence_far_median": 0.7279
+  },
+  {
+   "type": "CS20230722_SUPT_1157",
+   "label": "1157 Bergmann NN_1",
+   "main_region": "AN",
+   "fraction_inside": 0.1846,
+   "secondary": [
+    {
+     "region": "CUL",
+     "fraction_of_type": 0.1275,
+     "in_type_name": false
+    },
+    {
+     "region": "CENT",
+     "fraction_of_type": 0.1173,
+     "in_type_name": false
+    },
+    {
+     "region": "PFL",
+     "fraction_of_type": 0.0667,
+     "in_type_name": false
+    },
+    {
+     "region": "SIM",
+     "fraction_of_type": 0.0491,
+     "in_type_name": false
+    }
+   ],
+   "main_in_type_name": false,
+   "any_secondary_in_type_name": false,
+   "confidence_inside_median": 0.6578,
+   "confidence_far_median": 0.6571
+  },
+  {
+   "type": "CS20230722_SUPT_0115",
+   "label": "0115 L6 CT CTX Glut_2",
+   "main_region": "MOp",
+   "fraction_inside": 0.2071,
+   "secondary": [
+    {
+     "region": "SSp-m",
+     "fraction_of_type": 0.0783,
+     "in_type_name": false
+    },
+    {
+     "region": "SSs",
+     "fraction_of_type": 0.0743,
+     "in_type_name": false
+    },
+    {
+     "region": "SSp-bfd",
+     "fraction_of_type": 0.0564,
+     "in_type_name": false
+    },
+    {
+     "region": "MOs",
+     "fraction_of_type": 0.0496,
+     "in_type_name": false
+    }
+   ],
+   "main_in_type_name": false,
+   "any_secondary_in_type_name": false,
+   "confidence_inside_median": 0.7517,
+   "confidence_far_median": 0.7483
+  },
+  {
+   "type": "CS20230722_SUPT_0032",
+   "label": "0032 L2/3 IT CTX Glut_4",
+   "main_region": "VISp",
+   "fraction_inside": 0.1295,
+   "secondary": [
+    {
+     "region": "MOs",
+     "fraction_of_type": 0.1046,
+     "in_type_name": false
+    },
+    {
+     "region": "AId",
+     "fraction_of_type": 0.0645,
+     "in_type_name": false
+    },
+    {
+     "region": "TEa",
+     "fraction_of_type": 0.0563,
+     "in_type_name": false
+    },
+    {
+     "region": "AIp",
+     "fraction_of_type": 0.0428,
+     "in_type_name": false
+    }
+   ],
+   "main_in_type_name": false,
+   "any_secondary_in_type_name": false,
+   "confidence_inside_median": 0.7003,
+   "confidence_far_median": 0.7102
+  },
+  {
+   "type": "CS20230722_SUPT_0030",
+   "label": "0030 L2/3 IT CTX Glut_2",
+   "main_region": "MOs",
+   "fraction_inside": 0.1334,
+   "secondary": [
+    {
+     "region": "MOp",
+     "fraction_of_type": 0.0638,
+     "in_type_name": false
+    },
+    {
+     "region": "VISa",
+     "fraction_of_type": 0.0251,
+     "in_type_name": false
+    },
+    {
+     "region": "ORBvl",
+     "fraction_of_type": 0.0212,
+     "in_type_name": false
+    },
+    {
+     "region": "RSPagl",
+     "fraction_of_type": 0.0218,
+     "in_type_name": false
+    }
+   ],
+   "main_in_type_name": false,
+   "any_secondary_in_type_name": false,
+   "confidence_inside_median": 0.7298,
+   "confidence_far_median": 0.7192
+  },
+  {
+   "type": "CS20230722_SUPT_1175",
+   "label": "1175 Ependymal NN_1",
+   "main_region": "V3-unassigned",
+   "fraction_inside": 0.169,
+   "secondary": [
+    {
+     "region": "VL-unassigned",
+     "fraction_of_type": 0.1413,
+     "in_type_name": false
+    },
+    {
+     "region": "cc",
+     "fraction_of_type": 0.0874,
+     "in_type_name": false
+    },
+    {
+     "region": "AQ",
+     "fraction_of_type": 0.0635,
+     "in_type_name": false
+    },
+    {
+     "region": "V4-unassigned",
+     "fraction_of_type": 0.0617,
+     "in_type_name": false
+    }
+   ],
+   "main_in_type_name": false,
+   "any_secondary_in_type_name": false,
+   "confidence_inside_median": 0.7206,
+   "confidence_far_median": 0.6997
+  }
+ ],
+ "spot_check_named_in_taxonomy": 0
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Cellular-Semantics/atlas-skills/packages/cell-positions/controls.schema.json",
+  "title": "cell-positions control report",
+  "description": "The control pairs and regions scored with one profile, with their provisional expected categories. A control in an unexpected category is a finding about the profile (thresholds, ladder, territory rule) or about the expectation; `profile_ok` is false when any control is unexpected. Written by `cell-positions controls`.",
+  "type": "object",
+  "required": ["kind", "tool_version", "dataset_id", "profile", "profile_id", "pairs", "regions", "n_checked", "n_unexpected", "profile_ok"],
+  "properties": {
+    "kind": { "const": "cell-positions controls" },
+    "tool_version": { "type": "string" },
+    "dataset_id": { "type": "string" },
+    "data_sha256": { "type": "string" },
+    "level": { "type": "string" },
+    "profile": { "type": "object" },
+    "profile_id": { "type": "string", "pattern": "^[0-9a-f]{12}$" },
+    "pairs": { "type": "array", "items": { "type": "object", "required": ["control"], "properties": { "control": { "type": "string" }, "status": { "const": "missing" }, "layer1_category": { "type": "string" }, "layer1_expected": { "type": "array" }, "layer1_ok": { "type": ["boolean", "null"] }, "layer2_category": { "type": "string" }, "layer2_ok": { "type": ["boolean", "null"] } } } },
+    "regions": { "type": "array", "items": { "type": "object", "required": ["control"] } },
+    "n_checked": { "type": "integer" },
+    "n_unexpected": { "type": "integer" },
+    "profile_ok": { "type": ["boolean", "null"] }
+  }
+}

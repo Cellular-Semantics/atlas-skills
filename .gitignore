@@ -38,6 +38,8 @@ evals/onto-mapping/slice-*-p[0-9].txt
 
 # Spatial datasets: specs, manifests and QC reports under datasets/<id>/ are
 # committed; the downloaded ABC Atlas files and converted h5ad are not.
-datasets/data/
+# No trailing slash: in a worktree it is often a symlink to the main
+# checkout's copy, and "datasets/data/" matches only a real directory.
+datasets/data
 # cell-positions: a second venv for the [interop] extra (squidpy, spatialdata)
 packages/cell-positions/.venv-interop/

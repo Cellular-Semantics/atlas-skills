@@ -271,9 +271,44 @@ def test_the_manifest_wires_each_script_to_its_event():
     post = {m["matcher"]: [h["command"] for h in m["hooks"]] for m in manifest["PostToolUse"]}
     assert any("deny_output_write.py" in c for c in pre)
     assert any("check_spec.py" in c for c in post["Write|Edit|MultiEdit|Bash"])
+    assert any("check_evidence.py" in c for c in post["Write|Edit|MultiEdit|Bash"])
     assert any("check_output.py" in c for c in post["Bash"])
     for event in manifest.values():
         for m in event:
             for h in m["hooks"]:
                 name = h["command"].split("/hooks/")[1].rstrip('"')
                 assert (HOOKS / name).is_file(), name
+
+
+# -- the evidence check -------------------------------------------------------
+
+CHECK_EVIDENCE = HOOKS / "check_evidence.py"
+
+
+def test_evidence_with_problems_is_sent_back(tmp_path):
+    f = tmp_path / "claims.colocation-evidence.json"
+    f.write_text("[]")
+    bin_ = fake_cli(tmp_path, {"ok": False, "problems": ["record 0: contain_a_in_b = 0.42 but the row says 0.39"]}, 2)
+    r = run(CHECK_EVIDENCE, spec_write(f), {"CELL_POSITIONS_BIN": bin_})
+    assert r.returncode == 2
+    assert "0.42" in r.stderr and "relation table" in r.stderr
+
+
+def test_passing_evidence_and_other_files_are_quiet(tmp_path):
+    f = tmp_path / "claims.colocation-evidence.json"
+    f.write_text("[]")
+    ok = fake_cli(tmp_path, {"ok": True, "problems": []}, 0)
+    assert run(CHECK_EVIDENCE, spec_write(f), {"CELL_POSITIONS_BIN": ok}).returncode == 0
+    other = tmp_path / "notes.json"
+    other.write_text("[]")
+    bad = fake_cli(tmp_path, {"ok": False, "problems": ["x"]}, 2)
+    assert run(CHECK_EVIDENCE, spec_write(other), {"CELL_POSITIONS_BIN": bad}).returncode == 0
+    read = {"tool_name": "Bash", "tool_input": {"command": f"cat {f}"}, "cwd": str(tmp_path)}
+    assert run(CHECK_EVIDENCE, read, {"CELL_POSITIONS_BIN": bad}).returncode == 0
+
+
+def test_an_evidence_checker_that_cannot_run_says_so(tmp_path):
+    f = tmp_path / "claims.colocation-evidence.json"
+    f.write_text("[]")
+    r = run(CHECK_EVIDENCE, spec_write(f), {"CELL_POSITIONS_BIN": str(tmp_path / "missing")})
+    assert r.returncode == 0 and "unchecked" in r.stdout

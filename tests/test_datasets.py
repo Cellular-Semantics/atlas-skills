@@ -45,6 +45,24 @@ def test_manifest_matches_its_spec(spec_path):
         f["n_removed"] for f in manifest["filters_applied"])
 
 
+COLOCATION = sorted(DATASETS.glob("*/colocation/*.json"))
+KIND_SCHEMA = {"cell-positions calibration": "calibration", "cell-positions scores": "scores",
+               "cell-positions region profiles": "region_profiles", "cell-positions controls": "controls"}
+
+
+@pytest.mark.parametrize("path", COLOCATION, ids=[f"{p.parent.parent.name}/{p.name}" for p in COLOCATION])
+def test_colocation_outputs_match_their_schemas_and_data(path):
+    doc = json.loads(path.read_text())
+    kind = doc.get("kind")
+    if kind not in KIND_SCHEMA:   # comparisons and reports are derived summaries, not declared outputs
+        assert kind in ("cell-positions controls comparison", None), kind
+        return
+    assert schemas.errors(KIND_SCHEMA[kind], doc) == []
+    manifest = json.loads((path.parent.parent / "manifest.json").read_text())
+    # Computed on the conversion committed beside it, not an older one.
+    assert doc.get("data_sha256") == manifest["spec_sha256"], f"{path.name}: rerun after the conversion changed"
+
+
 @pytest.mark.parametrize("spec_path", SPECS, ids=[p.parent.name for p in SPECS])
 def test_qc_report_is_well_formed(spec_path):
     qc_path = spec_path.parent / "qc.json"

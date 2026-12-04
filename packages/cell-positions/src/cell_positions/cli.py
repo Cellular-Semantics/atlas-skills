@@ -1,4 +1,6 @@
-"""``cell-positions``: what the convert-cell-positions skill calls.
+"""``cell-positions``: what the convert-cell-positions and score-colocation skills call.
+
+Conversion (convert-cell-positions):
 
     cell-positions fetch PATH ... [--release-manifest M ...] [--mirror DIR] [--verify]
     cell-positions fetch --spec spec.json                every file a spec reads
@@ -9,7 +11,18 @@
     cell-positions convert spec.json [-o OUT.h5ad] [--manifest-out M]
     cell-positions validate OUT.h5ad [--interop]
     cell-positions qc OUT.h5ad [--level supertype] [--voxel-um 100]
-    cell-positions schema {conversion_spec,manifest,qc_report}
+
+Co-location (score-colocation):
+
+    cell-positions calibrate DATA.h5ad --level supertype -o CAL.json
+    cell-positions score DATA.h5ad --calibration CAL.json --pair A B [--pair ...] [--layer 1 2] -o S.json
+    cell-positions region-profile DATA.h5ad --level L --type T [--region R] | --all-types  -o R.json
+    cell-positions controls DATA.h5ad --calibration CAL.json [--layer2] -o C.json
+    cell-positions compare-controls C1.json C2.json
+    cell-positions check-evidence FILE.colocation-evidence.json
+    cell-positions relations                             the claim -> test table
+
+    cell-positions schema NAME
 
 Every command prints JSON on stdout. Paths in specs and manifests are relative
 to the data root: ``--data-root``, else ``$CELL_POSITIONS_DATA``, else
@@ -203,6 +216,165 @@ def cmd_schema(a) -> int:
     return 0
 
 
+# --- co-location -------------------------------------------------------------------
+
+
+def _progress(msg: str) -> None:
+    sys.stderr.write(msg + "\n")
+
+
+def _write(doc: dict, out: str | None, summary: dict) -> int:
+    if out:
+        Path(out).parent.mkdir(parents=True, exist_ok=True)
+        Path(out).write_text(json.dumps(doc, indent=1, ensure_ascii=False, default=_np) + "\n")
+        _emit({"ok": True, "out": out, "profile_id": doc.get("profile_id"), **summary})
+    else:
+        _emit(doc)
+    return 0
+
+
+def _np(o):
+    import numpy as np
+
+    if isinstance(o, np.integer | np.floating):
+        return o.item()
+    raise TypeError(type(o))
+
+
+def _colocation(fn):
+    """Common failure handling: bad requests and mismatched profiles come back as JSON."""
+    def run(a) -> int:
+        from cell_positions.dataset import DatasetError
+        from cell_positions.profile import ProfileMismatch
+        from cell_positions.regions import RegionError
+
+        try:
+            return fn(a)
+        except (DatasetError, ProfileMismatch, RegionError) as exc:
+            return _fail(str(exc), 2)
+        except (OSError, ValueError, KeyError) as exc:
+            return _fail(f"{type(exc).__name__}: {exc}")
+    return run
+
+
+def _overrides(a) -> dict:
+    out = {}
+    if getattr(a, "ladder", None):
+        out["ladder_um"] = tuple(float(x) for x in a.ladder.split(","))
+    for key in ("seed", "knn_k", "radius_um", "shift_um", "n_shifts"):
+        v = getattr(a, key, None)
+        if v is not None:
+            out[key] = v
+    return out
+
+
+@_colocation
+def cmd_calibrate(a) -> int:
+    from cell_positions import scoring
+
+    ds = scoring.load_dataset(Path(a.h5ad), _data_root(a.data_root), a.level)
+    prof = scoring.profile_for(ds, a.level, _overrides(a))
+    cal = scoring.run_calibrate(ds, prof, _progress)
+    types = cal["types"]
+    return _write(cal, a.out, {"n_types": len(types),
+                               "n_reliable": sum(1 for t in types if t["reliable_um"] is not None),
+                               "n_diffuse": sum(1 for t in types if t["diffuse"]),
+                               "rungs": cal["rungs"]})
+
+
+def _calibration(path: str) -> dict:
+    cal = json.loads(Path(path).read_text())
+    if cal.get("kind") != "cell-positions calibration":
+        raise ValueError(f"{path} is not a cell-positions calibration")
+    return cal
+
+
+@_colocation
+def cmd_score(a) -> int:
+    from cell_positions import scoring
+
+    cal = _calibration(a.calibration)
+    ds = scoring.load_dataset(Path(a.h5ad), _data_root(a.data_root), cal["level"])
+    pairs = [tuple(scoring.resolve_types(ds, list(p))) for p in a.pair or []]
+    if a.pairs_file:
+        for line in Path(a.pairs_file).read_text().splitlines():
+            if line.strip() and not line.startswith("#"):
+                pairs.append(tuple(scoring.resolve_types(ds, line.split("\t")[:2])))
+    if not pairs:
+        return _fail("no pairs: give --pair A B (accessions or taxonomy names) or --pairs-file")
+    doc = scoring.run_score(ds, cal, pairs, tuple(a.layer), _progress)
+    return _write(doc, a.out, {"rows": [{k: r.get(k) for k in ("layer", "label_a", "label_b", "scale_um", "category")}
+                                         for r in doc["rows"]]})
+
+
+@_colocation
+def cmd_region_profile(a) -> int:
+    import numpy as np
+
+    from cell_positions import scoring
+
+    level = a.level
+    ds = scoring.load_dataset(Path(a.h5ad), _data_root(a.data_root), level)
+    if a.calibration:
+        prof = scoring.profile_from_calibration(_calibration(a.calibration), ds)
+    else:
+        prof = scoring.profile_for(ds, level, _overrides(a))
+    if a.all_types:
+        counts = {t: int(n) for t, n in zip(*np.unique(ds.types[ds.has_ccf].astype(str), return_counts=True), strict=True)}
+        targets = [(t, None) for t in sorted(counts) if counts[t] >= prof.region_min_cells]
+    else:
+        if not a.type:
+            return _fail("give --type T (with optional --region R), or --all-types")
+        targets = [(t, a.region) for t in scoring.resolve_types(ds, a.type)]
+    doc = scoring.run_region_profiles(ds, prof, targets, include_profile=not a.no_density, progress=_progress)
+    from collections import Counter
+
+    return _write(doc, a.out, {"n_rows": len(doc["rows"]),
+                               "verdicts": dict(Counter(r["verdict"] for r in doc["rows"]))})
+
+
+@_colocation
+def cmd_controls(a) -> int:
+    from cell_positions import scoring
+
+    cal = _calibration(a.calibration)
+    ds = scoring.load_dataset(Path(a.h5ad), _data_root(a.data_root), cal["level"])
+    doc = scoring.run_controls(ds, cal, layer2=a.layer2, progress=_progress)
+    summary = {"profile_ok": doc["profile_ok"], "n_unexpected": doc["n_unexpected"],
+               "pairs": [{k: r.get(k) for k in ("control", "layer1_category", "layer1_expected", "layer1_ok",
+                                                 "layer2_category", "layer2_ok", "status")} for r in doc["pairs"]],
+               "regions": [{k: r.get(k) for k in ("control", "verdict", "expected", "ok", "status")} for r in doc["regions"]]}
+    _write(doc, a.out, summary)
+    return 0
+
+
+@_colocation
+def cmd_compare_controls(a) -> int:
+    from cell_positions import scoring
+
+    docs = [json.loads(Path(p).read_text()) for p in (a.first, a.second)]
+    _emit(scoring.compare_controls(*docs))
+    return 0
+
+
+def cmd_check_evidence(a) -> int:
+    from cell_positions.evidence import check
+
+    path = Path(a.file)
+    if not path.exists():
+        return _fail(f"{path} does not exist")
+    problems = check(path)
+    _emit({"ok": not problems, "file": str(path), "problems": problems})
+    return 2 if problems else 0
+
+
+def cmd_relations(a) -> int:
+    from cell_positions import relations
+
+    _emit({"relations": relations.RELATIONS, "needs": {k: list(v) for k, v in relations.NEEDS.items()}})
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="cell-positions", description=__doc__.split("\n\n")[0])
     p.add_argument("--version", action="version", version=f"cell-positions {__version__}")
@@ -265,6 +437,57 @@ def build_parser() -> argparse.ArgumentParser:
     s = sub.add_parser("schema", help="print a JSON Schema")
     s.add_argument("name", choices=schemas.NAMES)
     s.set_defaults(func=cmd_schema)
+
+    def method_args(sp):
+        sp.add_argument("--ladder", help="grid sizes in µm, comma-separated (default 50,100,200,400)")
+        sp.add_argument("--seed", type=int)
+
+    ca = with_root(sub.add_parser("calibrate", help="per-type ceilings, floors, territories and reliable grid size"))
+    ca.add_argument("h5ad")
+    ca.add_argument("--level", required=True, help="taxonomy level, e.g. supertype")
+    ca.add_argument("-o", "--out", help="calibration JSON (default: print it)")
+    method_args(ca)
+    ca.set_defaults(func=cmd_calibrate)
+
+    sc = with_root(sub.add_parser("score", help="score pairs of types (Layer 1 territory, Layer 2 neighbours)"))
+    sc.add_argument("h5ad")
+    sc.add_argument("--calibration", required=True)
+    sc.add_argument("--pair", nargs=2, action="append", metavar=("A", "B"),
+                    help="two types, by accession or exact taxonomy name; repeat for more")
+    sc.add_argument("--pairs-file", help="TSV of type pairs, one per line")
+    sc.add_argument("--layer", type=int, nargs="+", choices=(1, 2), default=[1])
+    sc.add_argument("-o", "--out")
+    sc.set_defaults(func=cmd_score)
+
+    rp = with_root(sub.add_parser("region-profile", help="a type's density by distance from a CCF region"))
+    rp.add_argument("h5ad")
+    rp.add_argument("--level", required=True)
+    rp.add_argument("--type", nargs="+", help="types by accession or name")
+    rp.add_argument("--region", help="MBA CURIE or CCF acronym (default: each type's main region)")
+    rp.add_argument("--all-types", action="store_true", help="every type with enough CCF cells, against its main region")
+    rp.add_argument("--calibration", help="take the profile from this calibration")
+    rp.add_argument("--no-density", action="store_true", help="leave the per-bin density profile out")
+    rp.add_argument("-o", "--out")
+    rp.set_defaults(func=cmd_region_profile)
+
+    co = with_root(sub.add_parser("controls", help="score the control pairs and regions with a profile"))
+    co.add_argument("h5ad")
+    co.add_argument("--calibration", required=True)
+    co.add_argument("--layer2", action="store_true", help="also Layer 2 for controls that expect it")
+    co.add_argument("-o", "--out")
+    co.set_defaults(func=cmd_controls)
+
+    cc = sub.add_parser("compare-controls", help="category agreement of two controls reports (same method)")
+    cc.add_argument("first")
+    cc.add_argument("second")
+    cc.set_defaults(func=cmd_compare_controls)
+
+    ce = sub.add_parser("check-evidence", help="check evidence records against the results they cite")
+    ce.add_argument("file")
+    ce.set_defaults(func=cmd_check_evidence)
+
+    rl = sub.add_parser("relations", help="the literature relations and the tests each needs")
+    rl.set_defaults(func=cmd_relations)
     return p
 
 

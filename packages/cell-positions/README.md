@@ -65,11 +65,61 @@ what validate cannot: valid accessions on the wrong cells.
 The catch rate of both, per error class, on the real conversions, is in
 `evals/cell-positions/` (`mutants.py` defines the classes).
 
-## Co-location
+## Co-location scoring (issue #66)
 
-`cell_positions.colocation` has the voxel-occupancy method (occupancy vectors,
-pairwise Bhattacharyya, split-half). It is shared by the QC and by the scoring
-work that will build on it, so both use one implementation.
+```sh
+cell-positions calibrate DATA.h5ad --level supertype -o cal.json        # once per dataset x level x profile
+cell-positions score DATA.h5ad --calibration cal.json --pair A B --layer 1 2 -o scores.json
+cell-positions region-profile DATA.h5ad --level supertype --type T [--region MH] | --all-types
+cell-positions controls DATA.h5ad --calibration cal.json --layer2
+cell-positions check-evidence claims.colocation-evidence.json
+```
+
+Types are given by accession or exact taxonomy name. Every output carries a
+`profile_id` (`profile.py`): the SHA-256 of every parameter a score depends on,
+including the conversion it was computed from. `score` and `controls` refuse a
+calibration made with another profile or on other data.
+
+- **Layer 1, territory** (`territory.py`, CCF, ≥ 50 µm). Occupancy on a grid
+  anchored at the CCF origin (shared by every dataset); overlap is the
+  Bhattacharyya coefficient, normalised by split-half ceilings (`BC_norm`);
+  directional containment is the share of a's cells inside b's territory (the
+  smallest voxel set holding 90% of b's cells), with a Wilson interval,
+  normalised between a floor (the share of *all* cells in that territory) and a
+  ceiling (split-half self-containment). A type's reliable scale is the finest
+  rung of the ladder (50/100/200/400 µm) at which its own halves overlap at
+  least 0.5; a pair is scored at the coarser of its two. Types under 40 cells
+  borrow their parent's ceilings for normalisation only. Categories: `a⊂b`,
+  `b⊂a`, `≈`, `partial`, `disjoint`, `diffuse`, `not_assessable`.
+- **Layer 2, neighbours** (`neighbours.py`, native section coordinates, per
+  section, pooled). Colocation quotient on 10 nearest neighbours over b's
+  share within 100 µm of each a cell; z against every cell randomly shifted
+  ≤ 100 µm (Zhang et al. 2023), 20 times; at least 50 observed pairs; BH
+  q-values over the pairs scored together. `enriched` also needs CLQ ≥ 1.2: on
+  millions of cells a tiny effect is significant (STR D1/D2: CLQ 1.07, z 22).
+  COZI (cozipy 0.1.4) was checked as a core and does not fit: global label
+  permutation only, and a cells x types matrix per permutation (4 GB at Yao
+  supertype level).
+- **Distance from a region** (`regions.py`). Signed distance of every cell to
+  the region surface (k-d tree on surface voxels, as Brain_Cell_KG's location
+  templates do); density per shell over the *sampled* volume; the cells
+  outside split into a fitted registration tail, a background and secondary
+  regions. Unpainted MBA terms are the union of their painted descendants
+  (vendored `data/mba_ccf_membership.csv`, see `data/PROVENANCE.md`).
+- **Controls** (`controls.py`): fixed pairs and regions with provisional
+  expected categories, scored with any profile; `profile_ok` says whether
+  they all landed as expected.
+- **Evidence** (`relations.py`, `evidence.py`): the claim-to-test table, and
+  the check that an evidence record's types, labels, numbers, categories,
+  profile and verdict are those of the results it cites.
+
+`colocation.py` holds the split-half method the QC shares.
+
+Validation against the R reference implementations (one Yao section, 66
+pairs, `evals/cell-positions/r_reference.py`): rank agreement with
+`adehabitatHR::kerneloverlap` 0.80 for BA and 0.75 for PHR (histogram versus
+kernel UDs, so ranks, not values), and exact agreement (5e-7) with
+`spatstat::Gcross` at 30 µm.
 
 ## Tests
 
