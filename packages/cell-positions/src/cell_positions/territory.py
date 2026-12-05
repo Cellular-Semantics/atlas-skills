@@ -32,7 +32,6 @@ reported but not categorised.
 from __future__ import annotations
 
 import numpy as np
-import pandas as pd
 from scipy import sparse
 from statsmodels.stats.proportion import proportion_confint
 
@@ -268,8 +267,15 @@ class Scorer:
         self.ds, self.prof, self.cal = ds, prof, calibration
         self.by_acc = {t["accession"]: t for t in calibration["types"]}
         self.coords = ds.ccf_um[ds.has_ccf]
-        self.types = ds.types[ds.has_ccf].astype(str)
-        self.regions = region_names[ds.has_ccf] if region_names is not None else None
+        types = ds.types[ds.has_ccf].astype(str)
+        # Each type's cells, found once: scoring one type against every other
+        # would otherwise compare every cell's label four times per pair.
+        order = np.argsort(types, kind="stable")
+        names, starts = np.unique(types[order], return_index=True)
+        self._cells = dict(zip(names, np.split(order, starts[1:]), strict=True))
+        self.regions = None
+        if region_names is not None:
+            self.region_names, self.regions = np.unique(region_names[ds.has_ccf].astype(str), return_inverse=True)
         self._grids: dict[float, Grid] = {}
 
     def grid(self, vox: float) -> Grid:
@@ -277,12 +283,14 @@ class Scorer:
             self._grids[vox] = Grid(self.coords, vox)
         return self._grids[vox]
 
+    def cells(self, acc: str) -> np.ndarray:
+        """Positions of the type's cells among the CCF-registered cells."""
+        return self._cells.get(acc, np.empty(0, dtype=np.int64))
+
     def _row(self, grid: Grid, acc: str) -> sparse.csr_matrix:
-        m = self.types == acc
-        k = int(m.sum())
-        row = sparse.csr_matrix((np.ones(k), (np.zeros(k, dtype=np.int64), grid.col[m])), shape=(1, grid.n_cols))
-        row.sum_duplicates()
-        return row
+        cols, n = np.unique(grid.col[self.cells(acc)], return_counts=True)
+        return sparse.csr_matrix((n.astype(np.float64), (np.zeros(len(cols), dtype=np.int64), cols)),
+                                 shape=(1, grid.n_cols))
 
     def score(self, a: str, b: str) -> dict:
         prof = self.prof
@@ -305,8 +313,8 @@ class Scorer:
         na, nb = int(ra.data.sum()), int(rb.data.sum())
         terr_a = territory(ra, prof.territory_fraction)
         terr_b = territory(rb, prof.territory_fraction)
-        dense_a, dense_b = ra.toarray().ravel(), rb.toarray().ravel()
-        k_ab, k_ba = int(dense_a[terr_b].sum()), int(dense_b[terr_a].sum())
+        k_ab = int(ra.data[np.isin(ra.indices, terr_b)].sum())
+        k_ba = int(rb.data[np.isin(rb.indices, terr_a)].sum())
         p = sparse.vstack([ra, rb]).tocsr()
         s = np.asarray(p.sum(axis=1)).ravel()
         bc = float(bhattacharyya(sparse.diags(1.0 / s) @ p)[0, 1])
@@ -337,10 +345,12 @@ class Scorer:
         return row
 
     def shared_regions(self, a: str, b: str, top: int = 3) -> list[dict]:
-        fa = pd.Series(self.regions[self.types == a]).value_counts(normalize=True)
-        fb = pd.Series(self.regions[self.types == b]).value_counts(normalize=True)
-        both = pd.concat([fa, fb], axis=1, keys=["a", "b"]).fillna(0)
-        both["shared"] = both[["a", "b"]].min(axis=1)
-        both = both.sort_values("shared", ascending=False).head(top)
-        return [{"region": str(r), "fraction_a": round(float(v.a), 4), "fraction_b": round(float(v.b), 4),
-                 "shared": round(float(v.shared), 4)} for r, v in both.iterrows() if v.shared > 0]
+        n = len(self.region_names)
+        fa, fb = (np.bincount(self.regions[self.cells(t)], minlength=n) for t in (a, b))
+        fa, fb = fa / max(fa.sum(), 1), fb / max(fb.sum(), 1)
+        shared = np.minimum(fa, fb)
+        # Ties in shared share go to the region named first, so the order is reproducible.
+        best = np.lexsort((self.region_names, -shared))[:top]
+        return [{"region": str(self.region_names[i]), "fraction_a": round(float(fa[i]), 4),
+                 "fraction_b": round(float(fb[i]), 4), "shared": round(float(shared[i]), 4)}
+                for i in best if shared[i] > 0]

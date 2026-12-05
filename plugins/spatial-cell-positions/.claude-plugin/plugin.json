@@ -1,6 +1,6 @@
 {
   "name": "spatial-cell-positions",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Convert per-cell spatial transcriptomics tables (MERFISH and similar) into one AnnData layout, then test literature claims about where cell types sit relative to each other (among, intermingles, adjacent, same region, confined to a region) at a stated scale, with checked evidence records.",
   "author": {
     "name": "Cellular Semantics",

@@ -161,6 +161,97 @@ def score_pairs(ds: Dataset, prof: Profile, pairs: list[tuple[str, str]], progre
     return rows
 
 
+def neighbour_matrix(ds: Dataset, prof: Profile, types: list[str], progress=None) -> dict:
+    """Layer 2 for every ordered pair of ``types`` at once, as type x type arrays.
+
+    The same quantities as ``score_pairs``, by the same definitions, with two
+    differences: a's cells are counted in every section they occur in (not only
+    sections holding a pair that was asked for), and the diagonal (a next to a,
+    i.e. how much a type clumps beyond its local density) is included, with each
+    cell left out of its own counts. No per-section spread is kept.
+    """
+    s = len(types)
+    pos = {t: i for i, t in enumerate(types)}
+    codes = np.fromiter((pos.get(t, -1) for t in ds.types.astype(str)), dtype=np.int64, count=len(ds.types))
+    k = prof.knn_k
+    edges = np.zeros((s, s))
+    local = np.zeros((s, s))
+    within = np.zeros((s, s))
+    n_a = np.zeros(s)
+    null = np.zeros((prof.n_shifts, s, s))
+    rng = np.random.default_rng(prof.seed)
+    sections = np.unique(ds.section)
+
+    def pair_counts(a, b):
+        return np.bincount(a * s + b, minlength=s * s).reshape(s, s)
+
+    for si, sec in enumerate(sections):
+        m = ds.section == sec
+        c = codes[m]
+        q = np.flatnonzero(c >= 0)
+        if len(q) == 0 or len(c) <= k:
+            continue
+        xy = ds.native_um[m]
+        cq = c[q]
+        n_a += np.bincount(cq, minlength=s)
+        tree = cKDTree(xy)
+        nn = tree.query(xy[q], k=k + 1)[1][:, 1:]  # column 0 is the cell itself
+        rows = np.repeat(cq, k)
+        nc = c[nn].ravel()
+        keep = nc >= 0
+        edges += pair_counts(rows[keep], nc[keep])
+
+        cell, nbr = _flat_ball_pairs(tree, xy[q], prof.shift_um)
+        size = np.bincount(cell, minlength=len(q))
+        nb = c[nbr]
+        keep = (nb >= 0) & (nbr != q[cell])
+        # Sum over a's cells of b's share of the window around each: one weighted count per (a, b).
+        w = 1.0 / size[cell[keep]]
+        local += np.bincount(cq[cell[keep]] * s + nb[keep], weights=w, minlength=s * s).reshape(s, s)
+
+        cell, nbr = _flat_ball_pairs(tree, xy[q], prof.radius_um)
+        nb = c[nbr]
+        keep = (nb >= 0) & (nbr != q[cell])
+        has = np.unique(cell[keep] * s + nb[keep])  # (cell, b) with at least one b within r
+        within += np.bincount(cq[has // s] * s + has % s, minlength=s * s).reshape(s, s)
+
+        for r in range(prof.n_shifts):
+            jit = xy + _disc(rng, len(xy), prof.shift_um)
+            nn = cKDTree(jit).query(jit[q], k=k + 1)[1][:, 1:]
+            nc = c[nn].ravel()
+            keep = nc >= 0
+            null[r] += pair_counts(rows[keep], nc[keep])
+        if progress and si % 10 == 0:
+            progress(f"section {si + 1}/{len(sections)}")
+
+    with np.errstate(divide="ignore", invalid="ignore"):
+        clq = np.where(local > 0, edges / (k * local), np.nan)
+        sd = null.std(axis=0, ddof=1) if prof.n_shifts > 1 else np.zeros((s, s))
+        z = np.where(sd > 0, (edges - null.mean(axis=0)) / sd, np.nan)
+        frac = np.where(n_a[:, None] > 0, within / n_a[:, None], np.nan)
+    category = [[_call({"n_pairs_observed": int(edges[i, j]),
+                        "null_z": None if np.isnan(z[i, j]) else float(z[i, j]),
+                        "clq": None if np.isnan(clq[i, j]) else float(clq[i, j])}, prof)
+                 for j in range(s)] for i in range(s)]
+
+    def out(a, digits):
+        return [[None if np.isnan(v) else round(float(v), digits) for v in row] for row in a]
+
+    return {"types": [{"type": t, "label": ds.name(t), "n_cells": int(n_a[i])} for i, t in enumerate(types)],
+            "knn_k": k, "radius_um": prof.radius_um, "baseline": f"random shift ≤{prof.shift_um:g} µm",
+            "clq": out(clq, 4), "null_z": out(z, 3), "n_pairs_observed": edges.astype(int).tolist(),
+            "null_mean_pairs": out(null.mean(axis=0), 2), "frac_with_partner_within_r": out(frac, 5),
+            "category": category}
+
+
+def _flat_ball_pairs(tree: cKDTree, points: np.ndarray, radius: float):
+    """Every (query position, neighbour index) pair within ``radius``, as two flat arrays."""
+    balls = tree.query_ball_point(points, radius, return_sorted=False)
+    sizes = np.fromiter((len(x) for x in balls), dtype=np.int64, count=len(balls))
+    flat = np.fromiter((i for x in balls for i in x), dtype=np.int64, count=int(sizes.sum()))
+    return np.repeat(np.arange(len(balls)), sizes), flat
+
+
 def _call(ab: dict, prof: Profile) -> str:
     if ab["n_pairs_observed"] < prof.min_pairs or ab["null_z"] is None or ab["clq"] is None:
         return "not_assessable"

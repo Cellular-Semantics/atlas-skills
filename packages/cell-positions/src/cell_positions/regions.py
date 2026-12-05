@@ -298,17 +298,9 @@ def distance_profile(ctx: RegionContext, region_key: str, d_vox: np.ndarray, is_
         if home_vol > 0 and overall_density:
             home_enrichment = (int((names_t == home).sum()) / home_vol) / overall_density
 
-    share_min = max(prof.secondary_min_cells, prof.component_share * n_total)
-    if home_enrichment < prof.region_diffuse_fold:
-        verdict = "diffuse"
-    elif enrichment < prof.region_diffuse_fold:
-        verdict = "elsewhere"
-    elif n_secondary >= share_min:
-        verdict = "multi_region"
-    elif max(n_tail, n_background) >= prof.component_share * n_total:
-        verdict = "confined_with_registration_tail" if n_tail >= n_background else "confined_with_noise"
-    else:
-        verdict = "confined"
+    n_home_outside = int(((names_t == home) & ~inside).sum()) if home is not None else 0
+    verdict = region_verdict(n_total, n_inside, n_tail, n_background, n_secondary, n_home_outside,
+                             enrichment, home_enrichment, prof)
 
     res = {**out, "n_inside": n_inside, "fraction_inside": round(n_inside / n_total, 4),
            "n_registration_tail": n_tail, "n_background": n_background, "n_secondary": n_secondary,
@@ -328,6 +320,32 @@ def distance_profile(ctx: RegionContext, region_key: str, d_vox: np.ndarray, is_
             res["confidence_inside_median"] = _med(conf_t[inside])
             res["confidence_far_median"] = _med(conf_t[far_cell])
     return res
+
+
+def region_verdict(n_total: int, n_inside: int, n_tail: int, n_background: int, n_secondary: int,
+                   n_home_outside: int, enrichment: float, home_enrichment: float, prof: Profile) -> str:
+    """The verdict from a profile's decomposition.
+
+    Dense inside the target is not enough for "confined": a small type with a
+    few cells in a small region is dense there even when most of it is
+    somewhere else. Confined needs ``confined_min_share`` of the type inside or
+    in the tail. Short of that, the type is multi_region when secondary sites
+    hold enough of it, elsewhere when its own main region outside the target
+    holds more cells than the target does, and otherwise scattered: no place,
+    the target included, holds most of it.
+    """
+    share_min = max(prof.secondary_min_cells, prof.component_share * n_total)
+    if home_enrichment < prof.region_diffuse_fold:
+        return "diffuse"
+    if enrichment < prof.region_diffuse_fold:
+        return "elsewhere"
+    if n_secondary >= share_min:
+        return "multi_region"
+    if n_inside + n_tail < prof.confined_min_share * n_total:
+        return "elsewhere" if n_home_outside > n_inside else "scattered"
+    if max(n_tail, n_background) >= prof.component_share * n_total:
+        return "confined_with_registration_tail" if n_tail >= n_background else "confined_with_noise"
+    return "confined"
 
 
 def _med(v):

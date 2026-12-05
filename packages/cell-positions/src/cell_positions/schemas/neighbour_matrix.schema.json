@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Cellular-Semantics/atlas-skills/packages/cell-positions/neighbour_matrix.schema.json",
+  "title": "cell-positions neighbour matrix",
+  "description": "Layer 2 (neighbour enrichment, in native section coordinates) for every ordered pair of a set of types, as type x type arrays: entry [i][j] is types[i] as a and types[j] as b, the same quantities as the a→b fields of a Layer 2 score row. Written by `cell-positions neighbour-matrix`. The diagonal is a type next to itself (clumping beyond its local density), with each cell left out of its own counts. No per-section spread is kept; score a pair with `score --layer 2` for that.",
+  "type": "object",
+  "required": ["kind", "tool_version", "dataset_id", "data_sha256", "level", "profile", "profile_id", "types",
+               "knn_k", "radius_um", "baseline", "clq", "null_z", "n_pairs_observed", "null_mean_pairs",
+               "frac_with_partner_within_r", "category"],
+  "$defs": {
+    "numbers": { "type": "array", "items": { "type": "array", "items": { "type": ["number", "null"] } } }
+  },
+  "properties": {
+    "kind": { "const": "cell-positions neighbour matrix" },
+    "tool_version": { "type": "string" },
+    "dataset_id": { "type": "string" },
+    "data_sha256": { "type": "string" },
+    "level": { "type": "string" },
+    "profile": { "type": "object" },
+    "profile_id": { "type": "string", "pattern": "^[0-9a-f]{12}$" },
+    "types": {
+      "type": "array",
+      "description": "Row and column order of every array.",
+      "items": {
+        "type": "object",
+        "required": ["type", "label", "n_cells"],
+        "properties": {
+          "type": { "type": "string", "description": "Taxonomy accession." },
+          "label": { "type": "string" },
+          "n_cells": { "type": "integer", "description": "Cells of the type counted (all sections; CCF registration not needed)." }
+        }
+      }
+    },
+    "knn_k": { "type": "integer" },
+    "radius_um": { "type": "number" },
+    "baseline": { "type": "string", "description": "The null: every cell in a section moved by a random vector of up to shift_um, n_shifts times." },
+    "clq": { "$ref": "#/$defs/numbers", "description": "Share of a's k nearest neighbours that are b, over b's mean share of all cells within shift_um of a's cells. 1 is what b's local density gives; null when b is never near a." },
+    "null_z": { "$ref": "#/$defs/numbers", "description": "Observed a→b k-nearest-neighbour edges against the shifted repeats, in standard deviations; null when the repeats do not vary." },
+    "n_pairs_observed": { "type": "array", "items": { "type": "array", "items": { "type": "integer" } }, "description": "a→b k-nearest-neighbour edges; below min_pairs the entry is not_assessable." },
+    "null_mean_pairs": { "$ref": "#/$defs/numbers", "description": "Mean a→b edges over the shifted repeats." },
+    "frac_with_partner_within_r": { "$ref": "#/$defs/numbers", "description": "Share of a's cells with at least one b cell within radius_um." },
+    "category": {
+      "type": "array",
+      "items": { "type": "array", "items": { "enum": ["enriched", "weakly_enriched", "neutral", "weakly_depleted", "depleted", "not_assessable"] } },
+      "description": "As Layer 2's category: enriched is null_z >= z_call and clq >= clq_effect; weakly_ the significant ones with a smaller effect; not_assessable below min_pairs edges. No multiple-testing correction: with n types there are n² entries, so expect some at |z| 3 by chance."
+    }
+  }
+}

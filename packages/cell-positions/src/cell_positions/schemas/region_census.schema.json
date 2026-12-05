@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Cellular-Semantics/atlas-skills/packages/cell-positions/region_census.schema.json",
+  "title": "cell-positions region census",
+  "description": "For one CCF region, every structure painted under it, the MBA groups between the region and its structures, and every (type, structure) pair where the type is present and enriched, with how specific the type is to the structure. Written by `cell-positions census`. Counts use each cell's painted parcellation, so cells in a registration tail are counted in the neighbouring structure; a census says where a type's cells were registered, not whether the type is confined (that is the region profile's job).",
+  "type": "object",
+  "required": ["kind", "tool_version", "dataset_id", "data_sha256", "level", "profile", "profile_id",
+               "region", "region_acronym", "region_how", "n_cells_in_region", "groups", "structures", "rows"],
+  "properties": {
+    "kind": { "const": "cell-positions region census" },
+    "tool_version": { "type": "string" },
+    "dataset_id": { "type": "string" },
+    "data_sha256": { "type": "string" },
+    "level": { "type": "string", "description": "Taxonomy level of the types." },
+    "profile": { "type": "object", "description": "Every parameter; the census_* ones and region_level set the thresholds and the structure level." },
+    "profile_id": { "type": "string", "pattern": "^[0-9a-f]{12}$" },
+    "region": { "type": "string", "description": "MBA CURIE of the region." },
+    "region_acronym": { "type": "string" },
+    "region_how": { "enum": ["painted", "rollup:complete", "rollup:partial"], "description": "painted: CCF2020 paints the term. rollup: the union of its painted descendants." },
+    "n_cells_in_region": { "type": "integer", "description": "CCF-registered cells (all types) painted inside the region, the -unassigned remainder included." },
+    "groups": {
+      "type": "array",
+      "description": "MBA terms that group two or more of the region's structures and nothing outside the region, smallest first. Not painted themselves; nested groups (e.g. VENT inside DORsm) are each listed.",
+      "items": {
+        "type": "object",
+        "required": ["group", "curie", "structures"],
+        "properties": {
+          "group": { "type": "string", "description": "Acronym." },
+          "curie": { "type": "string" },
+          "structures": { "type": "array", "items": { "type": "string" }, "description": "Acronyms of the member structures that are painted in the volume." }
+        }
+      }
+    },
+    "structures": {
+      "type": "array",
+      "description": "Structures painted under the region at region_level that hold cells; the region's -unassigned remainder is left out.",
+      "items": {
+        "type": "object",
+        "required": ["structure", "curie", "n_cells", "group", "group_curie"],
+        "properties": {
+          "structure": { "type": "string", "description": "Acronym." },
+          "curie": { "type": ["string", "null"] },
+          "n_cells": { "type": "integer", "description": "CCF-registered cells of all types painted in the structure." },
+          "group": { "type": ["string", "null"], "description": "Acronym of the smallest group holding the structure; null when none does." },
+          "group_curie": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "rows": {
+      "type": "array",
+      "description": "One per (type, structure) with at least census_min_cells of the type in the structure and enrichment at least census_min_enrichment. Pairs below either threshold are not listed, so absence is not evidence that a type is missing.",
+      "items": {
+        "type": "object",
+        "required": ["type", "label", "structure", "n_in", "n_type", "frac_type", "share_of_structure", "enrichment",
+                     "frac_group", "frac_region", "k80", "main_region", "category"],
+        "properties": {
+          "type": { "type": "string", "description": "Taxonomy accession." },
+          "label": { "type": "string", "description": "The taxonomy's name for the type." },
+          "structure": { "type": "string", "description": "Acronym of the structure." },
+          "n_in": { "type": "integer", "description": "The type's cells painted in the structure." },
+          "n_type": { "type": "integer", "description": "All the type's CCF-registered cells, anywhere." },
+          "frac_type": { "type": "number", "description": "n_in / n_type: how much of the type is in this structure." },
+          "share_of_structure": { "type": "number", "description": "n_in over all cells in the structure: how much of the structure is this type." },
+          "enrichment": { "type": "number", "description": "frac_type over the structure's share of all CCF-registered cells: 1 is what a type spread like the tissue would have." },
+          "frac_group": { "type": ["number", "null"], "description": "Share of the type in the structure's group; null when the structure has no group." },
+          "frac_region": { "type": "number", "description": "Share of the type anywhere in the region." },
+          "k80": { "type": "integer", "description": "Number of structures (anywhere in the brain) needed to hold 80% of the type's cells: 1-2 is focal, tens is broad." },
+          "main_region": { "type": ["string", "null"], "description": "Structure holding most of the type's cells, ignoring unassigned." },
+          "category": { "enum": ["specific", "group", "within_region", "broad"], "description": "specific: frac_type >= census_specific_share. group: not specific, but frac_group >= census_specific_share. within_region: neither, but frac_region >= census_within_share. broad: most of the type is outside the region. A narrow structure loses its types' cells to neighbours by registration, so it may have no specific type even when one belongs to it." }
+        }
+      }
+    }
+  }
+}
