@@ -70,7 +70,9 @@ The catch rate of both, per error class, on the real conversions, is in
 ```sh
 cell-positions calibrate DATA.h5ad --level supertype -o cal.json        # once per dataset x level x profile
 cell-positions score DATA.h5ad --calibration cal.json --pair A B --layer 1 2 -o scores.json
-cell-positions region-profile DATA.h5ad --calibration cal.json --type T [--region MH] | --all-types   # or --level instead of --calibration
+cell-positions region-profile DATA.h5ad --calibration cal.json --type T [--region MH] | --all-types [--region MH]   # or --level instead of --calibration
+cell-positions census DATA.h5ad --level cluster --region TH -o census.json
+cell-positions neighbour-matrix DATA.h5ad --level cluster --region TH | --type A B C | --types-file F -o matrix.json
 cell-positions controls DATA.h5ad --calibration cal.json --layer2
 cell-positions check-evidence claims.colocation-evidence.json
 ```
@@ -106,6 +108,18 @@ calibration made with another profile or on other data.
   outside split into a fitted registration tail, a background and secondary
   regions. Unpainted MBA terms are the union of their painted descendants
   (vendored `data/mba_ccf_membership.csv`, see `data/PROVENANCE.md`).
+  `confined*` needs at least half the type inside or in the tail; a type
+  dense in the region with most of its cells spread thinly elsewhere is
+  `scattered`.
+- **Census** (`census.py`). For a region, every (type, structure) pair where
+  the type is present and enriched, with the type's share in the structure,
+  in the structure's MBA group (ILM, VENT ... in the thalamus) and in the
+  region: `specific`, `group`, `within_region` or `broad`. Counts use painted
+  parcellation, so a narrow structure loses its types' cells to its
+  neighbours by registration.
+- **Neighbour matrix** (`neighbours.neighbour_matrix`). Layer 2 for every
+  ordered pair of a set of types at once (one k-d tree per section per
+  shift), including the diagonal (a type clumping beyond its local density).
 - **Controls** (`controls.py`): fixed pairs and regions with provisional
   expected categories, scored with any profile; `profile_ok` says whether
   they all landed as expected.

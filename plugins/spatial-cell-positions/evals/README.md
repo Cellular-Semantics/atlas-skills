@@ -53,5 +53,5 @@ claude plugin eval plugins/spatial-cell-positions --tag smoke --ablation none -j
 - **Cost and time:** not yet measured. The score-colocation cases include a
   conversion and a calibration, so expect several minutes each.
 
-Not yet run: they pin `pkg-cell-positions--v0.2.0`, which is cut on merge.
+Not yet run: they pin `pkg-cell-positions--v0.3.0`, which is cut on merge.
 Record the first run here.

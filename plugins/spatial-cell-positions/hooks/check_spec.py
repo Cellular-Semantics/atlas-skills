@@ -34,7 +34,7 @@ import sys
 from pathlib import Path
 
 # One literal: the release tooling finds pins by pattern.
-PACKAGE = "https://github.com/Cellular-Semantics/atlas-skills/archive/refs/tags/pkg-cell-positions--v0.2.0.tar.gz#subdirectory=packages/cell-positions"
+PACKAGE = "https://github.com/Cellular-Semantics/atlas-skills/archive/refs/tags/pkg-cell-positions--v0.3.0.tar.gz#subdirectory=packages/cell-positions"
 
 BASH_PATH = re.compile(r"""[^\s'"<>|;&()=]*spec\.json""")
 #: A Bash command is only checked when it can have written the spec: reading
