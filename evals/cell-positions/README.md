@@ -54,12 +54,14 @@ and the multi_region spot-check. Needs the converted data; not in CI.
 
 ### `evidence_catch_rate.py`: what `check-evidence` catches
 
-Scores the control pairs on Yao, writes one correct evidence record per pair,
-and applies each error class to every record it fits. Recorded in
+Scores the control pairs on Yao and one region control (MH Tac2 in MH),
+writes one correct evidence record for each, and applies each error class to
+every record it fits. Recorded in
 `evidence_catch_rate.json`: every catchable class caught on every record
 (sibling type's label or accession, numbers perturbed, rounded or not from
 the row, another run's profile_id, a category not the row's, an overstated
-verdict, a scale finer than tested, a missing results file, a dropped field),
+verdict, a scale finer or coarser than tested, a region acronym that is not
+the CURIE's, a missing results file, a dropped field),
 no false positives on the unmutated records. Not catchable, and measured as
 such: a relation misread consistently (0 of 5): reading the sentence is the
 skill's judgement, and the smoke evals' job.

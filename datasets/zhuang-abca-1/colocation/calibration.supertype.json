@@ -118,19 +118,19 @@
  "rungs": {
   "50": {
    "n_sampled_voxels": 942449,
-   "top1_recovery_all_types": 0.7088
+   "top1_recovery": 0.8114
   },
   "100": {
    "n_sampled_voxels": 244215,
-   "top1_recovery_all_types": 0.6999
+   "top1_recovery": 0.7583
   },
   "200": {
    "n_sampled_voxels": 36346,
-   "top1_recovery_all_types": 0.7421
+   "top1_recovery": 0.7927
   },
   "400": {
    "n_sampled_voxels": 5101,
-   "top1_recovery_all_types": 0.8036
+   "top1_recovery": 0.8458
   }
  },
  "types": [

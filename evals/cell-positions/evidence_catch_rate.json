@@ -1,13 +1,13 @@
 {
  "dataset": "yao2023-wmb-merfish",
- "n_records": 6,
+ "n_records": 7,
  "false_positives": [],
  "classes": [
   {
    "class": "label is a sibling type's name",
    "catchable": true,
-   "applied": 6,
-   "caught": 6
+   "applied": 7,
+   "caught": 7
   },
   {
    "class": "accession is a sibling type's",
@@ -18,32 +18,32 @@
   {
    "class": "number perturbed",
    "catchable": true,
-   "applied": 6,
-   "caught": 6
+   "applied": 7,
+   "caught": 7
   },
   {
    "class": "number rounded",
    "catchable": true,
-   "applied": 5,
-   "caught": 5
+   "applied": 6,
+   "caught": 6
   },
   {
    "class": "number not from the row",
    "catchable": true,
-   "applied": 6,
-   "caught": 6
+   "applied": 7,
+   "caught": 7
   },
   {
    "class": "profile_id from another run",
    "catchable": true,
-   "applied": 6,
-   "caught": 6
+   "applied": 7,
+   "caught": 7
   },
   {
    "class": "category not the row's",
    "catchable": true,
-   "applied": 6,
-   "caught": 6
+   "applied": 7,
+   "caught": 7
   },
   {
    "class": "verdict overstated",
@@ -58,16 +58,28 @@
    "caught": 4
   },
   {
-   "class": "results file not there",
+   "class": "scale coarser than tested",
    "catchable": true,
    "applied": 6,
    "caught": 6
   },
   {
+   "class": "region acronym not the CURIE's",
+   "catchable": true,
+   "applied": 1,
+   "caught": 1
+  },
+  {
+   "class": "results file not there",
+   "catchable": true,
+   "applied": 7,
+   "caught": 7
+  },
+  {
    "class": "required field dropped",
    "catchable": true,
-   "applied": 6,
-   "caught": 6
+   "applied": 7,
+   "caught": 7
   },
   {
    "class": "relation misread, consistently",

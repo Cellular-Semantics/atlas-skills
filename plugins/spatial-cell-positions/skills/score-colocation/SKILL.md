@@ -124,7 +124,7 @@ and `adjacent`. Read:
   pairs). `section_clq_iqr` says how much sections disagree.
 - **Region** `verdict`: `confined`, `confined_with_registration_tail`
   (excess just outside the boundary; across all types `tail_decay_um` has
-  a median near 100 µm, interquartile range about 60-170 µm, so a tail in
+  a median near 110 µm, interquartile range about 70-180 µm, so a tail in
   that range is registration), `confined_with_noise`, `multi_region` (named
   `secondary_regions`), `elsewhere` (concentrated, but not in this region),
   `diffuse`, `not_assessable`. At structure level most `multi_region` types

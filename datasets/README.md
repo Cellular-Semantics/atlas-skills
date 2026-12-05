@@ -79,13 +79,21 @@ it (`data_sha256` equals the manifest's `spec_sha256`, and a test checks this):
 
 | id | controls as expected | registration tail, median (IQR) | multi_region |
 |---|---|---|---|
-| `yao2023-wmb-merfish` | 8 / 10 | 112 µm (68–171), 824 types | 256 / 1144 |
-| `zhuang-abca-1` | 7 / 10 | 99 µm (61–159), 751 types | 122 / 967 |
+| `yao2023-wmb-merfish` | 8 / 10 | 118 µm (74–177), 814 types | 252 / 1144 |
+| `zhuang-abca-1` | 7 / 10 | 107 µm (67–162), 741 types | 121 / 967 |
 
 The tail is fitted on types whose verdict is confined or
 confined_with_registration_tail. It is much the same across CCF divisions
-(medians 42–166 µm; thalamus shortest), so registration error looks roughly
-uniform rather than concentrated in one part of the brain.
+(medians 51–192 µm on Yao, 80–170 µm on ABCA-1; thalamus shortest on
+both), so registration error looks roughly uniform rather than concentrated
+in one part of the brain.
+
+**ABCA-1 covers fewer sections in CCF space.** 8% of its cells have no CCF
+coordinates, and they are not spread evenly: 18 of its 147 sections have
+none at all. Everything CCF-based (Layer 1, region profiles) uses only the
+sections that have them, so a type that sits mostly in the missing sections
+has fewer cells here, or is not assessable, though it is in the tissue.
+Layer 2 uses each section's own coordinates and keeps every section.
 
 Controls that did not come out as expected, left as found rather than tuned:
 
