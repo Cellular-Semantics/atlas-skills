@@ -226,19 +226,13 @@ def _progress(msg: str) -> None:
 def _write(doc: dict, out: str | None, summary: dict) -> int:
     if out:
         Path(out).parent.mkdir(parents=True, exist_ok=True)
-        Path(out).write_text(json.dumps(doc, indent=1, ensure_ascii=False, default=_np) + "\n")
+        from cell_positions.scoring import _json_default
+
+        Path(out).write_text(json.dumps(doc, indent=1, ensure_ascii=False, default=_json_default) + "\n")
         _emit({"ok": True, "out": out, "profile_id": doc.get("profile_id"), **summary})
     else:
         _emit(doc)
     return 0
-
-
-def _np(o):
-    import numpy as np
-
-    if isinstance(o, np.integer | np.floating):
-        return o.item()
-    raise TypeError(type(o))
 
 
 def _colocation(fn):
@@ -297,9 +291,14 @@ def cmd_score(a) -> int:
     ds = scoring.load_dataset(Path(a.h5ad), _data_root(a.data_root), cal["level"])
     pairs = [tuple(scoring.resolve_types(ds, list(p))) for p in a.pair or []]
     if a.pairs_file:
-        for line in Path(a.pairs_file).read_text().splitlines():
-            if line.strip() and not line.startswith("#"):
-                pairs.append(tuple(scoring.resolve_types(ds, line.split("\t")[:2])))
+        for n, line in enumerate(Path(a.pairs_file).read_text().splitlines(), 1):
+            line = line.strip()
+            if not line or line.startswith("#"):
+                continue
+            fields = [f.strip() for f in line.split("\t")]
+            if len(fields) < 2:
+                return _fail(f"{a.pairs_file} line {n}: expected two tab-separated types, got {line!r}")
+            pairs.append(tuple(scoring.resolve_types(ds, fields[:2])))
     if not pairs:
         return _fail("no pairs: give --pair A B (accessions or taxonomy names) or --pairs-file")
     doc = scoring.run_score(ds, cal, pairs, tuple(a.layer), _progress)
@@ -313,12 +312,15 @@ def cmd_region_profile(a) -> int:
 
     from cell_positions import scoring
 
-    level = a.level
+    cal = _calibration(a.calibration) if a.calibration else None
+    level = a.level or (cal["level"] if cal else None)
+    if level is None:
+        return _fail("give --level, or --calibration to take the level from it")
+    if cal and cal["level"] != level:
+        return _fail(f"--level {level} but the calibration is at {cal['level']}: the profile, and so the "
+                     "level and profile_id written into the output, must be the calibration's", 2)
     ds = scoring.load_dataset(Path(a.h5ad), _data_root(a.data_root), level)
-    if a.calibration:
-        prof = scoring.profile_from_calibration(_calibration(a.calibration), ds)
-    else:
-        prof = scoring.profile_for(ds, level, _overrides(a))
+    prof = scoring.profile_from_calibration(cal, ds) if cal else scoring.profile_for(ds, level, _overrides(a))
     if a.all_types:
         counts = {t: int(n) for t, n in zip(*np.unique(ds.types[ds.has_ccf].astype(str), return_counts=True), strict=True)}
         targets = [(t, None) for t in sorted(counts) if counts[t] >= prof.region_min_cells]
@@ -461,7 +463,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     rp = with_root(sub.add_parser("region-profile", help="a type's density by distance from a CCF region"))
     rp.add_argument("h5ad")
-    rp.add_argument("--level", required=True)
+    rp.add_argument("--level", help="taxonomy level (default: the calibration's)")
     rp.add_argument("--type", nargs="+", help="types by accession or name")
     rp.add_argument("--region", help="MBA CURIE or CCF acronym (default: each type's main region)")
     rp.add_argument("--all-types", action="store_true", help="every type with enough CCF cells, against its main region")

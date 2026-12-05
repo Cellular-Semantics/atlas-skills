@@ -53,6 +53,8 @@ def profile_from_calibration(cal: dict, ds: dsmod.Dataset) -> Profile:
     if prof.data_sha256 != ds.data_sha256 or prof.dataset_id != ds.dataset_id:
         raise ProfileMismatch(f"calibration was made on {prof.dataset_id} ({prof.data_sha256[:12]}), "
                               f"not on {ds.dataset_id} ({ds.data_sha256[:12]}): recalibrate")
+    if prof.level != ds.level:
+        raise ProfileMismatch(f"calibration is at {prof.level} level, the dataset was loaded at {ds.level}")
     return prof
 
 
@@ -113,6 +115,11 @@ def _cell_regions(ds: dsmod.Dataset, prof: Profile) -> np.ndarray | None:
 def run_region_profiles(ds: dsmod.Dataset, prof: Profile, targets: list[tuple[str, str | None]],
                         include_profile: bool = True, progress=None) -> dict:
     """``targets``: (type accession, region or None for the type's main region)."""
+    if ds.ccf_um is None or not ds.has_ccf.any():
+        raise dsmod.DatasetError(f"{ds.dataset_id} has no CCF coordinates: region profiles need them")
+    if ds.parcellation_index is None:
+        raise dsmod.DatasetError(f"{ds.dataset_id} has no obs['parcellation_index']: region profiles need each "
+                                 "cell's region (re-run convert with the CCF block in the spec)")
     terms = _terms(ds)
     block = ds.ccf_files()["annotation_volume"]
     vol = load_volume(ds.ref_path(block["path"]), block["resolution_um"])
@@ -173,8 +180,9 @@ def run_controls(ds: dsmod.Dataset, cal: dict, layer2: bool = False, regions: bo
     prof = profile_from_calibration(cal, ds)
     pair_rows, region_rows = [], []
     resolved = []
+    resolve = controls.Resolver(ds)
     for a_name, b_name, exp1, exp2 in controls.PAIRS:
-        a, b = controls.resolve(ds, a_name), controls.resolve(ds, b_name)
+        a, b = resolve(a_name), resolve(b_name)
         resolved.append((a_name, b_name, a, b, exp1, exp2))
     scorer = Scorer(ds, prof, cal, region_names=_cell_regions(ds, prof))
     l2 = {}
@@ -200,7 +208,7 @@ def run_controls(ds: dsmod.Dataset, cal: dict, layer2: bool = False, regions: bo
     if regions and ds.parcellation_index is not None:
         targets, expected = [], []
         for name, region, exp in controls.REGIONS:
-            t = controls.resolve(ds, name)
+            t = resolve(name)
             if t:
                 targets.append((t, region))
                 expected.append(exp)

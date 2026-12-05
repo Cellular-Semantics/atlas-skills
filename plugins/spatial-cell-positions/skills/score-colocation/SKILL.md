@@ -31,11 +31,12 @@ mapping you made in the record's `rationale`.
 
 A JSON array of records in a file ending **`.colocation-evidence.json`**,
 schema `cell-positions schema colocation_evidence`. One record per claim:
-the claim, `relation`, `type_a` and `type_b` (or `region`) as accession plus
-the taxonomy's label, `dataset_id`, `level`, `profile_id`, `results_file`,
-`tests` (each with its result, scale and the numbers copied from the
-results), `verdict` (`supports` | `contradicts` | `insufficient`),
-`scale_um`, `rationale`, `caveats`.
+the claim, `relation`, `type_a` and `type_b` as accession plus the
+taxonomy's label (or, for a region, its MBA CURIE and the acronym the
+region-profile row gives), `dataset_id`, `level`, `profile_id`,
+`results_file`, `tests` (each with its result, scale and the numbers copied
+from the results), `verdict` (`supports` | `contradicts` | `insufficient`),
+`scale_um` (the coarsest of the tests' scales), `rationale`, `caveats`.
 
 Check it with `cell-positions check-evidence FILE` before you report: every
 accession, label, number, category and profile_id must be the results

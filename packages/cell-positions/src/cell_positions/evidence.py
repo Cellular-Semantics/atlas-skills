@@ -87,6 +87,7 @@ def check(path: Path) -> list[str]:
         elif not rec.get("type_b"):
             problems.append(f"{where}: relation {rec['relation']} needs type_b")
         results = {}
+        row_scales = []
         for t in rec["tests"]:
             row = _find(rows, rec, t["test"])
             if row is None:
@@ -99,6 +100,10 @@ def check(path: Path) -> list[str]:
                 if rec["type_a"]["label"] != row.get("label"):
                     problems.append(f"{where}: type_a label {rec['type_a']['label']!r} is not the taxonomy's "
                                     f"{row.get('label')!r} for {rec['type_a']['accession']}")
+                acronym = rec["region"].get("acronym")
+                if acronym is not None and acronym != row.get("region_acronym"):
+                    problems.append(f"{where}: region acronym {acronym!r} is not the CCF's "
+                                    f"{row.get('region_acronym')!r} for {rec['region']['curie']}")
             else:
                 for side in ("a", "b"):
                     lab = rec[f"type_{side}"]["label"]
@@ -108,8 +113,13 @@ def check(path: Path) -> list[str]:
             actual = row.get("verdict") if t["test"] == "region" else row.get("category")
             if t["result"] != actual:
                 problems.append(f"{where}: test {t['test']} result {t['result']!r} but the row says {actual!r}")
-            if t["test"] != "region" and t.get("scale_um") != row.get("scale_um"):
-                problems.append(f"{where}: test {t['test']} scale_um {t.get('scale_um')} but the row says {row.get('scale_um')}")
+            if t["test"] != "region":
+                # scale_um is optional on a test; when given it must be the row's.
+                if "scale_um" in t and t["scale_um"] != row.get("scale_um"):
+                    problems.append(f"{where}: test {t['test']} scale_um {t['scale_um']} but the row says "
+                                    f"{row.get('scale_um')}")
+                if row.get("scale_um") is not None:
+                    row_scales.append(row["scale_um"])
             for k, v in (t.get("numbers") or {}).items():
                 if k not in row:
                     problems.append(f"{where}: number {k!r} is not a field of the row; numbers must be copied by name")
@@ -120,10 +130,13 @@ def check(path: Path) -> list[str]:
         if rec["verdict"] != expected:
             problems.append(f"{where}: verdict {rec['verdict']!r}, but relation {rec['relation']!r} with "
                             f"{results} gives {expected!r}")
-        scales = [t.get("scale_um") for t in rec["tests"] if t.get("scale_um") is not None]
-        if scales and rec.get("scale_um") is not None and rec["scale_um"] < max(scales):
-            problems.append(f"{where}: scale_um {rec['scale_um']} is finer than the coarsest test ({max(scales)}); "
-                            "a result holds at its scale, not finer")
+        # The record's scale is the coarsest of its tests' scales, taken from the
+        # rows: finer overstates the result, coarser misreports it.
+        if row_scales and rec.get("scale_um") is not None and rec["scale_um"] != max(row_scales):
+            coarsest = max(row_scales)
+            how = "finer than" if rec["scale_um"] < coarsest else "not"
+            problems.append(f"{where}: scale_um {rec['scale_um']} is {how} the coarsest test scale ({coarsest}); "
+                            "the record's scale must be its coarsest test's")
     return problems
 
 

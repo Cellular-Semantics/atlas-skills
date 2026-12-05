@@ -117,7 +117,11 @@ class CcfTerms:
 
 
 def signed_distance(volume: AnnotationVolume, indices: set[int], max_um: float | None = None) -> np.ndarray:
-    """µm to the region surface for every voxel: negative inside, positive outside.
+    """µm to the region boundary for every voxel: negative inside, positive outside.
+
+    The boundary lies half a voxel beyond the centre of the region's outermost
+    voxels, so no voxel is at 0: the outermost voxels inside are at minus half a
+    voxel, their neighbours outside at plus half a voxel.
 
     With ``max_um``, the transform runs only in the region's bounding box grown
     by that margin, and voxels outside the box get ``max_um`` + one voxel: they
@@ -139,7 +143,7 @@ def signed_distance(volume: AnnotationVolume, indices: set[int], max_um: float |
     out = np.full(mask.shape, (max_um or 0.0) + res, dtype=np.float32)
     outside = ndimage.distance_transform_edt(~sub) * res
     inside = ndimage.distance_transform_edt(sub) * res
-    out[box] = np.where(sub, -inside, outside)
+    out[box] = np.where(sub, -(inside - res / 2), outside - res / 2)
     if max_um is not None:
         # A voxel inside the box can be nearer the box edge than the region; any
         # distance beyond max_um is only ever "beyond the last bin".
@@ -148,13 +152,15 @@ def signed_distance(volume: AnnotationVolume, indices: set[int], max_um: float |
 
 
 def surface_distance(volume: AnnotationVolume, indices: set[int], voxels: np.ndarray) -> np.ndarray:
-    """Signed µm from each of ``voxels`` (flat indices) to the region's surface.
+    """Signed µm from each of ``voxels`` (flat indices) to the region's boundary.
 
-    The surface is the region's voxels with a neighbour outside it; distance is
+    The surface is the region's voxels with a neighbour outside it. Distance is
     to the nearest surface voxel centre (a k-d tree, as Brain_Cell_KG's
-    location templates do), negative for voxels inside the region. It differs
-    from a full distance transform by under one voxel, and only the sampled
-    voxels are ever queried, so it costs a fraction of a second per region.
+    location templates do), moved half a voxel outward so that it is measured
+    to the boundary between voxels: a surface voxel is then half a voxel inside
+    (negative), never 0, and so is binned and counted as inside like the cells
+    in it. It differs from ``signed_distance`` by under one voxel, and only the
+    sampled voxels are ever queried, so it costs a fraction of a second per region.
     """
     mask = np.isin(volume.labels, np.fromiter(indices, dtype=volume.labels.dtype))
     nz = np.nonzero(mask)
@@ -168,7 +174,8 @@ def surface_distance(volume: AnnotationVolume, indices: set[int], voxels: np.nda
     pts = np.column_stack(np.unravel_index(voxels, volume.shape)) * volume.resolution_um
     d, _ = cKDTree(surf_um).query(pts)
     inside = mask.ravel()[voxels]
-    return np.where(inside, -d, d).astype(np.float32)
+    half = volume.resolution_um / 2
+    return np.where(inside, -(d + half), d - half).astype(np.float32)
 
 
 def _exp(d, a, lam):

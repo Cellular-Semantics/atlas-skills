@@ -59,20 +59,30 @@ def _section_counts(xy, codes, a_codes, b_codes, prof: Profile, observed: bool):
         _, nn = tree.query(xy[a_idx], k=k)
         nn_codes = codes[np.atleast_2d(nn)[:, 1:]]  # column 0 is the cell itself
         if observed:
-            near = tree.query_ball_point(xy[a_idx], prof.radius_um, return_sorted=False)
-            window = tree.query_ball_point(xy[a_idx], prof.shift_um, return_sorted=False)
-            near_codes = [codes[lst] for lst in near]
-            win_codes = [codes[lst] for lst in window]
+            near_cell, near_codes = _flat_balls(tree, xy[a_idx], prof.radius_um, codes)
+            win_cell, win_codes = _flat_balls(tree, xy[a_idx], prof.shift_um, codes)
+            win_size = np.bincount(win_cell, minlength=len(a_idx))
         for b in bs:
             edges = int((nn_codes == b).sum())
             if not observed:
                 out[(a, b)] = (edges, len(a_idx), 0, 0.0)
                 continue
             # a != b, so a cell's own index never counts as a partner.
-            within = int(sum(bool((nc == b).any()) for nc in near_codes))
-            local = float(np.mean([(wc == b).mean() if len(wc) else 0.0 for wc in win_codes]))
-            out[(a, b)] = (edges, len(a_idx), within, local)
+            near_b = np.bincount(near_cell, weights=near_codes == b, minlength=len(a_idx))
+            win_b = np.bincount(win_cell, weights=win_codes == b, minlength=len(a_idx))
+            share = np.divide(win_b, win_size, out=np.zeros(len(a_idx)), where=win_size > 0)
+            out[(a, b)] = (edges, len(a_idx), int((near_b > 0).sum()), float(share.mean()))
     return out
+
+
+def _flat_balls(tree: cKDTree, points: np.ndarray, radius: float, codes: np.ndarray):
+    """Every (query cell, neighbour) pair within ``radius`` as two flat arrays:
+    the query cell's position in ``points``, and the neighbour's type code. One
+    pass of numpy per partner type instead of a Python loop over cells."""
+    balls = tree.query_ball_point(points, radius, return_sorted=False)
+    sizes = np.fromiter((len(x) for x in balls), dtype=np.int64, count=len(balls))
+    flat = np.fromiter((i for x in balls for i in x), dtype=np.int64, count=int(sizes.sum()))
+    return np.repeat(np.arange(len(balls)), sizes), codes[flat]
 
 
 def score_pairs(ds: Dataset, prof: Profile, pairs: list[tuple[str, str]], progress=None) -> list[dict]:

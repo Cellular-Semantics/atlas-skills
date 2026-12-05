@@ -3,9 +3,10 @@
 
     packages/cell-positions/.venv/bin/python evals/cell-positions/evidence_catch_rate.py [--record]
 
-Scores the control pairs on Yao (Layer 1, and Layer 2 for Purkinje/Bergmann),
-writes one correct record per pair, then applies each error class to every
-record it fits, one at a time. A class is caught when check-evidence reports
+Scores the control pairs on Yao (Layer 1, and Layer 2 for Purkinje/Bergmann)
+and one region control (MH Tac2 in MH), writes one correct record per pair and
+one for the region, then applies each error class to every record it fits, one
+at a time. A class is caught when check-evidence reports
 a problem; the unmutated records must report none (false positives).
 
 Classes that are *not catchable* are measured too, so the limit is stated: a
@@ -33,6 +34,7 @@ ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
 CLI = str(Path(sys.executable).parent / "cell-positions")
 DS = "yao2023-wmb-merfish"
+REGION = ("0633 MH Tac2 Glut_2", "MH")
 
 PAIRS = [("1153 CBX Purkinje Gaba_2", "1157 Bergmann NN_1", "intermingles"),
          ("0267 STR D1 Gaba_3", "0277 STR D2 Gaba_4", "same_region"),
@@ -52,6 +54,30 @@ def score(tmp: Path) -> tuple[Path, dict]:
     if p.returncode != 0:
         sys.exit(p.stdout + p.stderr[-2000:])
     return out, json.loads(out.read_text())
+
+
+def region_score(tmp: Path) -> tuple[Path, dict]:
+    cal = ROOT / "datasets" / DS / "colocation" / "calibration.supertype.json"
+    out = tmp / "region.json"
+    p = subprocess.run([CLI, "region-profile", f"datasets/data/converted/{DS}.h5ad", "--calibration", str(cal),
+                        "--type", REGION[0], "--region", REGION[1], "--no-density", "-o", str(out)],
+                       capture_output=True, text=True, cwd=ROOT)
+    if p.returncode != 0:
+        sys.exit(p.stdout + p.stderr[-2000:])
+    return out, json.loads(out.read_text())
+
+
+def region_record(doc: dict, results: str) -> dict:
+    r = doc["rows"][0]
+    return {"claim": f"{r['label']} is confined to {r['region_acronym']}.", "relation": "confined_to_region",
+            "type_a": {"accession": r["type"], "label": r["label"]},
+            "region": {"curie": r["region"], "acronym": r["region_acronym"]},
+            "dataset_id": doc["dataset_id"], "level": doc["level"], "profile_id": doc["profile_id"],
+            "results_file": [results],
+            "tests": [{"test": "region", "result": r["verdict"],
+                       "numbers": {"fraction_inside": r["fraction_inside"], "n_inside": r["n_inside"]}}],
+            "verdict": relations.verdict("confined_to_region", {"region": r["verdict"]}), "scale_um": None,
+            "rationale": "Constructed for the catch-rate measurement."}
 
 
 def records(doc: dict, results: str, cal: dict) -> list[dict]:
@@ -92,6 +118,8 @@ def classes(cal: dict):
         r["type_a"]["label"] = sibling(cal, r["type_a"]["accession"])["name"]
 
     def accession_sibling(r):
+        if not r.get("type_b"):
+            return False
         r["type_b"]["accession"] = sibling(cal, r["type_b"]["accession"])["accession"]
 
     def number_perturbed(r):
@@ -126,6 +154,16 @@ def classes(cal: dict):
             return False
         r["scale_um"] = 25.0
 
+    def scale_coarser(r):
+        if not r.get("scale_um"):
+            return False
+        r["scale_um"] = r["scale_um"] * 2
+
+    def region_acronym_wrong(r):
+        if not r.get("region"):
+            return False
+        r["region"]["acronym"] = "CP" if r["region"]["acronym"] != "CP" else "MH"
+
     def results_missing(r):
         r["results_file"] = ["scores-from-memory.json"]
 
@@ -133,7 +171,7 @@ def classes(cal: dict):
         r.pop("profile_id")
 
     def relation_misread(r):  # not catchable: the relation is the skill's reading of the sentence
-        new = {"among": "same_region", "same_region": "among", "intermingles": "intermingles"}[r["relation"]]
+        new = {"among": "same_region", "same_region": "among"}.get(r["relation"], r["relation"])
         if new == r["relation"]:
             return False
         r["relation"] = new
@@ -148,6 +186,8 @@ def classes(cal: dict):
             ("category not the row's", category_changed, True),
             ("verdict overstated", verdict_overstated, True),
             ("scale finer than tested", scale_finer, True),
+            ("scale coarser than tested", scale_coarser, True),
+            ("region acronym not the CURIE's", region_acronym_wrong, True),
             ("results file not there", results_missing, True),
             ("required field dropped", field_dropped, True),
             ("relation misread, consistently", relation_misread, False)]
@@ -161,7 +201,8 @@ def main() -> int:
     with tempfile.TemporaryDirectory() as tmp:
         t = Path(tmp)
         scores, doc = score(t)
-        good = records(doc, scores.name, cal)
+        region, rdoc = region_score(t)
+        good = [*records(doc, scores.name, cal), region_record(rdoc, region.name)]
         ev = t / "x.colocation-evidence.json"
         ev.write_text(json.dumps(good))
         fp = check(ev)

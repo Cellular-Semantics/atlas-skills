@@ -174,10 +174,13 @@ def calibrate(ds: Dataset, prof: Profile, progress=None) -> dict:
                 else:
                     stats["ceil_overlap"][t] = np.nan
                     stats["ceil_contain"][t] = np.nan
-        # Top-1 split-half recovery, reported for comparison with the reference run.
-        _, summary = split_half(coords, types, voxel_um=vox, min_cells=prof.ceiling_min_cells,
+        # Top-1 split-half recovery over types with >= 200 cells, the threshold
+        # of `cell-positions qc` and the Brain_Cell_KG reference run. Coordinates
+        # are clipped into the CCF box as Grid does: a cell a few µm below 0
+        # would otherwise get a negative voxel index.
+        _, summary = split_half(np.clip(coords, 0, CCF_EXTENT_UM - 1e-6), types, voxel_um=vox,
                                 seed=prof.seed, origin=np.zeros(3))
-        stats["top1_recovery_all_types"] = summary.get("top1_recovery")
+        stats["top1_recovery"] = summary.get("top1_recovery")
         stats["n_sampled_voxels"] = grid.n_cols
         per_rung[vox] = stats
 
@@ -206,7 +209,7 @@ def calibrate(ds: Dataset, prof: Profile, progress=None) -> dict:
         "dataset_id": ds.dataset_id, "level": prof.level, "parent_level": plevel,
         "n_cells_ccf": len(coords),
         "rungs": {f"{v:g}": {"n_sampled_voxels": per_rung[v]["n_sampled_voxels"],
-                             "top1_recovery_all_types": per_rung[v]["top1_recovery_all_types"]}
+                             "top1_recovery": per_rung[v]["top1_recovery"]}
                   for v in prof.ladder_um},
         "types": out_types,
     }

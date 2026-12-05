@@ -17,13 +17,13 @@
     "n_cells_ccf": { "type": "integer", "description": "CCF-registered cells used." },
     "rungs": {
       "type": "object",
-      "description": "Per grid size (µm, as a string key): sampled voxels and the top-1 split-half recovery over all types with at least ceiling_min_cells (for comparison with the reference run, which used 200 cells at 100 µm).",
+      "description": "Per grid size (µm, as a string key): a dataset-level sanity check on the grid, not used in scoring.",
       "additionalProperties": {
         "type": "object",
         "required": ["n_sampled_voxels"],
         "properties": {
-          "n_sampled_voxels": { "type": "integer" },
-          "top1_recovery_all_types": { "type": ["number", "null"] }
+          "n_sampled_voxels": { "type": "integer", "description": "Voxels at this size holding at least one CCF-registered cell." },
+          "top1_recovery": { "type": ["number", "null"], "description": "Share of split halves whose most similar half (by Bhattacharyya coefficient) is the other half of the same type, over types with at least 200 cells: the threshold of `cell-positions qc` and the Brain_Cell_KG reference run (82.4% for Yao at supertype level, 100 µm). The grid here is anchored at the CCF origin rather than at the data's minimum corner, so at 100 µm it can differ from qc's figure by a point or so. Null when fewer than two types have 200 cells." }
         }
       }
     },

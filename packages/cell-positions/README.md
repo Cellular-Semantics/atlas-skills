@@ -70,7 +70,7 @@ The catch rate of both, per error class, on the real conversions, is in
 ```sh
 cell-positions calibrate DATA.h5ad --level supertype -o cal.json        # once per dataset x level x profile
 cell-positions score DATA.h5ad --calibration cal.json --pair A B --layer 1 2 -o scores.json
-cell-positions region-profile DATA.h5ad --level supertype --type T [--region MH] | --all-types
+cell-positions region-profile DATA.h5ad --calibration cal.json --type T [--region MH] | --all-types   # or --level instead of --calibration
 cell-positions controls DATA.h5ad --calibration cal.json --layer2
 cell-positions check-evidence claims.colocation-evidence.json
 ```

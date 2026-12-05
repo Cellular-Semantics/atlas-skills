@@ -22,7 +22,7 @@
       "properties": {
         "test": { "enum": [1, 2, "region"], "description": "1: territory (Layer 1). 2: neighbours (Layer 2). region: distance-from-region profile." },
         "result": { "type": "string", "description": "The row's category (layers) or verdict (region), copied." },
-        "scale_um": { "type": ["number", "null"], "description": "The row's scale_um (layers)." },
+        "scale_um": { "type": ["number", "null"], "description": "Optional. The scored row's scale_um (Layers 1 and 2); when given, check-evidence requires it to be the row's." },
         "numbers": { "type": "object", "description": "Values copied from the row, by the row's own field names (e.g. contain_a_in_b, BC_norm, clq_a_to_b, null_z, fraction_inside). Each must equal the row's value.", "additionalProperties": { "type": ["number", "null"] } }
       }
     },
@@ -36,14 +36,14 @@
         "relation": { "enum": ["among", "intermingles", "adjacent", "same_region", "confined_to_region"], "description": "The relation the claim asserts, as the skill reads it." },
         "type_a": { "$ref": "#/$defs/Type" },
         "type_b": { "oneOf": [{ "$ref": "#/$defs/Type" }, { "type": "null" }], "description": "Absent or null for confined_to_region." },
-        "region": { "type": ["object", "null"], "required": ["curie"], "properties": { "curie": { "type": "string", "pattern": "^MBA:[0-9]+$" }, "acronym": { "type": "string" } }, "description": "confined_to_region only." },
+        "region": { "type": ["object", "null"], "required": ["curie"], "properties": { "curie": { "type": "string", "pattern": "^MBA:[0-9]+$", "description": "The region's MBA identifier, as in the region-profile row's `region`." }, "acronym": { "type": "string", "description": "Optional. The CCF acronym; when given, check-evidence requires it to be the row's `region_acronym` for this CURIE." } }, "description": "confined_to_region only." },
         "dataset_id": { "type": "string" },
         "level": { "type": "string" },
         "profile_id": { "type": "string", "pattern": "^[0-9a-f]{12}$" },
         "results_file": { "type": "array", "items": { "type": "string" }, "minItems": 1, "description": "The scores and/or region-profile files the numbers came from, as paths." },
         "tests": { "type": "array", "items": { "$ref": "#/$defs/Test" }, "minItems": 1 },
         "verdict": { "enum": ["supports", "contradicts", "insufficient"], "description": "Must be what cell_positions.relations.verdict gives for the relation and the tests' results." },
-        "scale_um": { "type": ["number", "null"], "description": "The coarsest scale among the tests: the claim is supported (or not) at this scale, not finer." },
+        "scale_um": { "type": ["number", "null"], "description": "The coarsest scale_um among the scored rows the record cites: the claim is supported (or not) at this scale, not finer. check-evidence requires exactly that value when it is given." },
         "rationale": { "type": "string", "minLength": 1 },
         "caveats": { "type": "array", "items": { "type": "string" } }
       }

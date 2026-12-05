@@ -33,19 +33,25 @@ REGIONS = [
 ]
 
 
-def resolve(ds: Dataset, name: str) -> str | None:
-    """Accession at the dataset's level for a control's type name; None if absent."""
-    present = np.unique(ds.types.astype(str))
-    if name == "<largest Vip supertype>":
-        # Cortical Vip interneurons ("0177 Vip Gaba_5"), not the brainstem types that
-        # also carry Vip in their names ("0954 IRN Vip Glut_1").
-        counts = {t: int((ds.types == t).sum()) for t in present
-                  if re.fullmatch(r"\d+ Vip Gaba_\d+", ds.name(t))}
-        return max(counts, key=counts.get) if counts else None
-    for t in present:
-        if ds.name(t) == name:
-            return t
-    return None
+class Resolver:
+    """Control type names to accessions at the dataset's level, None if absent.
+
+    The types present and their cell counts are read from the cells once, not
+    once per control name.
+    """
+
+    def __init__(self, ds: Dataset):
+        present, counts = np.unique(ds.types.astype(str), return_counts=True)
+        self.counts = dict(zip(present.tolist(), counts.tolist(), strict=True))
+        self.by_name = {ds.name(t): t for t in self.counts}
+
+    def __call__(self, name: str) -> str | None:
+        if name == "<largest Vip supertype>":
+            # Cortical Vip interneurons ("0177 Vip Gaba_5"), not the brainstem types that
+            # also carry Vip in their names ("0954 IRN Vip Glut_1").
+            vip = [t for n, t in self.by_name.items() if re.fullmatch(r"\d+ Vip Gaba_\d+", n)]
+            return max(vip, key=self.counts.get) if vip else None
+        return self.by_name.get(name)
 
 
 def check_pair(row: dict, expected: set[str] | None) -> bool | None:

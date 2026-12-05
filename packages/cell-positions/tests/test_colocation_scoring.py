@@ -258,3 +258,137 @@ def test_surface_distance_agrees_with_the_full_transform_within_a_voxel():
     fast = surface_distance(vol, {10}, voxels)
     assert (np.sign(fast) <= 0).tolist() == (full[voxels] <= 0).tolist()   # inside is inside
     assert np.abs(fast - full[voxels]).max() <= RES + 1e-6
+
+
+# --- fixes from the review of #84 ---------------------------------------------------
+
+
+def test_no_voxel_sits_on_the_region_boundary():
+    """Distances are to the boundary between voxels: the outermost voxels inside
+    are half a voxel in, never 0 (a 0 was binned as outside but counted as inside)."""
+    from cell_positions.ccf import AnnotationVolume
+    from cell_positions.regions import signed_distance, surface_distance
+    from conftest import RES, label_volume
+
+    vol = AnnotationVolume(label_volume(), RES)
+    voxels = np.arange(vol.labels.size)
+    inside = (vol.labels == 10).ravel()
+    for d in (surface_distance(vol, {10}, voxels), signed_distance(vol, {10}).ravel()):
+        assert (d != 0).all()
+        assert ((d < 0) == inside).all()
+        assert d[inside].max() == pytest.approx(-RES / 2)
+        assert d[~inside].min() == pytest.approx(RES / 2)
+
+
+def test_cells_counted_inside_are_in_the_inside_bins(cluster_ds):
+    prof = scoring.profile_for(cluster_ds, "cluster", {"region_min_cells": 30, "secondary_min_cells": 10})
+    doc = scoring.run_region_profiles(cluster_ds, prof, [("TX_CLUS_0001", None), ("TX_CLUS_0003", None)])
+    for row in doc["rows"]:
+        in_bins = sum(b["n_cells"] for b in row["density_profile"] if b["to_um"] is not None and b["to_um"] <= 0)
+        assert in_bins == row["n_inside"] > 0
+
+
+def test_calibration_at_another_level_is_refused(cal, h5ad, data_root, tmp_path, capsys):
+    from cell_positions.cli import main
+
+    ds = scoring.load_dataset(h5ad, data_root, "supertype")
+    with pytest.raises(ProfileMismatch, match="level"):
+        scoring.profile_from_calibration(cal, ds)
+    cal_path = tmp_path / "cal.json"
+    cal_path.write_text(json.dumps(cal))
+    rc = main(["region-profile", str(h5ad), "--data-root", str(data_root), "--level", "supertype",
+               "--calibration", str(cal_path), "--type", "TX_SUPT_0001"])
+    assert rc == 2 and "calibration is at cluster" in capsys.readouterr().out
+
+
+def test_calibrate_takes_cells_just_below_the_ccf_origin(cluster_ds):
+    cluster_ds.ccf_um[np.flatnonzero(cluster_ds.has_ccf)[:5]] = [-12.0, -3.0, -1.0]
+    prof = scoring.profile_for(cluster_ds, "cluster", {"ladder_um": LADDER, "ceiling_splits": 2})
+    cal = scoring.run_calibrate(cluster_ds, prof)
+    assert all("top1_recovery" in r for r in cal["rungs"].values())
+
+
+def test_region_profile_without_regions_is_a_dataset_error(cluster_ds):
+    from cell_positions.dataset import DatasetError
+
+    cluster_ds.parcellation_index = None
+    prof = scoring.profile_for(cluster_ds, "cluster")
+    with pytest.raises(DatasetError, match="parcellation_index"):
+        scoring.run_region_profiles(cluster_ds, prof, [("TX_CLUS_0001", None)])
+
+
+def test_written_output_takes_numpy_arrays(tmp_path, capsys):
+    from cell_positions.cli import _write
+
+    out = tmp_path / "x.json"
+    assert _write({"a": np.arange(3), "b": np.float32(0.5)}, str(out), {}) == 0
+    assert json.loads(out.read_text()) == {"a": [0, 1, 2], "b": 0.5}
+
+
+def test_pairs_file_skips_indented_comments_and_crlf(cal, h5ad, data_root, tmp_path, capsys):
+    from cell_positions.cli import main
+
+    cal_path = tmp_path / "cal.json"
+    cal_path.write_text(json.dumps(cal))
+    pairs = tmp_path / "pairs.tsv"
+    pairs.write_bytes(b"  # a comment\r\nTX_CLUS_0001\tTX_CLUS_0006\r\n\r\n")
+    rc = main(["score", str(h5ad), "--data-root", str(data_root), "--calibration", str(cal_path),
+               "--pairs-file", str(pairs)])
+    out = capsys.readouterr().out
+    assert rc == 0, out
+    assert len(json.loads(out)["rows"]) == 1
+
+
+def test_layer2_counts_match_a_cell_by_cell_count():
+    from scipy.spatial import cKDTree
+
+    from cell_positions.neighbours import _section_counts
+
+    rng = np.random.default_rng(1)
+    xy = rng.random((600, 2)) * 400
+    codes = rng.integers(0, 3, 600)
+    prof = Profile(dataset_id="d", data_sha256="x", level="cluster")
+    got = _section_counts(xy, codes, [0, 0], [1, 2], prof, observed=True)
+    tree = cKDTree(xy)
+    a = np.flatnonzero(codes == 0)
+    for b in (1, 2):
+        within = sum(bool((codes[tree.query_ball_point(xy[i], prof.radius_um)] == b).any()) for i in a)
+        local = np.mean([(codes[tree.query_ball_point(xy[i], prof.shift_um)] == b).mean() for i in a])
+        _e, n_a, w, loc = got[(0, b)]
+        assert (n_a, w) == (len(a), within) and loc == pytest.approx(local)
+
+
+@pytest.fixture
+def region_evidence(cluster_ds, tmp_path):
+    prof = scoring.profile_for(cluster_ds, "cluster", {"region_min_cells": 30, "secondary_min_cells": 10})
+    doc = scoring.run_region_profiles(cluster_ds, prof, [("TX_CLUS_0001", None)], include_profile=False)
+    (tmp_path / "regions.json").write_text(json.dumps(doc, default=scoring._json_default))
+    row = doc["rows"][0]
+    rec = {"claim": "Cluster 1 is confined to its region.", "relation": "confined_to_region",
+           "type_a": {"accession": row["type"], "label": row["label"]},
+           "region": {"curie": row["region"], "acronym": row["region_acronym"]},
+           "dataset_id": doc["dataset_id"], "level": doc["level"], "profile_id": doc["profile_id"],
+           "results_file": ["regions.json"], "tests": [{"test": "region", "result": row["verdict"]}],
+           "verdict": relations.verdict("confined_to_region", {"region": row["verdict"]}),
+           "rationale": "Constructed for the test."}
+    path = tmp_path / "r.colocation-evidence.json"
+
+    def write(r):
+        path.write_text(json.dumps([r]))
+        return path
+    return rec, write
+
+
+def test_region_acronym_must_be_the_rows(region_evidence):
+    rec, write = region_evidence
+    assert check(write(rec)) == []
+    rec["region"]["acronym"] = "S99"
+    assert any("region acronym 'S99'" in p for p in check(write(rec)))
+
+
+def test_scale_on_a_test_is_optional_but_the_record_scale_must_be_the_coarsest(evidence):
+    rec, write = evidence
+    rec["tests"][0].pop("scale_um")
+    assert check(write(rec)) == []
+    rec["scale_um"] = rec["scale_um"] * 2
+    assert any("not the coarsest" in p for p in check(write(rec)))
