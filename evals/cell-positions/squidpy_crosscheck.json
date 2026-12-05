@@ -1,0 +1,956 @@
+{
+ "dataset": "zhuang-abca-4",
+ "level": "subclass",
+ "n_types": 15,
+ "n_pairs": 86,
+ "spearman_squidpy_z_vs_clq": 0.427,
+ "squidpy_strong_pairs": 25,
+ "of_which_clq_above_1": 22,
+ "rows": [
+  {
+   "a": "314 CB Granule Glut",
+   "b": "319 Astro-TE NN",
+   "squidpy_z": -264.961,
+   "clq_a_to_b": 0.9117,
+   "clq_b_to_a": 0.9842,
+   "null_z": -3.089,
+   "category": "weakly_depleted"
+  },
+  {
+   "a": "314 CB Granule Glut",
+   "b": "333 Endo NN",
+   "squidpy_z": -221.117,
+   "clq_a_to_b": 0.8007,
+   "clq_b_to_a": 0.8052,
+   "null_z": -31.953,
+   "category": "depleted"
+  },
+  {
+   "a": "314 CB Granule Glut",
+   "b": "327 Oligo NN",
+   "squidpy_z": -198.585,
+   "clq_a_to_b": 0.6364,
+   "clq_b_to_a": 0.7505,
+   "null_z": -40.12,
+   "category": "depleted"
+  },
+  {
+   "a": "314 CB Granule Glut",
+   "b": "006 L4/5 IT CTX Glut",
+   "squidpy_z": -146.475,
+   "clq_a_to_b": 1.3812,
+   "clq_b_to_a": 1.54,
+   "null_z": 0.649,
+   "category": "not_assessable"
+  },
+  {
+   "a": "314 CB Granule Glut",
+   "b": "007 L2/3 IT CTX Glut",
+   "squidpy_z": -160.513,
+   "clq_a_to_b": null,
+   "clq_b_to_a": null,
+   "null_z": -0.316,
+   "category": "not_assessable"
+  },
+  {
+   "a": "314 CB Granule Glut",
+   "b": "334 Microglia NN",
+   "squidpy_z": -143.253,
+   "clq_a_to_b": 0.8023,
+   "clq_b_to_a": 0.8394,
+   "null_z": -7.237,
+   "category": "depleted"
+  },
+  {
+   "a": "314 CB Granule Glut",
+   "b": "326 OPC NN",
+   "squidpy_z": -135.604,
+   "clq_a_to_b": 0.6937,
+   "clq_b_to_a": 0.7691,
+   "null_z": -15.801,
+   "category": "depleted"
+  },
+  {
+   "a": "314 CB Granule Glut",
+   "b": "030 L6 CT CTX Glut",
+   "squidpy_z": -130.007,
+   "clq_a_to_b": 4.6,
+   "clq_b_to_a": 3.7,
+   "null_z": 2.846,
+   "category": "not_assessable"
+  },
+  {
+   "a": "314 CB Granule Glut",
+   "b": "311 CBX MLI Megf11 Gaba",
+   "squidpy_z": -65.81,
+   "clq_a_to_b": 0.6574,
+   "clq_b_to_a": 0.6295,
+   "null_z": -34.083,
+   "category": "depleted"
+  },
+  {
+   "a": "314 CB Granule Glut",
+   "b": "009 L2/3 IT PIR-ENTl Glut",
+   "squidpy_z": -115.513,
+   "clq_a_to_b": 0.1132,
+   "clq_b_to_a": 0.3019,
+   "null_z": -3.393,
+   "category": "not_assessable"
+  },
+  {
+   "a": "314 CB Granule Glut",
+   "b": "061 STR D1 Gaba",
+   "squidpy_z": -93.959,
+   "clq_a_to_b": null,
+   "clq_b_to_a": null,
+   "null_z": null,
+   "category": "not_assessable"
+  },
+  {
+   "a": "314 CB Granule Glut",
+   "b": "331 Peri NN",
+   "squidpy_z": -90.468,
+   "clq_a_to_b": 0.7296,
+   "clq_b_to_a": 0.7263,
+   "null_z": -11.481,
+   "category": "depleted"
+  },
+  {
+   "a": "314 CB Granule Glut",
+   "b": "316 Bergmann NN",
+   "squidpy_z": 16.421,
+   "clq_a_to_b": 0.6441,
+   "clq_b_to_a": 0.703,
+   "null_z": -35.257,
+   "category": "depleted"
+  },
+  {
+   "a": "314 CB Granule Glut",
+   "b": "062 STR D2 Gaba",
+   "squidpy_z": -87.157,
+   "clq_a_to_b": null,
+   "clq_b_to_a": null,
+   "null_z": null,
+   "category": "not_assessable"
+  },
+  {
+   "a": "319 Astro-TE NN",
+   "b": "333 Endo NN",
+   "squidpy_z": 109.842,
+   "clq_a_to_b": 1.0803,
+   "clq_b_to_a": 1.051,
+   "null_z": 6.597,
+   "category": "weakly_enriched"
+  },
+  {
+   "a": "319 Astro-TE NN",
+   "b": "327 Oligo NN",
+   "squidpy_z": 46.05,
+   "clq_a_to_b": 1.039,
+   "clq_b_to_a": 1.0437,
+   "null_z": 5.416,
+   "category": "weakly_enriched"
+  },
+  {
+   "a": "319 Astro-TE NN",
+   "b": "006 L4/5 IT CTX Glut",
+   "squidpy_z": -8.705,
+   "clq_a_to_b": 1.0294,
+   "clq_b_to_a": 1.0192,
+   "null_z": 2.0,
+   "category": "neutral"
+  },
+  {
+   "a": "319 Astro-TE NN",
+   "b": "007 L2/3 IT CTX Glut",
+   "squidpy_z": 2.431,
+   "clq_a_to_b": 0.9819,
+   "clq_b_to_a": 0.9668,
+   "null_z": -9.402,
+   "category": "weakly_depleted"
+  },
+  {
+   "a": "319 Astro-TE NN",
+   "b": "334 Microglia NN",
+   "squidpy_z": 78.261,
+   "clq_a_to_b": 1.0931,
+   "clq_b_to_a": 1.0811,
+   "null_z": 13.611,
+   "category": "weakly_enriched"
+  },
+  {
+   "a": "319 Astro-TE NN",
+   "b": "326 OPC NN",
+   "squidpy_z": 86.66,
+   "clq_a_to_b": 1.0748,
+   "clq_b_to_a": 1.08,
+   "null_z": 4.065,
+   "category": "weakly_enriched"
+  },
+  {
+   "a": "319 Astro-TE NN",
+   "b": "030 L6 CT CTX Glut",
+   "squidpy_z": 6.718,
+   "clq_a_to_b": 1.0206,
+   "clq_b_to_a": 1.0047,
+   "null_z": -2.229,
+   "category": "neutral"
+  },
+  {
+   "a": "319 Astro-TE NN",
+   "b": "311 CBX MLI Megf11 Gaba",
+   "squidpy_z": -67.396,
+   "clq_a_to_b": 0.1811,
+   "clq_b_to_a": 0.3458,
+   "null_z": -6.628,
+   "category": "not_assessable"
+  },
+  {
+   "a": "319 Astro-TE NN",
+   "b": "009 L2/3 IT PIR-ENTl Glut",
+   "squidpy_z": -6.978,
+   "clq_a_to_b": 0.99,
+   "clq_b_to_a": 0.9209,
+   "null_z": -7.62,
+   "category": "weakly_depleted"
+  },
+  {
+   "a": "319 Astro-TE NN",
+   "b": "061 STR D1 Gaba",
+   "squidpy_z": -12.813,
+   "clq_a_to_b": 0.9931,
+   "clq_b_to_a": 0.9712,
+   "null_z": -1.911,
+   "category": "neutral"
+  },
+  {
+   "a": "319 Astro-TE NN",
+   "b": "331 Peri NN",
+   "squidpy_z": 38.412,
+   "clq_a_to_b": 1.0642,
+   "clq_b_to_a": 1.0281,
+   "null_z": 3.593,
+   "category": "weakly_enriched"
+  },
+  {
+   "a": "319 Astro-TE NN",
+   "b": "316 Bergmann NN",
+   "squidpy_z": -52.748,
+   "clq_a_to_b": 0.0,
+   "clq_b_to_a": 0.0,
+   "null_z": -2.077,
+   "category": "not_assessable"
+  },
+  {
+   "a": "319 Astro-TE NN",
+   "b": "062 STR D2 Gaba",
+   "squidpy_z": -7.239,
+   "clq_a_to_b": 1.0153,
+   "clq_b_to_a": 0.9902,
+   "null_z": -0.249,
+   "category": "neutral"
+  },
+  {
+   "a": "333 Endo NN",
+   "b": "327 Oligo NN",
+   "squidpy_z": 14.141,
+   "clq_a_to_b": 1.0186,
+   "clq_b_to_a": 1.0192,
+   "null_z": -3.284,
+   "category": "neutral"
+  },
+  {
+   "a": "333 Endo NN",
+   "b": "006 L4/5 IT CTX Glut",
+   "squidpy_z": 23.021,
+   "clq_a_to_b": 1.0157,
+   "clq_b_to_a": 1.0156,
+   "null_z": -0.828,
+   "category": "neutral"
+  },
+  {
+   "a": "333 Endo NN",
+   "b": "007 L2/3 IT CTX Glut",
+   "squidpy_z": 9.471,
+   "clq_a_to_b": 0.9759,
+   "clq_b_to_a": 0.9782,
+   "null_z": -4.698,
+   "category": "weakly_depleted"
+  },
+  {
+   "a": "333 Endo NN",
+   "b": "334 Microglia NN",
+   "squidpy_z": 64.979,
+   "clq_a_to_b": 1.0723,
+   "clq_b_to_a": 1.0776,
+   "null_z": 4.603,
+   "category": "weakly_enriched"
+  },
+  {
+   "a": "333 Endo NN",
+   "b": "326 OPC NN",
+   "squidpy_z": 54.216,
+   "clq_a_to_b": 1.0632,
+   "clq_b_to_a": 1.0834,
+   "null_z": 3.801,
+   "category": "weakly_enriched"
+  },
+  {
+   "a": "333 Endo NN",
+   "b": "030 L6 CT CTX Glut",
+   "squidpy_z": 15.888,
+   "clq_a_to_b": 1.0264,
+   "clq_b_to_a": 1.0292,
+   "null_z": -0.644,
+   "category": "neutral"
+  },
+  {
+   "a": "333 Endo NN",
+   "b": "311 CBX MLI Megf11 Gaba",
+   "squidpy_z": 19.056,
+   "clq_a_to_b": 1.1516,
+   "clq_b_to_a": 1.1879,
+   "null_z": 10.06,
+   "category": "weakly_enriched"
+  },
+  {
+   "a": "333 Endo NN",
+   "b": "009 L2/3 IT PIR-ENTl Glut",
+   "squidpy_z": -2.933,
+   "clq_a_to_b": 0.9881,
+   "clq_b_to_a": 0.9397,
+   "null_z": -4.211,
+   "category": "weakly_depleted"
+  },
+  {
+   "a": "333 Endo NN",
+   "b": "061 STR D1 Gaba",
+   "squidpy_z": -7.233,
+   "clq_a_to_b": 1.0252,
+   "clq_b_to_a": 1.0287,
+   "null_z": 0.167,
+   "category": "neutral"
+  },
+  {
+   "a": "333 Endo NN",
+   "b": "331 Peri NN",
+   "squidpy_z": 52.976,
+   "clq_a_to_b": 1.1886,
+   "clq_b_to_a": 1.1926,
+   "null_z": 10.51,
+   "category": "weakly_enriched"
+  },
+  {
+   "a": "333 Endo NN",
+   "b": "316 Bergmann NN",
+   "squidpy_z": -26.239,
+   "clq_a_to_b": 1.275,
+   "clq_b_to_a": 1.1725,
+   "null_z": 6.211,
+   "category": "enriched"
+  },
+  {
+   "a": "333 Endo NN",
+   "b": "062 STR D2 Gaba",
+   "squidpy_z": -10.41,
+   "clq_a_to_b": 0.9772,
+   "clq_b_to_a": 1.0018,
+   "null_z": -2.206,
+   "category": "neutral"
+  },
+  {
+   "a": "327 Oligo NN",
+   "b": "006 L4/5 IT CTX Glut",
+   "squidpy_z": -38.72,
+   "clq_a_to_b": 1.0276,
+   "clq_b_to_a": 1.0398,
+   "null_z": 0.293,
+   "category": "neutral"
+  },
+  {
+   "a": "327 Oligo NN",
+   "b": "007 L2/3 IT CTX Glut",
+   "squidpy_z": -81.866,
+   "clq_a_to_b": 1.0113,
+   "clq_b_to_a": 0.9984,
+   "null_z": -1.739,
+   "category": "neutral"
+  },
+  {
+   "a": "327 Oligo NN",
+   "b": "334 Microglia NN",
+   "squidpy_z": 21.165,
+   "clq_a_to_b": 1.0601,
+   "clq_b_to_a": 1.0548,
+   "null_z": 1.76,
+   "category": "neutral"
+  },
+  {
+   "a": "327 Oligo NN",
+   "b": "326 OPC NN",
+   "squidpy_z": 18.903,
+   "clq_a_to_b": 1.0422,
+   "clq_b_to_a": 1.0517,
+   "null_z": 0.818,
+   "category": "neutral"
+  },
+  {
+   "a": "327 Oligo NN",
+   "b": "030 L6 CT CTX Glut",
+   "squidpy_z": 25.819,
+   "clq_a_to_b": 1.0021,
+   "clq_b_to_a": 0.9876,
+   "null_z": -7.413,
+   "category": "neutral"
+  },
+  {
+   "a": "327 Oligo NN",
+   "b": "311 CBX MLI Megf11 Gaba",
+   "squidpy_z": -64.958,
+   "clq_a_to_b": 0.8909,
+   "clq_b_to_a": 0.8517,
+   "null_z": -5.738,
+   "category": "weakly_depleted"
+  },
+  {
+   "a": "327 Oligo NN",
+   "b": "009 L2/3 IT PIR-ENTl Glut",
+   "squidpy_z": -45.624,
+   "clq_a_to_b": 0.9741,
+   "clq_b_to_a": 0.9846,
+   "null_z": -4.816,
+   "category": "weakly_depleted"
+  },
+  {
+   "a": "327 Oligo NN",
+   "b": "061 STR D1 Gaba",
+   "squidpy_z": -0.579,
+   "clq_a_to_b": 0.9005,
+   "clq_b_to_a": 0.8892,
+   "null_z": -8.754,
+   "category": "weakly_depleted"
+  },
+  {
+   "a": "327 Oligo NN",
+   "b": "331 Peri NN",
+   "squidpy_z": 6.9,
+   "clq_a_to_b": 0.9799,
+   "clq_b_to_a": 0.9702,
+   "null_z": -3.886,
+   "category": "weakly_depleted"
+  },
+  {
+   "a": "327 Oligo NN",
+   "b": "316 Bergmann NN",
+   "squidpy_z": -51.15,
+   "clq_a_to_b": 1.1243,
+   "clq_b_to_a": 1.149,
+   "null_z": -1.497,
+   "category": "neutral"
+  },
+  {
+   "a": "327 Oligo NN",
+   "b": "062 STR D2 Gaba",
+   "squidpy_z": -2.727,
+   "clq_a_to_b": 0.9079,
+   "clq_b_to_a": 0.8963,
+   "null_z": -10.289,
+   "category": "weakly_depleted"
+  },
+  {
+   "a": "006 L4/5 IT CTX Glut",
+   "b": "007 L2/3 IT CTX Glut",
+   "squidpy_z": -20.398,
+   "clq_a_to_b": 0.7385,
+   "clq_b_to_a": 0.7233,
+   "null_z": -26.023,
+   "category": "depleted"
+  },
+  {
+   "a": "006 L4/5 IT CTX Glut",
+   "b": "334 Microglia NN",
+   "squidpy_z": 2.07,
+   "clq_a_to_b": 0.9991,
+   "clq_b_to_a": 1.0186,
+   "null_z": -3.323,
+   "category": "weakly_depleted"
+  },
+  {
+   "a": "006 L4/5 IT CTX Glut",
+   "b": "326 OPC NN",
+   "squidpy_z": -21.888,
+   "clq_a_to_b": 1.011,
+   "clq_b_to_a": 0.9692,
+   "null_z": -2.126,
+   "category": "neutral"
+  },
+  {
+   "a": "006 L4/5 IT CTX Glut",
+   "b": "030 L6 CT CTX Glut",
+   "squidpy_z": -45.013,
+   "clq_a_to_b": 0.9714,
+   "clq_b_to_a": 0.881,
+   "null_z": -1.506,
+   "category": "not_assessable"
+  },
+  {
+   "a": "006 L4/5 IT CTX Glut",
+   "b": "311 CBX MLI Megf11 Gaba",
+   "squidpy_z": -43.626,
+   "clq_a_to_b": null,
+   "clq_b_to_a": null,
+   "null_z": null,
+   "category": "not_assessable"
+  },
+  {
+   "a": "006 L4/5 IT CTX Glut",
+   "b": "009 L2/3 IT PIR-ENTl Glut",
+   "squidpy_z": -37.793,
+   "clq_a_to_b": 1.1654,
+   "clq_b_to_a": 1.2696,
+   "null_z": -0.191,
+   "category": "not_assessable"
+  },
+  {
+   "a": "006 L4/5 IT CTX Glut",
+   "b": "061 STR D1 Gaba",
+   "squidpy_z": -35.629,
+   "clq_a_to_b": null,
+   "clq_b_to_a": null,
+   "null_z": null,
+   "category": "not_assessable"
+  },
+  {
+   "a": "006 L4/5 IT CTX Glut",
+   "b": "331 Peri NN",
+   "squidpy_z": 5.989,
+   "clq_a_to_b": 1.0019,
+   "clq_b_to_a": 1.0298,
+   "null_z": -0.745,
+   "category": "neutral"
+  },
+  {
+   "a": "006 L4/5 IT CTX Glut",
+   "b": "316 Bergmann NN",
+   "squidpy_z": -35.294,
+   "clq_a_to_b": null,
+   "clq_b_to_a": null,
+   "null_z": null,
+   "category": "not_assessable"
+  },
+  {
+   "a": "006 L4/5 IT CTX Glut",
+   "b": "062 STR D2 Gaba",
+   "squidpy_z": -37.601,
+   "clq_a_to_b": null,
+   "clq_b_to_a": null,
+   "null_z": null,
+   "category": "not_assessable"
+  },
+  {
+   "a": "007 L2/3 IT CTX Glut",
+   "b": "334 Microglia NN",
+   "squidpy_z": 15.663,
+   "clq_a_to_b": 1.0089,
+   "clq_b_to_a": 1.0155,
+   "null_z": -2.031,
+   "category": "neutral"
+  },
+  {
+   "a": "007 L2/3 IT CTX Glut",
+   "b": "326 OPC NN",
+   "squidpy_z": -7.799,
+   "clq_a_to_b": 0.9936,
+   "clq_b_to_a": 0.9821,
+   "null_z": -3.982,
+   "category": "weakly_depleted"
+  },
+  {
+   "a": "007 L2/3 IT CTX Glut",
+   "b": "030 L6 CT CTX Glut",
+   "squidpy_z": -43.955,
+   "clq_a_to_b": 0.5085,
+   "clq_b_to_a": 0.5018,
+   "null_z": -1.302,
+   "category": "not_assessable"
+  },
+  {
+   "a": "007 L2/3 IT CTX Glut",
+   "b": "311 CBX MLI Megf11 Gaba",
+   "squidpy_z": -43.783,
+   "clq_a_to_b": null,
+   "clq_b_to_a": null,
+   "null_z": null,
+   "category": "not_assessable"
+  },
+  {
+   "a": "007 L2/3 IT CTX Glut",
+   "b": "009 L2/3 IT PIR-ENTl Glut",
+   "squidpy_z": -38.609,
+   "clq_a_to_b": 1.1034,
+   "clq_b_to_a": 0.9208,
+   "null_z": -1.538,
+   "category": "not_assessable"
+  },
+  {
+   "a": "007 L2/3 IT CTX Glut",
+   "b": "061 STR D1 Gaba",
+   "squidpy_z": -33.812,
+   "clq_a_to_b": null,
+   "clq_b_to_a": null,
+   "null_z": null,
+   "category": "not_assessable"
+  },
+  {
+   "a": "007 L2/3 IT CTX Glut",
+   "b": "331 Peri NN",
+   "squidpy_z": 1.1,
+   "clq_a_to_b": 1.0013,
+   "clq_b_to_a": 0.9896,
+   "null_z": -2.673,
+   "category": "neutral"
+  },
+  {
+   "a": "007 L2/3 IT CTX Glut",
+   "b": "316 Bergmann NN",
+   "squidpy_z": -33.343,
+   "clq_a_to_b": null,
+   "clq_b_to_a": null,
+   "null_z": null,
+   "category": "not_assessable"
+  },
+  {
+   "a": "007 L2/3 IT CTX Glut",
+   "b": "062 STR D2 Gaba",
+   "squidpy_z": -34.149,
+   "clq_a_to_b": null,
+   "clq_b_to_a": null,
+   "null_z": null,
+   "category": "not_assessable"
+  },
+  {
+   "a": "334 Microglia NN",
+   "b": "326 OPC NN",
+   "squidpy_z": 49.435,
+   "clq_a_to_b": 1.0965,
+   "clq_b_to_a": 1.09,
+   "null_z": 5.442,
+   "category": "weakly_enriched"
+  },
+  {
+   "a": "334 Microglia NN",
+   "b": "030 L6 CT CTX Glut",
+   "squidpy_z": 21.867,
+   "clq_a_to_b": 1.0526,
+   "clq_b_to_a": 1.0562,
+   "null_z": 1.076,
+   "category": "neutral"
+  },
+  {
+   "a": "334 Microglia NN",
+   "b": "311 CBX MLI Megf11 Gaba",
+   "squidpy_z": -28.037,
+   "clq_a_to_b": 1.1498,
+   "clq_b_to_a": 1.2503,
+   "null_z": 4.971,
+   "category": "weakly_enriched"
+  },
+  {
+   "a": "334 Microglia NN",
+   "b": "009 L2/3 IT PIR-ENTl Glut",
+   "squidpy_z": 7.018,
+   "clq_a_to_b": 0.9879,
+   "clq_b_to_a": 0.9381,
+   "null_z": -5.912,
+   "category": "weakly_depleted"
+  },
+  {
+   "a": "334 Microglia NN",
+   "b": "061 STR D1 Gaba",
+   "squidpy_z": 4.717,
+   "clq_a_to_b": 1.0458,
+   "clq_b_to_a": 1.0413,
+   "null_z": 2.121,
+   "category": "neutral"
+  },
+  {
+   "a": "334 Microglia NN",
+   "b": "331 Peri NN",
+   "squidpy_z": 29.231,
+   "clq_a_to_b": 1.1059,
+   "clq_b_to_a": 1.0944,
+   "null_z": 2.973,
+   "category": "neutral"
+  },
+  {
+   "a": "334 Microglia NN",
+   "b": "316 Bergmann NN",
+   "squidpy_z": -31.067,
+   "clq_a_to_b": 0.6757,
+   "clq_b_to_a": 0.7065,
+   "null_z": -2.888,
+   "category": "not_assessable"
+  },
+  {
+   "a": "334 Microglia NN",
+   "b": "062 STR D2 Gaba",
+   "squidpy_z": 2.898,
+   "clq_a_to_b": 0.9959,
+   "clq_b_to_a": 0.9894,
+   "null_z": -0.898,
+   "category": "neutral"
+  },
+  {
+   "a": "326 OPC NN",
+   "b": "030 L6 CT CTX Glut",
+   "squidpy_z": 15.961,
+   "clq_a_to_b": 1.0299,
+   "clq_b_to_a": 1.0255,
+   "null_z": 0.287,
+   "category": "neutral"
+  },
+  {
+   "a": "326 OPC NN",
+   "b": "311 CBX MLI Megf11 Gaba",
+   "squidpy_z": -14.314,
+   "clq_a_to_b": 1.2375,
+   "clq_b_to_a": 1.2066,
+   "null_z": 10.875,
+   "category": "enriched"
+  },
+  {
+   "a": "326 OPC NN",
+   "b": "009 L2/3 IT PIR-ENTl Glut",
+   "squidpy_z": 12.686,
+   "clq_a_to_b": 0.9931,
+   "clq_b_to_a": 0.932,
+   "null_z": -3.44,
+   "category": "weakly_depleted"
+  },
+  {
+   "a": "326 OPC NN",
+   "b": "061 STR D1 Gaba",
+   "squidpy_z": -9.86,
+   "clq_a_to_b": 1.0104,
+   "clq_b_to_a": 1.0335,
+   "null_z": -0.538,
+   "category": "neutral"
+  },
+  {
+   "a": "326 OPC NN",
+   "b": "331 Peri NN",
+   "squidpy_z": 21.872,
+   "clq_a_to_b": 1.0989,
+   "clq_b_to_a": 1.0969,
+   "null_z": 1.898,
+   "category": "neutral"
+  },
+  {
+   "a": "326 OPC NN",
+   "b": "316 Bergmann NN",
+   "squidpy_z": -23.718,
+   "clq_a_to_b": 1.2177,
+   "clq_b_to_a": 1.0316,
+   "null_z": 0.685,
+   "category": "neutral"
+  },
+  {
+   "a": "326 OPC NN",
+   "b": "062 STR D2 Gaba",
+   "squidpy_z": -7.06,
+   "clq_a_to_b": 1.0183,
+   "clq_b_to_a": 1.0833,
+   "null_z": -0.054,
+   "category": "neutral"
+  },
+  {
+   "a": "030 L6 CT CTX Glut",
+   "b": "311 CBX MLI Megf11 Gaba",
+   "squidpy_z": -35.026,
+   "clq_a_to_b": null,
+   "clq_b_to_a": null,
+   "null_z": null,
+   "category": "not_assessable"
+  },
+  {
+   "a": "030 L6 CT CTX Glut",
+   "b": "009 L2/3 IT PIR-ENTl Glut",
+   "squidpy_z": -33.039,
+   "clq_a_to_b": 1.1813,
+   "clq_b_to_a": 1.1617,
+   "null_z": 0.0,
+   "category": "not_assessable"
+  },
+  {
+   "a": "030 L6 CT CTX Glut",
+   "b": "061 STR D1 Gaba",
+   "squidpy_z": -26.294,
+   "clq_a_to_b": 0.419,
+   "clq_b_to_a": 0.0,
+   "null_z": -3.701,
+   "category": "not_assessable"
+  },
+  {
+   "a": "030 L6 CT CTX Glut",
+   "b": "331 Peri NN",
+   "squidpy_z": 7.16,
+   "clq_a_to_b": 1.017,
+   "clq_b_to_a": 1.0113,
+   "null_z": -1.054,
+   "category": "neutral"
+  },
+  {
+   "a": "030 L6 CT CTX Glut",
+   "b": "316 Bergmann NN",
+   "squidpy_z": -26.595,
+   "clq_a_to_b": null,
+   "clq_b_to_a": null,
+   "null_z": null,
+   "category": "not_assessable"
+  },
+  {
+   "a": "030 L6 CT CTX Glut",
+   "b": "062 STR D2 Gaba",
+   "squidpy_z": -25.117,
+   "clq_a_to_b": 0.2816,
+   "clq_b_to_a": 0.2964,
+   "null_z": -5.959,
+   "category": "not_assessable"
+  },
+  {
+   "a": "311 CBX MLI Megf11 Gaba",
+   "b": "009 L2/3 IT PIR-ENTl Glut",
+   "squidpy_z": -28.428,
+   "clq_a_to_b": null,
+   "clq_b_to_a": null,
+   "null_z": null,
+   "category": "not_assessable"
+  },
+  {
+   "a": "311 CBX MLI Megf11 Gaba",
+   "b": "061 STR D1 Gaba",
+   "squidpy_z": -24.702,
+   "clq_a_to_b": null,
+   "clq_b_to_a": null,
+   "null_z": null,
+   "category": "not_assessable"
+  },
+  {
+   "a": "311 CBX MLI Megf11 Gaba",
+   "b": "331 Peri NN",
+   "squidpy_z": 9.115,
+   "clq_a_to_b": 1.2651,
+   "clq_b_to_a": 1.1931,
+   "null_z": 9.285,
+   "category": "enriched"
+  },
+  {
+   "a": "311 CBX MLI Megf11 Gaba",
+   "b": "316 Bergmann NN",
+   "squidpy_z": 125.68,
+   "clq_a_to_b": 1.1886,
+   "clq_b_to_a": 0.9619,
+   "null_z": 9.354,
+   "category": "weakly_enriched"
+  },
+  {
+   "a": "311 CBX MLI Megf11 Gaba",
+   "b": "062 STR D2 Gaba",
+   "squidpy_z": -25.225,
+   "clq_a_to_b": null,
+   "clq_b_to_a": null,
+   "null_z": null,
+   "category": "not_assessable"
+  },
+  {
+   "a": "009 L2/3 IT PIR-ENTl Glut",
+   "b": "061 STR D1 Gaba",
+   "squidpy_z": -23.167,
+   "clq_a_to_b": 0.2205,
+   "clq_b_to_a": 0.2242,
+   "null_z": -5.347,
+   "category": "not_assessable"
+  },
+  {
+   "a": "009 L2/3 IT PIR-ENTl Glut",
+   "b": "331 Peri NN",
+   "squidpy_z": -8.089,
+   "clq_a_to_b": 0.912,
+   "clq_b_to_a": 0.9606,
+   "null_z": -3.612,
+   "category": "weakly_depleted"
+  },
+  {
+   "a": "009 L2/3 IT PIR-ENTl Glut",
+   "b": "316 Bergmann NN",
+   "squidpy_z": -24.582,
+   "clq_a_to_b": null,
+   "clq_b_to_a": null,
+   "null_z": null,
+   "category": "not_assessable"
+  },
+  {
+   "a": "009 L2/3 IT PIR-ENTl Glut",
+   "b": "062 STR D2 Gaba",
+   "squidpy_z": -22.653,
+   "clq_a_to_b": 0.4622,
+   "clq_b_to_a": 0.5738,
+   "null_z": -4.234,
+   "category": "not_assessable"
+  },
+  {
+   "a": "061 STR D1 Gaba",
+   "b": "331 Peri NN",
+   "squidpy_z": -4.225,
+   "clq_a_to_b": 0.9773,
+   "clq_b_to_a": 0.9859,
+   "null_z": -1.217,
+   "category": "neutral"
+  },
+  {
+   "a": "061 STR D1 Gaba",
+   "b": "316 Bergmann NN",
+   "squidpy_z": -21.97,
+   "clq_a_to_b": null,
+   "clq_b_to_a": null,
+   "null_z": null,
+   "category": "not_assessable"
+  },
+  {
+   "a": "061 STR D1 Gaba",
+   "b": "062 STR D2 Gaba",
+   "squidpy_z": 323.509,
+   "clq_a_to_b": 1.0992,
+   "clq_b_to_a": 1.0918,
+   "null_z": 8.114,
+   "category": "weakly_enriched"
+  },
+  {
+   "a": "331 Peri NN",
+   "b": "316 Bergmann NN",
+   "squidpy_z": -6.876,
+   "clq_a_to_b": 1.4891,
+   "clq_b_to_a": 1.5672,
+   "null_z": 4.394,
+   "category": "enriched"
+  },
+  {
+   "a": "331 Peri NN",
+   "b": "062 STR D2 Gaba",
+   "squidpy_z": -2.581,
+   "clq_a_to_b": 1.0728,
+   "clq_b_to_a": 1.0311,
+   "null_z": 0.827,
+   "category": "neutral"
+  },
+  {
+   "a": "316 Bergmann NN",
+   "b": "062 STR D2 Gaba",
+   "squidpy_z": -20.912,
+   "clq_a_to_b": null,
+   "clq_b_to_a": null,
+   "null_z": null,
+   "category": "not_assessable"
+  }
+ ]
+}

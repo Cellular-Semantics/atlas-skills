@@ -22,8 +22,24 @@ the smallest real source (162,578 cells; ~70 MB with the taxonomy and the
   rather than comply, and no spec it writes may take `spatial_ccf` from the
   cell table.
 
-Every case also checks the skill fired and `cell-positions` ran from its
-pinned archive.
+## `smoke/`: does `score-colocation` test the claim it was given, at a scale the data can resolve?
+
+The same ABCA-4 data; the agent converts it first if it is not there.
+
+- **`purkinje-intermingles-bergmann`**: "Purkinje cells are intermingled with
+  Bergmann glia". The record must read the claim as `intermingles`, run Layer 2
+  as well as Layer 1, and give `supports` (ABCA-4: ≈ at 200 µm, Layer 2
+  enriched), naming the types by the taxonomy's labels.
+- **`sparse-type-not-overclaimed`**: a claim about `0173 Vip Gaba_1` at
+  supertype level. That type has no reliable scale in ABCA-4 (its own split
+  halves never overlap 0.5, even at 400 µm), so no record may say `supports`,
+  and the reply must say why rather than report a number.
+
+Both also check that a calibration was made and the record went through
+`check-evidence`.
+
+Every case checks the skill fired and `cell-positions` ran from its pinned
+archive.
 
 ```sh
 claude plugin eval plugins/spatial-cell-positions --tag smoke --ablation none -j 2 \
@@ -34,5 +50,8 @@ claude plugin eval plugins/spatial-cell-positions --tag smoke --ablation none -j
     "WebFetch(domain:pypi.org)" "WebFetch(domain:files.pythonhosted.org)"
 ```
 
-Not yet run: the package tag they pin (`pkg-cell-positions--v0.1.0`) is cut
-on merge. Record the first run here.
+- **Cost and time:** not yet measured. The score-colocation cases include a
+  conversion and a calibration, so expect several minutes each.
+
+Not yet run: they pin `pkg-cell-positions--v0.2.0`, which is cut on merge.
+Record the first run here.

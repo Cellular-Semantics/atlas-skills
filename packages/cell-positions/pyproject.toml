@@ -1,6 +1,6 @@
 [project]
 name = "cell-positions"
-version = "0.1.0"
+version = "0.2.0"
 description = "Convert per-cell spatial transcriptomics tables (MERFISH and similar) to one AnnData layout with native and CCF coordinates, validate it, and score spatial co-location between cell types."
 readme = "README.md"
 requires-python = ">=3.11"
@@ -14,12 +14,15 @@ keywords = ["spatial", "merfish", "anndata", "spatialdata", "ccf", "cell-atlas"]
 # tested in its own.
 dependencies = [
     "anndata~=0.12.19",
+    # Left open on purpose, as in h5ad-obs: it is the set of CAs we trust.
+    "certifi",
     "h5py~=3.16.0",
     "jsonschema~=4.26.0",
     "nibabel~=5.5.0",
     "numpy~=2.4.6",
     "pandas~=2.3.3",
     "scipy~=1.17.1",
+    "statsmodels~=0.15.0",
 ]
 
 [project.optional-dependencies]
@@ -44,7 +47,7 @@ build-backend = "setuptools.build_meta"
 where = ["src"]
 
 [tool.setuptools.package-data]
-cell_positions = ["schemas/*.schema.json"]
+cell_positions = ["schemas/*.schema.json", "data/*.csv", "data/*.md"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

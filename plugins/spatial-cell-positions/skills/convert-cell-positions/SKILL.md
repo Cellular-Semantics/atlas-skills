@@ -54,12 +54,12 @@ conversion_spec schema before writing a spec: every field is described there.
 ## Command
 
 ```sh
-uvx --from "cell-positions @ https://github.com/Cellular-Semantics/atlas-skills/archive/refs/tags/pkg-cell-positions--v0.1.0.tar.gz#subdirectory=packages/cell-positions" \
+uvx --from "cell-positions @ https://github.com/Cellular-Semantics/atlas-skills/archive/refs/tags/pkg-cell-positions--v0.2.0.tar.gz#subdirectory=packages/cell-positions" \
     cell-positions <subcommand> ...
 ```
 
 Below, `cell-positions` stands for that whole command. Needs `uv` and, on
-first run, network access to GitHub. Expects `cell-positions` 0.1.0 or later
+first run, network access to GitHub. Expects `cell-positions` 0.2.0 or later
 (`cell-positions --version`). Every subcommand prints JSON on stdout; exit 2
 means a check failed and the JSON says which.
 

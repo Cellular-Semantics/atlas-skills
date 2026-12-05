@@ -16,6 +16,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import ssl
 import urllib.request
 from dataclasses import dataclass
 from pathlib import Path
@@ -69,6 +70,14 @@ def _walk(node):
                 yield from _walk(v)
 
 
+def _ssl_context() -> ssl.SSLContext:
+    """certifi's CA bundle: a uv-managed or Homebrew Python often has no system
+    bundle, and urllib then fails every HTTPS download."""
+    import certifi
+
+    return ssl.create_default_context(cafile=certifi.where())
+
+
 def md5sum(path: Path) -> str:
     h = hashlib.md5()
     with open(path, "rb") as f:
@@ -108,7 +117,7 @@ def fetch_one(rel: str, data_root: Path, manifest: ReleaseManifest | None,
     target.parent.mkdir(parents=True, exist_ok=True)
     part = target.with_name(target.name + ".part")
     h = hashlib.md5()
-    with urllib.request.urlopen(url) as resp, open(part, "wb") as out:
+    with urllib.request.urlopen(url, context=_ssl_context()) as resp, open(part, "wb") as out:
         while chunk := resp.read(CHUNK):
             out.write(chunk)
             h.update(chunk)
