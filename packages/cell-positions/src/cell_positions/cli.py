@@ -42,6 +42,7 @@ from pathlib import Path
 
 from cell_positions import __version__, schemas
 from cell_positions import spec as specmod
+from cell_positions.resources import FITS as MEMORY_FITS
 
 
 def _data_root(arg: str | None) -> Path:
@@ -381,7 +382,8 @@ def cmd_neighbour_matrix(a) -> int:
     if a.types_file:
         names += [ln.strip() for ln in Path(a.types_file).read_text().splitlines()
                   if ln.strip() and not ln.strip().startswith("#")]
-    types = scoring.resolve_types(ds, names) if names else []
+    # One entry per type: the same type given twice (or by accession and by name) is scored once.
+    types = list(dict.fromkeys(scoring.resolve_types(ds, names))) if names else []
     if a.region:
         census = scoring.run_census(ds, prof, a.region)
         types += sorted({r["type"] for r in census["rows"]} - set(types))
@@ -392,6 +394,23 @@ def cmd_neighbour_matrix(a) -> int:
 
     return _write(doc, a.out, {"n_types": len(types),
                                "categories": dict(Counter(c for row in doc["category"] for c in row))})
+
+
+def cmd_resources(a) -> int:
+    from cell_positions import resources
+
+    path = Path(a.h5ad)
+    if not path.exists():
+        return _fail(f"{path} does not exist")
+    try:
+        doc = resources.check(path, a.command, n_types=a.n_types, limit_gb=a.limit_gb)
+    except (OSError, KeyError) as exc:
+        return _fail(f"cannot read the cell count from {path}: {exc}")
+    errs = schemas.errors("resources", doc)
+    if errs:
+        raise RuntimeError(f"internal: resources output does not match its schema: {errs[:5]}")
+    _emit(doc)
+    return 3 if doc["status"] == "too_large" else 0
 
 
 @_colocation
@@ -549,6 +568,15 @@ def build_parser() -> argparse.ArgumentParser:
     nm.add_argument("--calibration", help="take the profile from this calibration")
     nm.add_argument("-o", "--out")
     nm.set_defaults(func=cmd_neighbour_matrix)
+
+    rs = sub.add_parser("resources", help="estimated peak memory of each command on this dataset, against the memory this process may use")
+    rs.add_argument("h5ad")
+    rs.add_argument("--n-types", type=int, help="types neighbour-matrix will be given (its memory grows with their square)")
+    rs.add_argument("--limit-gb", type=float,
+                    help="a memory limit the process cannot see for itself, e.g. an LSF job's -M in GB")
+    rs.add_argument("--command", nargs="+", choices=sorted(MEMORY_FITS),
+                    help="only these commands (default: all)")
+    rs.set_defaults(func=cmd_resources)
 
     co = with_root(sub.add_parser("controls", help="score the control pairs and regions with a profile"))
     co.add_argument("h5ad")

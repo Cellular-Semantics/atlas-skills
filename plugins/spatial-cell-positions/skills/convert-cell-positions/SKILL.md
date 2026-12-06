@@ -54,7 +54,7 @@ conversion_spec schema before writing a spec: every field is described there.
 ## Command
 
 ```sh
-uvx --from "cell-positions @ https://github.com/Cellular-Semantics/atlas-skills/archive/refs/tags/pkg-cell-positions--v0.3.0.tar.gz#subdirectory=packages/cell-positions" \
+uvx --from "cell-positions @ https://github.com/Cellular-Semantics/atlas-skills/archive/refs/tags/pkg-cell-positions--v0.4.0.tar.gz#subdirectory=packages/cell-positions" \
     cell-positions <subcommand> ...
 ```
 

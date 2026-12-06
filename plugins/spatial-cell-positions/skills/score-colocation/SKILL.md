@@ -46,13 +46,42 @@ plugin's hook runs the check after each write.
 ## Command
 
 ```sh
-uvx --from "cell-positions @ https://github.com/Cellular-Semantics/atlas-skills/archive/refs/tags/pkg-cell-positions--v0.3.0.tar.gz#subdirectory=packages/cell-positions" \
+uvx --from "cell-positions @ https://github.com/Cellular-Semantics/atlas-skills/archive/refs/tags/pkg-cell-positions--v0.4.0.tar.gz#subdirectory=packages/cell-positions" \
     cell-positions <subcommand> ...
 ```
 
-Below, `cell-positions` stands for that whole command. Expects 0.3.0 or
+Below, `cell-positions` stands for that whole command. Expects 0.4.0 or
 later. Data root as for convert-cell-positions (`--data-root`,
 `$CELL_POSITIONS_DATA`, else `datasets/data`).
+
+## Before anything: will it fit in memory?
+
+```sh
+cell-positions resources DATA.h5ad
+```
+
+Estimates each command's peak memory from the dataset's cell count (about
+1 GB per million cells for `calibrate`, `score` and `controls`, less for the
+others, with a quarter added for headroom) and compares it with the memory
+this process may use: the machine's, or a container's or batch job's limit
+where one is visible. Two options matter:
+
+- `--n-types N` before running `neighbour-matrix` over many types: its
+  memory grows with the square of the number of types (3,000 types on Yao
+  peaked at 8.4 GB).
+- `--limit-gb G` inside a batch job when `limit_source` comes back `host`:
+  the job's limit is not visible (an LSF job's `-M`, unless LSF uses
+  cgroups), so give it.
+
+Act on `status`:
+
+- `ok`: go ahead.
+- `tight`: more than is free now, though the machine has it. Tell the user
+  before running; closing other programs usually frees enough. Run commands
+  one at a time, not in parallel: the estimates are per command.
+- `too_large` (exit 3): more than the machine's physical memory. Do not run
+  it; say so, and suggest a machine with more memory or a smaller dataset
+  (e.g. one ABCA brain rather than a merged set).
 
 ## Step 1: what relation does the claim assert?
 

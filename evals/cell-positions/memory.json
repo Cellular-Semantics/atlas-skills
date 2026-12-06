@@ -1,0 +1,273 @@
+{
+ "machine": "Darwin arm64",
+ "python": "3.11.14",
+ "rows": [
+  {
+   "dataset": "zhuang-abca-4",
+   "n_cells": 162578,
+   "command": "calibrate",
+   "peak_gb": 0.426,
+   "seconds": 4.1,
+   "exit": 0
+  },
+  {
+   "dataset": "zhuang-abca-4",
+   "n_cells": 162578,
+   "command": "score",
+   "peak_gb": 0.362,
+   "seconds": 1.7,
+   "exit": 0
+  },
+  {
+   "dataset": "zhuang-abca-4",
+   "n_cells": 162578,
+   "command": "region-profile",
+   "peak_gb": 0.866,
+   "seconds": 2.6,
+   "exit": 0
+  },
+  {
+   "dataset": "zhuang-abca-4",
+   "n_cells": 162578,
+   "command": "census",
+   "peak_gb": 0.308,
+   "seconds": 1.6,
+   "exit": 0
+  },
+  {
+   "dataset": "zhuang-abca-4",
+   "n_cells": 162578,
+   "command": "neighbour-matrix",
+   "peak_gb": 0.309,
+   "seconds": 1.6,
+   "exit": 1
+  },
+  {
+   "dataset": "zhuang-abca-4",
+   "n_cells": 162578,
+   "command": "controls",
+   "peak_gb": 0.934,
+   "seconds": 3.9,
+   "exit": 0
+  },
+  {
+   "dataset": "zhuang-abca-2",
+   "n_cells": 1227408,
+   "command": "calibrate",
+   "peak_gb": 1.451,
+   "seconds": 19.2,
+   "exit": 0
+  },
+  {
+   "dataset": "zhuang-abca-2",
+   "n_cells": 1227408,
+   "command": "score",
+   "peak_gb": 1.375,
+   "seconds": 5.6,
+   "exit": 0
+  },
+  {
+   "dataset": "zhuang-abca-2",
+   "n_cells": 1227408,
+   "command": "region-profile",
+   "peak_gb": 1.434,
+   "seconds": 9.0,
+   "exit": 0
+  },
+  {
+   "dataset": "zhuang-abca-2",
+   "n_cells": 1227408,
+   "command": "census",
+   "peak_gb": 1.027,
+   "seconds": 3.1,
+   "exit": 0
+  },
+  {
+   "dataset": "zhuang-abca-2",
+   "n_cells": 1227408,
+   "command": "neighbour-matrix",
+   "peak_gb": 1.038,
+   "seconds": 12.0,
+   "exit": 0
+  },
+  {
+   "dataset": "zhuang-abca-2",
+   "n_cells": 1227408,
+   "command": "controls",
+   "peak_gb": 1.863,
+   "seconds": 20.6,
+   "exit": 0
+  },
+  {
+   "dataset": "zhuang-abca-1",
+   "n_cells": 2846908,
+   "command": "calibrate",
+   "peak_gb": 3.379,
+   "seconds": 43.7,
+   "exit": 0
+  },
+  {
+   "dataset": "zhuang-abca-1",
+   "n_cells": 2846908,
+   "command": "score",
+   "peak_gb": 2.984,
+   "seconds": 14.7,
+   "exit": 0
+  },
+  {
+   "dataset": "zhuang-abca-1",
+   "n_cells": 2846908,
+   "command": "region-profile",
+   "peak_gb": 2.768,
+   "seconds": 21.6,
+   "exit": 0
+  },
+  {
+   "dataset": "zhuang-abca-1",
+   "n_cells": 2846908,
+   "command": "census",
+   "peak_gb": 2.058,
+   "seconds": 6.1,
+   "exit": 0
+  },
+  {
+   "dataset": "zhuang-abca-1",
+   "n_cells": 2846908,
+   "command": "neighbour-matrix",
+   "peak_gb": 2.065,
+   "seconds": 28.6,
+   "exit": 0
+  },
+  {
+   "dataset": "zhuang-abca-1",
+   "n_cells": 2846908,
+   "command": "controls",
+   "peak_gb": 3.517,
+   "seconds": 51.0,
+   "exit": 0
+  },
+  {
+   "dataset": "yao2023-wmb-merfish",
+   "n_cells": 3739961,
+   "command": "calibrate",
+   "peak_gb": 4.839,
+   "seconds": 58.4,
+   "exit": 0
+  },
+  {
+   "dataset": "yao2023-wmb-merfish",
+   "n_cells": 3739961,
+   "command": "score",
+   "peak_gb": 3.92,
+   "seconds": 19.1,
+   "exit": 0
+  },
+  {
+   "dataset": "yao2023-wmb-merfish",
+   "n_cells": 3739961,
+   "command": "region-profile",
+   "peak_gb": 3.194,
+   "seconds": 25.0,
+   "exit": 0
+  },
+  {
+   "dataset": "yao2023-wmb-merfish",
+   "n_cells": 3739961,
+   "command": "census",
+   "peak_gb": 2.534,
+   "seconds": 8.3,
+   "exit": 0
+  },
+  {
+   "dataset": "yao2023-wmb-merfish",
+   "n_cells": 3739961,
+   "command": "neighbour-matrix",
+   "peak_gb": 2.657,
+   "seconds": 42.1,
+   "exit": 0
+  },
+  {
+   "dataset": "yao2023-wmb-merfish",
+   "n_cells": 3739961,
+   "command": "controls",
+   "peak_gb": 4.35,
+   "seconds": 63.2,
+   "exit": 0
+  }
+ ],
+ "fits": {
+  "calibrate": {
+   "intercept_gb": 0.086,
+   "gb_per_million_cells": 1.223,
+   "max_residual_gb": 0.187,
+   "n_points": 4
+  },
+  "census": {
+   "intercept_gb": 0.234,
+   "gb_per_million_cells": 0.625,
+   "max_residual_gb": 0.043,
+   "n_points": 4
+  },
+  "controls": {
+   "intercept_gb": 0.74,
+   "gb_per_million_cells": 0.966,
+   "max_residual_gb": 0.062,
+   "n_points": 4
+  },
+  "neighbour-matrix": {
+   "intercept_gb": 0.245,
+   "gb_per_million_cells": 0.643,
+   "max_residual_gb": 0.011,
+   "n_points": 3
+  },
+  "region-profile": {
+   "intercept_gb": 0.709,
+   "gb_per_million_cells": 0.68,
+   "max_residual_gb": 0.122,
+   "n_points": 4
+  },
+  "score": {
+   "intercept_gb": 0.178,
+   "gb_per_million_cells": 0.994,
+   "max_residual_gb": 0.025,
+   "n_points": 4
+  }
+ },
+ "wide": {
+  "command": "neighbour-matrix",
+  "rows": [
+   {
+    "dataset": "yao2023-wmb-merfish",
+    "n_cells": 3739961,
+    "n_types": 1000,
+    "peak_gb": 2.631,
+    "extra_gb": -0.019,
+    "seconds": 51.6,
+    "exit": 0
+   },
+   {
+    "dataset": "yao2023-wmb-merfish",
+    "n_cells": 3739961,
+    "n_types": 2000,
+    "peak_gb": 4.263,
+    "extra_gb": 1.613,
+    "seconds": 111.6,
+    "exit": 0
+   },
+   {
+    "dataset": "yao2023-wmb-merfish",
+    "n_cells": 3739961,
+    "n_types": 3000,
+    "peak_gb": 8.351,
+    "extra_gb": 5.701,
+    "seconds": 215.7,
+    "exit": 0
+   }
+  ],
+  "fit": {
+   "gb_per_type_squared": 5.89204081632653e-07,
+   "bytes_per_type_squared": 589,
+   "n_points": 3
+  }
+ }
+}

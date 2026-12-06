@@ -16,4 +16,4 @@ of those rows is what a project pinned to that tag actually runs.
 | `onto-mapping` | 0.5.1 (main) | `onto-query` | `pkg-onto-query--v0.4.0` |
 | `paper-access` | 0.6.3 (main) | `paper-access` | `pkg-paper-access--v0.6.1` |
 | `remote-h5ad-obs` | 0.3.4 (main) | `h5ad-obs` | `pkg-h5ad-obs--v0.3.2` |
-| `spatial-cell-positions` | 0.3.0 (main) | `cell-positions` | `pkg-cell-positions--v0.3.0` |
+| `spatial-cell-positions` | 0.4.0 (main) | `cell-positions` | `pkg-cell-positions--v0.4.0` |
