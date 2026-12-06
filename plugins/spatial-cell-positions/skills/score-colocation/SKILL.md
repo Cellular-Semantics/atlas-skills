@@ -46,11 +46,11 @@ plugin's hook runs the check after each write.
 ## Command
 
 ```sh
-uvx --from "cell-positions @ https://github.com/Cellular-Semantics/atlas-skills/archive/refs/tags/pkg-cell-positions--v0.3.0.tar.gz#subdirectory=packages/cell-positions" \
+uvx --from "cell-positions @ https://github.com/Cellular-Semantics/atlas-skills/archive/refs/tags/pkg-cell-positions--v0.4.0.tar.gz#subdirectory=packages/cell-positions" \
     cell-positions <subcommand> ...
 ```
 
-Below, `cell-positions` stands for that whole command. Expects 0.3.0 or
+Below, `cell-positions` stands for that whole command. Expects 0.4.0 or
 later. Data root as for convert-cell-positions (`--data-root`,
 `$CELL_POSITIONS_DATA`, else `datasets/data`).
 

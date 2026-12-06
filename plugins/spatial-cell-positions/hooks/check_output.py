@@ -30,7 +30,7 @@ import sys
 from pathlib import Path
 
 # One literal: the release tooling finds pins by pattern.
-PACKAGE = "https://github.com/Cellular-Semantics/atlas-skills/archive/refs/tags/pkg-cell-positions--v0.3.0.tar.gz#subdirectory=packages/cell-positions"
+PACKAGE = "https://github.com/Cellular-Semantics/atlas-skills/archive/refs/tags/pkg-cell-positions--v0.4.0.tar.gz#subdirectory=packages/cell-positions"
 
 CONVERT = re.compile(r"cell-positions\s+(?:\S+\s+)*?convert\b")
 DATA_ROOT = re.compile(r"--data-root[=\s]+['\"]?([^\s'\"]+)")
