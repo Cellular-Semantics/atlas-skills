@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Cellular-Semantics/atlas-skills/packages/cell-positions/resources.schema.json",
+  "title": "cell-positions resources check",
+  "description": "Estimated peak memory of each scoring command on one converted dataset, against this machine's memory. Written by `cell-positions resources`. Estimates are linear in the cell count, fitted to measurements on four datasets of 0.16M-3.7M cells (evals/cell-positions/memory.json) and multiplied by `headroom`. They are for one command at a time; commands run side by side need the sum. They do not cover `convert`, which reads the source tables.",
+  "type": "object",
+  "required": ["kind", "h5ad", "n_cells", "total_gb", "available_gb", "headroom", "commands", "status"],
+  "properties": {
+    "kind": { "const": "cell-positions resources" },
+    "h5ad": { "type": "string" },
+    "n_cells": { "type": "integer", "description": "Cells in the h5ad (its obs index), all of them, CCF-registered or not." },
+    "total_gb": { "type": ["number", "null"], "description": "Physical memory, GB (10^9 bytes); null where the OS does not report it." },
+    "available_gb": { "type": ["number", "null"], "description": "Memory a new process can have without swapping, GB, at the moment of the check: MemAvailable on Linux, free + inactive + speculative pages on macOS. Null on other systems. It changes as other programs run." },
+    "headroom": { "type": "number", "description": "Factor applied to the fitted peak." },
+    "commands": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["command", "estimate_gb", "status"],
+        "properties": {
+          "command": { "enum": ["calibrate", "score", "region-profile", "census", "neighbour-matrix", "controls"] },
+          "estimate_gb": { "type": "number", "description": "Estimated peak resident memory, GB, headroom included." },
+          "status": { "enum": ["ok", "tight", "too_large"], "description": "ok: within available memory (or available unknown and within total). tight: more than is available now but within total: close other programs or expect swapping. too_large: more than the machine's physical memory." }
+        }
+      }
+    },
+    "status": { "enum": ["ok", "tight", "too_large"], "description": "The worst of the commands' statuses. The command exits 3 when it is too_large." }
+  }
+}

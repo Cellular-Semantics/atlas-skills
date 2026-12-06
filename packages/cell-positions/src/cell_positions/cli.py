@@ -42,6 +42,7 @@ from pathlib import Path
 
 from cell_positions import __version__, schemas
 from cell_positions import spec as specmod
+from cell_positions.resources import FITS as MEMORY_FITS
 
 
 def _data_root(arg: str | None) -> Path:
@@ -394,6 +395,23 @@ def cmd_neighbour_matrix(a) -> int:
                                "categories": dict(Counter(c for row in doc["category"] for c in row))})
 
 
+def cmd_resources(a) -> int:
+    from cell_positions import resources
+
+    path = Path(a.h5ad)
+    if not path.exists():
+        return _fail(f"{path} does not exist")
+    try:
+        doc = resources.check(path, a.command)
+    except (OSError, KeyError) as exc:
+        return _fail(f"cannot read the cell count from {path}: {exc}")
+    errs = schemas.errors("resources", doc)
+    if errs:
+        raise RuntimeError(f"internal: resources output does not match its schema: {errs[:5]}")
+    _emit(doc)
+    return 3 if doc["status"] == "too_large" else 0
+
+
 @_colocation
 def cmd_controls(a) -> int:
     from cell_positions import scoring
@@ -549,6 +567,12 @@ def build_parser() -> argparse.ArgumentParser:
     nm.add_argument("--calibration", help="take the profile from this calibration")
     nm.add_argument("-o", "--out")
     nm.set_defaults(func=cmd_neighbour_matrix)
+
+    rs = sub.add_parser("resources", help="estimated peak memory of each command on this dataset, against this machine's")
+    rs.add_argument("h5ad")
+    rs.add_argument("--command", nargs="+", choices=sorted(MEMORY_FITS),
+                    help="only these commands (default: all)")
+    rs.set_defaults(func=cmd_resources)
 
     co = with_root(sub.add_parser("controls", help="score the control pairs and regions with a profile"))
     co.add_argument("h5ad")

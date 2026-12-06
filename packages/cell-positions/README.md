@@ -68,6 +68,7 @@ The catch rate of both, per error class, on the real conversions, is in
 ## Co-location scoring (issue #66)
 
 ```sh
+cell-positions resources DATA.h5ad                                       # estimated peak memory per command vs this machine
 cell-positions calibrate DATA.h5ad --level supertype -o cal.json        # once per dataset x level x profile
 cell-positions score DATA.h5ad --calibration cal.json --pair A B --layer 1 2 -o scores.json
 cell-positions region-profile DATA.h5ad --calibration cal.json --type T [--region MH] | --all-types [--region MH]   # or --level instead of --calibration
@@ -117,6 +118,11 @@ calibration made with another profile or on other data.
   region: `specific`, `group`, `within_region` or `broad`. Counts use painted
   parcellation, so a narrow structure loses its types' cells to its
   neighbours by registration.
+- **Resources** (`resources.py`). Peak memory is linear in cell count; the
+  per-command lines are fitted to measurements on four datasets (0.16M–3.7M
+  cells, `evals/cell-positions/memory.json`) and a test checks they cover
+  every measurement. On Yao (3.7M cells) the measured peaks are 2.5 GB
+  (census) to 4.8 GB (calibrate); 8 GB is enough for any one command.
 - **Neighbour matrix** (`neighbours.neighbour_matrix`). Layer 2 for every
   ordered pair of a set of types at once (one k-d tree per section per
   shift), including the diagonal (a type clumping beyond its local density).
