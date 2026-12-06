@@ -1,0 +1,173 @@
+<title>Discrete or Broad</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>/*CSS*/
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 14px; }
+.card { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 12px; display: grid; gap: 8px; min-width: 0; align-content: start; }
+.card canvas { width: 100%; height: auto; display: block; border-radius: 4px; background: var(--bg); }
+.card h3 { font-size: 13.5px; margin: 0; }
+.card .why { font-size: 12px; color: var(--ink-2); }
+.card dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; margin: 0; font-size: 12px; }
+.card dt { color: var(--muted); }
+.card dd { margin: 0; font-family: var(--f-mono); font-size: 11.5px; }
+.tags { display: flex; flex-wrap: wrap; gap: 4px; }
+.tag { font: 600 11px/1 var(--f-mono); padding: 4px 7px; border-radius: 99px; border: 1px solid var(--rule); color: var(--ink-2); white-space: nowrap; }
+.tag.discrete { background: var(--s1); color: #fff; border-color: transparent; }
+.tag.graded { background: color-mix(in srgb, var(--s2) 20%, transparent); color: var(--ink); border-color: var(--s2); }
+.tag.broad { color: var(--ink-2); }
+.tag.nucleus { border-color: var(--s1); color: var(--ink); }
+</style>
+<main>
+  <header class="top">
+    <div class="eyebrow">Thalamus co-location · report 4</div>
+    <h1>Discrete or Broad</h1>
+    <p class="lede">Which taxonomy types fill a domain with a sharp edge, the size and shape of a nucleus, and which are spread broadly. Measured in each section's own coordinates, so registration error does not blur the edges. Yao 2023.</p>
+  </header>
+
+  <section class="prose note">
+    <h2>How it is measured</h2>
+    <p>For each type and section, the type's share of all cells is mapped as a smooth surface (cells counted on a 10 µm grid, smoothed over 50 µm). The type's <b>domain</b> is where its share is at least half its typical share at its own cells, keeping only patches that hold at least 20 of its cells, so a scattered cell's own bump does not count. Every cell then has a signed distance from the domain's edge, and the type's share of all cells is profiled by that distance.</p>
+    <p>Three readings follow. <b>How discrete</b>: <span class="tag discrete">discrete</span> when at least 60% of the type's cells are in patches, the patches cover at most 10% of the tissue, and the type is at least 20 times rarer beyond 200 µm than inside; <span class="tag broad">broad</span> when it is less than 5 times rarer, its patches cover over a quarter of the tissue, or under 30% of its cells form patches; <span class="tag graded">graded</span> between. <b>Shape</b>: the largest patch's area over a disc as thick as it; near 1–3 is compact, like a nucleus; above 8 is a sheet. <b>Match to the atlas</b>: purity, the share of all cells inside the domain that are registered in the type's main CCF structure. At 0.6 or more the domain is one nucleus; below, it is nucleus-like but spans several CCF structures. Thresholds were set by eye on the examples below.</p>
+  </section>
+
+  <section>
+    <h2>Examples</h2>
+    <div class="legend"><span><i style="background:var(--s1)"></i>the type's cells</span><span><i style="background:var(--dim)"></i>other cells</span><span><i style="background:var(--s2)"></i>the type's domain edge</span><span><i style="background:var(--ink)"></i>its main CCF structure (bold label)</span><span><i style="background:var(--axis)"></i>other CCF structures</span></div>
+    <div class="cards" id="cards"></div>
+    <p class="note">Each map is the section holding most of the type's cells, in that section's own coordinates (µm, not CCF). The CCF boundaries are where the cells' registered labels change: each 20 µm pixel takes the commonest structure among its 15 nearest cells. So they show where the registration put each boundary relative to these cells, which is what a census or region profile counts by; they can sit tens of µm off the tissue's own boundary. Labels are dropped where they would overlap, and "-unassigned" remainders are not labelled. The chart under each map is the type's share of all cells by distance from the domain edge, relative to its share inside: a discrete type falls to near zero within about 50 µm, the limit of the 50 µm smoothing.</p>
+  </section>
+
+  <section>
+    <h2>All thalamic clusters</h2>
+    <p class="prose note" id="pop-lede"></p>
+    <div class="grid2">
+      <div class="figure"><h3>How discrete</h3><svg id="sc1" role="img" aria-label="Cells in patches against contrast"></svg>
+        <div class="cap">Each dot a cluster. Contrast is the share inside over the share beyond 200 µm; types with no cells beyond 200 µm sit at the top. Labelled: the examples.</div></div>
+      <div class="figure"><h3>Discrete types: nucleus or not</h3><svg id="sc2" role="img" aria-label="Purity against shape for discrete clusters"></svg>
+        <div class="cap">Discrete clusters only. Right: the domain is one CCF nucleus. Left: compact but across several structures. Up: sheet-like.</div></div>
+    </div>
+    <div class="figure scroll" style="max-height:520px;overflow-y:auto"><table id="t"></table></div>
+  </section>
+
+  <section class="prose note">
+    <h2>What this does and does not show</h2>
+    <p>The edge's sharpness is limited by the 50 µm smoothing: "falls within 25–50 µm" means as sharp as can be seen here. The domain is defined from the type's own share, so a discrete type's edge is partly a matter of definition; what makes it discrete is the near-zero share outside (contrast) together with most of its cells sitting in a few compact patches.</p>
+    <p>Purity uses each cell's registered CCF label, so it inherits registration error: a domain that is exactly a thin nucleus can show purity well below 1. Coverage (in the table) is the share of the nucleus's cells inside the type's domain; it is low where a nucleus has several types, as MH and PVT do.</p>
+    <p>Generated by <code>analyses/thalamus-colocation/r4_discrete.py</code> and <code>r4_views.py</code>.</p>
+  </section>
+</main>
+<div class="tip" id="tip" hidden></div>
+<script>const DATA = /*DATA*/;</script>
+<script>
+(() => {
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const tip = document.getElementById("tip");
+function showTip(e, html) { tip.innerHTML = html; tip.hidden = false; const r = tip.getBoundingClientRect();
+  let x = e.clientX + 14, y = e.clientY + 14; if (x + r.width > innerWidth - 8) x = e.clientX - r.width - 14; if (y + r.height > innerHeight - 8) y = e.clientY - r.height - 14;
+  tip.style.left = x + "px"; tip.style.top = y + "px"; }
+const hideTip = () => { tip.hidden = true; };
+const rows = DATA.discrete.rows;
+const byType = Object.fromEntries(rows.map(r => [r.type, r]));
+const shape = r => r.elongation == null ? null : r.elongation > 8 ? "sheet" : "compact";
+const match = r => r.domain_purity == null ? null : r.domain_purity >= 0.6 ? "one nucleus" : "several structures";
+const contrast = r => r.contrast_unbounded ? "∞" : r.contrast == null ? "–" : r.contrast >= 1000 ? Math.round(r.contrast).toLocaleString() : r.contrast.toFixed(1);
+function tags(r) {
+  const t = [`<span class="tag ${r.kind}">${r.kind}</span>`];
+  if (r.kind !== "broad") { const s = shape(r); if (s) t.push(`<span class="tag">${s}</span>`); const m = match(r); if (m) t.push(`<span class="tag ${m === "one nucleus" ? "nucleus" : ""}">${m === "one nucleus" ? esc(r.main_structure) : m}</span>`); }
+  return t.join("");
+}
+
+function cards() {
+  const el = document.getElementById("cards");
+  el.innerHTML = DATA.views.views.map((v, i) => { const r = byType[v.type] || {};
+    return `<div class="card"><h3>${esc(v.label)}</h3><div class="why">${esc(r.example || "")}</div><div class="tags">${tags(r)}</div>
+      <canvas width="520" height="390" data-i="${i}" aria-label="${esc(v.label)} section map"></canvas>
+      <svg data-p="${i}" role="img" aria-label="Edge profile"></svg>
+      <dl><dt>cells in patches</dt><dd>${(100 * r.frac_in_domain).toFixed(0)}% of ${r.n_cells.toLocaleString()}</dd>
+      <dt>tissue covered</dt><dd>${(100 * r.domain_tissue_frac).toFixed(1)}% (${r.domain_mm2_per_section.toFixed(2)} mm² per section)</dd>
+      <dt>contrast</dt><dd>${contrast(r)}</dd>
+      <dt>shape</dt><dd>${r.elongation ?? "–"} (thickness ${r.thickness_um} µm)</dd>
+      <dt>main structure</dt><dd>${esc(r.main_structure || "–")}, purity ${r.domain_purity ?? "–"}</dd></dl></div>`; }).join("");
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  el.querySelectorAll("canvas").forEach(cv => { const v = DATA.views.views[+cv.dataset.i];
+    const [x0, y0] = v.lo, [x1, y1] = v.hi, W = 330, H = 250;
+    cv.width = W * dpr; cv.height = H * dpr; const ctx = cv.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const sc = Math.min(W / (x1 - x0), H / (y1 - y0)), ox = (W - (x1 - x0) * sc) / 2, oy = (H - (y1 - y0) * sc) / 2;
+    const X = x => ox + (x - x0) * sc, Y = y => oy + (y - y0) * sc;
+    ctx.fillStyle = css("--surface"); ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = css("--dim"); v.other_cells.forEach(([x, y]) => ctx.fillRect(X(x) - 0.5, Y(y) - 0.5, 1, 1));
+    // CCF boundaries as the cells' registered labels place them: other structures thin, the main one heavy.
+    const g = v.ccf.grid_um * sc;
+    ctx.fillStyle = css("--axis"); v.ccf.edges.forEach(([x, y, m]) => { if (!m) ctx.fillRect(X(x) - 0.6, Y(y) - 0.6, Math.max(1.2, g * 0.25), Math.max(1.2, g * 0.25)); });
+    ctx.fillStyle = css("--s1"); v.type_cells.forEach(([x, y]) => { ctx.beginPath(); ctx.arc(X(x), Y(y), 1.4, 0, 7); ctx.fill(); });
+    ctx.fillStyle = css("--ink"); v.ccf.edges.forEach(([x, y, m]) => { if (m) ctx.fillRect(X(x) - 1, Y(y) - 1, 2, 2); });
+    ctx.fillStyle = css("--s2"); const e = Math.max(1.2, v.grid_um * sc); v.edge.forEach(([x, y]) => ctx.fillRect(X(x) - e / 2, Y(y) - e / 2, e, e));
+    // Labels, main structure first; one is dropped where it would overlap one already placed.
+    ctx.font = "10px " + css("--f-body"); ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    const placed = [];
+    v.ccf.labels.filter(l => !/-unassigned$/.test(l[0])).sort((a, b) => b[3] - a[3]).forEach(([name, x, y, m]) => {
+      const w = ctx.measureText(name).width + 6, h = 13, bx = X(x) - w / 2, by = Y(y) - h / 2;
+      if (bx < 0 || by < 0 || bx + w > W || by + h > H) return;
+      if (placed.some(p => bx < p[0] + p[2] && p[0] < bx + w && by < p[1] + p[3] && p[1] < by + h)) return;
+      placed.push([bx, by, w, h]);
+      ctx.fillStyle = css("--surface"); ctx.globalAlpha = 0.8; ctx.fillRect(bx, by, w, h); ctx.globalAlpha = 1;
+      ctx.fillStyle = css(m ? "--ink" : "--ink-2"); ctx.font = (m ? "600 " : "") + "10px " + css("--f-body"); ctx.fillText(name, X(x), Y(y)); });
+    ctx.textAlign = "start"; ctx.textBaseline = "alphabetic";
+    const bar = 500 * sc; ctx.fillStyle = css("--ink-2"); ctx.fillRect(W - 8 - bar, H - 8, bar, 2); ctx.font = "9.5px " + css("--f-body"); ctx.fillText("500 µm", W - 8 - bar, H - 12); });
+  el.querySelectorAll("svg[data-p]").forEach(svg => { const v = DATA.views.views[+svg.dataset.p], r = byType[v.type]; profile(svg, r); });
+}
+
+function profile(svg, r) {
+  const E = r.profile.edges_um, sh = r.profile.share.slice(1, E.length), W = 240, H = 86, l = 26, b = 22, t = 6;
+  const zero = E.indexOf(0), inside = sh.slice(0, zero).filter(v => v != null);
+  const ref = inside.length ? Math.max(...inside) : 1;
+  const n = sh.length, x = i => l + (i + 0.5) / n * (W - l - 6), y = v => t + (1 - Math.min(1, v)) * (H - t - b);
+  let g = `<line x1="${l}" x2="${W - 6}" y1="${y(0)}" y2="${y(0)}" stroke="${css("--axis")}"/>`;
+  const zx = l + zero / n * (W - l - 6);
+  g += `<line x1="${zx}" x2="${zx}" y1="${t}" y2="${H - b}" stroke="${css("--ink-2")}" stroke-dasharray="2 2"/>`;
+  g += `<text x="${l - 4}" y="${y(1) + 4}" text-anchor="end" font-size="9">1</text><text x="${l - 4}" y="${y(0) + 3}" text-anchor="end" font-size="9">0</text>`;
+  const pts = sh.map((v, i) => v == null ? null : [x(i), y(v / ref)]).filter(Boolean);
+  g += `<path d="${pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + "," + p[1].toFixed(1)).join("")}" fill="none" stroke="${css("--s1")}" stroke-width="2"/>`;
+  pts.forEach(p => g += `<circle cx="${p[0]}" cy="${p[1]}" r="2" fill="${css("--s1")}"/>`);
+  [[0, "−300"], [zero, "edge"], [E.indexOf(200), "200"], [n, "2 mm"]].forEach(([i, lab]) => g += `<text x="${l + i / n * (W - l - 6)}" y="${H - 8}" text-anchor="middle" font-size="9">${lab}</text>`);
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.style.width = "100%"; svg.innerHTML = g;
+}
+
+function scatter(id, pts, xs, ys, xlab, ylab, lines) {
+  const W = 460, H = 330, l = 46, b = 36, t = 10, r0 = 12;
+  const X = v => l + (v - xs[0]) / (xs[1] - xs[0]) * (W - l - r0), Y = v => t + (1 - (v - ys[0]) / (ys[1] - ys[0])) * (H - t - b);
+  let g = "";
+  lines.forEach(([axis, v]) => { if (axis === "x") g += `<line x1="${X(v)}" x2="${X(v)}" y1="${t}" y2="${H - b}" stroke="${css("--axis")}" stroke-dasharray="3 3"/>`; else g += `<line x1="${l}" x2="${W - r0}" y1="${Y(v)}" y2="${Y(v)}" stroke="${css("--axis")}" stroke-dasharray="3 3"/>`; });
+  g += `<line x1="${l}" x2="${W - r0}" y1="${H - b}" y2="${H - b}" stroke="${css("--axis")}"/><line x1="${l}" x2="${l}" y1="${t}" y2="${H - b}" stroke="${css("--axis")}"/>`;
+  xs[2].forEach(v => g += `<text x="${X(v)}" y="${H - b + 14}" text-anchor="middle" font-size="10.5">${xs[3] ? xs[3](v) : v}</text>`);
+  ys[2].forEach(v => g += `<text x="${l - 6}" y="${Y(v) + 3}" text-anchor="end" font-size="10.5">${ys[3] ? ys[3](v) : v}</text>`);
+  g += `<text x="${(l + W) / 2}" y="${H - 4}" text-anchor="middle" font-size="11">${xlab}</text><text x="12" y="${(t + H - b) / 2}" text-anchor="middle" font-size="11" transform="rotate(-90 12 ${(t + H - b) / 2})">${ylab}</text>`;
+  const col = {discrete: css("--s1"), graded: css("--s2"), broad: css("--dim")};
+  pts.forEach((p, i) => g += `<circle class="d" data-i="${i}" cx="${X(p.x)}" cy="${Y(p.y)}" r="${p.r.example ? 5 : 3.5}" fill="${col[p.r.kind]}" stroke="${css("--surface")}" stroke-width="1.2" opacity="${p.r.example ? 1 : 0.8}"/>`);
+  pts.filter(p => p.r.example).forEach(p => g += `<text x="${X(p.x) + 7}" y="${Y(p.y) + 3}" font-size="10" style="fill:var(--ink)">${esc(p.r.label.split(" ")[0])}</text>`);
+  const svg = document.getElementById(id); svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.style.width = "100%"; svg.innerHTML = g;
+  svg.querySelectorAll("circle.d").forEach(c => { const r = pts[+c.dataset.i].r;
+    c.onmousemove = e => showTip(e, `<b>${esc(r.label)}</b><br>${r.kind}; cells in patches ${(100 * r.frac_in_domain).toFixed(0)}%, tissue ${(100 * r.domain_tissue_frac).toFixed(1)}%, contrast ${contrast(r)}<br>main ${esc(r.main_structure || "–")}, purity ${r.domain_purity ?? "–"}, shape ${r.elongation ?? "–"}`);
+    c.onmouseleave = hideTip; });
+}
+
+function population() {
+  const cl = rows.filter(r => r.level === "cluster" || r.example);
+  const k = n => cl.filter(r => r.kind === n).length;
+  const disc = cl.filter(r => r.kind === "discrete");
+  const one = disc.filter(r => (r.domain_purity ?? 0) >= 0.6).length;
+  document.getElementById("pop-lede").textContent = `${cl.length} clusters (the neuronal clusters the thalamic census lists, and the examples): ${k("discrete")} discrete, ${k("graded")} graded, ${k("broad")} broad. Almost every thalamic cluster has a sharp-edged domain: they were chosen for being enriched in a nucleus. What separates them is the domain: ${one} of the discrete clusters fill one CCF nucleus (purity at least 0.6) and ${disc.length - one} a compact domain across several structures, such as the TH Prkcd Grin2c relay clusters spanning VPM, PO and VPL. Graded clusters are mostly small ones with between a third and 60% of their cells in patches.`;
+  const ly = r => Math.log10(Math.max(1, r.contrast_unbounded ? 1e6 : (r.contrast || 1)));
+  scatter("sc1", cl.map(r => ({x: r.frac_in_domain, y: Math.min(6, ly(r)), r})), [0, 1, [0, 0.25, 0.5, 0.75, 1]], [0, 6, [0, 1, 2, 3, 4, 5, 6], v => v === 6 ? "∞" : "10" + "⁰¹²³⁴⁵"[v]],
+    "share of the type's cells in patches", "contrast (inside / beyond 200 µm)", [["x", 0.6], ["y", Math.log10(20)]]);
+  scatter("sc2", disc.map(r => ({x: r.domain_purity ?? 0, y: Math.min(20, r.elongation ?? 0), r})), [0, 1, [0, 0.25, 0.5, 0.75, 1]], [0, 20, [0, 5, 10, 15, 20]],
+    "purity: share of domain cells in the main CCF structure", "shape: area over a disc as thick", [["x", 0.6], ["y", 8]]);
+  const sorted = cl.slice().sort((a, b) => ["discrete", "graded", "broad"].indexOf(a.kind) - ["discrete", "graded", "broad"].indexOf(b.kind) || (b.domain_purity ?? 0) - (a.domain_purity ?? 0));
+  document.getElementById("t").innerHTML = `<thead><tr><th>Type</th><th>Reading</th><th class="num">Cells</th><th class="num">In patches</th><th class="num">Tissue</th><th class="num">Contrast</th><th class="num">Shape</th><th>Main</th><th class="num">Purity</th><th class="num">Coverage</th></tr></thead><tbody>` +
+    sorted.map(r => `<tr><td>${esc(r.label)}</td><td><div class="tags">${tags(r)}</div></td><td class="num">${r.n_cells}</td><td class="num">${(100 * r.frac_in_domain).toFixed(0)}%</td><td class="num">${(100 * r.domain_tissue_frac).toFixed(1)}%</td><td class="num">${contrast(r)}</td><td class="num">${r.elongation ?? "–"}</td><td>${esc(r.main_structure || "")}</td><td class="num">${r.domain_purity ?? "–"}</td><td class="num">${r.structure_coverage ?? "–"}</td></tr>`).join("") + "</tbody>";
+}
+cards(); population();
+})();
+</script>
