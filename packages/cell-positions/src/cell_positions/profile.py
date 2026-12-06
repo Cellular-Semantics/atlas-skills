@@ -72,6 +72,18 @@ class Profile:
     region_min_cells: int = 50
     component_share: float = 0.05
     region_diffuse_fold: float = 3.0
+    #: "confined" needs at least this share of the type inside the target or in its tail.
+    confined_min_share: float = 0.5
+
+    # --- region census ----------------------------------------------------------
+    #: A (type, structure) pair is listed with at least this many of the type's cells there ...
+    census_min_cells: int = 20
+    #: ... and the type's density there at least this many times its tissue-wide share.
+    census_min_enrichment: float = 5.0
+    #: "specific" (to a structure, or to its group): at least this share of the type there.
+    census_specific_share: float = 0.5
+    #: "within_region": at least this share of the type somewhere in the region.
+    census_within_share: float = 0.7
 
     def as_dict(self) -> dict:
         d = asdict(self)

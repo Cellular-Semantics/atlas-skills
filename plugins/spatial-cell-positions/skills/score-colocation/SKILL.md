@@ -46,11 +46,11 @@ plugin's hook runs the check after each write.
 ## Command
 
 ```sh
-uvx --from "cell-positions @ https://github.com/Cellular-Semantics/atlas-skills/archive/refs/tags/pkg-cell-positions--v0.2.0.tar.gz#subdirectory=packages/cell-positions" \
+uvx --from "cell-positions @ https://github.com/Cellular-Semantics/atlas-skills/archive/refs/tags/pkg-cell-positions--v0.3.0.tar.gz#subdirectory=packages/cell-positions" \
     cell-positions <subcommand> ...
 ```
 
-Below, `cell-positions` stands for that whole command. Expects 0.2.0 or
+Below, `cell-positions` stands for that whole command. Expects 0.3.0 or
 later. Data root as for convert-cell-positions (`--data-root`,
 `$CELL_POSITIONS_DATA`, else `datasets/data`).
 
@@ -127,7 +127,9 @@ and `adjacent`. Read:
   a median near 110 µm, interquartile range about 70-180 µm, so a tail in
   that range is registration), `confined_with_noise`, `multi_region` (named
   `secondary_regions`), `elsewhere` (concentrated, but not in this region),
-  `diffuse`, `not_assessable`. At structure level most `multi_region` types
+  `scattered` (dense in the region, but less than half the type is in it or
+  its tail, with the rest spread thinly), `diffuse`, `not_assessable`. Every
+  `confined*` verdict means at least half the type is inside or in the tail. At structure level most `multi_region` types
   span neighbouring structures (cerebellar lobules, adjacent cortical
   areas) rather than separate sites: check whether a secondary region
   borders the main one before writing that the type occurs in two places.

@@ -1,0 +1,179 @@
+<title>Thin Nuclei From Neighbourhoods</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>/*CSS*/
+.view { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 760px) { .view { grid-template-columns: 1fr; } }
+#cv { width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 6px; background: var(--surface); display: block; }
+.res { font: 600 11.5px/1 var(--f-mono); padding: 4px 7px; border-radius: 4px; border: 1px solid var(--rule); white-space: nowrap; }
+.res.found { background: var(--s1); color: #fff; border-color: transparent; }
+.res.region { background: color-mix(in srgb, var(--s1) 18%, transparent); color: var(--ink); border-color: var(--s1); }
+.res.type { color: var(--ink); }
+.res.none { color: var(--muted); }
+ul.types { margin: 0; padding-left: 18px; font-size: 13px; }
+</style>
+<main>
+  <header class="top">
+    <div class="eyebrow">Thalamus co-location · report 3 of 3</div>
+    <h1>Thin Nuclei From Neighbourhoods</h1>
+    <p class="lede">Registration error of about 100 µm blurs thalamic nuclei only a few hundred µm across, so no single type looks specific to them. Here the cells' own neighbourhoods within each section group types into spatial modules, and each module is compared with the thin nuclei.</p>
+  </header>
+
+  <section>
+    <h2>Answer</h2>
+    <div class="prose" id="answer"></div>
+    <div class="stats" id="stats"></div>
+  </section>
+
+  <section>
+    <h2>Each thin nucleus</h2>
+    <div class="controls">
+      <label class="ctl">Module cut <select id="cut"></select></label>
+    </div>
+    <div class="prose note">
+      <p>For each nucleus whose deepest voxel is at most 200 µm from its own boundary: the module (a set of types with similar neighbourhoods) and the single type that best pick it out. <b>Precision</b> is the share of the module's thalamic cells registered inside the nucleus or within 100 µm of it; <b>coverage</b> the share of the nucleus's neuronal cells that belong to the module; F1 combines them. The null is the same procedure on cluster labels shuffled within each section.</p>
+      <p><span class="res found">module finds it</span> module F1 ≥ 0.5 and at least 0.1 above both the best type and the null. <span class="res region">module finds the area</span> module beats type and null by 0.1 but its precision is under 0.5: it marks a wider area that contains the nucleus. <span class="res type">one type does as well</span> best type within 0.1 of the module, F1 ≥ 0.3. <span class="res none">not found</span> otherwise.</p>
+    </div>
+    <div class="figure">
+      <div class="legend"><span><i style="background:var(--s1)"></i>best module</span><span><i style="background:var(--s2)"></i>best single type</span><span><i style="background:var(--dim)"></i>null (shuffled labels)</span></div>
+      <div class="scroll"><svg id="dots" role="img" aria-label="F1 of best module, best type and null per thin nucleus"></svg></div>
+      <div class="scroll"><table id="t"></table></div>
+    </div>
+  </section>
+
+  <section id="v">
+    <h2 id="v-h">Module and nucleus</h2>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Dataset" id="ds-seg"></div>
+      <label class="ctl">Nucleus <select id="nuc"></select></label>
+    </div>
+    <div class="view">
+      <div class="figure">
+        <canvas id="cv" width="640" height="480" aria-label="Section view"></canvas>
+        <div class="cap" id="v-cap"></div>
+      </div>
+      <div class="figure">
+        <h3>Types in the module</h3>
+        <ul class="types" id="mtypes"></ul>
+        <h3 style="margin-top:14px">Largest patches</h3>
+        <div class="scroll"><table id="patches"></table></div>
+        <div class="cap">A patch is the module's cells in one section, joined when within 50 µm, at least 15 cells. "Near" is the share of the patch within 100 µm of the nucleus.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="prose note">
+    <h2>Method</h2>
+    <p>Cells: neuronal cells registered in the thalamus, of clusters with at least 30 such cells (Yao 212 clusters, 72,097 cells; ABCA-1 106 clusters, 19,551 cells). For each cell, the clusters of its 15 nearest thalamic neuronal neighbours in its own section, in native section coordinates, so this step uses no registration. A cluster's niche profile is the mean over its cells. Clusters are grouped by cosine distance between square-rooted profiles (average linkage) and the tree is cut at 0.4, 0.5 or 0.6. Registration enters only at the end, to compare modules with CCF nuclei.</p>
+    <p>The comparison with CCF nuclei is itself made through registration, which is what blurs the thin nuclei. A module that truly is a thin nucleus will show precision limited by that error; the 100 µm allowance absorbs most of it.</p>
+    <p>Generated by <code>analyses/thalamus-colocation/r3_modules.py</code> with cell-positions 0.3.0.</p>
+  </section>
+  <footer id="foot"></footer>
+</main>
+<div class="tip" id="tip" hidden></div>
+<script>const DATA = /*DATA*/;</script>
+<script>
+(() => {
+const DS = Object.keys(DATA.datasets);
+const st = {ds: DS[0], cut: String(DATA.main_cut), nucleus: null};
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const tip = document.getElementById("tip");
+function showTip(e, html) { tip.innerHTML = html; tip.hidden = false; const r = tip.getBoundingClientRect();
+  let x = e.clientX + 14, y = e.clientY + 14; if (x + r.width > innerWidth - 8) x = e.clientX - r.width - 14; if (y + r.height > innerHeight - 8) y = e.clientY - r.height - 14;
+  tip.style.left = x + "px"; tip.style.top = y + "px"; }
+const hideTip = () => { tip.hidden = true; };
+const RES_LABEL = {found: "module finds it", region: "module finds the area", type: "one type does as well", none: "not found"};
+
+function outcome(m, nullF1) {
+  const bm = m.best_module, bt = m.best_type;
+  const mf = bm ? bm[3] : 0, tf = bt ? bt[4] : 0, p = bm ? bm[1] : 0;
+  if (mf >= tf + 0.1 && mf >= nullF1 + 0.1) return mf >= 0.5 && p >= 0.5 ? "found" : "region";
+  if (tf >= 0.3 && tf >= mf - 0.1) return "type";
+  return "none";
+}
+function results(ds, cut) {
+  const d = DATA.datasets[ds], c = d.cuts[cut], nl = d.null[cut].best_f1;
+  return Object.entries(c.matches).map(([s, m]) => ({s, m, depth: d.thin[s].depth_um, n: d.thin[s].n_cells, nullF1: nl[s] || 0,
+    k: m.best_module ? c.modules[m.best_module[0]].length : 0, out: outcome(m, nl[s] || 0)}));
+}
+
+function answer() {
+  const main = String(DATA.main_cut);
+  const r = DS.map(d => results(d, main));
+  const cnt = (rs, o) => rs.filter(x => x.out === o).length;
+  const big = ["AD", "MH", "RT", "PT"];
+  const fy = r[0].filter(x => x.out === "found").map(x => x.s), fz = r[1].filter(x => x.out === "found").map(x => x.s);
+  const both = fy.filter(s => fz.includes(s));
+  const ry = r[0].filter(x => x.out === "region").map(x => x.s);
+  document.getElementById("answer").innerHTML =
+    `<p>Partly. Co-clustering recovers thin nuclei that have their own types: in both brains a module picks out ${both.join(", ") || "none"} better than any single cluster (precision near 1 for MH and RT, where a whole family of clusters forms one module). These are the checks with known answers, and they pass.</p>` +
+    `<p>For the small midline, intralaminar and posterior nuclei the modules do no better than mark the area. In Yao, modules beat the best single type for ${ry.length} nuclei (${ry.join(", ")}), but with precision mostly 0.25–0.45: a module of 8–17 clusters covering the midline–intralaminar complex or the SPF–PIL–PoT–POL posterior complex, of which the small nucleus is one part. ABCA-1, with about a quarter of Yao's thalamic cells, repeats this only for CM. None of the small nuclei (IAD, IAM, RH, Xi, IGL, PIL, PoT, SGN, PR, PCN, CL) is resolved as its own module in both brains.</p>` +
+    `<p>The cut matters at the edges. At the finer cut (0.4) Yao's modules also pick out SPA, SPFm and SPFp, and at the coarser cut (0.6) IAD; ABCA-1 finds neither. IAD and PR are each picked out about as well by one cluster (TH Prkcd Grin2c Glut_9 and RE-Xi Nox4 Glut_2), which the census missed because those clusters spread into neighbouring nuclei.</p>` +
+    `<p>Read this as: the taxonomy does not hold a separate cell type, or a separate combination of types, for most of these small nuclei at the resolution of these data; their cells are drawn from the populations of the complex they sit in. That is consistent with the census (Report 1), where these nuclei have only group-level or thalamus-wide types.</p>`;
+  document.getElementById("stats").innerHTML = DS.map((d, i) => ["found", "region", "type", "none"].map(o =>
+    `<div class="stat"><b>${cnt(r[i], o)}</b><span>${DATA.names[d]}: <span class="res ${o}">${RES_LABEL[o]}</span></span></div>`).join("")).join("");
+}
+
+function table() {
+  const sel = document.getElementById("cut");
+  sel.innerHTML = DATA.cuts.map(c => `<option value="${c}" ${String(c) === st.cut ? "selected" : ""}>${c}${c === DATA.main_cut ? " (main)" : ""}</option>`).join("");
+  sel.onchange = () => { st.cut = sel.value; table(); };
+  const rs = DS.map(d => results(d, st.cut));
+  const names = rs[0].map(x => x.s).sort((a, b) => rs[0].find(x => x.s === a).depth - rs[0].find(x => x.s === b).depth);
+  const W = 720, left = 70, top = 16, rowH = 18, H = top + names.length * rowH + 30, pw = W - left - 20, x = v => left + v * pw;
+  let g = "";
+  [0, 0.25, 0.5, 0.75, 1].forEach(t => g += `<line x1="${x(t)}" x2="${x(t)}" y1="${top - 8}" y2="${H - 24}" stroke="${css("--rule")}"/><text x="${x(t)}" y="${H - 10}" text-anchor="middle" font-size="11">${t}</text>`);
+  names.forEach((s, i) => { const r = rs[0].find(q => q.s === s), y = top + i * rowH;
+    const mf = r.m.best_module ? r.m.best_module[3] : 0, tf = r.m.best_type ? r.m.best_type[4] : 0;
+    g += `<g class="r" data-s="${s}" style="cursor:pointer"><rect x="0" y="${y - 8}" width="${W}" height="${rowH}" fill="transparent"/><text x="${left - 8}" y="${y + 4}" text-anchor="end" font-size="12">${s}</text>`;
+    g += `<line x1="${x(Math.min(mf, tf, r.nullF1))}" x2="${x(Math.max(mf, tf, r.nullF1))}" y1="${y}" y2="${y}" stroke="${css("--axis")}" stroke-width="2"/>`;
+    g += `<circle cx="${x(r.nullF1)}" cy="${y}" r="4" fill="${css("--dim")}"/><circle cx="${x(tf)}" cy="${y}" r="5" fill="${css("--s2")}" stroke="${css("--surface")}" stroke-width="1.5"/><circle cx="${x(mf)}" cy="${y}" r="5" fill="${css("--s1")}" stroke="${css("--surface")}" stroke-width="1.5"/></g>`; });
+  g += `<text x="${left}" y="${H - 10}" font-size="10" text-anchor="end" dx="-8">F1 (Yao)</text>`;
+  const svg = document.getElementById("dots"); svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("width", W); svg.style.maxWidth = "100%"; svg.innerHTML = g;
+  svg.querySelectorAll(".r").forEach(el => { const r = rs[0].find(q => q.s === el.dataset.s);
+    el.onmousemove = e => showTip(e, `<b>${r.s}</b>, ${r.depth.toFixed(0)} µm deep, ${r.n} cells<br>module ${r.m.best_module ? `${r.m.best_module[0]} (${r.k} types) F1 ${r.m.best_module[3]}` : "–"}<br>type ${r.m.best_type ? `${esc(r.m.best_type[1])} F1 ${r.m.best_type[4]}` : "–"}<br>null F1 ${r.nullF1}`);
+    el.onmouseleave = hideTip; el.onclick = () => { st.nucleus = r.s; st.ds = DS[0]; view(); document.getElementById("v").scrollIntoView({behavior: "smooth"}); }; });
+  const cell = (r) => { if (!r) return `<td colspan="5">–</td>`; const bm = r.m.best_module, bt = r.m.best_type;
+    return `<td><span class="res ${r.out}">${RES_LABEL[r.out]}</span></td><td class="num">${bm ? `${bm[0]}·${r.k}` : "–"}</td><td class="num">${bm ? `${bm[1].toFixed(2)} / ${bm[2].toFixed(2)} / <b>${bm[3].toFixed(2)}</b>` : "–"}</td><td class="num">${bt ? bt[4].toFixed(2) : "–"}</td><td class="num">${r.nullF1.toFixed(2)}</td>`; };
+  document.getElementById("t").innerHTML = `<thead><tr><th>Nucleus</th><th class="num">Depth</th>${DS.map(d => `<th>${DATA.names[d]}</th><th class="num">Module·types</th><th class="num">P / C / F1</th><th class="num">Type F1</th><th class="num">Null F1</th>`).join("")}</tr></thead><tbody>` +
+    names.map(s => `<tr><td><b>${s}</b></td><td class="num">${rs[0].find(q => q.s === s).depth.toFixed(0)} µm</td>${rs.map(R => cell(R.find(q => q.s === s))).join("")}</tr>`).join("") + "</tbody>";
+}
+
+function view() {
+  const d = DATA.datasets[st.ds], c = d.cuts[String(DATA.main_cut)];
+  const sg = document.getElementById("ds-seg");
+  sg.innerHTML = DS.map(x => `<button type="button" data-v="${x}" aria-pressed="${x === st.ds}">${DATA.names[x]}</button>`).join("");
+  sg.onclick = e => { const b = e.target.closest("button"); if (!b) return; st.ds = b.dataset.v; view(); };
+  const avail = Object.keys(c.views);
+  if (!avail.includes(st.nucleus)) st.nucleus = avail.includes("RH") ? "RH" : avail[0];
+  const sel = document.getElementById("nuc");
+  sel.innerHTML = avail.map(s => `<option ${s === st.nucleus ? "selected" : ""}>${s}</option>`).join("");
+  sel.onchange = () => { st.nucleus = sel.value; view(); };
+  const v = c.views[st.nucleus], m = c.matches[st.nucleus];
+  document.getElementById("v-h").textContent = `${st.nucleus} and module ${v.module}`;
+  document.getElementById("mtypes").innerHTML = v.module_labels.map((l, i) => `<li>${esc(l)} <span class="mono" style="color:var(--muted);font-size:11px">${v.module_types[i]}</span></li>`).join("");
+  document.getElementById("patches").innerHTML = `<thead><tr><th>Section</th><th class="num">Cells</th><th class="num">Near</th><th>Registered in</th></tr></thead><tbody>` +
+    v.patches.map(p => `<tr><td class="mono" style="font-size:11px">${esc(p.section)}</td><td class="num">${p.n}</td><td class="num">${(100 * p.near_share).toFixed(0)}%</td><td>${p.structures.map(([s, n]) => `${s} ${n}`).join(", ")}</td></tr>`).join("") + "</tbody>";
+  const cv = document.getElementById("cv"), dpr = Math.min(2, window.devicePixelRatio || 1);
+  const Wum = v.shape[1] * v.res_um, Hum = v.shape[0] * v.res_um, cw = 640, ch = Math.round(cw * Hum / Wum);
+  cv.width = cw * dpr; cv.height = ch * dpr; const ctx = cv.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const sx = um => (um - v.ml0_um) / Wum * cw, sy = um => (um - v.dv0_um) / Hum * ch;
+  ctx.fillStyle = css("--surface"); ctx.fillRect(0, 0, cw, ch);
+  ctx.fillStyle = css("--axis"); v.edges.forEach(([r, cc]) => ctx.fillRect(sx(v.ml0_um + (cc + 0.5) * v.res_um) - 0.7, sy(v.dv0_um + (r + 0.5) * v.res_um) - 0.7, 1.4, 1.4));
+  ctx.fillStyle = css("--dim"); v.cells.forEach(([ml, dv, k]) => { if (k < 0) ctx.fillRect(sx(ml) - 1, sy(dv) - 1, 2, 2); });
+  ctx.fillStyle = css("--s1"); v.cells.forEach(([ml, dv, k]) => { if (k >= 0) { ctx.beginPath(); ctx.arc(sx(ml), sy(dv), 2.2, 0, 7); ctx.fill(); } });
+  ctx.fillStyle = css("--ink"); v.nucleus_edges.forEach(([r, cc]) => ctx.fillRect(sx(v.ml0_um + (cc + 0.5) * v.res_um) - 1.2, sy(v.dv0_um + (r + 0.5) * v.res_um) - 1.2, 2.4, 2.4));
+  const acc = {}; v.edges.forEach(([r, cc, l]) => (acc[l] = acc[l] || []).push([r, cc]));
+  ctx.fillStyle = css("--muted"); ctx.font = "11px " + css("--f-body");
+  Object.entries(acc).forEach(([l, p]) => { const a = v.labels[l]; if (!a || a === "unassigned" || p.length < 20) return;
+    ctx.fillText(a, (p.reduce((s, q) => s + q[1], 0) / p.length + 0.5) / v.shape[1] * cw, (p.reduce((s, q) => s + q[0], 0) / p.length + 0.5) / v.shape[0] * ch); });
+  const bar = 500 / Wum * cw; ctx.fillStyle = css("--ink-2"); ctx.fillRect(cw - 12 - bar, ch - 12, bar, 2); ctx.fillText("500 µm", cw - 12 - bar, ch - 17);
+  const bm = m.best_module;
+  document.getElementById("v-cap").textContent = `${DATA.names[st.ds]}, section ${v.section}, CCF plane at AP ${(v.ap_um / 1000).toFixed(2)} mm: the section with most of the module's cells near ${st.nucleus}. Blue: module ${v.module}'s cells; grey: other thalamic neurons; dark line: ${st.nucleus}; light lines: other CCF structures. Module precision ${bm[1]}, coverage ${bm[2]}, F1 ${bm[3]}.`;
+  document.getElementById("foot").textContent = `${DATA.names[st.ds]} · cluster level · profile ${d.profile_id}`;
+}
+answer(); table(); view();
+})();
+</script>

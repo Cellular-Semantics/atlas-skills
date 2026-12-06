@@ -38,7 +38,7 @@ def verdict(relation: str, results: dict) -> str:
         v = got["region"]
         if v in ("confined", "confined_with_registration_tail", "confined_with_noise"):
             return "supports"
-        if v in ("multi_region", "elsewhere", "diffuse"):
+        if v in ("multi_region", "elsewhere", "scattered", "diffuse"):
             return "contradicts"
         return "insufficient"
     l1 = got[1]

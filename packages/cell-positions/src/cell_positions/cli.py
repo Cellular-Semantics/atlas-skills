@@ -306,24 +306,42 @@ def cmd_score(a) -> int:
                                          for r in doc["rows"]]})
 
 
+class _Refused(Exception):
+    def __init__(self, message: str, code: int = 1):
+        super().__init__(message)
+        self.code = code
+
+
+def _dataset_and_profile(a):
+    """The dataset at the level asked for, and the profile: the calibration's if
+    one is given (its level must then be the one asked for), else the default."""
+    from cell_positions import scoring
+
+    cal = _calibration(a.calibration) if a.calibration else None
+    level = a.level or (cal["level"] if cal else None)
+    if level is None:
+        raise _Refused("give --level, or --calibration to take the level from it")
+    if cal and cal["level"] != level:
+        raise _Refused(f"--level {level} but the calibration is at {cal['level']}: the profile, and so the "
+                       "level and profile_id written into the output, must be the calibration's", 2)
+    ds = scoring.load_dataset(Path(a.h5ad), _data_root(a.data_root), level)
+    prof = scoring.profile_from_calibration(cal, ds) if cal else scoring.profile_for(ds, level, _overrides(a))
+    return ds, prof
+
+
 @_colocation
 def cmd_region_profile(a) -> int:
     import numpy as np
 
     from cell_positions import scoring
 
-    cal = _calibration(a.calibration) if a.calibration else None
-    level = a.level or (cal["level"] if cal else None)
-    if level is None:
-        return _fail("give --level, or --calibration to take the level from it")
-    if cal and cal["level"] != level:
-        return _fail(f"--level {level} but the calibration is at {cal['level']}: the profile, and so the "
-                     "level and profile_id written into the output, must be the calibration's", 2)
-    ds = scoring.load_dataset(Path(a.h5ad), _data_root(a.data_root), level)
-    prof = scoring.profile_from_calibration(cal, ds) if cal else scoring.profile_for(ds, level, _overrides(a))
+    try:
+        ds, prof = _dataset_and_profile(a)
+    except _Refused as exc:
+        return _fail(str(exc), exc.code)
     if a.all_types:
         counts = {t: int(n) for t, n in zip(*np.unique(ds.types[ds.has_ccf].astype(str), return_counts=True), strict=True)}
-        targets = [(t, None) for t in sorted(counts) if counts[t] >= prof.region_min_cells]
+        targets = [(t, a.region) for t in sorted(counts) if counts[t] >= prof.region_min_cells]
     else:
         if not a.type:
             return _fail("give --type T (with optional --region R), or --all-types")
@@ -333,6 +351,47 @@ def cmd_region_profile(a) -> int:
 
     return _write(doc, a.out, {"n_rows": len(doc["rows"]),
                                "verdicts": dict(Counter(r["verdict"] for r in doc["rows"]))})
+
+
+@_colocation
+def cmd_census(a) -> int:
+    from collections import Counter
+
+    from cell_positions import scoring
+
+    try:
+        ds, prof = _dataset_and_profile(a)
+    except _Refused as exc:
+        return _fail(str(exc), exc.code)
+    doc = scoring.run_census(ds, prof, a.region)
+    return _write(doc, a.out, {"region": doc["region_acronym"], "n_structures": len(doc["structures"]),
+                               "n_groups": len(doc["groups"]), "n_rows": len(doc["rows"]),
+                               "categories": dict(Counter(r["category"] for r in doc["rows"]))})
+
+
+@_colocation
+def cmd_neighbour_matrix(a) -> int:
+    from cell_positions import scoring
+
+    try:
+        ds, prof = _dataset_and_profile(a)
+    except _Refused as exc:
+        return _fail(str(exc), exc.code)
+    names = list(a.type or [])
+    if a.types_file:
+        names += [ln.strip() for ln in Path(a.types_file).read_text().splitlines()
+                  if ln.strip() and not ln.strip().startswith("#")]
+    types = scoring.resolve_types(ds, names) if names else []
+    if a.region:
+        census = scoring.run_census(ds, prof, a.region)
+        types += sorted({r["type"] for r in census["rows"]} - set(types))
+    if len(types) < 2:
+        return _fail("need at least two types: give --type, --types-file or --region")
+    doc = scoring.run_neighbour_matrix(ds, prof, types, _progress)
+    from collections import Counter
+
+    return _write(doc, a.out, {"n_types": len(types),
+                               "categories": dict(Counter(c for row in doc["category"] for c in row))})
 
 
 @_colocation
@@ -466,11 +525,30 @@ def build_parser() -> argparse.ArgumentParser:
     rp.add_argument("--level", help="taxonomy level (default: the calibration's)")
     rp.add_argument("--type", nargs="+", help="types by accession or name")
     rp.add_argument("--region", help="MBA CURIE or CCF acronym (default: each type's main region)")
-    rp.add_argument("--all-types", action="store_true", help="every type with enough CCF cells, against its main region")
+    rp.add_argument("--all-types", action="store_true",
+                    help="every type with enough CCF cells, against --region if given, else its own main region")
     rp.add_argument("--calibration", help="take the profile from this calibration")
     rp.add_argument("--no-density", action="store_true", help="leave the per-bin density profile out")
     rp.add_argument("-o", "--out")
     rp.set_defaults(func=cmd_region_profile)
+
+    ce_ = with_root(sub.add_parser("census", help="types in each structure of a region, and how specific to it they are"))
+    ce_.add_argument("h5ad")
+    ce_.add_argument("--region", required=True, help="MBA CURIE or CCF acronym, e.g. TH")
+    ce_.add_argument("--level", help="taxonomy level (default: the calibration's)")
+    ce_.add_argument("--calibration", help="take the profile from this calibration")
+    ce_.add_argument("-o", "--out")
+    ce_.set_defaults(func=cmd_census)
+
+    nm = with_root(sub.add_parser("neighbour-matrix", help="Layer 2 for every ordered pair of a set of types"))
+    nm.add_argument("h5ad")
+    nm.add_argument("--type", nargs="+", help="types by accession or name")
+    nm.add_argument("--types-file", help="one type per line")
+    nm.add_argument("--region", help="also every type the region's census lists")
+    nm.add_argument("--level", help="taxonomy level (default: the calibration's)")
+    nm.add_argument("--calibration", help="take the profile from this calibration")
+    nm.add_argument("-o", "--out")
+    nm.set_defaults(func=cmd_neighbour_matrix)
 
     co = with_root(sub.add_parser("controls", help="score the control pairs and regions with a profile"))
     co.add_argument("h5ad")

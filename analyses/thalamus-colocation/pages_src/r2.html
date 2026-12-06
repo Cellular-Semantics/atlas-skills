@@ -1,0 +1,230 @@
+<title>Inside Thalamic Nuclei</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>/*CSS*/
+.panels { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+.panel { display: grid; gap: 4px; min-width: 0; }
+.panel canvas { width: 100%; height: auto; background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; display: block; }
+.panel .t { font-size: 12px; color: var(--ink); line-height: 1.3; }
+.panel .t small { color: var(--muted); display: block; font-family: var(--f-mono); font-size: 10.5px; }
+.verdict { font: 600 12px/1 var(--f-mono); padding: 4px 8px; border-radius: 4px; border: 1px solid var(--rule); white-space: nowrap; }
+.verdict.partitioned { background: var(--s1); color: #fff; border-color: transparent; }
+.verdict.mixed { background: color-mix(in srgb, var(--s1) 20%, transparent); color: var(--ink); border-color: var(--s1); }
+.verdict.intermingled { color: var(--ink-2); }
+</style>
+<main>
+  <header class="top">
+    <div class="eyebrow">Thalamus co-location · report 2 of 3</div>
+    <h1>Inside Thalamic Nuclei</h1>
+    <p class="lede">For each nucleus with two or more clusters specific to it, whether those clusters mix through the nucleus or divide it between them, and along which axis.</p>
+  </header>
+
+  <section>
+    <h2>Mixed or divided</h2>
+    <div class="prose note">
+      <p><b>Segregation</b> measures how far a nucleus's specific clusters keep to themselves. For every cell of the set inside the nucleus, take its 10 nearest neighbours among the set's cells in the same section and count how many are its own cluster. Compare that share with the share when the cluster labels are shuffled among the same cells (50 shuffles). Scaled so that 0 is random mixing and 1 is every neighbour being the cell's own cluster: (observed − shuffled) / (1 − shuffled).</p>
+      <p><b>Axis</b> is the position axis along which clusters differ most: the share of the variance in cells' rank position (front to back, top to bottom, or distance from the midline, within the nucleus's own extent) explained by cluster (Kruskal–Wallis ε²). The verdicts use thresholds set by eye for this report: segregation under 0.2 is <span class="verdict intermingled">intermingled</span>, 0.35 and over is <span class="verdict partitioned">partitioned</span>, between is <span class="verdict mixed">mixed</span>.</p>
+    </div>
+    <div class="figure">
+      <div class="legend"><span><i style="background:var(--s1)"></i>Yao 2023</span><span><i style="background:var(--s2)"></i>Zhuang ABCA-1</span><span style="color:var(--muted)">hollow: fewer than 300 cells of the set inside the nucleus</span></div>
+      <div class="scroll"><svg id="dots" role="img" aria-label="Segregation per nucleus in both datasets"></svg></div>
+      <div class="scroll"><table id="sum-t"></table></div>
+    </div>
+  </section>
+
+  <section id="nuc">
+    <h2 id="nuc-h">Nucleus</h2>
+    <div class="controls">
+      <div class="chips" id="chips" role="group" aria-label="Nucleus"></div>
+    </div>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Dataset" id="ds-seg"></div>
+      <div class="seg" role="group" aria-label="Section" id="sec-seg"></div>
+    </div>
+    <p class="note" id="nuc-lede"></p>
+    <div class="figure">
+      <h3>Where each cluster sits</h3>
+      <div class="panels" id="panels"></div>
+      <div class="cap">One CCF coronal plane per section (the section's median AP), medial–lateral across, dorsal at the top. Grey lines: CCF structure boundaries; dark line: this nucleus. Blue: the panel's cluster; light grey dots: the nucleus's other specific clusters. Cells are placed by their CCF registration, so the boundaries and the cells can be offset by the registration error (about 100 µm).</div>
+    </div>
+    <div class="grid2">
+      <div class="figure">
+        <h3>Position within the nucleus</h3>
+        <div id="pos"></div>
+        <div class="cap">Median and interquartile range of each cluster's cells, as a rank within the nucleus's own voxels: 0 is the anterior, dorsal or most medial edge, 1 the posterior, ventral or most lateral. ε² is the share of position variance explained by cluster.</div>
+      </div>
+      <div class="figure">
+        <h3>Pairs</h3>
+        <div class="seg" role="group" aria-label="Matrix" id="mx-seg"></div>
+        <div class="scroll"><svg id="mx" role="img" aria-label="Pairwise matrix"></svg></div>
+        <div class="cap" id="mx-cap"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="prose note">
+    <h2>What this does and does not show</h2>
+    <p>Segregation and position use only cells registered inside the nucleus, so a cluster's cells lost to its registration tail are left out; that removes cells near the edges, not from one side, and should not create a gradient. Two clusters that split a nucleus at a scale under the 10-neighbour distance (roughly 30–50 µm) look intermingled here.</p>
+    <p>Layer 2 (neighbour enrichment with the local baseline) compares each pair against cells shifted up to 100 µm, so it removes any arrangement coarser than 100 µm: clusters that occupy different halves of a nucleus can be "neutral" there and still strongly segregated above. The two answer different questions: is the nucleus divided (segregation), and do two clusters sit closer than their local densities predict (Layer 2).</p>
+    <p>ABCA-1 has fewer cells per nucleus (one hemisphere, some sections without CCF coordinates). Nuclei with fewer than 300 of the set's cells inside give noisy segregation and positions; they are drawn hollow above. Thresholds for the verdicts are this report's, not the package's.</p>
+    <p>Generated by <code>analyses/thalamus-colocation/r2_nuclei.py</code> with cell-positions 0.3.0 (cluster level; Layer 1 with the cluster calibrations, Layer 2 with <code>neighbour-matrix</code>).</p>
+  </section>
+  <footer id="foot"></footer>
+</main>
+<div class="tip" id="tip" hidden></div>
+<script>const DATA = /*DATA*/;</script>
+<script>
+(() => {
+const DS = Object.keys(DATA.datasets);
+const st = {ds: DS[0], nucleus: "MH", sec: 0, mx: "mix"};
+try { Object.assign(st, JSON.parse(localStorage.getItem("r2") || "{}")); } catch (e) {}
+const save = () => { try { localStorage.setItem("r2", JSON.stringify({ds: st.ds, mx: st.mx})); } catch (e) {} };
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const tip = document.getElementById("tip");
+function showTip(e, html) { tip.innerHTML = html; tip.hidden = false; const r = tip.getBoundingClientRect();
+  let x = e.clientX + 14, y = e.clientY + 14; if (x + r.width > innerWidth - 8) x = e.clientX - r.width - 14; if (y + r.height > innerHeight - 8) y = e.clientY - r.height - 14;
+  tip.style.left = x + "px"; tip.style.top = y + "px"; }
+const hideTip = () => { tip.hidden = true; };
+const AXES = [["AP", "front → back"], ["DV", "top → bottom"], ["midline", "medial → lateral"]];
+const short = l => l.replace(/^(\d+) /, "$1 ");
+
+function nuc(ds, name) { return (DATA.datasets[ds].nuclei || []).find(n => n.nucleus === name); }
+function seg(n) { const m = n.mixing; const s = m.same_type_share, z = m.same_type_share_null; return z >= 1 ? null : (s - z) / (1 - z); }
+function bestAxis(n) { let best = null; AXES.forEach(([a]) => { const e = n.positions[a].epsilon2; if (e != null && (!best || e > best[1])) best = [a, e]; }); return best; }
+function verdict(v) { return v == null ? null : v < 0.2 ? "intermingled" : v >= 0.35 ? "partitioned" : "mixed"; }
+
+function summary() {
+  const names = DATA.nuclei.filter(x => DS.some(d => nuc(d, x)));
+  const rows = names.map(x => ({x, v: DS.map(d => { const n = nuc(d, x); return n ? {s: seg(n), ax: bestAxis(n), n: n.n_inside, k: n.types.length} : null; })}));
+  rows.sort((a, b) => (b.v[0] ? b.v[0].s : -1) - (a.v[0] ? a.v[0].s : -1));
+  const W = 720, left = 70, top = 22, rowH = 20, H = top + rows.length * rowH + 30, pw = W - left - 30;
+  const x = v => left + Math.max(0, Math.min(1, v)) * pw;
+  let g = "";
+  [0, 0.2, 0.35, 0.5, 0.75, 1].forEach(t => { g += `<line x1="${x(t)}" x2="${x(t)}" y1="${top - 6}" y2="${H - 24}" stroke="${css(t === 0.2 || t === 0.35 ? "--axis" : "--rule")}" ${t === 0.2 || t === 0.35 ? 'stroke-dasharray="3 3"' : ""}/><text x="${x(t)}" y="${H - 10}" text-anchor="middle" font-size="11">${t}</text>`; });
+  g += `<text x="${x(0.1)}" y="12" text-anchor="middle" font-size="10.5">intermingled</text><text x="${x(0.275)}" y="12" text-anchor="middle" font-size="10.5">mixed</text><text x="${x(0.6)}" y="12" text-anchor="middle" font-size="10.5">partitioned</text>`;
+  rows.forEach((r, i) => { const y = top + i * rowH + 8;
+    g += `<g class="r" data-x="${r.x}" style="cursor:pointer"><rect x="0" y="${y - 9}" width="${W}" height="${rowH}" fill="transparent"/><text x="${left - 10}" y="${y + 4}" text-anchor="end" font-size="12" ${r.x === st.nucleus ? 'font-weight="600" style="fill:var(--ink)"' : ""}>${r.x}</text>`;
+    const pts = r.v.map(v => v && v.s != null ? x(v.s) : null).filter(v => v != null);
+    if (pts.length === 2) g += `<line x1="${pts[0]}" x2="${pts[1]}" y1="${y}" y2="${y}" stroke="${css("--axis")}" stroke-width="2"/>`;
+    r.v.forEach((v, k) => { if (!v || v.s == null) return; const col = css(k ? "--s2" : "--s1"), hollow = v.n < 300;
+      g += `<circle cx="${x(v.s)}" cy="${y}" r="5" fill="${hollow ? css("--surface") : col}" stroke="${hollow ? col : css("--surface")}" stroke-width="2"/>`; });
+    g += `</g>`; });
+  const svg = document.getElementById("dots"); svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("width", W); svg.style.maxWidth = "100%"; svg.innerHTML = g;
+  svg.querySelectorAll(".r").forEach(el => { const r = rows.find(q => q.x === el.dataset.x);
+    el.onmousemove = e => showTip(e, `<b>${r.x}</b><br>` + r.v.map((v, k) => `${DATA.names[DS[k]]}: ${v && v.s != null ? `segregation ${v.s.toFixed(2)}, ${v.n} cells, ${v.k} clusters` : "not studied"}`).join("<br>"));
+    el.onmouseleave = hideTip; el.onclick = () => { st.nucleus = r.x; st.sec = 0; render(); document.getElementById("nuc").scrollIntoView({behavior: "smooth"}); }; });
+  document.getElementById("sum-t").innerHTML = `<thead><tr><th>Nucleus</th><th class="num">Clusters</th>${DS.map(d => `<th>${DATA.names[d]}</th><th class="num">Segregation</th><th>Axis (ε²)</th><th class="num">Cells</th>`).join("")}</tr></thead><tbody>` +
+    rows.map(r => `<tr><td><b>${r.x}</b></td><td class="num">${(r.v[0] || r.v[1]).k}</td>` + r.v.map(v => v && v.s != null ?
+      `<td><span class="verdict ${verdict(v.s)}">${verdict(v.s)}</span></td><td class="num">${v.s.toFixed(2)}</td><td>${v.ax ? `${v.ax[0]} (${v.ax[1].toFixed(2)})` : "–"}</td><td class="num">${v.n}</td>` :
+      `<td>–</td><td></td><td></td><td></td>`).join("") + `</tr>`).join("") + "</tbody>";
+}
+
+function render() {
+  summary();
+  const avail = DATA.nuclei.filter(x => DS.some(d => nuc(d, x)));
+  if (!avail.includes(st.nucleus)) st.nucleus = avail[0];
+  document.getElementById("chips").innerHTML = avail.map(x => `<button type="button" class="chip" data-x="${x}" aria-pressed="${x === st.nucleus}">${x}</button>`).join("");
+  document.getElementById("chips").onclick = e => { const b = e.target.closest(".chip"); if (!b) return; st.nucleus = b.dataset.x; st.sec = 0; render(); };
+  const dsAvail = DS.filter(d => nuc(d, st.nucleus)); if (!dsAvail.includes(st.ds)) st.ds = dsAvail[0];
+  const sg = document.getElementById("ds-seg");
+  sg.innerHTML = DS.map(d => `<button type="button" data-v="${d}" aria-pressed="${d === st.ds}" ${dsAvail.includes(d) ? "" : "disabled"}>${DATA.names[d]}</button>`).join("");
+  sg.onclick = e => { const b = e.target.closest("button"); if (!b || b.disabled) return; st.ds = b.dataset.v; st.sec = 0; save(); render(); };
+  const n = nuc(st.ds, st.nucleus);
+  const s = seg(n), ax = bestAxis(n);
+  document.getElementById("nuc-h").textContent = `${st.nucleus}: ${n.types.length} specific clusters`;
+  document.getElementById("nuc-lede").innerHTML = `${DATA.names[st.ds]}: ${n.n_inside.toLocaleString()} of the set's cells inside ${st.nucleus}. ` +
+    `Same-cluster share among neighbours ${(100 * n.mixing.same_type_share).toFixed(0)}%, against ${(100 * n.mixing.same_type_share_null).toFixed(0)}% with shuffled labels: segregation ${s.toFixed(2)}, <span class="verdict ${verdict(s)}">${verdict(s)}</span>` +
+    (ax ? `. Clusters differ most along ${ax[0] === "midline" ? "distance from the midline" : ax[0]} (ε² ${ax[1].toFixed(2)}).` : ".");
+  const ss = document.getElementById("sec-seg");
+  ss.innerHTML = n.views.map((v, i) => `<button type="button" data-v="${i}" aria-pressed="${i === st.sec}">AP ${(v.ap_um / 1000).toFixed(2)} mm</button>`).join("");
+  ss.onclick = e => { const b = e.target.closest("button"); if (!b) return; st.sec = +b.dataset.v; panels(n); };
+  panels(n); positions(n); matrix(n);
+  document.getElementById("foot").textContent = `${DATA.names[st.ds]} · cluster level · profile ${DATA.datasets[st.ds].profile_id}`;
+}
+
+function drawBase(ctx, v, sx, sy, scale, nucleusOnly) {
+  const res = v.res_um;
+  ctx.fillStyle = css("--axis");
+  v.edges.forEach(([r, c]) => ctx.fillRect(sx(v.ml0_um + (c + 0.5) * res) - 0.6, sy(v.dv0_um + (r + 0.5) * res) - 0.6, 1.2, 1.2));
+  ctx.fillStyle = css("--ink");
+  v.nucleus_edges.forEach(([r, c]) => ctx.fillRect(sx(v.ml0_um + (c + 0.5) * res) - 1, sy(v.dv0_um + (r + 0.5) * res) - 1, 2, 2));
+}
+function labelPos(v) {
+  const acc = {}; v.edges.forEach(([r, c, l]) => { (acc[l] = acc[l] || []).push([r, c]); });
+  return Object.entries(acc).filter(([, p]) => p.length > 25).map(([l, p]) => [v.labels[l], p.reduce((a, q) => a + q[1], 0) / p.length, p.reduce((a, q) => a + q[0], 0) / p.length]);
+}
+function panels(n) {
+  const v = n.views[st.sec];
+  const el = document.getElementById("panels");
+  if (!v) { el.innerHTML = `<p class="note">No section with enough of the set's cells.</p>`; return; }
+  document.querySelectorAll("#sec-seg button").forEach((b, i) => b.setAttribute("aria-pressed", i === st.sec));
+  const Wum = v.shape[1] * v.res_um, Hum = v.shape[0] * v.res_um;
+  const px = 220, dpr = Math.min(2, window.devicePixelRatio || 1), cw = px, ch = Math.round(px * Hum / Wum);
+  el.innerHTML = n.types.map((t, i) => `<div class="panel"><canvas width="${cw * dpr}" height="${ch * dpr}" data-i="${i}" aria-label="${esc(t.label)}"></canvas><div class="t">${esc(short(t.label))}<small>${t.n_inside} inside · ${t.type}</small></div></div>`).join("");
+  const sx = um => (um - v.ml0_um) / Wum * cw, sy = um => (um - v.dv0_um) / Hum * ch;
+  const labs = labelPos(v);
+  el.querySelectorAll("canvas").forEach(cv => {
+    const i = +cv.dataset.i, ctx = cv.getContext("2d"); ctx.scale(dpr, dpr);
+    ctx.fillStyle = css("--surface"); ctx.fillRect(0, 0, cw, ch);
+    drawBase(ctx, v, sx, sy);
+    ctx.fillStyle = css("--dim");
+    v.cells.forEach(([ml, dv, k]) => { if (k !== i) ctx.fillRect(sx(ml) - 1, sy(dv) - 1, 2, 2); });
+    ctx.fillStyle = css("--s1");
+    v.cells.forEach(([ml, dv, k]) => { if (k === i) { ctx.beginPath(); ctx.arc(sx(ml), sy(dv), 1.8, 0, 7); ctx.fill(); } });
+    ctx.fillStyle = css("--muted"); ctx.font = "9px " + css("--f-body");
+    labs.forEach(([a, c, r]) => { if (a && a !== "unassigned") ctx.fillText(a, (c + 0.5) / v.shape[1] * cw, (r + 0.5) / v.shape[0] * ch); });
+    ctx.fillStyle = css("--ink-2"); ctx.fillRect(cw - 8 - 500 / Wum * cw, ch - 8, 500 / Wum * cw, 2);
+    ctx.font = "9.5px " + css("--f-body"); ctx.fillText("500 µm", cw - 8 - 500 / Wum * cw, ch - 12);
+  });
+}
+
+function positions(n) {
+  const W = 460, left = 150, rowH = 15, el = document.getElementById("pos");
+  el.innerHTML = AXES.map(([a, lab]) => {
+    const p = n.positions[a], H = 26 + n.types.length * rowH + 22, x = v => left + v * (W - left - 14);
+    let g = `<text x="0" y="14" font-size="12" style="fill:var(--ink);font-weight:600">${a === "midline" ? "Distance from midline" : a}</text><text x="${W - 14}" y="14" text-anchor="end" font-size="11">${lab} · ε² ${p.epsilon2 == null ? "–" : p.epsilon2.toFixed(2)}</text>`;
+    [0, 0.5, 1].forEach(t => g += `<line x1="${x(t)}" x2="${x(t)}" y1="20" y2="${H - 18}" stroke="${css("--rule")}"/><text x="${x(t)}" y="${H - 5}" text-anchor="middle" font-size="10.5">${t}</text>`);
+    n.types.forEach((t, i) => { const q = p.per_type[i], y = 28 + i * rowH;
+      g += `<text x="${left - 8}" y="${y + 4}" text-anchor="end" font-size="10.5">${esc(short(t.label)).slice(0, 26)}</text>`;
+      if (!q) return;
+      g += `<line x1="${x(q[0])}" x2="${x(q[2])}" y1="${y}" y2="${y}" stroke="${css("--s1")}" stroke-width="3" stroke-linecap="round" opacity="0.45"/><circle cx="${x(q[1])}" cy="${y}" r="4" fill="${css("--s1")}" stroke="${css("--surface")}" stroke-width="1.5"/>`; });
+    return `<svg viewBox="0 0 ${W} ${H}" width="${W}" style="max-width:100%;display:block;margin-bottom:6px">${g}</svg>`;
+  }).join("");
+}
+
+function matrix(n) {
+  const kinds = [["mix", "Mixing in nucleus"], ["l2", "Layer 2 CLQ"], ["l1", "Layer 1 territory"]];
+  const sg = document.getElementById("mx-seg");
+  sg.innerHTML = kinds.map(([k, l]) => `<button type="button" data-v="${k}" aria-pressed="${k === st.mx}">${l}</button>`).join("");
+  sg.onclick = e => { const b = e.target.closest("button"); if (!b) return; st.mx = b.dataset.v; save(); matrix(n); };
+  const T = n.types, m = T.length, cell = Math.max(14, Math.min(26, Math.floor(300 / m))), left = 150, top = 10;
+  const W = left + m * cell + 10, H = top + m * cell + 46;
+  const neg = css("--div-neg"), mid = css("--div-mid"), pos = css("--div-pos");
+  const mixc = (a, b, t) => { const pa = parseInt(a.slice(1), 16), pb = parseInt(b.slice(1), 16);
+    const ch = s => [(s >> 16) & 255, (s >> 8) & 255, s & 255]; const A = ch(pa), B = ch(pb);
+    return `rgb(${A.map((v, i) => Math.round(v + (B[i] - v) * t)).join(",")})`; };
+  const div = v => { if (v == null || !isFinite(v) || v <= 0) return css("--rule"); const l = Math.max(-1, Math.min(1, Math.log2(v) / 2)); return l >= 0 ? mixc(mid, pos, l) : mixc(mid, neg, -l); };
+  let g = "", cap = "";
+  T.forEach((t, i) => g += `<text x="${left - 6}" y="${top + i * cell + cell / 2 + 4}" text-anchor="end" font-size="10.5">${esc(short(t.label)).slice(0, 24)}</text>`);
+  for (let i = 0; i < m; i++) for (let j = 0; j < m; j++) {
+    let fill, info, txt = "";
+    if (st.mx === "mix") { const v = n.mixing.ratio[i][j]; fill = div(v); info = `observed / shuffled ${v == null ? "–" : v.toFixed(2)} (z ${n.mixing.z[i][j] ?? "–"})`; }
+    else if (st.mx === "l2") { const v = n.layer2.clq[i][j]; fill = div(v); info = `CLQ ${v == null ? "–" : v.toFixed(2)}, z ${n.layer2.null_z[i][j] ?? "–"}, ${n.layer2.category[i][j]}`; }
+    else { const r = i < j ? n.layer1[i][j] : j < i ? n.layer1[j][i] : null; fill = i === j ? css("--rule") : css("--surface");
+      if (r) { let c = r.category; if (j < i && (c === "a⊂b" || c === "b⊂a")) c = c === "a⊂b" ? "b⊂a" : "a⊂b"; txt = c; info = `${c} at ${r.scale_um} µm, BC_norm ${r.BC_norm ?? "–"}`; if (c === "≈") fill = mixc(mid, pos, 0.8); else if (c === "disjoint") fill = mixc(mid, neg, 0.5); else if (c === "partial") fill = mixc(mid, pos, 0.3); else if (c.includes("⊂")) fill = mixc(mid, pos, 0.55); } }
+    g += `<rect class="c" data-i="${i}" data-j="${j}" data-info="${esc(info || "")}" x="${left + j * cell}" y="${top + i * cell}" width="${cell - 1}" height="${cell - 1}" fill="${fill}"/>`;
+    if (txt && cell >= 20) g += `<text x="${left + j * cell + cell / 2}" y="${top + i * cell + cell / 2 + 3}" text-anchor="middle" font-size="8.5" style="pointer-events:none;fill:var(--ink)">${txt === "not_assessable" ? "na" : txt.slice(0, 3)}</text>`;
+  }
+  if (st.mx !== "l1") { const lx = left, ly = H - 34; [0.25, 0.5, 1, 2, 4].forEach((v, k) => g += `<rect x="${lx + k * 34}" y="${ly}" width="33" height="10" fill="${div(v)}"/><text x="${lx + k * 34 + 16}" y="${ly + 24}" text-anchor="middle" font-size="10">${v}</text>`); }
+  cap = st.mx === "mix" ? "Row cluster's neighbours that are the column cluster, over what shuffled labels give. Blue above 1 (more often neighbours), red below. A blue diagonal with red off it is a divided nucleus." :
+    st.mx === "l2" ? "Layer 2: share of the row cluster's 10 nearest neighbours (all cells) that are the column cluster, over the column cluster's share within 100 µm. Coarser arrangement is removed by the local baseline, so this shows fine-scale attraction or avoidance." :
+    "Layer 1 territory category for each pair, read as row ⊂ column (a⊂b: the row cluster sits inside the column cluster's territory). Scored at the coarser of the two clusters' reliable grid sizes, often 200–400 µm here, which is coarse for a single nucleus.";
+  const svg = document.getElementById("mx"); svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("width", W); svg.style.maxWidth = "100%"; svg.innerHTML = g;
+  svg.querySelectorAll("rect.c").forEach(r => { r.onmousemove = e => showTip(e, `<b>${esc(T[+r.dataset.i].label)}</b> → <b>${esc(T[+r.dataset.j].label)}</b><br>${r.dataset.info}`); r.onmouseleave = hideTip; });
+  document.getElementById("mx-cap").textContent = cap;
+}
+render();
+})();
+</script>

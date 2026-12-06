@@ -392,3 +392,120 @@ def test_scale_on_a_test_is_optional_but_the_record_scale_must_be_the_coarsest(e
     assert check(write(rec)) == []
     rec["scale_um"] = rec["scale_um"] * 2
     assert any("not the coarsest" in p for p in check(write(rec)))
+
+
+# --- region verdicts, faster pair scoring, census, neighbour matrix ----------------
+
+
+def test_confined_needs_most_of_the_type_inside_or_in_the_tail():
+    from cell_positions.regions import region_verdict
+
+    prof = Profile(dataset_id="d", data_sha256="x", level="cluster")
+    # Yao cluster 3798 against LGd: dense there, but 30 inside and 42 in the tail of 155.
+    assert region_verdict(155, 30, 42, 83, 0, 0, 137.0, 137.0, prof) == "scattered"
+    # Yao cluster 3800 against LGd: 2 of 140 inside, 16 in its own main region (SCm).
+    assert region_verdict(140, 2, 12, 126, 0, 16, 10.1, 20.0, prof) == "elsewhere"
+    assert region_verdict(1922, 1401, 518, 3, 0, 0, 516.0, 516.0, prof) == "confined_with_registration_tail"
+    assert region_verdict(200, 60, 20, 30, 90, 0, 50.0, 50.0, prof) == "multi_region"
+    assert relations.verdict("confined_to_region", {"region": "scattered"}) == "contradicts"
+
+
+def test_pair_scores_match_a_cell_by_cell_count(cal, cluster_ds):
+    from cell_positions.territory import Scorer
+
+    prof = scoring.profile_from_calibration(cal, cluster_ds)
+    regions = scoring._cell_regions(cluster_ds, prof)
+    scorer = Scorer(cluster_ds, prof, cal, region_names=regions)
+    a, b = "TX_CLUS_0002", "TX_CLUS_0003"
+    row = scorer.score(a, b)
+    grid = scorer.grid(row["scale_um"])
+    types = cluster_ds.types[cluster_ds.has_ccf].astype(str)
+    dense = {t: np.bincount(grid.col[types == t], minlength=grid.n_cols) for t in (a, b)}
+    terr_b = territory(scorer._row(grid, b), 0.9)
+    assert row["contain_a_in_b"] == round(dense[a][terr_b].sum() / dense[a].sum(), 5)
+    reg = regions[cluster_ds.has_ccf]
+    fa = {r: np.mean(reg[types == a] == r) for r in np.unique(reg)}
+    fb = {r: np.mean(reg[types == b] == r) for r in np.unique(reg)}
+    for s in row["top_shared_regions"]:
+        assert s["shared"] == round(min(fa[s["region"]], fb[s["region"]]), 4)
+    assert row["top_shared_regions"][0]["shared"] == round(max(min(fa[r], fb[r]) for r in fa), 4)
+
+
+def test_census_counts_and_categories(cluster_ds):
+    prof = scoring.profile_for(cluster_ds, "cluster", {"census_min_cells": 5, "census_min_enrichment": 1.5})
+    doc = scoring.run_census(cluster_ds, prof, "D0")
+    assert doc["region_acronym"] == "D0" and [s["structure"] for s in doc["structures"]] == ["S10", "S11", "S12", "S13"]
+    has = cluster_ds.has_ccf
+    pidx = cluster_ds.parcellation_index[has]
+    types = cluster_ds.types[has].astype(str)
+    for r in doc["rows"]:
+        here = (types == r["type"]) & (pidx == int(r["structure"][1:]))
+        assert r["n_in"] == int(here.sum()) and r["n_type"] == int((types == r["type"]).sum())
+    # Cluster 1 lies in AP block 0, spread over its four structures along ML.
+    c1 = [r for r in doc["rows"] if r["type"] == "TX_CLUS_0001"]
+    assert len(c1) == 4 and all(r["frac_region"] > 0.95 and r["category"] == "within_region" for r in c1)
+    loose = scoring.run_census(cluster_ds, prof.with_overrides(census_specific_share=0.2), "D0")
+    assert {r["category"] for r in loose["rows"] if r["type"] == "TX_CLUS_0001"} == {"specific"}
+
+
+def test_region_groups_are_the_terms_inside_the_region():
+    from cell_positions.census import region_groups, smallest_group
+    from cell_positions.regions import CcfTerms
+
+    rollup = {"G:ab": ("complete", ["S:a", "S:b"]), "G:abc": ("partial", ["S:a", "S:b", "S:c"]),
+              "G:all": ("complete", ["S:a", "S:b", "S:c", "S:d"]), "G:out": ("complete", ["S:c", "S:x"]),
+              "G:one": ("complete", ["S:d"])}
+    terms = CcfTerms({}, {}, {}, {}, rollup)
+    groups = region_groups(terms, {"S:a", "S:b", "S:c", "S:d"}, {"S:a", "S:b", "S:c", "S:d", "S:x"})
+    assert set(groups) == {"G:ab", "G:abc"}
+    assert smallest_group(groups, "S:a") == "G:ab" and smallest_group(groups, "S:c") == "G:abc"
+    assert smallest_group(groups, "S:d") is None
+
+
+def test_neighbour_matrix_agrees_with_pair_scores(cluster_ds):
+    from scipy.spatial import cKDTree
+
+    from cell_positions.neighbours import neighbour_matrix, score_pairs
+
+    prof = scoring.profile_for(cluster_ds, "cluster", {"n_shifts": 3})
+    types = ["TX_CLUS_0001", "TX_CLUS_0002", "TX_CLUS_0003"]
+    m = neighbour_matrix(cluster_ds, prof, types)
+    pair = score_pairs(cluster_ds, prof, [(types[0], types[1])])[0]
+    assert m["n_pairs_observed"][0][1] == pair["n_pairs_observed"]
+    assert m["n_pairs_observed"][1][0] == pair["n_pairs_observed_b_to_a"]
+    assert m["clq"][0][1] == pytest.approx(pair["clq_a_to_b"], abs=1e-4)
+    assert m["frac_with_partner_within_r"][0][1] == pytest.approx(pair["frac_a_with_b_within_r"], abs=1e-5)
+    # The diagonal leaves each cell out of its own neighbours.
+    t = cluster_ds.types.astype(str)
+    self_edges = 0
+    for sec in np.unique(cluster_ds.section):
+        s = cluster_ds.section == sec
+        xy, ts = cluster_ds.native_um[s], t[s]
+        nn = cKDTree(xy).query(xy[ts == types[0]], k=prof.knn_k + 1)[1][:, 1:]
+        self_edges += int((ts[nn] == types[0]).sum())
+    assert m["n_pairs_observed"][0][0] == self_edges
+
+
+def test_census_and_neighbour_matrix_commands(h5ad, data_root, capsys):
+    from cell_positions.cli import main
+
+    rc = main(["census", str(h5ad), "--data-root", str(data_root), "--level", "cluster", "--region", "D1"])
+    out = capsys.readouterr().out
+    assert rc == 0, out
+    assert json.loads(out)["kind"] == "cell-positions region census"
+    rc = main(["neighbour-matrix", str(h5ad), "--data-root", str(data_root), "--level", "cluster",
+               "--type", "TX_CLUS_0001", "0002 Cluster_2"])
+    out = capsys.readouterr().out
+    assert rc == 0, out
+    assert [t["type"] for t in json.loads(out)["types"]] == ["TX_CLUS_0001", "TX_CLUS_0002"]
+
+
+def test_all_types_takes_the_region_given(h5ad, data_root, capsys):
+    from cell_positions.cli import main
+
+    rc = main(["region-profile", str(h5ad), "--data-root", str(data_root), "--level", "supertype",
+               "--all-types", "--region", "S10", "--no-density"])
+    out = capsys.readouterr().out
+    assert rc == 0, out
+    rows = json.loads(out)["rows"]
+    assert rows and all(r["region_acronym"] == "S10" and not r["target_was_main_region"] for r in rows)

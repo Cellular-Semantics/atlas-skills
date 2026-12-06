@@ -108,9 +108,14 @@
   "secondary_fold": 5.0,
   "region_min_cells": 50,
   "component_share": 0.05,
-  "region_diffuse_fold": 3.0
+  "region_diffuse_fold": 3.0,
+  "confined_min_share": 0.5,
+  "census_min_cells": 20,
+  "census_min_enrichment": 5.0,
+  "census_specific_share": 0.5,
+  "census_within_share": 0.7
  },
- "profile_id": "6a2d84dc1c80",
+ "profile_id": "f3e1b9877661",
  "dataset_id": "zhuang-abca-1",
  "level": "supertype",
  "parent_level": "subclass",
@@ -46857,6 +46862,6 @@
    }
   }
  ],
- "tool_version": "0.2.0",
+ "tool_version": "0.3.0",
  "data_sha256": "e480545b9a1e0085f6eddb3331901fd13f504b40d868f7645d2102e0918b8b34"
 }

@@ -14,9 +14,10 @@ from pathlib import Path
 import numpy as np
 
 from cell_positions import __version__, controls, schemas
+from cell_positions import census as census_mod
 from cell_positions import dataset as dsmod
 from cell_positions.ccf import load_volume
-from cell_positions.neighbours import score_pairs
+from cell_positions.neighbours import neighbour_matrix, score_pairs
 from cell_positions.profile import Profile, ProfileMismatch
 from cell_positions.regions import (
     CcfTerms,
@@ -173,6 +174,21 @@ def run_region_profiles(ds: dsmod.Dataset, prof: Profile, targets: list[tuple[st
             progress(f"{done}/{len(targets)} profiled ({len(by_region)} regions)")
     doc = _doc("cell-positions region profiles", prof, ds, rows=rows)
     _check("region_profiles", doc)
+    return doc
+
+
+def run_census(ds: dsmod.Dataset, prof: Profile, region: str) -> dict:
+    if ds.ccf_um is None or not ds.has_ccf.any() or ds.parcellation_index is None:
+        raise dsmod.DatasetError(f"{ds.dataset_id} has no CCF coordinates or no obs['parcellation_index']: "
+                                 "a census needs each cell's region")
+    doc = _doc("cell-positions region census", prof, ds, **census_mod.census(ds, _terms(ds), prof, region))
+    _check("region_census", doc)
+    return doc
+
+
+def run_neighbour_matrix(ds: dsmod.Dataset, prof: Profile, types: list[str], progress=None) -> dict:
+    doc = _doc("cell-positions neighbour matrix", prof, ds, **neighbour_matrix(ds, prof, types, progress))
+    _check("neighbour_matrix", doc)
     return doc
 
 

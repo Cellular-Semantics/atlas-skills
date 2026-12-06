@@ -1,13 +1,14 @@
 {
  "dataset_id": "zhuang-abca-1",
- "profile_id": "6a2d84dc1c80",
+ "profile_id": "f3e1b9877661",
  "level": "supertype",
  "n_types": 967,
  "verdicts": {
   "multi_region": 121,
   "confined_with_registration_tail": 704,
-  "confined_with_noise": 78,
+  "scattered": 47,
   "confined": 43,
+  "confined_with_noise": 31,
   "diffuse": 13,
   "elsewhere": 8
  },

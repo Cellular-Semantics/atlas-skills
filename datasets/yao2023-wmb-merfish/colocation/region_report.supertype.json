@@ -1,13 +1,14 @@
 {
  "dataset_id": "yao2023-wmb-merfish",
- "profile_id": "5f98faa4e6eb",
+ "profile_id": "0044bbbc31a7",
  "level": "supertype",
  "n_types": 1144,
  "verdicts": {
   "multi_region": 252,
   "confined_with_registration_tail": 794,
   "confined": 27,
-  "confined_with_noise": 52,
+  "scattered": 26,
+  "confined_with_noise": 26,
   "diffuse": 15,
   "elsewhere": 4
  },
