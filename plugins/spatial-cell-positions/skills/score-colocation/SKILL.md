@@ -54,6 +54,25 @@ Below, `cell-positions` stands for that whole command. Expects 0.3.0 or
 later. Data root as for convert-cell-positions (`--data-root`,
 `$CELL_POSITIONS_DATA`, else `datasets/data`).
 
+## Before anything: will it fit in memory?
+
+```sh
+cell-positions resources DATA.h5ad
+```
+
+Estimates each command's peak memory from the dataset's cell count (about
+1 GB per million cells for `calibrate`, `score` and `controls`, less for the
+others, with a quarter added for headroom) and compares it with this
+machine's. Act on `status`:
+
+- `ok`: go ahead.
+- `tight`: more than is free now, though the machine has it. Tell the user
+  before running; closing other programs usually frees enough. Run commands
+  one at a time, not in parallel: the estimates are per command.
+- `too_large` (exit 3): more than the machine's physical memory. Do not run
+  it; say so, and suggest a machine with more memory or a smaller dataset
+  (e.g. one ABCA brain rather than a merged set).
+
 ## Step 1: what relation does the claim assert?
 
 `cell-positions relations` prints the table:

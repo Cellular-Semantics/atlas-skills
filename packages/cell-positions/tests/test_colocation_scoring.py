@@ -500,6 +500,46 @@ def test_census_and_neighbour_matrix_commands(h5ad, data_root, capsys):
     assert [t["type"] for t in json.loads(out)["types"]] == ["TX_CLUS_0001", "TX_CLUS_0002"]
 
 
+def test_memory_estimate_covers_every_measurement():
+    from pathlib import Path
+
+    from cell_positions.resources import FITS
+
+    rec = Path(__file__).resolve().parents[3] / "evals" / "cell-positions" / "memory.json"
+    if not rec.exists():
+        pytest.skip("no recorded measurements")
+    rows = [r for r in json.loads(rec.read_text())["rows"] if r["exit"] == 0]
+    assert {r["command"] for r in rows} == set(FITS)
+    for r in rows:
+        a, b = FITS[r["command"]]
+        assert a + b * r["n_cells"] / 1e6 >= r["peak_gb"], r   # the line alone, before headroom
+
+
+def test_available_memory_is_read_from_the_os_reports():
+    from cell_positions.resources import parse_meminfo, parse_vm_stat
+
+    vm = ("Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:  100000.\n"
+          "Pages active:  5.\nPages inactive:  50000.\nPages speculative:  10000.\n")
+    assert parse_vm_stat(vm) == pytest.approx(160000 * 16384 / 1e9)
+    assert parse_meminfo("MemTotal: 100 kB\nMemAvailable:    2048000 kB\n") == pytest.approx(2048000 * 1024 / 1e9)
+    assert parse_vm_stat("nonsense") is None and parse_meminfo("") is None
+
+
+def test_resources_command(h5ad, capsys, monkeypatch):
+    from cell_positions import resources
+    from cell_positions.cli import main
+
+    monkeypatch.setattr(resources, "available_gb", lambda: 0.1)
+    monkeypatch.setattr(resources, "total_gb", lambda: 64.0)
+    rc = main(["resources", str(h5ad), "--command", "calibrate", "census"])
+    doc = json.loads(capsys.readouterr().out)
+    assert rc == 0 and doc["n_cells"] == 2400 and [c["command"] for c in doc["commands"]] == ["calibrate", "census"]
+    assert doc["status"] == "tight"   # 2,400 cells need more than 0.1 GB once the interpreter is counted
+    monkeypatch.setattr(resources, "total_gb", lambda: 0.2)
+    assert main(["resources", str(h5ad)]) == 3
+    assert json.loads(capsys.readouterr().out)["status"] == "too_large"
+
+
 def test_all_types_takes_the_region_given(h5ad, data_root, capsys):
     from cell_positions.cli import main
 
