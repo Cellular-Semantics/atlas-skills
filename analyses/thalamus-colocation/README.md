@@ -21,7 +21,7 @@ PY=packages/cell-positions/.venv/bin/python
 $PY analyses/thalamus-colocation/r1_census.py     # ~2 min
 $PY analyses/thalamus-colocation/r2_nuclei.py     # ~5 min; reads r1's results
 $PY analyses/thalamus-colocation/r3_modules.py    # ~5 min
-$PY analyses/thalamus-colocation/r5_shift.py      # ~3 min, 5.3 GB; --datasets ID for one brain
+$PY analyses/thalamus-colocation/r5_shift.py      # ~3 min, 3.9 GB; --datasets ID for one brain
 $PY analyses/thalamus-colocation/r5_validate.py   # needs two datasets in r5's run
 python3 analyses/thalamus-colocation/build_pages.py
 ```
@@ -53,16 +53,20 @@ scripts and not committed: they are a few MB and regenerate in minutes.
   with its main structure. One brain is enough to judge the move: registration
   error differs between sections, so a shift that is absent in some sections
   or points different ways is registration (`registration_corrected`), while
-  one on the same side in most sections is `systematic_offset`. Checked
-  against two brains (aligned in one and shifted in the other = registration;
-  shifted the same way in both, or across in both = persistent):
-  `registration_corrected` agreed 13 of 14 times; `systematic_offset` 5 of 10,
-  because a registration bias shared by a region's sections in one brain looks
-  systematic there (RT 1600 and 1602, AV 2615 in Yao, all aligned in ABCA-1).
-  So one brain can confirm a correction, but a systematic offset needs a
-  second brain before it is read as biology or a CCF boundary error. About a
-  third of the shifted calls have fewer than three moved sections and stay
-  `corrected_unverified`. A first version estimated registration from the
+  one on the same side in most sections is `systematic_offset`. Purity counts
+  only registered cells, a domain across the midline is one unit with no side,
+  and a verdict on directions needs three distinct moved sections (the two
+  sides of a section share its registration). Checked against two brains
+  (aligned in one and shifted in the other = registration; shifted the same
+  way in both, or across in both = persistent): `registration_corrected`
+  agreed 8 of 10 times; `systematic_offset` 2 of 6, because a registration
+  bias shared by a region's sections in one brain looks systematic there (RT
+  1600 and 1602, AV 2615 in Yao, MH 2592 in ABCA-1, all aligned in the other
+  brain). So one brain can support a correction, but a systematic offset
+  needs a second brain before it is read as biology or a CCF boundary error.
+  About half of the shifted calls (26 of 45 in Yao, 14 of 28 in ABCA-1) have
+  fewer than three moved sections and stay `corrected_unverified`; they are
+  also most of the two-brain cases (17 of 37). A first version estimated registration from the
   neighbouring types' domains instead; in partitioned nuclei that reads about
   0 µm whatever the registration, and was dropped.
 

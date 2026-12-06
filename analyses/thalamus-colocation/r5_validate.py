@@ -1,6 +1,6 @@
 """Check report 5's one-brain verdicts against what two brains say.
 
-    python3 analyses/thalamus-colocation/r5_validate.py
+    packages/cell-positions/.venv/bin/python analyses/thalamus-colocation/r5_validate.py
 
 Report 5 judges a shift from one brain, by how it varies between sections.
 Where two datasets have a type with the same main structure, they give a
