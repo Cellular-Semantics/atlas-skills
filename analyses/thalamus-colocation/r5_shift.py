@@ -30,23 +30,42 @@ midline), with cell counts:
   share, moved-section count and direction statistics all use only the
   entries that have one.
 
-One brain is enough to tell the two readings apart. Registration error
-differs between sections; biology does not. A type whose domain needs a
-small shift in some sections, none in others, or shifts that point different
-ways, is offset by registration (``registration_corrected``). One that pokes
-out on the same side in most sections is ``systematic_offset``: the type
-extends past the boundary, or the CCF boundary is off; positions alone cannot
-tell those apart. A verdict on directions needs MIN_MOVED distinct moved
-sections: the two sides of one section share its registration, so they do not
-count twice. Where several datasets have the type, each one's verdict is
-listed beside the others (``others``): datasets registered independently
-should not share a registration offset, so a type aligned in one and
-corrected in another supports the correction.
+Two one-brain tests ask whether a shift is registration:
 
-A first version also estimated the registration from neighbouring types'
-domains. It read about 0 µm in most sections, since in a partitioned nucleus
-the other sub-zones line up with it whatever the registration, and was
-dropped. Thresholds are this report's own, set by eye and checked against the
+- Neighbours. Registration error is local and shared by nearby tissue. For a
+  section where the type needs a shift, the other discrete domains within
+  NEIGHBOUR_UM (same section and side) that need one too form a group, and the
+  test is whether one common shift fixes them all: the shift recovering most
+  of their own gains, each capped at its own. The type shares it when that
+  shift recovers at least SHARE_OF_GAIN of its own gain and of most of its
+  neighbours'. Each domain's own shift is only the shortest way out of its own
+  edge, so own shifts are not compared directly: under one error, two domains
+  leaving by different edges need different own shifts. Aligned neighbours are
+  context only (``aligned_neighbours_drop``): a thin one loses purity under
+  any shift.
+- Sections, where no neighbour needs a shift. Registration error differs
+  between sections; biology does not. A shift absent in some sections or
+  pointing different ways (in CCF axes) is registration; one on the same side
+  in most sections is not settled by one brain. This needs MIN_MOVED distinct
+  moved sections: the two sides of a section share its registration.
+
+Verdicts: ``registration_corrected`` when the neighbours share the shift (or,
+without shifted neighbours, the sections vary); ``offset_unresolved`` when
+they do not, or every section moves the same way: the type may extend past
+the boundary, the CCF boundary may be off, or the registration bias may span
+the whole region, and one brain cannot tell these apart;
+``corrected_unverified`` when there is neither test. Checked against two
+brains (``r5_validate.py``), a registration call is right about three times
+in four, an unresolved one about as often wrong as right, so only the first is
+a one-brain result. Where several datasets have the type, each one's verdict
+is listed beside the others (``others``).
+
+Earlier versions tried the neighbours two other ways and dropped both:
+registration estimated from the union of the other types' domains (about
+0 µm in partitioned nuclei, since the other sub-zones line up whatever the
+registration), and the type's own shift applied to each shifted neighbour
+(too strict, for the edge reason above: 15 of 19 two-brain registration cases
+failed it). Thresholds are this report's own, set by eye and checked against the
 two-brain pairs (``r5_validate.py``). Writes results/r5_shift.json.
 """
 
@@ -81,6 +100,12 @@ R = round(MAX_SHIFT_UM / GRID_UM)
 SHIFTS = (np.stack(np.meshgrid(np.arange(-R, R + 1), np.arange(-R, R + 1), indexing="ij"), -1) * GRID_UM).reshape(-1, 2)
 MAG = np.hypot(SHIFTS[:, 0], SHIFTS[:, 1])
 IN_DISC = MAG <= MAX_SHIFT_UM + 1e-6
+#: Neighbour test: other discrete domains within this distance, same section and side.
+NEIGHBOUR_UM = 600.0
+#: A shifted neighbour shares a type's shift when that shift recovers at least this share of the
+#: purity its own best shift gains (and that gain is at least MIN_GAIN).
+SHARE_OF_GAIN = 0.5
+MIN_GAIN = 0.05
 #: A domain component is across the midline (M) when each side holds at least this share of its type cells.
 MIDLINE_SHARE = 0.25
 ZERO = int(np.flatnonzero(MAG == 0)[0])
@@ -162,6 +187,7 @@ def run_dataset(dataset: str, wanted: list[str]) -> list[dict]:
         h = ds.has_ccf[m]
         fits[s] = native_to_ccf(ds.native_um[m][h], ds.ccf_um[m][h])
     rows = []
+    grids: dict[tuple[str, str], list[tuple[dict, dict, int, np.ndarray, np.ndarray]]] = {}
     for t in wanted:
         if t not in present:
             continue
@@ -191,22 +217,76 @@ def run_dataset(dataset: str, wanted: list[str]) -> list[dict]:
                      "purity0": round(float(pur[ZERO]), 4), "shift_um": SHIFTS[k].tolist(),
                      "shift_mag_um": round(float(MAG[k]), 0), "direction_tied": tied,
                      "purity": round(float(pur[k]), 4), "n_in": int(all_[k]), "main_in": int(main[k])}
+                ys, xs = np.nonzero(hdom)
+                centre = S.lo + (np.array([ys.mean(), xs.mean()]) + 0.5) * GRID_UM
+                x["centre_um"] = centre.round(0).tolist()
                 if fits[s] is not None and hemi != "unknown" and not tied:
                     v = SHIFTS[k] @ fits[s]  # (AP, DV, ML)
                     if hemi == "L":
                         v = v * np.array([1, 1, -1])  # ML positive lateral on both sides
                     x["shift_ccf_um"] = v.round(0).tolist()
                 secs.append(x)
+                grids.setdefault((str(s), hemi), []).append((r, x, k, pur.astype(np.float32), centre))
         if not secs:
             continue
-        r = dict(r, dataset=dataset, sections=secs)
-        summarise(r)
+        r.update(dataset=dataset, sections=secs)
         rows.append(r)
+    neighbour_test(grids)
+    for r in rows:
+        summarise(r)
+        st = r["main_structure"]
         print(f"  {dataset[:6]} {r['label'][:30]:30} {r['kind']:8} {st:6} {r['verdict']:22} p0 {r['purity0']} "
               f"-> {r['purity_shifted']} @{r['shift_median_um']} moved {r['moved_frac']} R {r['direction_consistency']}",
-              flush=True)
+              f" nb {r['neighbour_agree']}/{r['neighbour_informative']}", flush=True)
     del ds
     return rows
+
+
+def neighbour_test(grids: dict) -> None:
+    """Is there one shift that fixes this domain and the nearby domains that need one?
+
+    Registration error is local and shared by nearby tissue. Under a shared
+    error each domain's own shift is only the shortest way out of its own edge,
+    so two domains leaving by different edges need different own shifts; the
+    test is therefore for one common shift, the one that recovers most of the
+    group's own gains (each capped at its own gain). The type shares it when
+    that shift recovers at least SHARE_OF_GAIN of its own gain and of most of
+    its shifted neighbours'. Aligned neighbours are recorded only as context: a
+    thin aligned domain loses purity under any shift, whatever the registration.
+    """
+    for (_s, side), entries in grids.items():
+        if side == "unknown":
+            continue
+        for r, x, k, pur, c in entries:
+            own = float(pur[k] - pur[ZERO])
+            if x["shift_mag_um"] <= STILL_UM or x["direction_tied"] or own < MIN_GAIN:
+                continue
+            group, aligned_drop = [], []
+            for r2, x2, k2, pur2, c2 in entries:
+                if r2 is r or r2["kind"] != "discrete" or np.hypot(*(c2 - c)) > NEIGHBOUR_UM:
+                    continue
+                if x2["purity0"] >= ALIGNED and x2["shift_mag_um"] <= STILL_UM:
+                    aligned_drop.append(float(pur2[ZERO] - pur2[k]) if np.isfinite(pur2[k]) else None)
+                    continue
+                own2 = float(pur2[k2] - pur2[ZERO])
+                if x2["shift_mag_um"] <= STILL_UM or x2["direction_tied"] or own2 < MIN_GAIN:
+                    continue
+                group.append((r2, own2, pur2))
+            x["aligned_neighbours_drop"] = [None if d is None else round(d, 3) for d in aligned_drop]
+            if not group:
+                continue
+            members = [(own, pur)] + [(g[1], g[2]) for g in group]
+            frac = np.stack([np.nan_to_num((p - p[ZERO]) / o, nan=-1.0) for o, p in members])
+            score = np.where(IN_DISC, np.minimum(frac, 1.0).sum(0), -np.inf)
+            kc = int(np.argmax(score))
+            x["common_shift_um"] = SHIFTS[kc].tolist()
+            x["shifted_neighbours"] = [
+                {"type": r2["type"], "label": r2["label"], "main_structure": r2["main_structure"],
+                 "own_gain": round(o2, 3), "share_at_common": round(float(f), 3)}
+                for (r2, o2, _p), f in zip(group, frac[1:, kc], strict=True)]
+            x["share_at_common"] = round(float(frac[0, kc]), 3)
+            n_ok = int((frac[1:, kc] >= SHARE_OF_GAIN).sum())
+            x["neighbours_share"] = bool(frac[0, kc] >= SHARE_OF_GAIN and n_ok >= len(group) / 2)
 
 
 def pooled(secs: list[dict], n: str, m: str) -> float | None:
@@ -245,6 +325,9 @@ def summarise(r: dict) -> None:
     else:
         r["direction_consistency"] = None
         r["mean_direction_ccf"] = None
+    informative = [x for x in secs if "neighbours_share" in x]
+    r["neighbour_informative"] = len(informative)
+    r["neighbour_agree"] = sum(x["neighbours_share"] for x in informative)
     p0, p1 = r["purity0"] or 0.0, r["purity_shifted"] or 0.0
     if r["kind"] != "discrete":
         v = "not_discrete"
@@ -252,10 +335,14 @@ def summarise(r: dict) -> None:
         v = "aligned"
     elif p1 < ALIGNED or r["shift_median_um"] > TAIL_UM:
         v = "across_boundary"
+    elif informative:
+        # Neighbours that need a shift of their own: does one common shift fix them and this type?
+        v = "registration_corrected" if r["neighbour_agree"] >= len(informative) / 2 else "offset_unresolved"
     elif r["n_moved"] < MIN_MOVED:
         v = "corrected_unverified"
     elif r["direction_consistency"] >= CONSISTENT and r["moved_frac"] >= MOSTLY:
-        v = "systematic_offset"
+        # Same side in most sections. One brain cannot tell this from a regional registration bias.
+        v = "offset_unresolved"
     else:
         v = "registration_corrected"
     r["verdict"] = v
@@ -288,7 +375,8 @@ def main() -> int:
     write("r5_shift.json", {"level": LEVEL, "datasets": a.datasets, "grid_um": GRID_UM,
                             "max_shift_um": MAX_SHIFT_UM, "purity_tol": PURITY_TOL, "aligned": ALIGNED,
                             "tail_um": TAIL_UM, "still_um": STILL_UM, "min_moved": MIN_MOVED,
-                            "consistent": CONSISTENT, "mostly": MOSTLY, "rows": rows})
+                            "consistent": CONSISTENT, "mostly": MOSTLY, "neighbour_um": NEIGHBOUR_UM,
+                            "share_of_gain": SHARE_OF_GAIN, "min_gain": MIN_GAIN, "rows": rows})
     for d in a.datasets:
         print(d, dict(Counter(r["verdict"] for r in rows if r["dataset"] == d)))
     return 0

@@ -49,26 +49,28 @@ scripts and not committed: they are a few MB and regenerate in minutes.
   posterior nuclei they mark the surrounding complex, not the nucleus.
 
 - **Shifted domains (report 5).** A discrete domain is moved (≤ 250 µm, in
-  its own section's coordinates) until it lines up best with the cells painted
-  with its main structure. One brain is enough to judge the move: registration
-  error differs between sections, so a shift that is absent in some sections
-  or points different ways is registration (`registration_corrected`), while
-  one on the same side in most sections is `systematic_offset`. Purity counts
-  only registered cells, a domain across the midline is one unit with no side,
-  and a verdict on directions needs three distinct moved sections (the two
-  sides of a section share its registration). Checked against two brains
-  (aligned in one and shifted in the other = registration; shifted the same
-  way in both, or across in both = persistent): `registration_corrected`
-  agreed 8 of 10 times; `systematic_offset` 2 of 6, because a registration
-  bias shared by a region's sections in one brain looks systematic there (RT
-  1600 and 1602, AV 2615 in Yao, MH 2592 in ABCA-1, all aligned in the other
-  brain). So one brain can support a correction, but a systematic offset
-  needs a second brain before it is read as biology or a CCF boundary error.
-  About half of the shifted calls (26 of 45 in Yao, 14 of 28 in ABCA-1) have
-  fewer than three moved sections and stay `corrected_unverified`; they are
-  also most of the two-brain cases (17 of 37). A first version estimated registration from the
-  neighbouring types' domains instead; in partitioned nuclei that reads about
-  0 µm whatever the registration, and was dropped.
+  its own section's coordinates) until it lines up best with the registered
+  cells painted with its main structure. Whether the move is registration is
+  judged from one brain. First by its neighbours: registration error is local,
+  so in each section the other discrete domains within 600 µm that also need a
+  shift should be fixed by one common shift with it. Where no neighbour needs
+  a shift, by its sections: a shift absent in some, or pointing different
+  ways, is registration. `registration_corrected` when the neighbours share
+  the shift (or the sections vary); `offset_unresolved` when they do not, or
+  every section moves the same way, since one brain cannot tell a real
+  boundary crossing or a CCF boundary error from a registration bias that
+  spans the region. Checked against two brains (aligned in one and shifted in
+  the other = registration; shifted the same way in both, or across in both =
+  persistent): `registration_corrected` agreed 11 of 15 times, and found 11 of
+  the 19 registration cases; `offset_unresolved` was persistent 9 of 17 times,
+  so it is not a one-brain result. Yao: 59 aligned, 9 registration-corrected,
+  35 unresolved, 48 across, 1 without either test. The common shift is
+  needed because each domain's own shift is only the shortest way out of its
+  own edge: applying one type's own shift to its neighbours failed 15 of 19
+  two-brain registration cases. An earlier estimate from the union of the
+  other types' domains read about 0 µm in partitioned nuclei. Open question:
+  thin partitioned nuclei (RT) put many sub-clusters within 600 µm, so they
+  weigh heavily in a group's common shift.
 
 The reports carry the caveats: registration error (about 100 µm) and its
 effect on narrow nuclei, ABCA-1's one-hemisphere coverage, and that the

@@ -11,7 +11,7 @@ biology and the CCF boundary do not.
   shifted brain's row should be registration_corrected.
 - persistent (reference): shifted in both, the mean CCF directions agreeing
   (cosine at least AGREE_COS); or across the boundary in both. The rows should
-  be systematic_offset or across_boundary.
+  be offset_unresolved or across_boundary.
 
 Shifted in both with disagreeing directions is left out: it may be
 registration in both. Reads results/r5_shift.json; writes
@@ -30,7 +30,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from common import read, write
 
 AGREE_COS = 0.5
-SHIFTED = {"registration_corrected", "systematic_offset", "corrected_unverified"}
+SHIFTED = {"registration_corrected", "offset_unresolved", "corrected_unverified"}
 
 
 def main() -> int:
