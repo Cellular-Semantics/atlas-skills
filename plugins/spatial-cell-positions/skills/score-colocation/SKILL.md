@@ -62,8 +62,18 @@ cell-positions resources DATA.h5ad
 
 Estimates each command's peak memory from the dataset's cell count (about
 1 GB per million cells for `calibrate`, `score` and `controls`, less for the
-others, with a quarter added for headroom) and compares it with this
-machine's. Act on `status`:
+others, with a quarter added for headroom) and compares it with the memory
+this process may use: the machine's, or a container's or batch job's limit
+where one is visible. Two options matter:
+
+- `--n-types N` before running `neighbour-matrix` over many types: its
+  memory grows with the square of the number of types (3,000 types on Yao
+  peaked at 8.4 GB).
+- `--limit-gb G` inside a batch job when `limit_source` comes back `host`:
+  the job's limit is not visible (an LSF job's `-M`, unless LSF uses
+  cgroups), so give it.
+
+Act on `status`:
 
 - `ok`: go ahead.
 - `tight`: more than is free now, though the machine has it. Tell the user

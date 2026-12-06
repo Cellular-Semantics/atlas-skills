@@ -232,5 +232,42 @@
    "max_residual_gb": 0.025,
    "n_points": 4
   }
+ },
+ "wide": {
+  "command": "neighbour-matrix",
+  "rows": [
+   {
+    "dataset": "yao2023-wmb-merfish",
+    "n_cells": 3739961,
+    "n_types": 1000,
+    "peak_gb": 2.631,
+    "extra_gb": -0.019,
+    "seconds": 51.6,
+    "exit": 0
+   },
+   {
+    "dataset": "yao2023-wmb-merfish",
+    "n_cells": 3739961,
+    "n_types": 2000,
+    "peak_gb": 4.263,
+    "extra_gb": 1.613,
+    "seconds": 111.6,
+    "exit": 0
+   },
+   {
+    "dataset": "yao2023-wmb-merfish",
+    "n_cells": 3739961,
+    "n_types": 3000,
+    "peak_gb": 8.351,
+    "extra_gb": 5.701,
+    "seconds": 215.7,
+    "exit": 0
+   }
+  ],
+  "fit": {
+   "gb_per_type_squared": 5.89204081632653e-07,
+   "bytes_per_type_squared": 589,
+   "n_points": 3
+  }
  }
 }

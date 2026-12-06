@@ -39,7 +39,7 @@ LEVELS = ("organ", "category", "division", "structure", "substructure")
 #: mostly outside the target (asked about the wrong region) is neither confined
 #: nor diffuse, and calling it diffuse would misreport the type.
 VERDICTS = ("confined", "confined_with_registration_tail", "confined_with_noise", "multi_region",
-            "elsewhere", "diffuse", "not_assessable")
+            "elsewhere", "scattered", "diffuse", "not_assessable")
 
 
 class RegionError(ValueError):

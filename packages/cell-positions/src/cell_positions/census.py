@@ -45,6 +45,11 @@ def region_groups(terms: CcfTerms, inside: set[str], structure_curies: set[str])
     return out
 
 
+def _named(name) -> bool:
+    """A real structure, not 'unassigned' or a parent's '<X>-unassigned' remainder."""
+    return name != _UNASSIGNED and not str(name).endswith("-unassigned")
+
+
 def smallest_group(groups: dict[str, list[str]], structure: str) -> str | None:
     holding = [(len(m), g) for g, m in groups.items() if structure in m]
     return min(holding)[1] if holding else None
@@ -73,16 +78,24 @@ def census(ds: Dataset, terms: CcfTerms, prof: Profile, region: str) -> dict:
     n_struct = counts.sum(axis=0)
     n_all = int(n_type.sum())
     frac_region = np.bincount(tcode, weights=in_region, minlength=len(tnames)) / np.maximum(n_type, 1)
-    assigned = rnames != _UNASSIGNED
-    main = np.where(n_type > 0, rnames[assigned][np.argmax(counts[:, assigned], axis=1)], None)
-    k80 = np.array([_k80(row) for row in counts])
 
     # Structures of R: painted under R at region_level, not the "-unassigned" remainder.
-    region_structs = sorted({str(s) for s in snames[in_region]
-                             if s != _UNASSIGNED and not str(s).endswith("-unassigned")})
+    region_structs = sorted({str(s) for s in snames[in_region] if _named(s)})
+    if not region_structs:
+        raise RegionError(f"{curie} has no painted structures at level {prof.region_level} holding cells")
+    # Main region and k80 count named structures only, as the schema says.
+    named = np.array([_named(r) for r in rnames])
+    held = counts[:, named]
+    main = np.where(held.sum(axis=1) > 0, rnames[named][np.argmax(held, axis=1)], None)
+    k80 = np.array([_k80(row) for row in held])
+
     s_curie = {s: terms.acronym_to_curie.get(s) for s in region_structs}
     all_structure_curies = {v[prof.region_level][0] for v in terms.by_index.values() if prof.region_level in v}
-    groups = region_groups(terms, {c for c in s_curie.values() if c}, all_structure_curies)
+    # Every structure painted under R, with cells here or not: a dataset that misses
+    # one of a group's members must not lose the group.
+    painted_in_r = {terms.by_index[i][prof.region_level][0] for i in region_idx
+                    if i in terms.by_index and prof.region_level in terms.by_index[i]}
+    groups = region_groups(terms, painted_in_r, all_structure_curies)
     acr = terms.curie_to_acronym
     group_of = {s: smallest_group(groups, c) for s, c in s_curie.items()}
     col = {s: i for i, s in enumerate(rnames)}
@@ -118,8 +131,6 @@ def census(ds: Dataset, terms: CcfTerms, prof: Profile, region: str) -> dict:
                          "frac_group": None if fg is None else round(float(fg), 4),
                          "frac_region": round(float(frac_region[i]), 4), "k80": int(k80[i]),
                          "main_region": main[i], "category": cat})
-    if not region_structs:
-        raise RegionError(f"{curie} has no painted structures at level {prof.region_level} holding cells")
     return {"region": curie, "region_acronym": acr.get(curie, region), "region_how": how,
             "n_cells_in_region": int(in_region.sum()),
             "groups": [{"group": acr.get(g, g), "curie": g, "structures": [acr.get(m, m) for m in members]}

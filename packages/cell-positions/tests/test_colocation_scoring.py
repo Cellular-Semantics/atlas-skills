@@ -508,11 +508,18 @@ def test_memory_estimate_covers_every_measurement():
     rec = Path(__file__).resolve().parents[3] / "evals" / "cell-positions" / "memory.json"
     if not rec.exists():
         pytest.skip("no recorded measurements")
-    rows = [r for r in json.loads(rec.read_text())["rows"] if r["exit"] == 0]
+    from cell_positions.resources import NEIGHBOUR_MATRIX_GB_PER_TYPE2
+
+    doc = json.loads(rec.read_text())
+    rows = [r for r in doc["rows"] if r["exit"] == 0]
     assert {r["command"] for r in rows} == set(FITS)
     for r in rows:
         a, b = FITS[r["command"]]
         assert a + b * r["n_cells"] / 1e6 >= r["peak_gb"], r   # the line alone, before headroom
+    a, b = FITS["neighbour-matrix"]
+    for r in doc["wide"]["rows"]:                              # neighbour-matrix with thousands of types
+        line = a + b * r["n_cells"] / 1e6 + NEIGHBOUR_MATRIX_GB_PER_TYPE2 * r["n_types"] ** 2
+        assert line >= r["peak_gb"], r
 
 
 def test_available_memory_is_read_from_the_os_reports():
@@ -538,6 +545,94 @@ def test_resources_command(h5ad, capsys, monkeypatch):
     monkeypatch.setattr(resources, "total_gb", lambda: 0.2)
     assert main(["resources", str(h5ad)]) == 3
     assert json.loads(capsys.readouterr().out)["status"] == "too_large"
+
+
+# --- fixes from the review of 0.3.0 and the resources check --------------------------
+
+
+def test_region_verdict_list_is_the_schemas():
+    from cell_positions import schemas
+    from cell_positions.regions import VERDICTS
+
+    enum = schemas.load("region_profiles")["properties"]["rows"]["items"]["properties"]["verdict"]["enum"]
+    assert set(VERDICTS) == set(enum)
+
+
+def test_knn_leaves_the_cell_out_when_cells_share_a_position():
+    from scipy.spatial import cKDTree
+
+    from cell_positions.neighbours import _knn
+
+    xy = np.array([[0.0, 0.0], [0.0, 0.0], [0.0, 0.0], [5.0, 0.0], [9.0, 0.0]])
+    own = np.array([0, 1, 2])
+    nn = _knn(cKDTree(xy), xy, own, 3)
+    assert nn.shape == (3, 3)
+    assert all(o not in row for o, row in zip(own, nn, strict=True))
+    assert all(set(row[:2]) == {0, 1, 2} - {o} for o, row in zip(own, nn, strict=True))
+
+
+def test_neighbour_matrix_refuses_a_type_twice_and_the_command_merges_them(cluster_ds, h5ad, data_root, capsys):
+    from cell_positions.cli import main
+    from cell_positions.neighbours import _call, neighbour_matrix
+
+    prof = scoring.profile_for(cluster_ds, "cluster", {"n_shifts": 3})
+    with pytest.raises(ValueError, match="more than once"):
+        neighbour_matrix(cluster_ds, prof, ["TX_CLUS_0001", "TX_CLUS_0002", "TX_CLUS_0001"])
+    rc = main(["neighbour-matrix", str(h5ad), "--data-root", str(data_root), "--level", "cluster",
+               "--type", "TX_CLUS_0001", "0001 Cluster_1", "TX_CLUS_0002"])
+    doc = json.loads(capsys.readouterr().out)
+    assert rc == 0 and [t["type"] for t in doc["types"]] == ["TX_CLUS_0001", "TX_CLUS_0002"]
+    # Each category is the one its written (rounded) numbers give.
+    for i in range(2):
+        for j in range(2):
+            ab = {"n_pairs_observed": doc["n_pairs_observed"][i][j], "null_z": doc["null_z"][i][j], "clq": doc["clq"][i][j]}
+            assert doc["category"][i][j] == _call(ab, prof)
+
+
+def test_census_keeps_a_group_when_one_member_has_no_cells(cluster_ds):
+    terms = scoring._terms(cluster_ds)
+    terms.rollup["MBA:9999"] = ("complete", ["MBA:1010", "MBA:1011"])
+    cluster_ds.has_ccf = cluster_ds.has_ccf & (cluster_ds.parcellation_index != 11)   # S11 empty here
+    prof = scoring.profile_for(cluster_ds, "cluster", {"census_min_cells": 5, "census_min_enrichment": 1.5})
+    from cell_positions.census import census
+
+    doc = census(cluster_ds, terms, prof, "D0")
+    s10 = next(s for s in doc["structures"] if s["structure"] == "S10")
+    assert "S11" not in [s["structure"] for s in doc["structures"]]
+    assert s10["group_curie"] == "MBA:9999"
+    assert all(not str(r["main_region"]).endswith("unassigned") for r in doc["rows"])
+
+
+def test_job_memory_limits_are_read():
+    from pathlib import Path
+
+    from cell_positions.resources import cgroup_memory, slurm_memory_gb
+
+    files = {"/sys/fs/cgroup/slurm/job_1/memory.max": "4000000000", "/sys/fs/cgroup/slurm/job_1/memory.current": "1000000000",
+             "/sys/fs/cgroup/slurm/memory.max": "max", "/sys/fs/cgroup/memory.max": "max"}
+    assert cgroup_memory("0::/slurm/job_1\n", read=lambda p: files.get(str(p))) == (4.0, 1.0)
+    v1 = {"/sys/fs/cgroup/memory/docker/abc/memory.limit_in_bytes": "2000000000",
+          "/sys/fs/cgroup/memory/memory.limit_in_bytes": str(2 ** 63 - 4096)}
+    assert cgroup_memory("5:memory:/docker/abc\n", read=lambda p: v1.get(str(p))) == (2.0, None)
+    assert cgroup_memory("0::/\n", root=Path("/nowhere"), read=lambda p: None) is None
+    assert slurm_memory_gb({"SLURM_MEM_PER_NODE": "8000"}) == pytest.approx(8000 * 1024 ** 2 / 1e9)
+    assert slurm_memory_gb({"SLURM_MEM_PER_CPU": "2000", "SLURM_CPUS_ON_NODE": "4"}) == pytest.approx(8000 * 1024 ** 2 / 1e9)
+    assert slurm_memory_gb({}) is None
+
+
+def test_the_tightest_limit_wins_and_wide_matrices_cost_more(h5ad, monkeypatch):
+    from cell_positions import resources
+
+    monkeypatch.setattr(resources, "total_gb", lambda: 256.0)
+    monkeypatch.setattr(resources, "available_gb", lambda: 200.0)
+    monkeypatch.setattr(resources, "cgroup_memory", lambda *a, **k: None)
+    monkeypatch.setenv("SLURM_MEM_PER_NODE", "4096")
+    lim = resources.limits()
+    assert lim["limit_source"] == "slurm" and lim["limit_gb"] == pytest.approx(4.29, abs=0.01)
+    assert lim["available_gb"] == lim["limit_gb"]
+    assert resources.limits(limit_gb=2.0)["limit_source"] == "given"
+    assert resources.estimate_gb("neighbour-matrix", 10 ** 6, 5000) > resources.estimate_gb("neighbour-matrix", 10 ** 6) + 10
+    assert resources.estimate_gb("score", 10 ** 6, 5000) == resources.estimate_gb("score", 10 ** 6)
 
 
 def test_all_types_takes_the_region_given(h5ad, data_root, capsys):

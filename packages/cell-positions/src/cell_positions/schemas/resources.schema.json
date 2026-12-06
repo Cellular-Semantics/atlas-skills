@@ -2,15 +2,18 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/Cellular-Semantics/atlas-skills/packages/cell-positions/resources.schema.json",
   "title": "cell-positions resources check",
-  "description": "Estimated peak memory of each scoring command on one converted dataset, against this machine's memory. Written by `cell-positions resources`. Estimates are linear in the cell count, fitted to measurements on four datasets of 0.16M-3.7M cells (evals/cell-positions/memory.json) and multiplied by `headroom`. They are for one command at a time; commands run side by side need the sum. They do not cover `convert`, which reads the source tables.",
+  "description": "Estimated peak memory of each scoring command on one converted dataset, against the memory this process may use. Written by `cell-positions resources`. Estimates are linear in the cell count, fitted to measurements on four datasets of 0.16M-3.7M cells (evals/cell-positions/memory.json), plus, for neighbour-matrix, a term in the square of the number of types; multiplied by `headroom`. They are for one command at a time; commands run side by side need the sum. They do not cover `convert`, which reads the source tables.",
   "type": "object",
-  "required": ["kind", "h5ad", "n_cells", "total_gb", "available_gb", "headroom", "commands", "status"],
+  "required": ["kind", "h5ad", "n_cells", "n_types", "total_gb", "limit_gb", "limit_source", "available_gb", "headroom", "commands", "status"],
   "properties": {
     "kind": { "const": "cell-positions resources" },
     "h5ad": { "type": "string" },
     "n_cells": { "type": "integer", "description": "Cells in the h5ad (its obs index), all of them, CCF-registered or not." },
-    "total_gb": { "type": ["number", "null"], "description": "Physical memory, GB (10^9 bytes); null where the OS does not report it." },
-    "available_gb": { "type": ["number", "null"], "description": "Memory a new process can have without swapping, GB, at the moment of the check: MemAvailable on Linux, free + inactive + speculative pages on macOS. Null on other systems. It changes as other programs run." },
+    "n_types": { "type": ["integer", "null"], "description": "Number of types neighbour-matrix will be given, when the caller said; null means the estimate assumes few (tens to a few hundred), where the types term is negligible." },
+    "total_gb": { "type": ["number", "null"], "description": "The machine's physical memory, GB (10^9 bytes); null where the OS does not report it." },
+    "limit_gb": { "type": ["number", "null"], "description": "The most memory this process may use: the smallest of the machine's memory, a cgroup limit on this process (containers; Slurm, and LSF when it enforces limits with cgroups), a Slurm job's memory, and --limit-gb. Null when none is known." },
+    "limit_source": { "enum": ["host", "cgroup", "slurm", "given", null], "description": "Which of those set limit_gb. 'host' inside a batch job means no job limit was visible: give the job's limit with --limit-gb (an LSF job's -M is not visible to the process unless LSF uses cgroups)." },
+    "available_gb": { "type": ["number", "null"], "description": "Memory usable now without swapping or hitting the limit, GB: the machine's free memory (MemAvailable on Linux, free + inactive + speculative pages on macOS), capped by a cgroup's remaining room or a job or given limit. Null where none can be read. It changes as other programs run." },
     "headroom": { "type": "number", "description": "Factor applied to the fitted peak." },
     "commands": {
       "type": "array",
@@ -20,7 +23,7 @@
         "properties": {
           "command": { "enum": ["calibrate", "score", "region-profile", "census", "neighbour-matrix", "controls"] },
           "estimate_gb": { "type": "number", "description": "Estimated peak resident memory, GB, headroom included." },
-          "status": { "enum": ["ok", "tight", "too_large"], "description": "ok: within available memory (or available unknown and within total). tight: more than is available now but within total: close other programs or expect swapping. too_large: more than the machine's physical memory." }
+          "status": { "enum": ["ok", "tight", "too_large"], "description": "ok: within available memory (or available unknown and within the limit). tight: more than is available now but within the limit: close other programs or expect swapping. too_large: more than limit_gb: the run would swap heavily or be killed." }
         }
       }
     },

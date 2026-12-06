@@ -47,7 +47,6 @@ def _section_counts(xy, codes, a_codes, b_codes, prof: Profile, observed: bool):
     with a b cell within r and b's mean local share around a. Shifted repeats need
     the edges only."""
     tree = cKDTree(xy)
-    k = min(prof.knn_k + 1, len(xy))
     partners: dict[int, set[int]] = {}
     for aa, bb in zip(a_codes, b_codes, strict=True):
         partners.setdefault(aa, set()).add(bb)
@@ -56,11 +55,11 @@ def _section_counts(xy, codes, a_codes, b_codes, prof: Profile, observed: bool):
         a_idx = np.flatnonzero(codes == a)
         if len(a_idx) == 0:
             continue
-        _, nn = tree.query(xy[a_idx], k=k)
-        nn_codes = codes[np.atleast_2d(nn)[:, 1:]]  # column 0 is the cell itself
+        nn_codes = codes[_knn(tree, xy, a_idx, prof.knn_k)]
         if observed:
-            near_cell, near_codes = _flat_balls(tree, xy[a_idx], prof.radius_um, codes)
-            win_cell, win_codes = _flat_balls(tree, xy[a_idx], prof.shift_um, codes)
+            near_cell, near = _flat_balls(tree, xy[a_idx], prof.radius_um)
+            win_cell, win = _flat_balls(tree, xy[a_idx], prof.shift_um)
+            near_codes, win_codes = codes[near], codes[win]
             win_size = np.bincount(win_cell, minlength=len(a_idx))
         for b in bs:
             edges = int((nn_codes == b).sum())
@@ -75,14 +74,26 @@ def _section_counts(xy, codes, a_codes, b_codes, prof: Profile, observed: bool):
     return out
 
 
-def _flat_balls(tree: cKDTree, points: np.ndarray, radius: float, codes: np.ndarray):
+def _knn(tree: cKDTree, xy: np.ndarray, own: np.ndarray, k: int) -> np.ndarray:
+    """The k nearest neighbours of each cell ``xy[own]``, as indices into ``xy``,
+    with the cell itself left out by index. Leaving out column 0 instead is
+    wrong when cells share a position: a coincident cell can come first."""
+    kk = min(k + 1, len(xy))
+    nn = np.asarray(tree.query(xy[own], k=kk)[1]).reshape(len(own), kk)
+    keep = nn != own[:, None]
+    # The first kk - 1 that are not the cell itself, in distance order.
+    order = np.argsort(~keep, axis=1, kind="stable")[:, :kk - 1]
+    return np.take_along_axis(nn, order, axis=1)
+
+
+def _flat_balls(tree: cKDTree, points: np.ndarray, radius: float):
     """Every (query cell, neighbour) pair within ``radius`` as two flat arrays:
-    the query cell's position in ``points``, and the neighbour's type code. One
-    pass of numpy per partner type instead of a Python loop over cells."""
+    the query cell's position in ``points``, and the neighbour's index in the
+    tree. One pass of numpy instead of a Python loop over cells."""
     balls = tree.query_ball_point(points, radius, return_sorted=False)
     sizes = np.fromiter((len(x) for x in balls), dtype=np.int64, count=len(balls))
     flat = np.fromiter((i for x in balls for i in x), dtype=np.int64, count=int(sizes.sum()))
-    return np.repeat(np.arange(len(balls)), sizes), codes[flat]
+    return np.repeat(np.arange(len(balls)), sizes), flat
 
 
 def score_pairs(ds: Dataset, prof: Profile, pairs: list[tuple[str, str]], progress=None) -> list[dict]:
@@ -170,9 +181,13 @@ def neighbour_matrix(ds: Dataset, prof: Profile, types: list[str], progress=None
     i.e. how much a type clumps beyond its local density) is included, with each
     cell left out of its own counts. No per-section spread is kept.
     """
+    if len(set(types)) != len(types):
+        dup = sorted({t for t in types if types.count(t) > 1})
+        raise ValueError(f"types listed more than once: {dup}")
     s = len(types)
     pos = {t: i for i, t in enumerate(types)}
-    codes = np.fromiter((pos.get(t, -1) for t in ds.types.astype(str)), dtype=np.int64, count=len(ds.types))
+    names, inv = np.unique(ds.types.astype(str), return_inverse=True)
+    codes = np.array([pos.get(n, -1) for n in names], dtype=np.int64)[inv]
     k = prof.knn_k
     edges = np.zeros((s, s))
     local = np.zeros((s, s))
@@ -195,13 +210,13 @@ def neighbour_matrix(ds: Dataset, prof: Profile, types: list[str], progress=None
         cq = c[q]
         n_a += np.bincount(cq, minlength=s)
         tree = cKDTree(xy)
-        nn = tree.query(xy[q], k=k + 1)[1][:, 1:]  # column 0 is the cell itself
+        nn = _knn(tree, xy, q, k)
         rows = np.repeat(cq, k)
         nc = c[nn].ravel()
         keep = nc >= 0
         edges += pair_counts(rows[keep], nc[keep])
 
-        cell, nbr = _flat_ball_pairs(tree, xy[q], prof.shift_um)
+        cell, nbr = _flat_balls(tree, xy[q], prof.shift_um)
         size = np.bincount(cell, minlength=len(q))
         nb = c[nbr]
         keep = (nb >= 0) & (nbr != q[cell])
@@ -209,7 +224,7 @@ def neighbour_matrix(ds: Dataset, prof: Profile, types: list[str], progress=None
         w = 1.0 / size[cell[keep]]
         local += np.bincount(cq[cell[keep]] * s + nb[keep], weights=w, minlength=s * s).reshape(s, s)
 
-        cell, nbr = _flat_ball_pairs(tree, xy[q], prof.radius_um)
+        cell, nbr = _flat_balls(tree, xy[q], prof.radius_um)
         nb = c[nbr]
         keep = (nb >= 0) & (nbr != q[cell])
         has = np.unique(cell[keep] * s + nb[keep])  # (cell, b) with at least one b within r
@@ -217,8 +232,7 @@ def neighbour_matrix(ds: Dataset, prof: Profile, types: list[str], progress=None
 
         for r in range(prof.n_shifts):
             jit = xy + _disc(rng, len(xy), prof.shift_um)
-            nn = cKDTree(jit).query(jit[q], k=k + 1)[1][:, 1:]
-            nc = c[nn].ravel()
+            nc = c[_knn(cKDTree(jit), jit, q, k)].ravel()
             keep = nc >= 0
             null[r] += pair_counts(rows[keep], nc[keep])
         if progress and si % 10 == 0:
@@ -229,27 +243,19 @@ def neighbour_matrix(ds: Dataset, prof: Profile, types: list[str], progress=None
         sd = null.std(axis=0, ddof=1) if prof.n_shifts > 1 else np.zeros((s, s))
         z = np.where(sd > 0, (edges - null.mean(axis=0)) / sd, np.nan)
         frac = np.where(n_a[:, None] > 0, within / n_a[:, None], np.nan)
-    category = [[_call({"n_pairs_observed": int(edges[i, j]),
-                        "null_z": None if np.isnan(z[i, j]) else float(z[i, j]),
-                        "clq": None if np.isnan(clq[i, j]) else float(clq[i, j])}, prof)
-                 for j in range(s)] for i in range(s)]
-
     def out(a, digits):
         return [[None if np.isnan(v) else round(float(v), digits) for v in row] for row in a]
 
+    # Categorise the numbers as written, rounded as score_pairs rounds them, so
+    # a category always agrees with the clq and z beside it.
+    clq_out, z_out = out(clq, 4), out(z, 3)
+    category = [[_call({"n_pairs_observed": int(edges[i, j]), "null_z": z_out[i][j], "clq": clq_out[i][j]}, prof)
+                 for j in range(s)] for i in range(s)]
     return {"types": [{"type": t, "label": ds.name(t), "n_cells": int(n_a[i])} for i, t in enumerate(types)],
             "knn_k": k, "radius_um": prof.radius_um, "baseline": f"random shift ≤{prof.shift_um:g} µm",
-            "clq": out(clq, 4), "null_z": out(z, 3), "n_pairs_observed": edges.astype(int).tolist(),
+            "clq": clq_out, "null_z": z_out, "n_pairs_observed": edges.astype(int).tolist(),
             "null_mean_pairs": out(null.mean(axis=0), 2), "frac_with_partner_within_r": out(frac, 5),
             "category": category}
-
-
-def _flat_ball_pairs(tree: cKDTree, points: np.ndarray, radius: float):
-    """Every (query position, neighbour index) pair within ``radius``, as two flat arrays."""
-    balls = tree.query_ball_point(points, radius, return_sorted=False)
-    sizes = np.fromiter((len(x) for x in balls), dtype=np.int64, count=len(balls))
-    flat = np.fromiter((i for x in balls for i in x), dtype=np.int64, count=int(sizes.sum()))
-    return np.repeat(np.arange(len(balls)), sizes), flat
 
 
 def _call(ab: dict, prof: Profile) -> str:

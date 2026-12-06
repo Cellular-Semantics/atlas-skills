@@ -122,7 +122,11 @@ calibration made with another profile or on other data.
   per-command lines are fitted to measurements on four datasets (0.16M–3.7M
   cells, `evals/cell-positions/memory.json`) and a test checks they cover
   every measurement. On Yao (3.7M cells) the measured peaks are 2.5 GB
-  (census) to 4.8 GB (calibrate); 8 GB is enough for any one command.
+  (census) to 4.8 GB (calibrate), so 8 GB is enough for any one command
+  run as the skills run them. The exception is `neighbour-matrix` over
+  thousands of types, which adds about 0.6 KB per type² (3,000 types: 8.4
+  GB); pass `--n-types`. The limit is the smallest of the machine's memory,
+  a cgroup limit, a Slurm job's memory and `--limit-gb`.
 - **Neighbour matrix** (`neighbours.neighbour_matrix`). Layer 2 for every
   ordered pair of a set of types at once (one k-d tree per section per
   shift), including the diagonal (a type clumping beyond its local density).

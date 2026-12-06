@@ -382,7 +382,8 @@ def cmd_neighbour_matrix(a) -> int:
     if a.types_file:
         names += [ln.strip() for ln in Path(a.types_file).read_text().splitlines()
                   if ln.strip() and not ln.strip().startswith("#")]
-    types = scoring.resolve_types(ds, names) if names else []
+    # One entry per type: the same type given twice (or by accession and by name) is scored once.
+    types = list(dict.fromkeys(scoring.resolve_types(ds, names))) if names else []
     if a.region:
         census = scoring.run_census(ds, prof, a.region)
         types += sorted({r["type"] for r in census["rows"]} - set(types))
@@ -402,7 +403,7 @@ def cmd_resources(a) -> int:
     if not path.exists():
         return _fail(f"{path} does not exist")
     try:
-        doc = resources.check(path, a.command)
+        doc = resources.check(path, a.command, n_types=a.n_types, limit_gb=a.limit_gb)
     except (OSError, KeyError) as exc:
         return _fail(f"cannot read the cell count from {path}: {exc}")
     errs = schemas.errors("resources", doc)
@@ -568,8 +569,11 @@ def build_parser() -> argparse.ArgumentParser:
     nm.add_argument("-o", "--out")
     nm.set_defaults(func=cmd_neighbour_matrix)
 
-    rs = sub.add_parser("resources", help="estimated peak memory of each command on this dataset, against this machine's")
+    rs = sub.add_parser("resources", help="estimated peak memory of each command on this dataset, against the memory this process may use")
     rs.add_argument("h5ad")
+    rs.add_argument("--n-types", type=int, help="types neighbour-matrix will be given (its memory grows with their square)")
+    rs.add_argument("--limit-gb", type=float,
+                    help="a memory limit the process cannot see for itself, e.g. an LSF job's -M in GB")
     rs.add_argument("--command", nargs="+", choices=sorted(MEMORY_FITS),
                     help="only these commands (default: all)")
     rs.set_defaults(func=cmd_resources)
