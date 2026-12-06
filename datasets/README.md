@@ -88,6 +88,12 @@ confined_with_registration_tail. It is much the same across CCF divisions
 both), so registration error looks roughly uniform rather than concentrated
 in one part of the brain.
 
+Since 0.3.0 a confined verdict needs half the type inside its main region
+or in the tail. Types dense in their main region but with most cells spread
+thinly elsewhere are `scattered`: 26 supertypes on Yao and 47 on ABCA-1,
+all of which 0.2.0 called confined_with_noise. The other counts, the tail
+lengths and the controls are unchanged.
+
 **ABCA-1 covers fewer sections in CCF space.** 8% of its cells have no CCF
 coordinates, and they are not spread evenly: 18 of its 147 sections have
 none at all. Everything CCF-based (Layer 1, region profiles) uses only the

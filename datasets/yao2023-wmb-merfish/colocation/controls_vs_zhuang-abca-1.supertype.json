@@ -109,7 +109,12 @@
   "secondary_fold": 5.0,
   "region_min_cells": 50,
   "component_share": 0.05,
-  "region_diffuse_fold": 3.0
+  "region_diffuse_fold": 3.0,
+  "confined_min_share": 0.5,
+  "census_min_cells": 20,
+  "census_min_enrichment": 5.0,
+  "census_specific_share": 0.5,
+  "census_within_share": 0.7
  },
  "rows": [
   {
