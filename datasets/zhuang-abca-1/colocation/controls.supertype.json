@@ -1,0 +1,703 @@
+{
+ "kind": "cell-positions controls",
+ "tool_version": "0.3.0",
+ "dataset_id": "zhuang-abca-1",
+ "data_sha256": "e480545b9a1e0085f6eddb3331901fd13f504b40d868f7645d2102e0918b8b34",
+ "level": "supertype",
+ "profile": {
+  "dataset_id": "zhuang-abca-1",
+  "data_sha256": "e480545b9a1e0085f6eddb3331901fd13f504b40d868f7645d2102e0918b8b34",
+  "level": "supertype",
+  "coordinate_space": "ccf",
+  "ladder_um": [
+   50.0,
+   100.0,
+   200.0,
+   400.0
+  ],
+  "territory_fraction": 0.9,
+  "ceiling_splits": 10,
+  "ceiling_min_cells": 40,
+  "reliable_self_bc": 0.5,
+  "diffuse_self_bc": 0.2,
+  "diffuse_territory_share": 0.5,
+  "contain_high": 0.8,
+  "contain_low": 0.3,
+  "ci_alpha": 0.05,
+  "seed": 0,
+  "knn_k": 10,
+  "radius_um": 30.0,
+  "shift_um": 100.0,
+  "n_shifts": 20,
+  "min_pairs": 50,
+  "z_call": 3.0,
+  "clq_effect": 1.2,
+  "region_level": "structure",
+  "bin_edges_um": [
+   -1000,
+   -900,
+   -800,
+   -700,
+   -600,
+   -500,
+   -475,
+   -450,
+   -425,
+   -400,
+   -375,
+   -350,
+   -325,
+   -300,
+   -275,
+   -250,
+   -225,
+   -200,
+   -175,
+   -150,
+   -125,
+   -100,
+   -75,
+   -50,
+   -25,
+   0,
+   25,
+   50,
+   75,
+   100,
+   125,
+   150,
+   175,
+   200,
+   225,
+   250,
+   275,
+   300,
+   325,
+   350,
+   375,
+   400,
+   425,
+   450,
+   475,
+   500,
+   600,
+   700,
+   800,
+   900,
+   1000,
+   1100,
+   1200,
+   1300,
+   1400,
+   1500,
+   1600,
+   1700,
+   1800,
+   1900,
+   2000,
+   2100,
+   2200,
+   2300,
+   2400,
+   2500,
+   2600,
+   2700,
+   2800,
+   2900,
+   3000
+  ],
+  "tail_max_um": 500.0,
+  "background_min_um": 1000.0,
+  "secondary_min_cells": 30,
+  "secondary_fold": 5.0,
+  "region_min_cells": 50,
+  "component_share": 0.05,
+  "region_diffuse_fold": 3.0,
+  "confined_min_share": 0.5,
+  "census_min_cells": 20,
+  "census_min_enrichment": 5.0,
+  "census_specific_share": 0.5,
+  "census_within_share": 0.7
+ },
+ "profile_id": "f3e1b9877661",
+ "pairs": [
+  {
+   "control": "1153 CBX Purkinje Gaba_2 | 1157 Bergmann NN_1",
+   "type_a": "CS20230722_SUPT_1153",
+   "type_b": "CS20230722_SUPT_1157",
+   "label_a": "1153 CBX Purkinje Gaba_2",
+   "label_b": "1157 Bergmann NN_1",
+   "layer1_category": "a⊂b",
+   "layer1_expected": [
+    "≈"
+   ],
+   "layer1_ok": false,
+   "scale_um": 400.0,
+   "layer1": {
+    "type_a": "CS20230722_SUPT_1153",
+    "type_b": "CS20230722_SUPT_1157",
+    "label_a": "1153 CBX Purkinje Gaba_2",
+    "label_b": "1157 Bergmann NN_1",
+    "profile_id": "f3e1b9877661",
+    "dataset_id": "zhuang-abca-1",
+    "level": "supertype",
+    "layer": 1,
+    "scale_um": 400.0,
+    "n_a": 1057,
+    "n_b": 16311,
+    "bhattacharyya": 0.77251,
+    "BC_norm": 0.7908,
+    "ceil_a": 0.7386,
+    "ceil_b": 0.9769,
+    "contain_a_in_b": 0.92337,
+    "contain_a_in_b_ci": [
+     0.90575,
+     0.93792
+    ],
+    "contain_b_in_a": 0.51836,
+    "contain_b_in_a_ci": [
+     0.51069,
+     0.52602
+    ],
+    "contain_floor_a": 0.04889,
+    "contain_floor_b": 0.07979,
+    "contain_ceil_a": 0.69915,
+    "contain_ceil_b": 0.87873,
+    "norm_contain_a_in_b": 1.0559,
+    "norm_contain_b_in_a": 0.722,
+    "diffuse_a": false,
+    "diffuse_b": false,
+    "ceiling_source_a": "own",
+    "ceiling_source_b": "own",
+    "category": "a⊂b",
+    "top_shared_regions": [
+     {
+      "region": "CUL",
+      "fraction_a": 0.1958,
+      "fraction_b": 0.1431,
+      "shared": 0.1431
+     },
+     {
+      "region": "SIM",
+      "fraction_a": 0.2952,
+      "fraction_b": 0.1257,
+      "shared": 0.1257
+     },
+     {
+      "region": "CENT",
+      "fraction_a": 0.1485,
+      "fraction_b": 0.1168,
+      "shared": 0.1168
+     }
+    ]
+   },
+   "layer2_category": "enriched",
+   "layer2_expected": [
+    "enriched"
+   ],
+   "layer2_ok": true,
+   "layer2": {
+    "type_a": "CS20230722_SUPT_1153",
+    "type_b": "CS20230722_SUPT_1157",
+    "label_a": "1153 CBX Purkinje Gaba_2",
+    "label_b": "1157 Bergmann NN_1",
+    "profile_id": "f3e1b9877661",
+    "dataset_id": "zhuang-abca-1",
+    "level": "supertype",
+    "layer": 2,
+    "scale_um": 30.0,
+    "knn_k": 10,
+    "radius_um": 30.0,
+    "baseline": "random shift ≤100 µm",
+    "clq_a_to_b": 1.5218,
+    "clq_b_to_a": 1.5258,
+    "null_z": 37.594,
+    "null_z_b_to_a": 38.669,
+    "n_pairs_observed": 3381,
+    "n_pairs_observed_b_to_a": 3389,
+    "null_mean_pairs": 1995.5,
+    "frac_a_with_b_within_r": 0.78059,
+    "frac_b_with_a_within_r": 0.09484,
+    "n_a": 1185,
+    "n_b": 20845,
+    "n_sections": 37,
+    "section_clq_iqr": [
+     1.3861,
+     1.627
+    ],
+    "category": "enriched",
+    "q_value": 2.69e-309
+   }
+  },
+  {
+   "control": "0267 STR D1 Gaba_3 | 0277 STR D2 Gaba_4",
+   "type_a": "CS20230722_SUPT_0267",
+   "type_b": "CS20230722_SUPT_0277",
+   "label_a": "0267 STR D1 Gaba_3",
+   "label_b": "0277 STR D2 Gaba_4",
+   "layer1_category": "≈",
+   "layer1_expected": [
+    "≈"
+   ],
+   "layer1_ok": true,
+   "scale_um": 100.0,
+   "layer1": {
+    "type_a": "CS20230722_SUPT_0267",
+    "type_b": "CS20230722_SUPT_0277",
+    "label_a": "0267 STR D1 Gaba_3",
+    "label_b": "0277 STR D2 Gaba_4",
+    "profile_id": "f3e1b9877661",
+    "dataset_id": "zhuang-abca-1",
+    "level": "supertype",
+    "layer": 1,
+    "scale_um": 100.0,
+    "n_a": 29846,
+    "n_b": 27897,
+    "bhattacharyya": 0.80568,
+    "BC_norm": 1.136,
+    "ceil_a": 0.70921,
+    "ceil_b": 0.66549,
+    "contain_a_in_b": 0.7212,
+    "contain_a_in_b_ci": [
+     0.71609,
+     0.72626
+    ],
+    "contain_b_in_a": 0.6857,
+    "contain_b_in_a_ci": [
+     0.68023,
+     0.69112
+    ],
+    "contain_floor_a": 0.03532,
+    "contain_floor_b": 0.03871,
+    "contain_ceil_a": 0.64264,
+    "contain_ceil_b": 0.60176,
+    "norm_contain_a_in_b": 1.2121,
+    "norm_contain_b_in_a": 1.0709,
+    "diffuse_a": false,
+    "diffuse_b": false,
+    "ceiling_source_a": "own",
+    "ceiling_source_b": "own",
+    "category": "≈",
+    "top_shared_regions": [
+     {
+      "region": "CP",
+      "fraction_a": 0.9778,
+      "fraction_b": 0.959,
+      "shared": 0.959
+     },
+     {
+      "region": "ACB",
+      "fraction_a": 0.0101,
+      "fraction_b": 0.0179,
+      "shared": 0.0101
+     },
+     {
+      "region": "cc",
+      "fraction_a": 0.0028,
+      "fraction_b": 0.0109,
+      "shared": 0.0028
+     }
+    ]
+   }
+  },
+  {
+   "control": "1187 VLMC NN_1 | 1186 ABC NN_1",
+   "type_a": "CS20230722_SUPT_1187",
+   "type_b": "CS20230722_SUPT_1186",
+   "label_a": "1187 VLMC NN_1",
+   "label_b": "1186 ABC NN_1",
+   "layer1_category": "b⊂a",
+   "layer1_expected": [
+    "partial",
+    "≈"
+   ],
+   "layer1_ok": false,
+   "scale_um": 100.0,
+   "layer1": {
+    "type_a": "CS20230722_SUPT_1187",
+    "type_b": "CS20230722_SUPT_1186",
+    "label_a": "1187 VLMC NN_1",
+    "label_b": "1186 ABC NN_1",
+    "profile_id": "f3e1b9877661",
+    "dataset_id": "zhuang-abca-1",
+    "level": "supertype",
+    "layer": 1,
+    "scale_um": 100.0,
+    "n_a": 33216,
+    "n_b": 14135,
+    "bhattacharyya": 0.47156,
+    "BC_norm": 0.7556,
+    "ceil_a": 0.62406,
+    "ceil_b": 0.54662,
+    "contain_a_in_b": 0.33201,
+    "contain_a_in_b_ci": [
+     0.32696,
+     0.33709
+    ],
+    "contain_b_in_a": 0.58373,
+    "contain_b_in_a_ci": [
+     0.57558,
+     0.59183
+    ],
+    "contain_floor_a": 0.04609,
+    "contain_floor_b": 0.0216,
+    "contain_ceil_a": 0.58964,
+    "contain_ceil_b": 0.51819,
+    "norm_contain_a_in_b": 0.6251,
+    "norm_contain_b_in_a": 0.9891,
+    "diffuse_a": false,
+    "diffuse_b": false,
+    "ceiling_source_a": "own",
+    "ceiling_source_b": "own",
+    "category": "b⊂a",
+    "top_shared_regions": [
+     {
+      "region": "unassigned",
+      "fraction_a": 0.3205,
+      "fraction_b": 0.4277,
+      "shared": 0.3205
+     },
+     {
+      "region": "brain-unassigned",
+      "fraction_a": 0.0906,
+      "fraction_b": 0.0594,
+      "shared": 0.0594
+     },
+     {
+      "region": "In",
+      "fraction_a": 0.0408,
+      "fraction_b": 0.0521,
+      "shared": 0.0408
+     }
+    ]
+   }
+  },
+  {
+   "control": "<largest Vip supertype> | 0030 L2/3 IT CTX Glut_2",
+   "type_a": "CS20230722_SUPT_0177",
+   "type_b": "CS20230722_SUPT_0030",
+   "label_a": "0177 Vip Gaba_5",
+   "label_b": "0030 L2/3 IT CTX Glut_2",
+   "layer1_category": "b⊂a",
+   "layer1_expected": [
+    "a⊂b"
+   ],
+   "layer1_ok": false,
+   "scale_um": 400.0,
+   "layer1": {
+    "type_a": "CS20230722_SUPT_0177",
+    "type_b": "CS20230722_SUPT_0030",
+    "label_a": "0177 Vip Gaba_5",
+    "label_b": "0030 L2/3 IT CTX Glut_2",
+    "profile_id": "f3e1b9877661",
+    "dataset_id": "zhuang-abca-1",
+    "level": "supertype",
+    "layer": 1,
+    "scale_um": 400.0,
+    "n_a": 2269,
+    "n_b": 79837,
+    "bhattacharyya": 0.6975,
+    "BC_norm": 0.7031,
+    "ceil_a": 0.57831,
+    "ceil_b": 0.99196,
+    "contain_a_in_b": 0.48391,
+    "contain_a_in_b_ci": [
+     0.4634,
+     0.50449
+    ],
+    "contain_b_in_a": 0.79499,
+    "contain_b_in_a_ci": [
+     0.79218,
+     0.79778
+    ],
+    "contain_floor_a": 0.18263,
+    "contain_floor_b": 0.09412,
+    "contain_ceil_a": 0.53217,
+    "contain_ceil_b": 0.89561,
+    "norm_contain_a_in_b": 0.4863,
+    "norm_contain_b_in_a": 1.7519,
+    "diffuse_a": false,
+    "diffuse_b": false,
+    "ceiling_source_a": "own",
+    "ceiling_source_b": "own",
+    "category": "b⊂a",
+    "top_shared_regions": [
+     {
+      "region": "MOs",
+      "fraction_a": 0.1045,
+      "fraction_b": 0.1235,
+      "shared": 0.1045
+     },
+     {
+      "region": "MOp",
+      "fraction_a": 0.0661,
+      "fraction_b": 0.099,
+      "shared": 0.0661
+     },
+     {
+      "region": "VISp",
+      "fraction_a": 0.0524,
+      "fraction_b": 0.0938,
+      "shared": 0.0524
+     }
+    ]
+   }
+  },
+  {
+   "control": "1194 Microglia NN_1 | 0030 L2/3 IT CTX Glut_2",
+   "type_a": "CS20230722_SUPT_1194",
+   "type_b": "CS20230722_SUPT_0030",
+   "label_a": "1194 Microglia NN_1",
+   "label_b": "0030 L2/3 IT CTX Glut_2",
+   "layer1_category": "diffuse",
+   "layer1_expected": [
+    "diffuse"
+   ],
+   "layer1_ok": true,
+   "scale_um": 200.0,
+   "layer1": {
+    "type_a": "CS20230722_SUPT_1194",
+    "type_b": "CS20230722_SUPT_0030",
+    "label_a": "1194 Microglia NN_1",
+    "label_b": "0030 L2/3 IT CTX Glut_2",
+    "profile_id": "f3e1b9877661",
+    "dataset_id": "zhuang-abca-1",
+    "level": "supertype",
+    "layer": 1,
+    "scale_um": 200.0,
+    "n_a": 107071,
+    "n_b": 79837,
+    "bhattacharyya": 0.33829,
+    "BC_norm": 0.3504,
+    "ceil_a": 0.76789,
+    "ceil_b": 0.9654,
+    "contain_a_in_b": 0.09064,
+    "contain_a_in_b_ci": [
+     0.08894,
+     0.09238
+    ],
+    "contain_b_in_a": 0.88818,
+    "contain_b_in_a_ci": [
+     0.88598,
+     0.89035
+    ],
+    "contain_floor_a": 0.69549,
+    "contain_floor_b": 0.06894,
+    "contain_ceil_a": 0.7027,
+    "contain_ceil_b": 0.87647,
+    "norm_contain_a_in_b": 0.0269,
+    "norm_contain_b_in_a": 26.726,
+    "diffuse_a": true,
+    "diffuse_b": false,
+    "ceiling_source_a": "own",
+    "ceiling_source_b": "own",
+    "category": "diffuse",
+    "top_shared_regions": [
+     {
+      "region": "MOs",
+      "fraction_a": 0.0401,
+      "fraction_b": 0.1235,
+      "shared": 0.0401
+     },
+     {
+      "region": "MOp",
+      "fraction_a": 0.0279,
+      "fraction_b": 0.099,
+      "shared": 0.0279
+     },
+     {
+      "region": "SSs",
+      "fraction_a": 0.0225,
+      "fraction_b": 0.0856,
+      "shared": 0.0225
+     }
+    ]
+   }
+  },
+  {
+   "control": "0030 L2/3 IT CTX Glut_2 | 1153 CBX Purkinje Gaba_2",
+   "type_a": "CS20230722_SUPT_0030",
+   "type_b": "CS20230722_SUPT_1153",
+   "label_a": "0030 L2/3 IT CTX Glut_2",
+   "label_b": "1153 CBX Purkinje Gaba_2",
+   "layer1_category": "disjoint",
+   "layer1_expected": [
+    "disjoint"
+   ],
+   "layer1_ok": true,
+   "scale_um": 400.0,
+   "layer1": {
+    "type_a": "CS20230722_SUPT_0030",
+    "type_b": "CS20230722_SUPT_1153",
+    "label_a": "0030 L2/3 IT CTX Glut_2",
+    "label_b": "1153 CBX Purkinje Gaba_2",
+    "profile_id": "f3e1b9877661",
+    "dataset_id": "zhuang-abca-1",
+    "level": "supertype",
+    "layer": 1,
+    "scale_um": 400.0,
+    "n_a": 79837,
+    "n_b": 1057,
+    "bhattacharyya": 0.0,
+    "BC_norm": 0.0,
+    "ceil_a": 0.99196,
+    "ceil_b": 0.7386,
+    "contain_a_in_b": 0.0,
+    "contain_a_in_b_ci": [
+     0.0,
+     5e-05
+    ],
+    "contain_b_in_a": 0.0,
+    "contain_b_in_a_ci": [
+     0.0,
+     0.00362
+    ],
+    "contain_floor_a": 0.09412,
+    "contain_floor_b": 0.04889,
+    "contain_ceil_a": 0.89561,
+    "contain_ceil_b": 0.69915,
+    "norm_contain_a_in_b": -0.0752,
+    "norm_contain_b_in_a": -0.1174,
+    "diffuse_a": false,
+    "diffuse_b": false,
+    "ceiling_source_a": "own",
+    "ceiling_source_b": "own",
+    "category": "disjoint",
+    "top_shared_regions": [
+     {
+      "region": "unassigned",
+      "fraction_a": 0.002,
+      "fraction_b": 0.0227,
+      "shared": 0.002
+     },
+     {
+      "region": "arb",
+      "fraction_a": 0.0,
+      "fraction_b": 0.0445,
+      "shared": 0.0
+     }
+    ]
+   }
+  }
+ ],
+ "regions": [
+  {
+   "control": "0633 MH Tac2 Glut_2 in MH",
+   "verdict": "confined_with_registration_tail",
+   "expected": [
+    "confined",
+    "confined_with_registration_tail"
+   ],
+   "ok": true,
+   "profile": {
+    "type": "CS20230722_SUPT_0633",
+    "label": "0633 MH Tac2 Glut_2",
+    "profile_id": "f3e1b9877661",
+    "region": "MBA:483",
+    "region_acronym": "MH",
+    "region_how": "painted",
+    "target_was_main_region": false,
+    "n_total": 1536,
+    "n_inside": 1024,
+    "fraction_inside": 0.6667,
+    "n_registration_tail": 512,
+    "n_background": 0,
+    "n_secondary": 0,
+    "tail_decay_um": 48.1,
+    "background_density_per_mm3": 0.0,
+    "inside_enrichment": 515.823,
+    "main_region": "MH",
+    "main_region_enrichment": 497.688,
+    "secondary_regions": [],
+    "verdict": "confined_with_registration_tail",
+    "confidence_inside_median": 0.6997,
+    "confidence_far_median": null
+   }
+  },
+  {
+   "control": "0267 STR D1 Gaba_3 in CP",
+   "verdict": "confined",
+   "expected": [
+    "confined",
+    "confined_with_registration_tail"
+   ],
+   "ok": true,
+   "profile": {
+    "type": "CS20230722_SUPT_0267",
+    "label": "0267 STR D1 Gaba_3",
+    "profile_id": "f3e1b9877661",
+    "region": "MBA:672",
+    "region_acronym": "CP",
+    "region_how": "painted",
+    "target_was_main_region": false,
+    "n_total": 29846,
+    "n_inside": 29173,
+    "fraction_inside": 0.9775,
+    "n_registration_tail": 510,
+    "n_background": 18,
+    "n_secondary": 145,
+    "tail_decay_um": 46.6,
+    "background_density_per_mm3": 0.0,
+    "inside_enrichment": 16.634,
+    "main_region": "CP",
+    "main_region_enrichment": 16.641,
+    "secondary_regions": [
+     {
+      "region": "ACB",
+      "n_cells": 81,
+      "excess_cells": 81,
+      "fraction_of_type": 0.0027,
+      "density_fold_over_background": null,
+      "curie": "MBA:56"
+     },
+     {
+      "region": "OT",
+      "n_cells": 64,
+      "excess_cells": 64,
+      "fraction_of_type": 0.0021,
+      "density_fold_over_background": null,
+      "curie": "MBA:754"
+     }
+    ],
+    "verdict": "confined",
+    "confidence_inside_median": 0.8178,
+    "confidence_far_median": 0.6
+   }
+  },
+  {
+   "control": "1194 Microglia NN_1 in CP",
+   "verdict": "diffuse",
+   "expected": [
+    "diffuse"
+   ],
+   "ok": true,
+   "profile": {
+    "type": "CS20230722_SUPT_1194",
+    "label": "1194 Microglia NN_1",
+    "profile_id": "f3e1b9877661",
+    "region": "MBA:672",
+    "region_acronym": "CP",
+    "region_how": "painted",
+    "target_was_main_region": false,
+    "n_total": 107071,
+    "n_inside": 7150,
+    "fraction_inside": 0.0668,
+    "n_registration_tail": 2085,
+    "n_background": 97836,
+    "n_secondary": 0,
+    "tail_decay_um": null,
+    "background_density_per_mm3": 3641.931,
+    "inside_enrichment": 1.136,
+    "main_region": "CP",
+    "main_region_enrichment": 1.137,
+    "secondary_regions": [],
+    "verdict": "diffuse",
+    "confidence_inside_median": 1.0,
+    "confidence_far_median": 1.0
+   }
+  }
+ ],
+ "n_checked": 10,
+ "n_unexpected": 3,
+ "profile_ok": false
+}

@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Cellular-Semantics/atlas-skills/packages/cell-positions/scores.schema.json",
+  "title": "cell-positions pair scores",
+  "description": "Spatial relation scores for pairs of cell types, written by `cell-positions score`. One row per pair per layer. Layer 1 (territory, CCF, scale_um = the grid size) answers whether two types occupy the same parts of the brain and whether one sits inside the other; Layer 2 (neighbours, native section coordinates, scale_um = the neighbour radius) whether their cells are next to each other more than their shared region implies. Raw scores are comparable only within one profile_id; normalised scores and categories across profiles with the same method. What no score says: whether a literature claim about the types is true. That is the skill's judgement, made from these numbers and stated with its scale.",
+  "type": "object",
+  "required": ["kind", "tool_version", "dataset_id", "data_sha256", "level", "profile", "profile_id", "rows"],
+  "$defs": {
+    "Ci": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2, "description": "Wilson interval, level 1 - ci_alpha." },
+    "Base": {
+      "type": "object",
+      "required": ["type_a", "type_b", "label_a", "label_b", "profile_id", "dataset_id", "level", "layer", "category"],
+      "properties": {
+        "type_a": { "type": "string", "description": "Taxonomy accession." },
+        "type_b": { "type": "string" },
+        "label_a": { "type": "string", "description": "The taxonomy's name for type_a." },
+        "label_b": { "type": "string" },
+        "profile_id": { "type": "string", "pattern": "^[0-9a-f]{12}$" },
+        "dataset_id": { "type": "string" },
+        "level": { "type": "string" },
+        "layer": { "enum": [1, 2] },
+        "scale_um": { "type": ["number", "null"], "description": "Layer 1: grid size the pair was scored at (the coarser of the two types' reliable sizes). Layer 2: neighbour radius. A claim supported here is supported at this scale, not finer." },
+        "reason": { "type": "string", "description": "Why the pair is not assessable." },
+        "q_value": { "type": "number", "description": "Layer 2: Benjamini-Hochberg q over the pairs scored together." }
+      }
+    }
+  },
+  "properties": {
+    "kind": { "const": "cell-positions scores" },
+    "tool_version": { "type": "string" },
+    "dataset_id": { "type": "string" },
+    "data_sha256": { "type": "string" },
+    "level": { "type": "string" },
+    "profile": { "type": "object" },
+    "profile_id": { "type": "string", "pattern": "^[0-9a-f]{12}$" },
+    "rows": {
+      "type": "array",
+      "items": {
+        "allOf": [{ "$ref": "#/$defs/Base" }],
+        "if": { "properties": { "layer": { "const": 1 } } },
+        "then": {
+          "properties": {
+            "category": { "enum": ["a⊂b", "b⊂a", "≈", "partial", "disjoint", "diffuse", "not_assessable"], "description": "From normalised containment both ways: ≈ both high; a⊂b only a-in-b high; partial either above contain_low; disjoint neither. diffuse: either type is spread through the brain. not_assessable: no reliable scale." },
+            "bhattacharyya": { "type": "number", "description": "Overlap of the two occupancy distributions (0 disjoint, 1 identical)." },
+            "BC_norm": { "type": ["number", "null"], "description": "bhattacharyya / max(ceil_a, ceil_b). Above 1: as close as two resamples of one type, or closer." },
+            "ceil_a": { "type": ["number", "null"] }, "ceil_b": { "type": ["number", "null"] },
+            "contain_a_in_b": { "type": "number", "description": "Share of a's cells inside b's territory (smallest voxel set holding territory_fraction of b's cells)." },
+            "contain_a_in_b_ci": { "$ref": "#/$defs/Ci" },
+            "contain_b_in_a": { "type": "number" },
+            "contain_b_in_a_ci": { "$ref": "#/$defs/Ci" },
+            "contain_floor_a": { "type": ["number", "null"], "description": "Share of all cells, every type, inside a's territory: what a type spread like the tissue would score." },
+            "contain_floor_b": { "type": ["number", "null"] },
+            "contain_ceil_a": { "type": ["number", "null"], "description": "Split-half self-containment of a: what a would score against itself." },
+            "contain_ceil_b": { "type": ["number", "null"] },
+            "norm_contain_a_in_b": { "type": ["number", "null"], "description": "(contain_a_in_b - contain_floor_b) / (contain_ceil_b - contain_floor_b). Not clipped." },
+            "norm_contain_b_in_a": { "type": ["number", "null"] },
+            "n_a": { "type": "integer" }, "n_b": { "type": "integer" },
+            "diffuse_a": { "type": "boolean" }, "diffuse_b": { "type": "boolean" },
+            "ceiling_source_a": { "enum": ["own", "parent", "none"] }, "ceiling_source_b": { "enum": ["own", "parent", "none"] },
+            "top_shared_regions": { "type": "array", "description": "CCF regions (at region_level) holding both types, by min of the two types' fractions there.", "items": { "type": "object" } }
+          }
+        },
+        "else": {
+          "properties": {
+            "category": { "enum": ["enriched", "weakly_enriched", "neutral", "weakly_depleted", "depleted", "not_assessable"], "description": "enriched: null_z >= z_call and clq_a_to_b >= clq_effect; weakly_: significant but a smaller effect; not_assessable: fewer than min_pairs observed a→b neighbour pairs." },
+            "clq_a_to_b": { "type": ["number", "null"], "description": "Share of a's k nearest neighbours that are b, over b's local share around a (within shift_um)." },
+            "clq_b_to_a": { "type": ["number", "null"] },
+            "null_z": { "type": ["number", "null"], "description": "a→b neighbour pairs against the random-shift baseline, in standard deviations." },
+            "null_z_b_to_a": { "type": ["number", "null"] },
+            "n_pairs_observed": { "type": "integer" },
+            "n_pairs_observed_b_to_a": { "type": "integer" },
+            "null_mean_pairs": { "type": "number" },
+            "frac_a_with_b_within_r": { "type": ["number", "null"] },
+            "frac_b_with_a_within_r": { "type": ["number", "null"] },
+            "n_sections": { "type": "integer" },
+            "section_clq_iqr": { "type": ["array", "null"], "description": "Interquartile range of per-section clq_a_to_b: how much the score varies between sections." },
+            "knn_k": { "type": "integer" }, "radius_um": { "type": "number" }, "baseline": { "type": "string" }
+          }
+        }
+      }
+    }
+  }
+}

@@ -8,7 +8,8 @@ from importlib import resources
 
 import jsonschema
 
-NAMES = ("conversion_spec", "manifest", "qc_report")
+NAMES = ("conversion_spec", "manifest", "qc_report", "calibration", "scores", "region_profiles", "controls",
+         "colocation_evidence", "region_census", "neighbour_matrix")
 
 
 @cache

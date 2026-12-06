@@ -1,5 +1,5 @@
 {
-  "description": "Keeps spatial conversions honest. Denies direct writes to a converted h5ad or a dataset manifest (only `cell-positions convert` writes them). After a conversion spec is written, checks it against its schema and rules and checks every column it names is in the source file's header. After `cell-positions convert`, validates the output (CCF bounds, round trip against the source's parcellation index, placeholders, accessions) and sends any failure back to the model.",
+  "description": "Keeps spatial conversions and co-location evidence honest. Denies direct writes to a converted h5ad or a dataset manifest (only `cell-positions convert` writes them). After a conversion spec is written, checks it against its schema and rules and checks every column it names is in the source file's header. After `cell-positions convert`, validates the output (CCF bounds, round trip against the source's parcellation index, placeholders, accessions). After a .colocation-evidence.json is written, checks every record's accessions, labels, numbers, categories and verdict against the results file it cites. Failures go back to the model.",
   "hooks": {
     "PreToolUse": [
       {
@@ -20,6 +20,11 @@
           {
             "type": "command",
             "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/check_spec.py\"",
+            "timeout": 130
+          },
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/check_evidence.py\"",
             "timeout": 130
           }
         ]

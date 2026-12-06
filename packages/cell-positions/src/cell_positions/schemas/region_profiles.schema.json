@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Cellular-Semantics/atlas-skills/packages/cell-positions/region_profiles.schema.json",
+  "title": "cell-positions distance-from-region profiles",
+  "description": "For a type and a target CCF region, the type's density by signed distance from the region's surface and a decomposition of the cells outside it into a registration tail, a background and secondary locations. Written by `cell-positions region-profile` and `controls`. Distances are quantised to the annotation volume's voxels (25 µm).",
+  "type": "object",
+  "required": ["kind", "tool_version", "dataset_id", "data_sha256", "level", "profile", "profile_id", "rows"],
+  "properties": {
+    "kind": { "const": "cell-positions region profiles" },
+    "tool_version": { "type": "string" },
+    "dataset_id": { "type": "string" },
+    "data_sha256": { "type": "string" },
+    "level": { "type": "string" },
+    "profile": { "type": "object" },
+    "profile_id": { "type": "string", "pattern": "^[0-9a-f]{12}$" },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type", "label", "profile_id", "region", "verdict"],
+        "properties": {
+          "type": { "type": "string", "description": "Taxonomy accession." },
+          "label": { "type": "string" },
+          "profile_id": { "type": "string" },
+          "region": { "type": ["string", "null"], "description": "MBA CURIE of the target." },
+          "region_acronym": { "type": "string" },
+          "region_how": { "enum": ["painted", "rollup:complete", "rollup:partial"], "description": "painted: CCF2020 paints the term. rollup: the union of its painted descendants (complete or partial coverage of the MBA term)." },
+          "target_was_main_region": { "type": "boolean", "description": "True when no region was asked for and the type's own main region was used." },
+          "verdict": { "enum": ["confined", "confined_with_registration_tail", "confined_with_noise", "multi_region", "elsewhere", "scattered", "diffuse", "not_assessable"], "description": "diffuse: the type is not concentrated anywhere (its main-region enrichment is below region_diffuse_fold). elsewhere: concentrated, but not in this target, or with fewer cells in the target than in its own main region outside it. multi_region: secondary locations hold at least component_share of the cells. scattered: dense in the target, but the target and its tail hold less than confined_min_share of the type and no secondary site or other main region holds the rest. confined*: the target and its tail hold at least confined_min_share of the type; confined_with_*: the larger of tail or background holds at least component_share." },
+          "reason": { "type": "string" },
+          "n_total": { "type": "integer" },
+          "n_inside": { "type": "integer" },
+          "fraction_inside": { "type": "number" },
+          "n_registration_tail": { "type": "integer", "description": "Excess over background within tail_max_um outside the surface." },
+          "n_background": { "type": "integer", "description": "Outside cells not in the tail or a secondary location." },
+          "n_secondary": { "type": "integer", "description": "Excess cells in secondary regions." },
+          "tail_decay_um": { "type": ["number", "null"], "description": "Fitted e-folding length of the excess density outside the surface; null when there is no decaying excess." },
+          "background_density_per_mm3": { "type": "number", "description": "Median density of the type beyond background_min_um, per mm³ of sampled tissue." },
+          "inside_enrichment": { "type": "number", "description": "Density inside the target over the type's overall density." },
+          "main_region": { "type": ["string", "null"] },
+          "main_region_enrichment": { "type": "number" },
+          "secondary_regions": { "type": "array", "items": { "type": "object", "required": ["region", "n_cells", "excess_cells"], "properties": { "region": { "type": "string" }, "curie": { "type": ["string", "null"] }, "n_cells": { "type": "integer" }, "excess_cells": { "type": "integer" }, "fraction_of_type": { "type": "number" }, "density_fold_over_background": { "type": ["number", "null"] } } } },
+          "density_profile": { "type": "array", "description": "Per distance bin: cells, sampled voxels, density per mm³ and the type's share of all cells.", "items": { "type": "object" } },
+          "confidence_inside_median": { "type": ["number", "null"], "description": "Median source mapping confidence of the type's cells inside the target; lower far-cell confidence points to label noise." },
+          "confidence_far_median": { "type": ["number", "null"] }
+        }
+      }
+    }
+  }
+}

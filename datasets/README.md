@@ -61,3 +61,63 @@ it when their size matches the release manifest.
 - **`cluster_alias` maps correctly through the membership table** in both
   sources; it is only wrong when read as the cluster number. The specs map by
   alias and cross-check against the label's numeric prefix on every cell.
+
+## Co-location results
+
+`evals/cell-positions/run_colocation.py <id>` writes these under
+`datasets/<id>/colocation/`. Each is computed on the conversion committed beside
+it (`data_sha256` equals the manifest's `spec_sha256`, and a test checks this):
+
+- `calibration.supertype.json`: per-type territory, floor, split-half ceilings
+  and reliable scale (`cell-positions calibrate`);
+- `controls.supertype.json`: the fixed control pairs and regions
+  (`cell-positions controls`);
+- `region_profiles.supertype.json`: density by signed distance from each
+  type's main region, for every type (`cell-positions region-profile --all-types`);
+- `region_report.supertype.json`: `evals/cell-positions/region_report.py`;
+- `controls_vs_<other>.supertype.json`: the same controls on two datasets.
+
+| id | controls as expected | registration tail, median (IQR) | multi_region |
+|---|---|---|---|
+| `yao2023-wmb-merfish` | 8 / 10 | 118 µm (74–177), 814 types | 252 / 1144 |
+| `zhuang-abca-1` | 7 / 10 | 107 µm (67–162), 741 types | 121 / 967 |
+
+The tail is fitted on types whose verdict is confined or
+confined_with_registration_tail. It is much the same across CCF divisions
+(medians 51–192 µm on Yao, 80–170 µm on ABCA-1; thalamus shortest on
+both), so registration error looks roughly uniform rather than concentrated
+in one part of the brain.
+
+Since 0.3.0 a confined verdict needs half the type inside its main region
+or in the tail. Types dense in their main region but with most cells spread
+thinly elsewhere are `scattered`: 26 supertypes on Yao and 47 on ABCA-1,
+all of which 0.2.0 called confined_with_noise. The other counts, the tail
+lengths and the controls are unchanged.
+
+**ABCA-1 covers fewer sections in CCF space.** 8% of its cells have no CCF
+coordinates, and they are not spread evenly: 18 of its 147 sections have
+none at all. Everything CCF-based (Layer 1, region profiles) uses only the
+sections that have them, so a type that sits mostly in the missing sections
+has fewer cells here, or is not assessable, though it is in the tissue.
+Layer 2 uses each section's own coordinates and keeps every section.
+
+Controls that did not come out as expected, left as found rather than tuned:
+
+- **VLMC / ABC** is b⊂a on both datasets (expected partial or ≈): ABC cells
+  sit within the VLMC territory at 100 µm.
+- **Vip / L2/3 IT** (largest Vip supertype, 0177, against 0030) is b⊂a on
+  both, at 400 µm, the only scale where the Vip type is reliable. The expected
+  a⊂b assumed the Vip type is confined to upper cortex; 0177 spreads further
+  than 0030.
+- **Purkinje / Bergmann** is ≈ at 50 µm on Yao but a⊂b at 400 µm on ABCA-1,
+  where Purkinje Gaba_2 has 1,057 cells and is reliable only at 400 µm. Layer 2
+  calls the pair enriched on both (CLQ 1.52 on ABCA-1).
+
+**multi_region at structure level is mostly adjacent parcels.** The ten
+multi_region types with most secondary cells are, on both datasets, types
+that span neighbouring structures: cerebellar lobules (AN, CUL, CENT, SIM),
+cortical areas (MOs, MOp, SSp-*), ventricles. One of the twenty (0001
+CLA-EPd-CTX Car3, secondary EPd) has its secondary region in the type's own
+name. Read multi_region as "spans several structures", and check whether the
+secondary regions are contiguous with the main one before calling them
+separate sites.
