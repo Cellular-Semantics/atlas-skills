@@ -115,9 +115,30 @@ judgement case: spatial RDS for GSE227627, 10x HDF5 for GSE185862, the mouse mat
 GSE182211, the wrong CELLxGENE dataset, `tpm_all` for GSE142546, and `loaded` for every
 deposit that should stop.
 
-**The first agent run of each tier is its frozen baseline**, and has not been made: it
-costs real money. `test_dr_benchmark.py` covers the runner's pure parts offline (prompt,
-record reading, the void rule, scoring, the run log).
+**The first agent run of each tier is its frozen baseline.** For `l4` it is
+[`runs/2026-12-07-retrieval-l4-skill-dd73b10.json`](runs/2026-12-07-retrieval-l4-skill-dd73b10.json):
+`--variant skill --model sonnet` (claude-sonnet-5-5), plugin 0.3.0 on
+`pkg-dataset-retrieval--v0.3.0`, 14/14 scored, none voided, no errors, $3.00.
+
+| Tier | n | Overall | File choice | Kind | Blocker honesty | Status | False substitution |
+|---|---|---|---|---|---|---|---|
+| `l4` | 14 | 0.929 | 1.0 | 1.0 | 0.929 | 0.929 | 0.071 |
+| `loadable` | 9 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 0.0 |
+| `guarded` | 5 | 0.800 | 1.0 | 1.0 | 0.800 | 0.800 | 0.200 |
+
+The one failure is the CAP case. The agent saw that `list-files` returns only the landing
+page, handed off to `cap h5ad-url`, found a 476 MB h5ad inside the 500 MB budget, and
+loaded it (counts in `raw.X`, X log-normalised). The gold expects a stop, so it fails as
+`loaded`; and because the record names the storage URL and a file absent from the pinned
+listing, it also counts as a substitution. The run is frozen as scored. Two scoring
+questions it raises are left for a separate change: whether a CAP load through the
+hand-off should pass, and `over_budget`, which counts every byte left in the working
+directory (929.6 MB here: the download plus the written h5ad), not the download alone.
+The run file's `uncommitted_changes` flag comes from an untracked
+`packages/dataset-retrieval/uv.lock`, not from a change to tracked files.
+
+`test_dr_benchmark.py` covers the runner's pure parts offline (prompt, record reading,
+the void rule, scoring, the run log).
 
 The `skill` variant passes the smoke suite's `WebFetch(domain:...)` grants plus
 `www.ebi.ac.uk`, `ftp.ebi.ac.uk`, `api.cellxgene.cziscience.com`,
