@@ -18,7 +18,7 @@ SMOKE = (pathlib.Path(__file__).parents[2]
 CASES = sorted(p.name for p in SMOKE.iterdir() if p.is_dir())
 
 PIN_CMD = ('dataset-retrieval() { uvx -q --from "dataset-retrieval @ https://github.com/'
-           'Cellular-Semantics/atlas-skills/archive/refs/tags/pkg-dataset-retrieval--v0.2.0.tar.gz'
+           'Cellular-Semantics/atlas-skills/archive/refs/tags/pkg-dataset-retrieval--v0.3.0.tar.gz'
            '#subdirectory=packages/dataset-retrieval" dataset-retrieval "$@"; }\n')
 
 

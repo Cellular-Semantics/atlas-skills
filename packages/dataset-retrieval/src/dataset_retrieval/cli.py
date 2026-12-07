@@ -1,7 +1,14 @@
-"""Command line: preflight, list-files, fetch, load, qc, validate, schema. Every subcommand prints JSON.
+"""Command line: preflight, list-files, fetch, load, qc, validate, check, schema. Every subcommand prints JSON.
 
 Each result, success or blocker, is checked against its schema before it is printed; a
 mismatch raises instead of printing invalid JSON.
+
+Every successful `list-files` is appended to `$DATASET_RETRIEVAL_CACHE/listings.jsonl`
+(default `~/.cache/dataset-retrieval`); `check` flags a record naming a file that no
+listing held.
+
+Exit codes: 0 ok; 2 bad input, or `validate` / `check` found problems; 3-6 as the blocker
+says; 1 `check` could not run (missing file, internal error).
 """
 
 from __future__ import annotations
@@ -11,7 +18,7 @@ import json
 import sys
 from pathlib import Path
 
-from . import __version__, record
+from . import __version__, check, record
 from .common import Blocker, dumps
 
 
@@ -81,7 +88,52 @@ def build_parser() -> argparse.ArgumentParser:
         help="check a <accession>.retrieval.json against the record schema (offline)",
     )
     va.add_argument("file")
+
+    ck = sub.add_parser(
+        "check",
+        help="validate a <accession>.retrieval.json, then check it against the logged "
+        "listings and the h5ad it describes",
+    )
+    ck.add_argument("file")
+    ck.add_argument(
+        "--no-provenance",
+        action="store_true",
+        help="skip the listing-log checks (records made elsewhere)",
+    )
+    ck.add_argument(
+        "--no-output", action="store_true", help="do not open the h5ad the record describes"
+    )
     return p
+
+
+def _check_file(path: str, *, provenance: bool, output: bool) -> int:
+    p = Path(path)
+    try:
+        data = record.load(p)
+    except ValueError as exc:
+        problems, unchecked = [f"not_json: {exc}"], []
+    except OSError as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 1
+    else:
+        try:
+            problems, unchecked = check.check(
+                data, base_dir=p.resolve().parent, provenance=provenance, output=output
+            )
+        except Exception as exc:  # a checker bug is exit 1, never a verdict on the record
+            print(f"ERROR: check failed: {exc.__class__.__name__}: {exc}", file=sys.stderr)
+            return 1
+    for line in unchecked:
+        print(f"UNCHECKED {line}", file=sys.stderr)
+    for line in problems:
+        print(line, file=sys.stderr)
+    print(
+        json.dumps(
+            {"file": path, "ok": not problems, "problems": problems, "unchecked": unchecked},
+            indent=2,
+        )
+    )
+    return 2 if problems else 0
 
 
 def _validate_file(path: str) -> int:
@@ -138,6 +190,10 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if args.command == "validate":
         return _validate_file(args.file)
+    if args.command == "check":
+        return _check_file(
+            args.file, provenance=not args.no_provenance, output=not args.no_output
+        )
     try:
         result = _run(args)
     except Blocker as b:
@@ -146,7 +202,10 @@ def main(argv: list[str] | None = None) -> int:
         print(text)
         return b.exit_code
     text = dumps(result)
-    record.check_output(json.loads(text), record.COMMAND_SCHEMAS[args.command])
+    checked = json.loads(text)
+    record.check_output(checked, record.COMMAND_SCHEMAS[args.command])
+    if args.command == "list-files":
+        check.log_listing(checked)
     print(text)
     return 0
 

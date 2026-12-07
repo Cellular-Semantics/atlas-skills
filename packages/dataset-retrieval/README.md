@@ -11,7 +11,7 @@ Schemas (see `schema`). A blocker is JSON
 with a `blocker` field and a non-zero exit code.
 
 ```bash
-uvx --from "dataset-retrieval @ https://github.com/Cellular-Semantics/atlas-skills/archive/refs/tags/pkg-dataset-retrieval--v0.2.0.tar.gz#subdirectory=packages/dataset-retrieval" dataset-retrieval --help
+uvx --from "dataset-retrieval @ https://github.com/Cellular-Semantics/atlas-skills/archive/refs/tags/pkg-dataset-retrieval--v0.3.0.tar.gz#subdirectory=packages/dataset-retrieval" dataset-retrieval --help
 ```
 
 Or from a checkout: `pip install -e "packages/dataset-retrieval[test]"`.
@@ -157,6 +157,39 @@ Checks a retrieval record against the record schema. Schema only, offline. Exit 
 `{"file": ..., "valid": false, "problems": [...]}` when not (a file that is missing or
 not JSON is a problem too).
 
+### `check FILE [--no-provenance] [--no-output]`
+
+Validates a retrieval record, then checks it against what was listed and what was
+loaded. Problems print one per line on stderr as `<code>: <detail>`, naming the field
+(`chosen[0].name`); stdout is `{file, ok, problems, unchecked}`. Exit 0 passes, 2 has
+problems, 1 means the checker could not run (a missing file, an internal error). A
+check that cannot run (the h5ad is not on disk, or is over 4 GiB and has a sha256 to
+hash) is an `UNCHECKED ...` line on stderr and is not a problem.
+
+| Code | Check | Against |
+| --- | --- | --- |
+| `schema` | the record's shape and per-status rules; a file that is not JSON is `not_json`. Stops there | the record schema |
+| `never_listed` | the accession (case-insensitive) has a logged listing | the listing log |
+| `unlisted_file` | each `chosen[].name` and `rejected[].name` is a listed name, exactly (a case-only match names the real one) | the listing log |
+| `url_mismatch` | a chosen non-null `url` is the listed one | the listing log |
+| `counts_claim_mismatch` | status `loaded` with a `counts` file needs `qc.kind` `counts` and non-null `qc.usable_counts` | the record |
+| `taxonomy_loaded` | a `taxonomy_reference` listing is `blocked` or `needs_user`, not loaded | the listing log |
+| `ignored_listing_blocker` | a loaded record has no chosen file marked `login_required`, and its listing has no blockers | the listing log |
+| `output_mismatch` | `n_cells`, `n_genes`, `qc.kind`, `qc.matrix_used`, `qc.gene_id_type`, `qc.usable_counts` and `output.sha256` are the h5ad's (`output.h5ad` is relative to the record file) | `qc` on the file |
+
+`--no-provenance` skips the listing-log checks (and is implied for `portal: "local"`),
+for records made elsewhere; `--no-output` does not open the h5ad. The `dataset-retrieval`
+plugin's hook runs `check` after every write of a `.retrieval.json`. Its catch rate
+against mutated records is measured in `evals/dataset-retrieval/retrieval_catch_rate.py`.
+It cannot tell a right file from a wrong one that is listed and whose `qc` agrees with
+the h5ad, nor a `reason` that is false in prose.
+
+**The listing log.** Every successful `list-files` appends its validated output
+(`accession`, `portal`, `kind`, each file's `name`, `url`, `role_hint`, and `archive` or
+`blocker` where present, `blockers`, and `logged_at`) as one line of
+`$DATASET_RETRIEVAL_CACHE/listings.jsonl` (default `~/.cache/dataset-retrieval/`).
+Failures are not logged, and a log that cannot be written never breaks `list-files`.
+
 ## The record
 
 The skill writes one `<accession>.retrieval.json` per dataset (schema:
@@ -177,14 +210,15 @@ listing, or one of the judgement codes `normalised_only`, `raw_reads_only`, `no_
 `labels_absent`, `wrong_modality`, `insufficient_memory`, `insufficient_disk`,
 `taxonomy_reference`, `ambiguous_choice`. The schema fixes shape and these rules. It does
 not prove that the chosen files exist in the deposit, that `qc.kind` matches the real
-matrix, or that a reason is right.
+matrix, or that a reason is right; `check` does the first two.
 
 ## Exit codes and blockers
 
 | Code | Blockers |
 | --- | --- |
 | 0 | success (a `list-files` result can still carry `blockers`, such as `login_required` or `manual`) |
-| 2 | `unreadable_input`, `unrecognised_identifier`, `not_found`, `shape_mismatch`, `mixed_formats`, `no_common_genes`, `no_overlap`, `sum_needs_two`, `sample_names_mismatch`, `metadata_key_missing`, `no_inputs` |
+| 1 | `check` could not run (missing file, internal error) |
+| 2 | `check` or `validate` found problems; or `unreadable_input`, `unrecognised_identifier`, `not_found`, `shape_mismatch`, `mixed_formats`, `no_common_genes`, `no_overlap`, `sum_needs_two`, `sample_names_mismatch`, `metadata_key_missing`, `no_inputs` |
 | 3 | `confirm_size` |
 | 4 | `r_unavailable`, `r_packages_missing`, `r_failed` |
 | 5 | `unsupported_format` (with `detected`) |
@@ -205,3 +239,9 @@ uv venv .venv && uv pip install -p .venv -e ".[test]"
 ```
 
 The portal parsers are tested against responses recorded under `tests/fixtures/`.
+
+## Environment
+
+| Variable | Default |
+| --- | --- |
+| `DATASET_RETRIEVAL_CACHE` | `~/.cache/dataset-retrieval` |

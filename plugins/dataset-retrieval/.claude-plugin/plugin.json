@@ -1,6 +1,6 @@
 {
   "name": "dataset-retrieval",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "Turn a dataset accession or URL (GEO GSE, CELLxGENE, Single Cell Portal, ArrayExpress, Allen Brain Cell Atlas) into a loaded, QC'd h5ad. Lists a deposit's files, chooses counts over normalised tables and single-cell over spatial, checks memory and disk before downloading, and reports blockers (login walls, TPM-only, unsupported formats) instead of substituting another file.",
   "author": {
     "name": "Cellular Semantics",

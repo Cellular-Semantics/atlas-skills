@@ -22,7 +22,7 @@ Each Bash call is a fresh, non-interactive shell, so an `alias` does not
 survive. Put this function at the start of every command that uses it:
 
 ```bash
-dataset-retrieval() { uvx -q --from "${DATASET_RETRIEVAL_FROM:-dataset-retrieval @ https://github.com/Cellular-Semantics/atlas-skills/archive/refs/tags/pkg-dataset-retrieval--v0.2.0.tar.gz#subdirectory=packages/dataset-retrieval}" dataset-retrieval "$@"; }
+dataset-retrieval() { uvx -q --from "${DATASET_RETRIEVAL_FROM:-dataset-retrieval @ https://github.com/Cellular-Semantics/atlas-skills/archive/refs/tags/pkg-dataset-retrieval--v0.3.0.tar.gz#subdirectory=packages/dataset-retrieval}" dataset-retrieval "$@"; }
 ```
 
 Needs `uv`. R with Seurat and SeuratDisk is needed only for RDS, and that path
@@ -35,6 +35,7 @@ is best effort. Every subcommand prints JSON.
 | `fetch URL --out DIR [--yes] [--max-bytes N]` | downloads, records sha256. Refuses with blocker `confirm_size` when the size is unknown or over 2 GiB without `--yes` |
 | `load PATH... --out OUT.h5ad` | one h5ad from h5ad, 10x mtx (`genes.tsv` or `features.tsv`), 10x `.h5`, loom, dense CSV/TSV, several samples (`obs['sample']`), exon+intron (`--sum`), a metadata table (`--metadata T --metadata-key COL`). Options include `--format`, `--genes-in rows\|cols\|auto`, `--sample-names` |
 | `validate FILE` | checks a `*.retrieval.json` against the record schema, offline. Prints `{file, valid}`; exit 2 with `problems` when it is not valid |
+| `check FILE [--no-provenance] [--no-output]` | validates, then checks the record against the listings `list-files` logged here and the h5ad it describes (below). Problems are `<code>: <detail>` lines on stderr, naming the field; exit 0 passes, 2 has problems, 1 the checker could not run. `UNCHECKED ...` lines are checks that could not run, not problems |
 | `schema [--record\|--listing\|--qc\|--preflight\|--fetch\|--load\|--blocker]` | prints a JSON Schema (default: the record) |
 | `qc H5AD` | `n_cells`, `n_genes`; per matrix (`X`, `raw_X`): `all_integer`, `non_negative`, row-sum median and CV, `kind` (`counts`, `normalised_total`, `log_normalised`, `scaled`, `unknown`); `var`: `gene_id_type`, `species_guess` with its `basis`, `duplicate_var_names`; `obs_columns`; `usable_counts` (`"X"`, `"raw.X"` or null); `warnings`. Samples up to 1000 rows; never loads the whole matrix |
 
@@ -45,7 +46,10 @@ exit: 2 bad input (`unreadable_input`, `unrecognised_identifier`, `not_found`,
 `no_overlap`, …), 3 `confirm_size`, 4 R (`r_unavailable`,
 `r_packages_missing`, `r_failed`), 5 `unsupported_format`, 6 `network_error`.
 `list-files` exits 0 and still carries portal blockers (`login_required`,
-`manual`) in `blockers`.
+`manual`) in `blockers`. Every successful `list-files` is also logged, in
+`$DATASET_RETRIEVAL_CACHE` (default `~/.cache/dataset-retrieval`), which is
+what `check` reads: a file name in your record has to have come out of a
+`list-files` run.
 
 `role_hint` (counts, normalised, metadata, spatial, raw_reads, readme,
 archive) is a guess from the file name. It orders your reading; it does not
@@ -66,7 +70,7 @@ decide anything.
 6. **`load`**, then **`qc`**. The `kind` of the matrix you will use is part of
    your answer.
 7. **Write the record**, `<accession>.retrieval.json` (below), then run
-   `dataset-retrieval validate` on it and fix what it reports.
+   `dataset-retrieval check` on it (it validates first) and fix what it reports.
 8. **Hand off** the choice of label column to `author-annotation-columns`.
    Do not pick one here.
 
@@ -174,13 +178,35 @@ A `loaded` record may still carry blockers that qualify it (`labels_absent`,
 `normalised_only` when the caller asked for the TPM anyway). Never write a
 `loaded` record for a file you did not `load` and `qc`.
 
-Run `dataset-retrieval validate FILE` before you report; exit 2 lists the
-problems. If it says the record is invalid, fix the record, not the check.
+Run `dataset-retrieval check FILE` before you report. It validates the schema,
+then checks what a schema cannot:
 
-**Not guaranteed:** that the chosen files exist in the deposit, that `qc.kind`
-matches the matrix in the h5ad, that `output.sha256` is the file's, or that a
-`reason` is right. The schema checks shape only; those are checks against the
-deposit and the file (L3 hook checks), not this schema.
+- **Files.** Every `chosen[].name` and `rejected[].name` is a file name from a
+  `list-files` of that accession here, exactly as listed (`unlisted_file`;
+  `never_listed` when the accession was never listed), and a chosen `url` is the
+  listed one or null (`url_mismatch`). Take names and urls from the output, never
+  from memory. Not applied to `portal: "local"`.
+- **Consistency.** A `counts` file needs `qc.kind` `counts` and non-null
+  `usable_counts` (`counts_claim_mismatch`); a `taxonomy_reference` listing is not
+  loaded (`taxonomy_loaded`); a file the listing marks `login_required`, or a
+  listing with blockers, is not `loaded` (`ignored_listing_blocker`). When the
+  user signed in or downloaded by hand and gave you local paths, you loaded
+  their files, not the portal's: keep the accession, set `portal: "local"`.
+- **The h5ad.** For `loaded`, `output.h5ad` (relative to the record) is read with
+  `qc`, and `n_cells`, `n_genes`, `qc.kind`, `qc.matrix_used`, `qc.gene_id_type`,
+  `qc.usable_counts` and `output.sha256` must match (`output_mismatch`). A file
+  that is not on disk is `UNCHECKED`: say so when you report.
+
+Exit 2 lists the problems. Fix the record from the tools' output (`list-files`,
+`load`, `qc`), not the check. The `dataset-retrieval` plugin's hook runs `check`
+after every write of a `.retrieval.json` and sends problems back to you;
+`--no-provenance` and `--no-output` are for records made elsewhere.
+
+**What no check can tell you:** whether a listed, real file is the right one.
+Ensembl counts chosen where the symbol counts were wanted pass every check when
+the record's `qc` describes the h5ad it was loaded into; so does a `reason` that
+is false in prose. Those are Choosing and the caller's need (L4 measures them).
+`check` is not a license to stop reading `qc`.
 
 ## Reporting
 

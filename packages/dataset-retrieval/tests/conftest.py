@@ -146,3 +146,9 @@ def make_adata(X, var_names=None, obs_names=None) -> ad.AnnData:
 
 def read_text_fixture(name: str) -> str:
     return (FIXTURES / name).read_text()
+
+
+@pytest.fixture(autouse=True)
+def _isolated_cache(tmp_path, monkeypatch):
+    """`list-files` logs every listing it prints: never into the developer's ~/.cache."""
+    monkeypatch.setenv("DATASET_RETRIEVAL_CACHE", str(tmp_path / "cache"))

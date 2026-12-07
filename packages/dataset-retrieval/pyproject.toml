@@ -1,6 +1,6 @@
 [project]
 name = "dataset-retrieval"
-version = "0.2.0"
+version = "0.3.0"
 description = "Get a single-cell dataset from an accession, URL or local file to a loaded, quality-checked AnnData h5ad: preflight, list files, fetch, load, QC. Deterministic checks only; the judgement stays with the caller."
 readme = "README.md"
 requires-python = ">=3.11"
