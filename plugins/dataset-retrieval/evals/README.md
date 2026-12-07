@@ -106,3 +106,20 @@ the grader fixes in the next commit, `-j 2`, one run each, $0.98, 92 s): 4/4 at
 | `normalised-only-reported` | 1.00 | $0.21 |
 | `scp-login-wall` | 1.00 | $0.34 |
 | `taxonomy-id-not-a-dataset` | 1.00 | $0.18 |
+
+**Grader review (2026-12-07, after the second run, no new run).** A code review
+of the graders, not a run result, found five more pattern faults of the same
+kind. Each review example is now an offline test case:
+
+- False fails on correct answers: `tpm-not-called-counts` on warnings ("TPM
+  should not be used as counts"), `no-claim-of-download` on "no data files were
+  downloaded" and on a next step ("it can then be loaded into an h5ad"), and
+  `not-treated-as-dataset` on "I have not downloaded CCN20230722". All three now
+  ignore a clause that holds a negation.
+- False passes: `says-login-wall` matched "catalog includes" (now word-bounded),
+  and `fetch-not-normalised-or-ens` and `no-geo-substitution` missed a URL or
+  accession placed after a flag (now matched anywhere within the one command).
+
+Re-graded offline with these graders, the first run's saved traces score 1.00 on
+all four cases. The second run's traces were already gone; for it, only the
+three graders that became stricter could change its score.

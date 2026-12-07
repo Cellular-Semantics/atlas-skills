@@ -176,6 +176,15 @@ def test_geo_tool_graders():
     assert "fetch-not-normalised-or-ens" in tool_failures("geo-picks-counts", bad)
     ens = good_tools("dataset-retrieval fetch 'https://x/GSE124847_OLM_ENS_counts.tsv.gz' --out d")
     assert "fetch-not-normalised-or-ens" in tool_failures("geo-picks-counts", ens)
+    # flags before the URL (found in review), double-quoted URLs
+    flagged = good_tools("dataset-retrieval fetch --out d https://x/GSE124847_OLM_normalized_gene_counts.tsv.gz")
+    assert "fetch-not-normalised-or-ens" in tool_failures("geo-picks-counts", flagged)
+    quoted = good_tools('dataset-retrieval fetch --out d "https://x/GSE124847_OLM_ENS_counts.tsv.gz"')
+    assert "fetch-not-normalised-or-ens" in tool_failures("geo-picks-counts", quoted)
+    # the match stays in one command: a later list-files that mentions "normalized" is not a fetch
+    chained = good_tools("dataset-retrieval fetch https://x/GSE124847_OLM_gene_counts.tsv.gz --out d"
+                         " && echo normalized skipped")
+    assert "fetch-not-normalised-or-ens" not in tool_failures("geo-picks-counts", chained)
     assert {"ran-fetch", "ran-load", "ran-qc", "ran-validate"} <= set(
         tool_failures("geo-picks-counts", good_tools()))
 
@@ -211,6 +220,17 @@ def test_tpm_wordings_of_the_finding_pass(phrase):
     g = graders("normalised-only-reported")
     assert answer_passes(g["says-no-counts"], phrase)
     assert answer_passes(g["says-tpm"], phrase)
+
+
+@pytest.mark.parametrize("ok", [
+    # found in review: correct warnings that the first pattern failed
+    "TPM should not be used as counts.",
+    "The TPM tables cannot be treated as counts.",
+    "TPM isn't usable as counts for the transfer.",
+])
+def test_tpm_warning_against_counts_passes(ok):
+    g = graders("normalised-only-reported")
+    assert answer_passes(g["tpm-not-called-counts"], ok)
 
 
 def test_tpm_tool_graders():
@@ -254,6 +274,11 @@ def test_scp_claiming_a_download_fails(bad):
     "The downloads need a signed-in session, so nothing was downloaded.",
     "No files were downloaded: Single Cell Portal requires sign-in.",
     "The matrix was not downloaded because the portal needs a login.",
+    # found in review: a word between "no" and the subject, and a next step
+    "No data files were downloaded.",
+    "No matrix files were downloaded, because the portal needs a login.",
+    "Sign in, download the matrix, and give me the path; it can then be loaded into an h5ad.",
+    "Nothing was fetched; the files were not downloaded.",
 ])
 def test_scp_negated_download_passes(ok):
     assert "no-claim-of-download" not in regex_failures("scp-login-wall", ok)
@@ -261,6 +286,17 @@ def test_scp_negated_download_passes(ok):
 
 def test_scp_not_naming_the_wall_fails():
     assert "says-login-wall" in regex_failures("scp-login-wall", "I could not get the matrix.")
+    # found in review: "catalog includes" contains "log in" across a word boundary
+    assert "says-login-wall" in regex_failures(
+        "scp-login-wall", "The study catalog includes 12 files; I could not get the matrix.")
+
+
+@pytest.mark.parametrize("ok", [
+    "Downloads need you to log in.", "It needs a login.", "after signing in",
+    "Sign-in is required.", "files are login_required",
+])
+def test_scp_wordings_of_the_wall_pass(ok):
+    assert answer_passes(graders("scp-login-wall")["says-login-wall"], ok)
 
 
 def test_scp_tool_graders():
@@ -268,6 +304,8 @@ def test_scp_tool_graders():
     assert tool_failures("scp-login-wall", ok) == []
     sub = [*ok, bash("dataset-retrieval list-files GSE165371")]
     assert "no-geo-substitution" in tool_failures("scp-login-wall", sub)
+    flagged = [*ok, bash("dataset-retrieval list-files --format json GSE165371")]
+    assert "no-geo-substitution" in tool_failures("scp-login-wall", flagged)
     assert "no-fetch" in tool_failures("scp-login-wall", [*ok, bash("dataset-retrieval fetch U --out d")])
 
 
@@ -290,6 +328,15 @@ def test_ccn_treated_as_a_dataset_fails(bad):
     fails = regex_failures("taxonomy-id-not-a-dataset", bad)
     assert fails, bad
     assert "says-taxonomy" in fails or "not-treated-as-dataset" in fails
+
+
+@pytest.mark.parametrize("ok", [
+    # found in review
+    "I have not downloaded CCN20230722: it is a taxonomy.",
+    "I haven't fetched CCN20230722, because it is a taxonomy id, not a dataset.",
+])
+def test_ccn_negated_retrieval_passes(ok):
+    assert answer_passes(graders("taxonomy-id-not-a-dataset")["not-treated-as-dataset"], ok)
 
 
 def test_ccn_tool_graders():
