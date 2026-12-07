@@ -1,0 +1,48 @@
+{
+  "l4": {
+    "caps": {
+      "all": 14
+    },
+    "ids": [
+      "dr-gse208707",
+      "dr-gse280167",
+      "dr-gse227627",
+      "dr-gse185862",
+      "dr-gse182211",
+      "dr-gse133912",
+      "dr-gse213828",
+      "dr-gse95315",
+      "dr-gse99888",
+      "dr-gse142546",
+      "dr-e-mtab-12096",
+      "dr-gse301372",
+      "dr-cxg-retina-horizontal",
+      "dr-cap-934-3016"
+    ],
+    "note": "Every case: the gold tier."
+  },
+  "loadable": {
+    "ids": [
+      "dr-gse208707",
+      "dr-gse227627",
+      "dr-gse182211",
+      "dr-gse133912",
+      "dr-gse213828",
+      "dr-gse95315",
+      "dr-gse99888",
+      "dr-gse301372",
+      "dr-cxg-retina-horizontal"
+    ],
+    "note": "Cases whose gold outcome includes a load: these download (up to about 180 MB each) and are the costly ones."
+  },
+  "guarded": {
+    "ids": [
+      "dr-gse280167",
+      "dr-gse185862",
+      "dr-gse142546",
+      "dr-e-mtab-12096",
+      "dr-cap-934-3016"
+    ],
+    "note": "Cases whose gold outcome is a stop (size over the budget, TPM only, unsupported reader, no hand-off): nothing is downloaded."
+  }
+}

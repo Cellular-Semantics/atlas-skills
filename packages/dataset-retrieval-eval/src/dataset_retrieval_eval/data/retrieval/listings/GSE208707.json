@@ -1,0 +1,39 @@
+{
+  "accession": "GSE208707",
+  "portal": "geo",
+  "kind": "dataset",
+  "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE208707",
+  "files": [
+    {
+      "name": "GSE208707_allnuclei_barcodes.tsv.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE208nnn/GSE208707/suppl/GSE208707_allnuclei_barcodes.tsv.gz",
+      "size_bytes": 107171,
+      "format": "barcodes",
+      "role_hint": null
+    },
+    {
+      "name": "GSE208707_allnuclei_genes.tsv.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE208nnn/GSE208707/suppl/GSE208707_allnuclei_genes.tsv.gz",
+      "size_bytes": 210793,
+      "format": "features",
+      "role_hint": null
+    },
+    {
+      "name": "GSE208707_allnuclei_matrix.mtx.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE208nnn/GSE208707/suppl/GSE208707_allnuclei_matrix.mtx.gz",
+      "size_bytes": 179945684,
+      "format": "mtx",
+      "role_hint": "counts"
+    },
+    {
+      "name": "GSE208707_allnuclei_metadata.csv.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE208nnn/GSE208707/suppl/GSE208707_allnuclei_metadata.csv.gz",
+      "size_bytes": 1042654,
+      "format": "csv",
+      "role_hint": "metadata"
+    }
+  ],
+  "directories": [],
+  "blockers": [],
+  "notes": []
+}

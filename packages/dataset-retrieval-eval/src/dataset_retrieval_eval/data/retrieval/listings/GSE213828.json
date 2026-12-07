@@ -1,0 +1,25 @@
+{
+  "accession": "GSE213828",
+  "portal": "geo",
+  "kind": "dataset",
+  "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE213828",
+  "files": [
+    {
+      "name": "GSE213828_merged_counts.txt.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE213nnn/GSE213828/suppl/GSE213828_merged_counts.txt.gz",
+      "size_bytes": 14546599,
+      "format": "txt_table",
+      "role_hint": "counts"
+    },
+    {
+      "name": "GSE213828_merged_sample_info.txt.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE213nnn/GSE213828/suppl/GSE213828_merged_sample_info.txt.gz",
+      "size_bytes": 52600,
+      "format": "txt_table",
+      "role_hint": "metadata"
+    }
+  ],
+  "directories": [],
+  "blockers": [],
+  "notes": []
+}

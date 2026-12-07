@@ -1,0 +1,25 @@
+{
+  "accession": "GSE133912",
+  "portal": "geo",
+  "kind": "dataset",
+  "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE133912",
+  "files": [
+    {
+      "name": "GSE133912_thal_singlecell_counts.csv.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE133nnn/GSE133912/suppl/GSE133912_thal_singlecell_counts.csv.gz",
+      "size_bytes": 17339804,
+      "format": "csv",
+      "role_hint": "counts"
+    },
+    {
+      "name": "GSE133912_thal_singlecell_metadata.csv.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE133nnn/GSE133912/suppl/GSE133912_thal_singlecell_metadata.csv.gz",
+      "size_bytes": 43947,
+      "format": "csv",
+      "role_hint": "metadata"
+    }
+  ],
+  "directories": [],
+  "blockers": [],
+  "notes": []
+}

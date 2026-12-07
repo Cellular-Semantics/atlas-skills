@@ -1,0 +1,30 @@
+[project]
+name = "dataset-retrieval-eval"
+version = "0.1.0"
+description = "Gold cases and metrics for the dataset-retrieval skill: real deposits with a known right file choice, matrix kind and honest outcome, and the pinned file listings they are scored against."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Cellular Semantics" }]
+# Deliberately none: the cases are JSON and the metrics are arithmetic. The
+# snapshot script (dev-only) shells out to the dataset-retrieval CLI.
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=8.0"]
+
+[project.scripts]
+dataset-retrieval-eval = "dataset_retrieval_eval.cli:main"
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+dataset_retrieval_eval = ["data/retrieval/*", "data/retrieval/listings/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

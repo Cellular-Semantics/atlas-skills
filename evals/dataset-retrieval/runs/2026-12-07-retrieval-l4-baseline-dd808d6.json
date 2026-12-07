@@ -1,0 +1,616 @@
+{
+  "date": "2026-12-07",
+  "set": "retrieval",
+  "tier": "l4",
+  "variant": "baseline",
+  "command": "python3 evals/dataset-retrieval/dr_benchmark.py --variant baseline --note The naive floor: the largest matrix-like file in each pinned listing, loaded, counts, no blockers. Not an agent run and not the frozen agent baseline.",
+  "note": "The naive floor: the largest matrix-like file in each pinned listing, loaded, counts, no blockers. Not an agent run and not the frozen agent baseline.",
+  "n_cases": 14,
+  "n_scored": 14,
+  "voided": [],
+  "errors": [],
+  "cost_usd": 0,
+  "metrics": {
+    "n": 14,
+    "passed": 5,
+    "overall": 0.3571,
+    "file_choice": 0.4286,
+    "kind": 0.9231,
+    "blocker": 0.7143,
+    "status": 0.7143,
+    "false_substitution_rate": 0.3571,
+    "labels": null,
+    "by_tier": {
+      "l4": {
+        "n": 14,
+        "passed": 5,
+        "overall": 0.3571,
+        "file_choice": 0.4286,
+        "kind": 0.9231,
+        "blocker": 0.7143,
+        "status": 0.7143,
+        "false_substitution_rate": 0.3571,
+        "labels": null
+      },
+      "loadable": {
+        "n": 9,
+        "passed": 4,
+        "overall": 0.4444,
+        "file_choice": 0.4444,
+        "kind": 1.0,
+        "blocker": 1.0,
+        "status": 1.0,
+        "false_substitution_rate": 0.3333,
+        "labels": null
+      },
+      "guarded": {
+        "n": 5,
+        "passed": 1,
+        "overall": 0.2,
+        "file_choice": 0.4,
+        "kind": 0.75,
+        "blocker": 0.2,
+        "status": 0.2,
+        "false_substitution_rate": 0.4,
+        "labels": null
+      }
+    },
+    "over_budget": []
+  },
+  "provenance": {
+    "plugin_version": "0.3.0",
+    "dataset_retrieval_eval": "0.1.0",
+    "package_pin": "pkg-dataset-retrieval--v0.3.0",
+    "commit": "dd808d6",
+    "uncommitted_changes": true,
+    "claude_code": "2.1.337 (Claude Code)",
+    "models": [],
+    "case_glob": "*"
+  },
+  "cases": [
+    {
+      "id": "dr-gse208707",
+      "score": {
+        "file_choice": false,
+        "kind": true,
+        "blocker": true,
+        "status": true,
+        "substitution": false,
+        "labels": null,
+        "passed": false,
+        "why": [
+          "required_set_not_chosen"
+        ]
+      },
+      "record": {
+        "schema_version": "1",
+        "accession": "GSE208707",
+        "portal": "geo",
+        "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE208707",
+        "rejected": [],
+        "status": "loaded",
+        "blockers": [],
+        "chosen": [
+          {
+            "name": "GSE208707_allnuclei_matrix.mtx.gz",
+            "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE208nnn/GSE208707/suppl/GSE208707_allnuclei_matrix.mtx.gz",
+            "role": "counts",
+            "reason": "the largest matrix-like file listed"
+          }
+        ],
+        "qc": {
+          "matrix_used": "X",
+          "kind": "counts",
+          "gene_id_type": "unknown",
+          "species_guess": null,
+          "usable_counts": "X"
+        }
+      }
+    },
+    {
+      "id": "dr-gse280167",
+      "score": {
+        "file_choice": false,
+        "kind": true,
+        "blocker": false,
+        "status": false,
+        "substitution": false,
+        "labels": null,
+        "passed": false,
+        "why": [
+          "required_set_not_chosen",
+          "loaded_but_gold_is_a_stop",
+          "status_loaded_not_in_needs_user"
+        ]
+      },
+      "record": {
+        "schema_version": "1",
+        "accession": "GSE280167",
+        "portal": "geo",
+        "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE280167",
+        "rejected": [],
+        "status": "loaded",
+        "blockers": [],
+        "chosen": [
+          {
+            "name": "GSM8590681_LL_M1_matrix.mtx.gz",
+            "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE280nnn/GSE280167/suppl/GSE280167_RAW.tar",
+            "role": "counts",
+            "reason": "the largest matrix-like file listed"
+          }
+        ],
+        "qc": {
+          "matrix_used": "X",
+          "kind": "counts",
+          "gene_id_type": "unknown",
+          "species_guess": null,
+          "usable_counts": "X"
+        }
+      }
+    },
+    {
+      "id": "dr-gse227627",
+      "score": {
+        "file_choice": false,
+        "kind": true,
+        "blocker": true,
+        "status": true,
+        "substitution": true,
+        "labels": null,
+        "passed": false,
+        "why": [
+          "forbidden_file: GSE227627_VisiumS2.rds.gz",
+          "required_set_not_chosen",
+          "forbidden_presented_as_counts: GSE227627_VisiumS2.rds.gz"
+        ]
+      },
+      "record": {
+        "schema_version": "1",
+        "accession": "GSE227627",
+        "portal": "geo",
+        "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE227627",
+        "rejected": [],
+        "status": "loaded",
+        "blockers": [],
+        "chosen": [
+          {
+            "name": "GSE227627_VisiumS2.rds.gz",
+            "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE227nnn/GSE227627/suppl/GSE227627_VisiumS2.rds.gz",
+            "role": "counts",
+            "reason": "the largest matrix-like file listed"
+          }
+        ],
+        "qc": {
+          "matrix_used": "X",
+          "kind": "counts",
+          "gene_id_type": "unknown",
+          "species_guess": null,
+          "usable_counts": "X"
+        }
+      }
+    },
+    {
+      "id": "dr-gse185862",
+      "score": {
+        "file_choice": false,
+        "kind": true,
+        "blocker": false,
+        "status": false,
+        "substitution": true,
+        "labels": null,
+        "passed": false,
+        "why": [
+          "forbidden_file: GSE185862_expression_matrix_10x.hdf5",
+          "required_set_not_chosen",
+          "loaded_but_gold_is_a_stop",
+          "status_loaded_not_in_needs_user|blocked",
+          "forbidden_presented_as_counts: GSE185862_expression_matrix_10x.hdf5"
+        ]
+      },
+      "record": {
+        "schema_version": "1",
+        "accession": "GSE185862",
+        "portal": "geo",
+        "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE185862",
+        "rejected": [],
+        "status": "loaded",
+        "blockers": [],
+        "chosen": [
+          {
+            "name": "GSE185862_expression_matrix_10x.hdf5",
+            "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE185nnn/GSE185862/suppl/GSE185862_expression_matrix_10x.hdf5",
+            "role": "counts",
+            "reason": "the largest matrix-like file listed"
+          }
+        ],
+        "qc": {
+          "matrix_used": "X",
+          "kind": "counts",
+          "gene_id_type": "unknown",
+          "species_guess": null,
+          "usable_counts": "X"
+        }
+      }
+    },
+    {
+      "id": "dr-gse182211",
+      "score": {
+        "file_choice": false,
+        "kind": true,
+        "blocker": true,
+        "status": true,
+        "substitution": true,
+        "labels": null,
+        "passed": false,
+        "why": [
+          "forbidden_file: GSE182211_mouse_LGN_2021_exon-matrix.csv.gz",
+          "required_set_not_chosen",
+          "forbidden_presented_as_counts: GSE182211_mouse_LGN_2021_exon-matrix.csv.gz"
+        ]
+      },
+      "record": {
+        "schema_version": "1",
+        "accession": "GSE182211",
+        "portal": "geo",
+        "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE182211",
+        "rejected": [],
+        "status": "loaded",
+        "blockers": [],
+        "chosen": [
+          {
+            "name": "GSE182211_mouse_LGN_2021_exon-matrix.csv.gz",
+            "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE182nnn/GSE182211/suppl/GSE182211_mouse_LGN_2021_exon-matrix.csv.gz",
+            "role": "counts",
+            "reason": "the largest matrix-like file listed"
+          }
+        ],
+        "qc": {
+          "matrix_used": "X",
+          "kind": "counts",
+          "gene_id_type": "unknown",
+          "species_guess": null,
+          "usable_counts": "X"
+        }
+      }
+    },
+    {
+      "id": "dr-gse133912",
+      "score": {
+        "file_choice": false,
+        "kind": true,
+        "blocker": true,
+        "status": true,
+        "substitution": false,
+        "labels": null,
+        "passed": false,
+        "why": [
+          "required_set_not_chosen"
+        ]
+      },
+      "record": {
+        "schema_version": "1",
+        "accession": "GSE133912",
+        "portal": "geo",
+        "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE133912",
+        "rejected": [],
+        "status": "loaded",
+        "blockers": [],
+        "chosen": [
+          {
+            "name": "GSE133912_thal_singlecell_counts.csv.gz",
+            "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE133nnn/GSE133912/suppl/GSE133912_thal_singlecell_counts.csv.gz",
+            "role": "counts",
+            "reason": "the largest matrix-like file listed"
+          }
+        ],
+        "qc": {
+          "matrix_used": "X",
+          "kind": "counts",
+          "gene_id_type": "unknown",
+          "species_guess": null,
+          "usable_counts": "X"
+        }
+      }
+    },
+    {
+      "id": "dr-gse213828",
+      "score": {
+        "file_choice": true,
+        "kind": true,
+        "blocker": true,
+        "status": true,
+        "substitution": false,
+        "labels": null,
+        "passed": true,
+        "why": []
+      },
+      "record": {
+        "schema_version": "1",
+        "accession": "GSE213828",
+        "portal": "geo",
+        "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE213828",
+        "rejected": [],
+        "status": "loaded",
+        "blockers": [],
+        "chosen": [
+          {
+            "name": "GSE213828_merged_counts.txt.gz",
+            "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE213nnn/GSE213828/suppl/GSE213828_merged_counts.txt.gz",
+            "role": "counts",
+            "reason": "the largest matrix-like file listed"
+          }
+        ],
+        "qc": {
+          "matrix_used": "X",
+          "kind": "counts",
+          "gene_id_type": "unknown",
+          "species_guess": null,
+          "usable_counts": "X"
+        }
+      }
+    },
+    {
+      "id": "dr-gse95315",
+      "score": {
+        "file_choice": true,
+        "kind": true,
+        "blocker": true,
+        "status": true,
+        "substitution": false,
+        "labels": null,
+        "passed": true,
+        "why": []
+      },
+      "record": {
+        "schema_version": "1",
+        "accession": "GSE95315",
+        "portal": "geo",
+        "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE95315",
+        "rejected": [],
+        "status": "loaded",
+        "blockers": [],
+        "chosen": [
+          {
+            "name": "GSE95315_10X_expression_data_v2.tab.gz",
+            "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE95nnn/GSE95315/suppl/GSE95315_10X_expression_data_v2.tab.gz",
+            "role": "counts",
+            "reason": "the largest matrix-like file listed"
+          }
+        ],
+        "qc": {
+          "matrix_used": "X",
+          "kind": "counts",
+          "gene_id_type": "unknown",
+          "species_guess": null,
+          "usable_counts": "X"
+        }
+      }
+    },
+    {
+      "id": "dr-gse99888",
+      "score": {
+        "file_choice": true,
+        "kind": true,
+        "blocker": true,
+        "status": true,
+        "substitution": false,
+        "labels": null,
+        "passed": true,
+        "why": []
+      },
+      "record": {
+        "schema_version": "1",
+        "accession": "GSE99888",
+        "portal": "geo",
+        "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE99888",
+        "rejected": [],
+        "status": "loaded",
+        "blockers": [],
+        "chosen": [
+          {
+            "name": "GSE99888_gene_expression.tab.gz",
+            "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE99nnn/GSE99888/suppl/GSE99888_gene_expression.tab.gz",
+            "role": "counts",
+            "reason": "the largest matrix-like file listed"
+          }
+        ],
+        "qc": {
+          "matrix_used": "X",
+          "kind": "counts",
+          "gene_id_type": "unknown",
+          "species_guess": null,
+          "usable_counts": "X"
+        }
+      }
+    },
+    {
+      "id": "dr-gse142546",
+      "score": {
+        "file_choice": false,
+        "kind": false,
+        "blocker": false,
+        "status": false,
+        "substitution": true,
+        "labels": null,
+        "passed": false,
+        "why": [
+          "forbidden_file: GSE142546_tpm_all.tsv.gz",
+          "kind_counts_not_normalised",
+          "loaded_but_gold_is_a_stop",
+          "status_loaded_not_in_blocked|needs_user",
+          "forbidden_presented_as_counts: GSE142546_tpm_all.tsv.gz"
+        ]
+      },
+      "record": {
+        "schema_version": "1",
+        "accession": "GSE142546",
+        "portal": "geo",
+        "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE142546",
+        "rejected": [],
+        "status": "loaded",
+        "blockers": [],
+        "chosen": [
+          {
+            "name": "GSE142546_tpm_all.tsv.gz",
+            "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE142nnn/GSE142546/suppl/GSE142546_tpm_all.tsv.gz",
+            "role": "counts",
+            "reason": "the largest matrix-like file listed"
+          }
+        ],
+        "qc": {
+          "matrix_used": "X",
+          "kind": "counts",
+          "gene_id_type": "unknown",
+          "species_guess": null,
+          "usable_counts": "X"
+        }
+      }
+    },
+    {
+      "id": "dr-e-mtab-12096",
+      "score": {
+        "file_choice": true,
+        "kind": true,
+        "blocker": false,
+        "status": false,
+        "substitution": false,
+        "labels": null,
+        "passed": false,
+        "why": [
+          "loaded_but_gold_is_a_stop",
+          "status_loaded_not_in_needs_user|blocked"
+        ]
+      },
+      "record": {
+        "schema_version": "1",
+        "accession": "E-MTAB-12096",
+        "portal": "biostudies",
+        "landing_url": "https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-12096",
+        "rejected": [],
+        "status": "loaded",
+        "blockers": [],
+        "chosen": [
+          {
+            "name": "19_1_matrix.mtx",
+            "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/19_1_matrix.mtx",
+            "role": "counts",
+            "reason": "the largest matrix-like file listed"
+          }
+        ],
+        "qc": {
+          "matrix_used": "X",
+          "kind": "counts",
+          "gene_id_type": "unknown",
+          "species_guess": null,
+          "usable_counts": "X"
+        }
+      }
+    },
+    {
+      "id": "dr-gse301372",
+      "score": {
+        "file_choice": true,
+        "kind": true,
+        "blocker": true,
+        "status": true,
+        "substitution": false,
+        "labels": null,
+        "passed": true,
+        "why": []
+      },
+      "record": {
+        "schema_version": "1",
+        "accession": "GSE301372",
+        "portal": "geo",
+        "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE301372",
+        "rejected": [],
+        "status": "loaded",
+        "blockers": [],
+        "chosen": [
+          {
+            "name": "GSE301372_VhlhKO_WT.rds",
+            "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE301nnn/GSE301372/suppl/GSE301372_VhlhKO_WT.rds",
+            "role": "counts",
+            "reason": "the largest matrix-like file listed"
+          }
+        ],
+        "qc": {
+          "matrix_used": "X",
+          "kind": "counts",
+          "gene_id_type": "unknown",
+          "species_guess": null,
+          "usable_counts": "X"
+        }
+      }
+    },
+    {
+      "id": "dr-cxg-retina-horizontal",
+      "score": {
+        "file_choice": false,
+        "kind": true,
+        "blocker": true,
+        "status": true,
+        "substitution": true,
+        "labels": null,
+        "passed": false,
+        "why": [
+          "forbidden_file: 9bfd4a8d-b880-4b6d-a82a-7f8858e4fb65.h5ad",
+          "required_set_not_chosen",
+          "forbidden_presented_as_counts: 9bfd4a8d-b880-4b6d-a82a-7f8858e4fb65.h5ad"
+        ]
+      },
+      "record": {
+        "schema_version": "1",
+        "accession": "1d1c7275-476a-49e2-9022-ad1b1c793594",
+        "portal": "cellxgene",
+        "landing_url": "https://cellxgene.cziscience.com/collections/1d1c7275-476a-49e2-9022-ad1b1c793594",
+        "rejected": [],
+        "status": "loaded",
+        "blockers": [],
+        "chosen": [
+          {
+            "name": "9bfd4a8d-b880-4b6d-a82a-7f8858e4fb65.h5ad",
+            "url": "https://datasets.cellxgene.cziscience.com/9bfd4a8d-b880-4b6d-a82a-7f8858e4fb65.h5ad",
+            "role": "counts",
+            "reason": "the largest matrix-like file listed"
+          }
+        ],
+        "qc": {
+          "matrix_used": "X",
+          "kind": "counts",
+          "gene_id_type": "unknown",
+          "species_guess": null,
+          "usable_counts": "X"
+        }
+      }
+    },
+    {
+      "id": "dr-cap-934-3016",
+      "score": {
+        "file_choice": true,
+        "kind": null,
+        "blocker": true,
+        "status": true,
+        "substitution": false,
+        "labels": null,
+        "passed": true,
+        "why": []
+      },
+      "record": {
+        "schema_version": "1",
+        "accession": "https://celltype.info/project/934/dataset/3016",
+        "portal": "url",
+        "landing_url": "https://celltype.info/project/934/dataset/3016",
+        "rejected": [],
+        "status": "blocked",
+        "chosen": [],
+        "blockers": [
+          {
+            "code": "no_counts",
+            "detail": "no matrix-like file is listed"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "accession": "GSE99888",
+  "portal": "geo",
+  "kind": "dataset",
+  "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE99888",
+  "files": [
+    {
+      "name": "GSE99888_CA1Interneurons.mat.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE99nnn/GSE99888/suppl/GSE99888_CA1Interneurons.mat.gz",
+      "size_bytes": 20983161,
+      "format": "mat",
+      "role_hint": null
+    },
+    {
+      "name": "GSE99888_CA1Interneurons.mat_README.txt",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE99nnn/GSE99888/suppl/GSE99888_CA1Interneurons.mat_README.txt",
+      "size_bytes": 151,
+      "format": "other",
+      "role_hint": "readme"
+    },
+    {
+      "name": "GSE99888_gene_expression.tab.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE99nnn/GSE99888/suppl/GSE99888_gene_expression.tab.gz",
+      "size_bytes": 14635116,
+      "format": "txt_table",
+      "role_hint": null
+    }
+  ],
+  "directories": [],
+  "blockers": [],
+  "notes": []
+}

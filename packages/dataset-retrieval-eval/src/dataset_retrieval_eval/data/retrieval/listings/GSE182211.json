@@ -1,0 +1,95 @@
+{
+  "accession": "GSE182211",
+  "portal": "geo",
+  "kind": "dataset",
+  "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE182211",
+  "files": [
+    {
+      "name": "GSE182211_human_LGN_2021_exon-matrix.csv.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE182nnn/GSE182211/suppl/GSE182211_human_LGN_2021_exon-matrix.csv.gz",
+      "size_bytes": 13828058,
+      "format": "csv",
+      "role_hint": "counts"
+    },
+    {
+      "name": "GSE182211_human_LGN_2021_intron-matrix.csv.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE182nnn/GSE182211/suppl/GSE182211_human_LGN_2021_intron-matrix.csv.gz",
+      "size_bytes": 14208999,
+      "format": "csv",
+      "role_hint": "counts"
+    },
+    {
+      "name": "GSE182211_human_LGN_2021_metadata.csv.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE182nnn/GSE182211/suppl/GSE182211_human_LGN_2021_metadata.csv.gz",
+      "size_bytes": 140269,
+      "format": "csv",
+      "role_hint": "metadata"
+    },
+    {
+      "name": "GSE182211_human_LGN_2021_readme.txt",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE182nnn/GSE182211/suppl/GSE182211_human_LGN_2021_readme.txt",
+      "size_bytes": 1077,
+      "format": "other",
+      "role_hint": "readme"
+    },
+    {
+      "name": "GSE182211_macaque_LGN_2021_exon-matrix.csv.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE182nnn/GSE182211/suppl/GSE182211_macaque_LGN_2021_exon-matrix.csv.gz",
+      "size_bytes": 20139702,
+      "format": "csv",
+      "role_hint": "counts"
+    },
+    {
+      "name": "GSE182211_macaque_LGN_2021_intron-matrix.csv.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE182nnn/GSE182211/suppl/GSE182211_macaque_LGN_2021_intron-matrix.csv.gz",
+      "size_bytes": 25483965,
+      "format": "csv",
+      "role_hint": "counts"
+    },
+    {
+      "name": "GSE182211_macaque_LGN_2021_metadata.csv.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE182nnn/GSE182211/suppl/GSE182211_macaque_LGN_2021_metadata.csv.gz",
+      "size_bytes": 227784,
+      "format": "csv",
+      "role_hint": "metadata"
+    },
+    {
+      "name": "GSE182211_macaque_LGN_2021_readme.txt",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE182nnn/GSE182211/suppl/GSE182211_macaque_LGN_2021_readme.txt",
+      "size_bytes": 1076,
+      "format": "other",
+      "role_hint": "readme"
+    },
+    {
+      "name": "GSE182211_mouse_LGN_2021_exon-matrix.csv.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE182nnn/GSE182211/suppl/GSE182211_mouse_LGN_2021_exon-matrix.csv.gz",
+      "size_bytes": 32664481,
+      "format": "csv",
+      "role_hint": "counts"
+    },
+    {
+      "name": "GSE182211_mouse_LGN_2021_intron-matrix.csv.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE182nnn/GSE182211/suppl/GSE182211_mouse_LGN_2021_intron-matrix.csv.gz",
+      "size_bytes": 17921047,
+      "format": "csv",
+      "role_hint": "counts"
+    },
+    {
+      "name": "GSE182211_mouse_LGN_2021_metadata.csv.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE182nnn/GSE182211/suppl/GSE182211_mouse_LGN_2021_metadata.csv.gz",
+      "size_bytes": 215856,
+      "format": "csv",
+      "role_hint": "metadata"
+    },
+    {
+      "name": "GSE182211_mouse_LGN_2021_readme.txt",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE182nnn/GSE182211/suppl/GSE182211_mouse_LGN_2021_readme.txt",
+      "size_bytes": 1048,
+      "format": "other",
+      "role_hint": "readme"
+    }
+  ],
+  "directories": [],
+  "blockers": [],
+  "notes": []
+}

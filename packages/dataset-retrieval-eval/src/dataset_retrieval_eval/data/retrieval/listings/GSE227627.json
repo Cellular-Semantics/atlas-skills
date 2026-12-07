@@ -1,0 +1,67 @@
+{
+  "accession": "GSE227627",
+  "portal": "geo",
+  "kind": "dataset",
+  "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE227627",
+  "files": [
+    {
+      "name": "GSE227627_VisiumS1.rds.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE227nnn/GSE227627/suppl/GSE227627_VisiumS1.rds.gz",
+      "size_bytes": 35964582,
+      "format": "rds",
+      "role_hint": null
+    },
+    {
+      "name": "GSE227627_VisiumS2.rds.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE227nnn/GSE227627/suppl/GSE227627_VisiumS2.rds.gz",
+      "size_bytes": 46636159,
+      "format": "rds",
+      "role_hint": null
+    },
+    {
+      "name": "GSE227627_VisiumS5.rds.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE227nnn/GSE227627/suppl/GSE227627_VisiumS5.rds.gz",
+      "size_bytes": 29978065,
+      "format": "rds",
+      "role_hint": null
+    },
+    {
+      "name": "GSE227627_VisiumS6.rds.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE227nnn/GSE227627/suppl/GSE227627_VisiumS6.rds.gz",
+      "size_bytes": 36541456,
+      "format": "rds",
+      "role_hint": null
+    },
+    {
+      "name": "GSE227627_countsTableST.txt.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE227nnn/GSE227627/suppl/GSE227627_countsTableST.txt.gz",
+      "size_bytes": 23135858,
+      "format": "txt_table",
+      "role_hint": null
+    },
+    {
+      "name": "GSE227627_merged_counts.txt.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE227nnn/GSE227627/suppl/GSE227627_merged_counts.txt.gz",
+      "size_bytes": 6675373,
+      "format": "txt_table",
+      "role_hint": "counts"
+    },
+    {
+      "name": "GSE227627_metadata.txt.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE227nnn/GSE227627/suppl/GSE227627_metadata.txt.gz",
+      "size_bytes": 10263,
+      "format": "txt_table",
+      "role_hint": "metadata"
+    },
+    {
+      "name": "GSE227627_metadataST.txt.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE227nnn/GSE227627/suppl/GSE227627_metadataST.txt.gz",
+      "size_bytes": 94202,
+      "format": "txt_table",
+      "role_hint": null
+    }
+  ],
+  "directories": [],
+  "blockers": [],
+  "notes": []
+}

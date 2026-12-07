@@ -1,0 +1,20 @@
+{
+  "accession": "https://celltype.info/project/934/dataset/3016",
+  "portal": "url",
+  "kind": "dataset",
+  "landing_url": "https://celltype.info/project/934/dataset/3016",
+  "files": [
+    {
+      "name": "3016",
+      "url": "https://celltype.info/project/934/dataset/3016",
+      "size_bytes": null,
+      "format": "other",
+      "role_hint": null
+    }
+  ],
+  "directories": [],
+  "blockers": [],
+  "notes": [
+    "HEAD gave no size (status 200)"
+  ]
+}

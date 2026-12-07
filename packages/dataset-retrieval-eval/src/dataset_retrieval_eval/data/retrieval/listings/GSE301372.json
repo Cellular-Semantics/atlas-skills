@@ -1,0 +1,18 @@
+{
+  "accession": "GSE301372",
+  "portal": "geo",
+  "kind": "dataset",
+  "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE301372",
+  "files": [
+    {
+      "name": "GSE301372_VhlhKO_WT.rds",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE301nnn/GSE301372/suppl/GSE301372_VhlhKO_WT.rds",
+      "size_bytes": 72992577,
+      "format": "rds",
+      "role_hint": null
+    }
+  ],
+  "directories": [],
+  "blockers": [],
+  "notes": []
+}
