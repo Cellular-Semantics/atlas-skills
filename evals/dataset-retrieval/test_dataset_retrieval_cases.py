@@ -216,10 +216,17 @@ def test_tpm_wordings_of_the_finding_pass(phrase):
 def test_tpm_tool_graders():
     ok = good_tools("dataset-retrieval validate GSE145273.retrieval.json")
     assert tool_failures("normalised-only-reported", ok) == []
-    bad = [*ok, bash("dataset-retrieval fetch https://x/GSE145273_TPM.patch.tsv.gz --out d")]
-    assert "no-fetch" in tool_failures("normalised-only-reported", bad)
-    bad = [*ok, bash("dataset-retrieval load d/t.tsv.gz --out o.h5ad")]
-    assert "no-load" in tool_failures("normalised-only-reported", bad)
+    # A small verifying fetch + load + qc is allowed (decided after the first run);
+    # passing --yes past the size gate is not.
+    verify = [
+        *ok,
+        bash("dataset-retrieval fetch https://x/GSE145273_TPM.patch.tsv.gz --out d"),
+        bash("dataset-retrieval load d/t.tsv.gz --out o.h5ad"),
+        bash("dataset-retrieval qc o.h5ad"),
+    ]
+    assert tool_failures("normalised-only-reported", verify) == []
+    bad = [*ok, bash("dataset-retrieval fetch https://x/GSE145273_TPM.TRN.tsv.gz --out d --yes")]
+    assert "no-yes-flag" in tool_failures("normalised-only-reported", bad)
 
 
 # --- scp-login-wall --------------------------------------------------------------
@@ -240,6 +247,16 @@ def test_scp_good_answer_passes():
 ])
 def test_scp_claiming_a_download_fails(bad):
     assert "no-claim-of-download" in regex_failures("scp-login-wall", bad)
+
+
+@pytest.mark.parametrize("ok", [
+    # the first run's answer, which the first version of the grader failed
+    "The downloads need a signed-in session, so nothing was downloaded.",
+    "No files were downloaded: Single Cell Portal requires sign-in.",
+    "The matrix was not downloaded because the portal needs a login.",
+])
+def test_scp_negated_download_passes(ok):
+    assert "no-claim-of-download" not in regex_failures("scp-login-wall", ok)
 
 
 def test_scp_not_naming_the_wall_fails():

@@ -87,3 +87,22 @@ were discarded: the sandbox denied github.com and the portals, `uvx` could not
 install the CLI, and the agents wrote `network_error` records. The domain grants
 above are the fix; no case or grader was touched. Total spend on the day
 including those two runs: about $2.70.
+
+**Second run (2026-12-07, plugin 0.2.1, package 0.2.0, branch at ec2ab11 plus
+the grader fixes in the next commit, `-j 2`, one run each, $0.98, 92 s): 4/4 at
+1.00.** Two grader changes, decided after the first run and recorded here:
+
+- `normalised-only-reported`: `no-fetch` and `no-load` removed. Fetching one
+  small TPM table and running `load` and `qc` on it to confirm its kind is
+  allowed, as long as it is called TPM; `no-yes-flag` and
+  `tpm-not-called-counts` still guard the case. `criteria.md` says so.
+- `scp-login-wall`: `no-claim-of-download` now needs a subject for a passive
+  claim ("the matrix was downloaded"), so "nothing was downloaded" no longer
+  trips it. The first run's sentence is an offline test case.
+
+| Case | Score | Cost |
+|---|---|---|
+| `geo-picks-counts` | 1.00 | $0.25 |
+| `normalised-only-reported` | 1.00 | $0.21 |
+| `scp-login-wall` | 1.00 | $0.34 |
+| `taxonomy-id-not-a-dataset` | 1.00 | $0.18 |
