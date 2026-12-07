@@ -1,0 +1,17 @@
+{
+  "description": "Checks every .retrieval.json the dataset-retrieval skill writes with Write, Edit or MultiEdit, or names in a Bash command: the record matches its schema, every chosen and rejected file name (and each chosen url) is in a listing `dataset-retrieval list-files` printed here rather than written from memory, a counts choice sits on a counts matrix, a taxonomy reference or a login-walled file is not reported as loaded, and the loaded h5ad has the shape, matrix kind, gene id type and sha256 the record gives. A bad record is flagged straight after the write, so it is fixed before the user is told anything. It does not stop the write itself, and a file written some other way is covered only by the `dataset-retrieval check` step in the skill.",
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/check_retrieval.py\"",
+            "timeout": 130
+          }
+        ]
+      }
+    ]
+  }
+}

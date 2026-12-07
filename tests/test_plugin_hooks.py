@@ -785,3 +785,262 @@ def test_the_gene_records_manifest_runs_after_the_write():
     assert hook["command"].endswith('/hooks/check_gene_records.py"')
     assert "${CLAUDE_PLUGIN_ROOT}" in hook["command"]
     assert CHECK_GENES.is_file()
+
+
+# -- dataset-retrieval: the retrieval record check ----------------------
+
+RETRIEVAL_HOOKS = HOOKS.parent.parent / "dataset-retrieval" / "hooks"
+CHECK_RETRIEVAL = RETRIEVAL_HOOKS / "check_retrieval.py"
+
+DATASET_RETRIEVAL_BIN = Path(sys.executable).parent / "dataset-retrieval"
+needs_dataset_retrieval = pytest.mark.skipif(
+    not DATASET_RETRIEVAL_BIN.exists(), reason="dataset-retrieval is not installed here")
+
+GSE_URL = ("https://ftp.ncbi.nlm.nih.gov/geo/series/GSE124nnn/GSE124847/suppl/"
+           "GSE124847_OLM_gene_counts.tsv.gz")
+RETRIEVAL = {
+    "schema_version": "1", "accession": "GSE124847", "portal": "geo", "landing_url": None,
+    "status": "blocked",
+    "chosen": [{"name": "GSE124847_OLM_gene_counts.tsv.gz", "url": GSE_URL, "role": "counts",
+                "reason": "Raw integer counts."}],
+    "rejected": [{"name": "GSE124847_OLM_tpm.tsv.gz", "reason": "TPM."}],
+    "blockers": [{"code": "labels_absent", "detail": "No per-cell labels in the deposit."}],
+}
+
+
+def listing_cache(tmp_path: Path, accession="GSE124847") -> Path:
+    """What an earlier `list-files` would have logged."""
+    d = tmp_path / "cache"
+    d.mkdir()
+    files = [{"name": "GSE124847_OLM_gene_counts.tsv.gz", "url": GSE_URL, "role_hint": "counts"},
+             {"name": "GSE124847_OLM_tpm.tsv.gz", "url": GSE_URL.replace("gene_counts", "tpm"),
+              "role_hint": "normalised"}]
+    (d / "listings.jsonl").write_text(json.dumps(
+        {"logged_at": "2026-12-07T00:00:00+00:00", "accession": accession, "portal": "geo",
+         "kind": "dataset", "files": files, "blockers": []}) + "\n")
+    return d
+
+
+def run_retrieval(payload, cache: Path, **env: str):
+    return run(CHECK_RETRIEVAL, payload, env={
+        "DATASET_RETRIEVAL_BIN": str(DATASET_RETRIEVAL_BIN),
+        "DATASET_RETRIEVAL_CACHE": str(cache), **env})
+
+
+def retrieval_file(tmp_path: Path, record, name="GSE124847.retrieval.json") -> Path:
+    path = tmp_path / name
+    path.write_text(json.dumps(record))
+    return path
+
+
+@needs_dataset_retrieval
+def test_a_correct_retrieval_record_passes(tmp_path):
+    result = run_retrieval(write_of(str(retrieval_file(tmp_path, RETRIEVAL))),
+                           listing_cache(tmp_path))
+    assert result.returncode == 0, result.stderr
+    assert result.stderr == ""
+
+
+@needs_dataset_retrieval
+def test_an_invented_file_is_flagged_with_what_to_do(tmp_path):
+    rec = {**RETRIEVAL, "chosen": [{**RETRIEVAL["chosen"][0], "name": "GSE124847_counts.csv"}]}
+    result = run_retrieval(write_of(str(retrieval_file(tmp_path, rec))), listing_cache(tmp_path))
+    assert result.returncode == 2
+    assert "unlisted_file: chosen[0].name" in result.stderr
+    assert "list-files" in result.stderr        # what to do, not just a refusal
+
+
+@needs_dataset_retrieval
+def test_an_accession_never_listed_is_flagged(tmp_path):
+    result = run_retrieval(write_of(str(retrieval_file(tmp_path, RETRIEVAL))),
+                           listing_cache(tmp_path, accession="GSE1"))
+    assert result.returncode == 2 and "never_listed" in result.stderr
+
+
+@needs_dataset_retrieval
+def test_a_retrieval_schema_violation_is_flagged(tmp_path):
+    rec = {**RETRIEVAL, "blockers": []}
+    result = run_retrieval(write_of(str(retrieval_file(tmp_path, rec))), listing_cache(tmp_path))
+    assert result.returncode == 2 and "schema: blockers" in result.stderr
+
+
+def test_a_retrieval_file_that_is_not_json_is_flagged(tmp_path):
+    path = tmp_path / "GSE1.retrieval.json"
+    path.write_text("{nope")
+    result = run(CHECK_RETRIEVAL, write_of(str(path)), env={"DATASET_RETRIEVAL_CACHE": str(tmp_path / "state"), "DATASET_RETRIEVAL_BIN": "/nonexistent"})
+    assert result.returncode == 2 and "not valid JSON" in result.stderr
+
+
+@needs_dataset_retrieval
+def test_a_bash_named_retrieval_file_is_checked(tmp_path):
+    path = retrieval_file(tmp_path, {**RETRIEVAL, "rejected": [{"name": "x", "reason": "r"}]})
+    payload = {"tool_name": "Bash", "tool_input": {"command": f"cat > {path} <<'EOF'\n{{}}\nEOF"}}
+    result = run_retrieval(payload, listing_cache(tmp_path))
+    assert result.returncode == 2 and "unlisted_file: rejected[0].name" in result.stderr
+
+
+@needs_dataset_retrieval
+def test_a_relative_retrieval_path_resolves_against_the_hook_cwd(tmp_path):
+    retrieval_file(tmp_path, RETRIEVAL)
+    payload = {**write_of("GSE124847.retrieval.json"), "cwd": str(tmp_path)}
+    assert run_retrieval(payload, listing_cache(tmp_path, accession="GSE1")).returncode == 2
+
+
+def test_only_a_retrieval_record_is_checked(tmp_path):
+    other = retrieval_file(tmp_path, {"nonsense": True}, name="record.json")
+    result = run(CHECK_RETRIEVAL, write_of(str(other)),
+                 env={"DATASET_RETRIEVAL_CACHE": str(tmp_path / "state"), "DATASET_RETRIEVAL_BIN": "/nonexistent"})
+    assert result.returncode == 0
+    assert result.stderr == ""
+
+
+def test_a_retrieval_checker_that_cannot_run_says_so(tmp_path):
+    path = retrieval_file(tmp_path, RETRIEVAL)
+    result = run(CHECK_RETRIEVAL, write_of(str(path)),
+                 env={"DATASET_RETRIEVAL_CACHE": str(tmp_path / "state"), "DATASET_RETRIEVAL_BIN": "/nonexistent/dataset-retrieval"})
+    assert result.returncode == 0
+    assert "unchecked" in result.stderr
+    assert "additionalContext" in result.stdout     # the model sees it, not only the log
+
+
+def fake_checker(tmp_path: Path, code: int, stdout: str, stderr: str) -> Path:
+    script = tmp_path / "fake-dataset-retrieval"
+    script.write_text("#!/bin/sh\n"
+                      f"echo \"$2\" >> {tmp_path / 'checked.log'}\n"
+                      f"printf '%s' {json.dumps(stdout)}\n"
+                      f"printf '%s' {json.dumps(stderr)} >&2\n"
+                      f"exit {code}\n")
+    script.chmod(0o755)
+    return script
+
+
+@pytest.mark.parametrize("stdout,stderr", [
+    # argparse on an install without `check`
+    ("", "dataset-retrieval: error: argument command: invalid choice: 'check'"),
+    # uvx unable to fetch the pinned archive (offline, tag not yet published)
+    ("", "error: Failed to download distribution"),
+    # JSON, but not a failing verdict
+    ('{"file": "x", "ok": true, "problems": [], "unchecked": []}', ""),
+])
+def test_an_exit_2_that_is_not_the_checkers_verdict_fails_open(tmp_path, stdout, stderr):
+    path = retrieval_file(tmp_path, RETRIEVAL)
+    fake = fake_checker(tmp_path, 2, stdout, stderr)
+    result = run(CHECK_RETRIEVAL, write_of(str(path)), env={"DATASET_RETRIEVAL_CACHE": str(tmp_path / "state"), "DATASET_RETRIEVAL_BIN": str(fake)})
+    assert result.returncode == 0
+    assert "unchecked" in result.stderr and "additionalContext" in result.stdout
+
+
+def test_an_exit_2_with_the_checkers_verdict_is_flagged(tmp_path):
+    path = retrieval_file(tmp_path, RETRIEVAL)
+    verdict = json.dumps({"file": str(path), "ok": False,
+                          "problems": ["unlisted_file: chosen[0].name 'x'"], "unchecked": []})
+    fake = fake_checker(tmp_path, 2, verdict, "unlisted_file: chosen[0].name 'x'\n")
+    result = run(CHECK_RETRIEVAL, write_of(str(path)), env={"DATASET_RETRIEVAL_CACHE": str(tmp_path / "state"), "DATASET_RETRIEVAL_BIN": str(fake)})
+    assert result.returncode == 2
+    assert "unlisted_file" in result.stderr
+
+
+@pytest.mark.parametrize(
+    "payload",
+    ["", "not json at all", "[]", "{}", '{"tool_input": {}}', '{"tool_input": null}',
+     '{"tool_input": {"file_path": 3}}'],
+)
+def test_malformed_input_does_not_block_a_retrieval_write(payload):
+    assert run(CHECK_RETRIEVAL, payload).returncode == 0
+
+
+def test_the_retrieval_manifest_runs_after_the_write():
+    """PostToolUse: the check reads the file, so it has to be on disk."""
+    manifest = json.loads((RETRIEVAL_HOOKS / "hooks.json").read_text())
+    events = manifest["hooks"]
+    assert set(events) == {"PostToolUse"}
+    (entry,) = events["PostToolUse"]
+    assert "Write" in entry["matcher"] and "Edit" in entry["matcher"]
+    assert "Bash" in entry["matcher"]
+    (hook,) = entry["hooks"]
+    assert hook["command"].endswith('/hooks/check_retrieval.py"')
+    assert "${CLAUDE_PLUGIN_ROOT}" in hook["command"]
+    assert CHECK_RETRIEVAL.is_file()
+
+
+# -- records a Bash command writes under a name built in the shell (found in review)
+
+FAILING = json.dumps({"file": "x", "ok": False, "problems": ["unlisted_file: x"],
+                      "unchecked": []})
+
+
+def bash_at(cwd: Path, command: str) -> dict:
+    return {"tool_name": "Bash", "tool_input": {"command": command}, "cwd": str(cwd)}
+
+
+def run_fake(tmp_path: Path, payload, code=2, stdout=FAILING):
+    fake = fake_checker(tmp_path, code, stdout, "unlisted_file: x\n")
+    return run(CHECK_RETRIEVAL, payload, env={
+        "DATASET_RETRIEVAL_BIN": str(fake), "DATASET_RETRIEVAL_CACHE": str(tmp_path / "state")})
+
+
+def checked(tmp_path: Path) -> list[str]:
+    log = tmp_path / "checked.log"
+    return log.read_text().split() if log.exists() else []
+
+
+VAR_WRITE = 'ACC=GSE999999\nOUT="${ACC}.retrieval.json"\ncat > "$OUT" <<EOF\n{}\nEOF'
+
+
+@pytest.mark.parametrize("where", [".", "out"])
+def test_a_record_named_through_a_shell_variable_is_still_checked(tmp_path, where):
+    work = tmp_path / "work"
+    (work / where).mkdir(parents=True, exist_ok=True)
+    rec = retrieval_file(work / where, RETRIEVAL, name="GSE999999.retrieval.json")
+    result = run_fake(tmp_path, bash_at(work, VAR_WRITE))
+    assert result.returncode == 2 and "unlisted_file" in result.stderr
+    assert checked(tmp_path) == [str(rec.resolve())]
+
+
+def test_an_unchanged_record_is_not_rechecked_after_every_command(tmp_path):
+    work = tmp_path / "work"
+    work.mkdir()
+    rec = retrieval_file(work, RETRIEVAL, name="GSE999999.retrieval.json")
+    assert run_fake(tmp_path, bash_at(work, VAR_WRITE)).returncode == 2
+    assert run_fake(tmp_path, bash_at(work, "ls")).returncode == 0
+    assert len(checked(tmp_path)) == 1
+    rec.write_text(json.dumps({**RETRIEVAL, "notes": ["changed"]}))
+    os.utime(rec, ns=(rec.stat().st_atime_ns, rec.stat().st_mtime_ns + 10**9))
+    assert run_fake(tmp_path, bash_at(work, "ls")).returncode == 2
+    assert len(checked(tmp_path)) == 2
+
+
+def test_an_old_record_is_not_swept_up_by_an_unrelated_command(tmp_path):
+    work = tmp_path / "work"
+    work.mkdir()
+    rec = retrieval_file(work, RETRIEVAL, name="GSE999999.retrieval.json")
+    old = rec.stat().st_mtime - 3600
+    os.utime(rec, (old, old))
+    assert run_fake(tmp_path, bash_at(work, "ls")).returncode == 0
+    assert checked(tmp_path) == []
+
+
+def test_a_check_that_could_not_run_is_retried(tmp_path):
+    work = tmp_path / "work"
+    work.mkdir()
+    retrieval_file(work, RETRIEVAL, name="GSE999999.retrieval.json")
+    assert run_fake(tmp_path, bash_at(work, VAR_WRITE), code=1, stdout="").returncode == 0
+    assert run_fake(tmp_path, bash_at(work, "ls")).returncode == 2
+    assert len(checked(tmp_path)) == 2
+
+
+def test_a_built_name_that_turns_up_nowhere_is_reported_unchecked(tmp_path):
+    work = tmp_path / "work"
+    work.mkdir()
+    result = run_fake(tmp_path, bash_at(work, VAR_WRITE))
+    assert result.returncode == 0
+    assert "cannot resolve" in result.stderr and "additionalContext" in result.stdout
+    assert checked(tmp_path) == []
+
+
+def test_hidden_directories_are_not_scanned(tmp_path):
+    work = tmp_path / "work"
+    (work / ".venv").mkdir(parents=True)
+    retrieval_file(work / ".venv", RETRIEVAL, name="GSE999999.retrieval.json")
+    assert run_fake(tmp_path, bash_at(work, "ls")).returncode == 0
+    assert checked(tmp_path) == []

@@ -51,6 +51,9 @@ packages/paper-access/.venv/bin/python -m pytest tests "$@"
 # The gene records check: its catch rate against mutated records, and its
 # hook end to end. Both need gene-identity, which only its own venv has.
 packages/gene-identity/.venv/bin/python -m pytest evals/gene-identity tests/test_plugin_hooks.py "$@"
+# The retrieval records check: its catch rate against mutated records, and its
+# hook end to end. Both need dataset-retrieval, which only its own venv has.
+packages/dataset-retrieval/.venv/bin/python -m pytest evals/dataset-retrieval tests/test_plugin_hooks.py "$@"
 # cell-positions needs pandas 2 (anndata), so it has its own venv; its hooks
 # are run again there so the real-CLI test is not skipped. The real-data tests
 # and the catch rate need the converted ABC Atlas files: see datasets/README.md.

@@ -75,9 +75,11 @@ jobs:
       - run: .venv-cell-positions/bin/python -m pytest packages/cell-positions tests/test_spatial_hooks.py tests/test_datasets.py -q
       # dataset-retrieval needs pandas 2 for the same reason (anndata). No
       # network: portal calls go through mock transports and local fixtures.
+      # Its record check's hook (run again here so the real-CLI hook test is not
+      # skipped) and catch rate need dataset-retrieval, which only this venv has.
       - run: uv venv --python ${{ matrix.python }} .venv-dataset-retrieval
       - run: uv pip install --python .venv-dataset-retrieval/bin/python -e "packages/dataset-retrieval[test]"
-      - run: .venv-dataset-retrieval/bin/python -m pytest packages/dataset-retrieval -q
+      - run: .venv-dataset-retrieval/bin/python -m pytest packages/dataset-retrieval evals/dataset-retrieval tests/test_plugin_hooks.py -q
 
   pins-report:
     # Python-independent, so not in the matrix above.
