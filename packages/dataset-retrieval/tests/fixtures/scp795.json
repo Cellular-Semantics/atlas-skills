@@ -1,0 +1,59 @@
+{
+ "accession": "SCP795",
+ "name": "A transcriptomic atlas of the mouse cerebellum ",
+ "public": true,
+ "detached": false,
+ "cell_count": 766811,
+ "gene_count": 24458,
+ "description": "A transcriptomic atlas of mouse cerebellar cortex comprehensively defines cell typesVelina Kozareva*, Caroline Martin*, Tomas Osorno, Stephanie Rudolph, Chong Guo, Charles Vanderburg, Naeem Nadaf, Avi",
+ "study_files": [
+  {
+   "name": "gene_sorted-raw_matrix.mtx.gz",
+   "file_type": "MM Coordinate Matrix",
+   "description": "Raw gene expression",
+   "bucket_location": "gene_sorted-raw_matrix.mtx.gz",
+   "upload_file_size": 2833230947,
+   "download_url": "https://singlecell.broadinstitute.org/single_cell/api/v1/site/studies/SCP795/download?filename=gene_sorted-raw_matrix.mtx.gz"
+  },
+  {
+   "name": "genes_cerebellum.tsv",
+   "file_type": "10X Genes File",
+   "description": "Adult Mouse - Raw genes from expression matrix",
+   "bucket_location": "genes_cerebellum.tsv",
+   "upload_file_size": 179023,
+   "download_url": "https://singlecell.broadinstitute.org/single_cell/api/v1/site/studies/SCP795/download?filename=genes_cerebellum.tsv"
+  },
+  {
+   "name": "barcodes_cerebellum.tsv",
+   "file_type": "10X Barcodes File",
+   "description": "Adult Mouse - Raw barcodes from expression matrix",
+   "bucket_location": "barcodes_cerebellum.tsv",
+   "upload_file_size": 16114762,
+   "download_url": "https://singlecell.broadinstitute.org/single_cell/api/v1/site/studies/SCP795/download?filename=barcodes_cerebellum.tsv"
+  },
+  {
+   "name": "cb_annotated_object.RDS",
+   "file_type": "Seurat",
+   "description": "Adult Mouse - Annotated Seurat object",
+   "bucket_location": "cb_annotated_object.RDS",
+   "upload_file_size": 5319431822,
+   "download_url": "https://singlecell.broadinstitute.org/single_cell/api/v1/site/studies/SCP795/download?filename=cb_annotated_object.RDS"
+  },
+  {
+   "name": "cb_dev_counts.RDS",
+   "file_type": "Seurat",
+   "description": "Developmental mouse - Unannotated count data (sparse matrix format) ",
+   "bucket_location": "cb_dev_counts.RDS",
+   "upload_file_size": 867706892,
+   "download_url": "https://singlecell.broadinstitute.org/single_cell/api/v1/site/studies/SCP795/download?filename=cb_dev_counts.RDS"
+  },
+  {
+   "name": "golgi_joint_tsne",
+   "file_type": "Cluster",
+   "description": "Mouse + Human Golgi - Integrated tSNE clustering coordinates",
+   "bucket_location": "golgi_joint_tsne.tsv",
+   "upload_file_size": 316007,
+   "download_url": "https://singlecell.broadinstitute.org/single_cell/api/v1/site/studies/SCP795/download?filename=golgi_joint_tsne.tsv"
+  }
+ ]
+}

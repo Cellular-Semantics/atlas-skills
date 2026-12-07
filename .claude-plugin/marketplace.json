@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "Portal-agnostic agentic skills for working with published single-cell atlases and the literature behind them. Each skill installs on its own.",
-    "version": "0.10.0"
+    "version": "0.11.0"
   },
   "plugins": [
     {
@@ -40,9 +40,14 @@
       "description": "Convert per-cell spatial transcriptomics tables into one AnnData layout, and test literature claims about where cell types sit relative to each other at a stated scale, with checked evidence records."
     },
     {
+      "name": "dataset-retrieval",
+      "source": "./plugins/dataset-retrieval",
+      "description": "Turn a dataset accession or URL (GEO, CELLxGENE, Single Cell Portal, ArrayExpress, Allen Brain Cell Atlas) into a loaded, QC'd h5ad: list the deposit, choose counts over normalised and single-cell over spatial, check memory first, and report blockers instead of substituting files."
+    },
+    {
       "name": "atlas-tools",
       "source": "./plugins/atlas-tools",
-      "description": "Convenience bundle: both h5ad plugins together. Carries no skills of its own."
+      "description": "Convenience bundle: the h5ad and dataset plugins together (remote-h5ad-obs, author-annotation-columns, dataset-retrieval). Carries no skills of its own."
     }
   ]
 }

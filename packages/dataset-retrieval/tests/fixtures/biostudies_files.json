@@ -1,0 +1,82 @@
+{
+ "items": [
+  {
+   "path": "45_2_matrix.mtx",
+   "file_position": "1",
+   "Description": "Processed Data",
+   "Size": 191597511,
+   "file_type": "file",
+   "file_owner": "E-MTAB-12096",
+   "type": "file",
+   "Section": "processed-data",
+   "isDirectory": "false",
+   "Name": "45_2_matrix.mtx"
+  },
+  {
+   "path": "74_2_matrix.mtx",
+   "file_position": "2",
+   "Description": "Processed Data",
+   "Size": 246256239,
+   "file_type": "file",
+   "file_owner": "E-MTAB-12096",
+   "type": "file",
+   "Section": "processed-data",
+   "isDirectory": "false",
+   "Name": "74_2_matrix.mtx"
+  },
+  {
+   "path": "75_1_barcodes.tsv",
+   "file_position": "3",
+   "Description": "Processed Data",
+   "Size": 106818,
+   "file_type": "file",
+   "file_owner": "E-MTAB-12096",
+   "type": "file",
+   "Section": "processed-data",
+   "isDirectory": "false",
+   "Name": "75_1_barcodes.tsv"
+  },
+  {
+   "path": "45_3_barcodes.tsv",
+   "file_position": "4",
+   "Description": "Processed Data",
+   "Size": 109440,
+   "file_type": "file",
+   "file_owner": "E-MTAB-12096",
+   "type": "file",
+   "Section": "processed-data",
+   "isDirectory": "false",
+   "Name": "45_3_barcodes.tsv"
+  },
+  {
+   "path": "46_2_barcodes.tsv",
+   "file_position": "5",
+   "Description": "Processed Data",
+   "Size": 314241,
+   "file_type": "file",
+   "file_owner": "E-MTAB-12096",
+   "type": "file",
+   "Section": "processed-data",
+   "isDirectory": "false",
+   "Name": "46_2_barcodes.tsv"
+  },
+  {
+   "path": "45_1_matrix.mtx",
+   "file_position": "6",
+   "Description": "Processed Data",
+   "Size": 116772479,
+   "file_type": "file",
+   "file_owner": "E-MTAB-12096",
+   "type": "file",
+   "Section": "processed-data",
+   "isDirectory": "false",
+   "Name": "45_1_matrix.mtx"
+  }
+ ],
+ "pagination": {
+  "offset": 0,
+  "limit": 25,
+  "total": 49,
+  "filtered": 49
+ }
+}
