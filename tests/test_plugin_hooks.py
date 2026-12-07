@@ -903,6 +903,42 @@ def test_a_retrieval_checker_that_cannot_run_says_so(tmp_path):
     assert "additionalContext" in result.stdout     # the model sees it, not only the log
 
 
+def fake_checker(tmp_path: Path, code: int, stdout: str, stderr: str) -> Path:
+    script = tmp_path / "fake-dataset-retrieval"
+    script.write_text("#!/bin/sh\n"
+                      f"printf '%s' {json.dumps(stdout)}\n"
+                      f"printf '%s' {json.dumps(stderr)} >&2\n"
+                      f"exit {code}\n")
+    script.chmod(0o755)
+    return script
+
+
+@pytest.mark.parametrize("stdout,stderr", [
+    # argparse on an install without `check`
+    ("", "dataset-retrieval: error: argument command: invalid choice: 'check'"),
+    # uvx unable to fetch the pinned archive (offline, tag not yet published)
+    ("", "error: Failed to download distribution"),
+    # JSON, but not a failing verdict
+    ('{"file": "x", "ok": true, "problems": [], "unchecked": []}', ""),
+])
+def test_an_exit_2_that_is_not_the_checkers_verdict_fails_open(tmp_path, stdout, stderr):
+    path = retrieval_file(tmp_path, RETRIEVAL)
+    fake = fake_checker(tmp_path, 2, stdout, stderr)
+    result = run(CHECK_RETRIEVAL, write_of(str(path)), env={"DATASET_RETRIEVAL_BIN": str(fake)})
+    assert result.returncode == 0
+    assert "unchecked" in result.stderr and "additionalContext" in result.stdout
+
+
+def test_an_exit_2_with_the_checkers_verdict_is_flagged(tmp_path):
+    path = retrieval_file(tmp_path, RETRIEVAL)
+    verdict = json.dumps({"file": str(path), "ok": False,
+                          "problems": ["unlisted_file: chosen[0].name 'x'"], "unchecked": []})
+    fake = fake_checker(tmp_path, 2, verdict, "unlisted_file: chosen[0].name 'x'\n")
+    result = run(CHECK_RETRIEVAL, write_of(str(path)), env={"DATASET_RETRIEVAL_BIN": str(fake)})
+    assert result.returncode == 2
+    assert "unlisted_file" in result.stderr
+
+
 @pytest.mark.parametrize(
     "payload",
     ["", "not json at all", "[]", "{}", '{"tool_input": {}}', '{"tool_input": null}',

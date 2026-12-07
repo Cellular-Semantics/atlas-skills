@@ -27,7 +27,8 @@ Exit codes:
          Exit 0 stderr never reaches the model, so "unchecked" is also sent as
          ``additionalContext`` on stdout, which does.
     2 -- a file that fails (including one that is not JSON); the file is written,
-         and Claude sees stderr
+         and Claude sees stderr. A checker's exit 2 counts only when its stdout is
+         ``check``'s JSON with ``ok: false``: uvx and argparse also exit 2.
 """
 
 from __future__ import annotations
@@ -61,6 +62,16 @@ def records_paths(hook_input: dict) -> list[str]:
     return []
 
 
+def is_verdict(stdout: str) -> bool:
+    """Whether stdout is ``check``'s own report of a failing record."""
+    try:
+        report = json.loads(stdout)
+    except ValueError:
+        return False
+    return (isinstance(report, dict) and report.get("ok") is False
+            and isinstance(report.get("problems"), list) and bool(report["problems"]))
+
+
 def check_file(path: Path) -> tuple[int, str, str]:
     """``(exit code, problems for the model, unchecked notice)`` for one file."""
     try:
@@ -84,8 +95,10 @@ def check_file(path: Path) -> tuple[int, str, str]:
     if proc.returncode == 0:
         # Pass, possibly with checks that could not run: say so.
         return 0, "", (proc.stderr if "UNCHECKED" in proc.stderr else "")
-    if proc.returncode != 2:
-        # Not a verdict on the file: the checker itself failed.
+    if proc.returncode != 2 or not is_verdict(proc.stdout):
+        # Not a verdict on the file: the checker itself failed. uvx and argparse exit 2
+        # too (no network, the pinned tag not published yet, an install without
+        # `check`), so exit 2 counts only with the checker's own JSON beside it.
         return 0, "", (f"dataset-retrieval check failed (exit {proc.returncode}); the "
                        f"record {path} is unchecked\n{proc.stderr}")
     return 2, proc.stderr + (
