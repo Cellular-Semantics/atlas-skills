@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Cellular-Semantics/atlas-skills/packages/dataset-retrieval/fetch.schema.json",
+  "title": "dataset-retrieval fetch output",
+  "description": "A downloaded file with its sha256.",
+  "type": "object",
+  "properties": {
+    "url": {
+      "type": "string"
+    },
+    "path": {
+      "type": "string"
+    },
+    "size_bytes": {
+      "type": "integer"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "cached": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "url",
+    "path",
+    "size_bytes",
+    "sha256",
+    "cached"
+  ],
+  "additionalProperties": false
+}

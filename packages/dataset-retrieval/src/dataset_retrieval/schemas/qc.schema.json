@@ -1,0 +1,223 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Cellular-Semantics/atlas-skills/packages/dataset-retrieval/qc.schema.json",
+  "title": "dataset-retrieval qc output",
+  "description": "What an h5ad holds: matrix kind of X and raw.X, gene id type, species guess. No judgement about labels.",
+  "type": "object",
+  "properties": {
+    "path": {
+      "type": "string"
+    },
+    "n_cells": {
+      "type": "integer"
+    },
+    "n_genes": {
+      "type": "integer"
+    },
+    "X": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/Matrix"
+        }
+      ]
+    },
+    "raw_X": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/Matrix"
+        }
+      ]
+    },
+    "var": {
+      "$ref": "#/$defs/Var"
+    },
+    "raw_var": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/Var"
+        }
+      ]
+    },
+    "obs_columns": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "usable_counts": {
+      "enum": [
+        "X",
+        "raw.X",
+        null
+      ]
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "path",
+    "n_cells",
+    "n_genes",
+    "X",
+    "raw_X",
+    "var",
+    "raw_var",
+    "obs_columns",
+    "usable_counts",
+    "warnings"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "Matrix": {
+      "type": "object",
+      "properties": {
+        "shape": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "dtype": {
+          "type": "string"
+        },
+        "sparse": {
+          "type": "boolean"
+        },
+        "sampled_rows": {
+          "type": "integer"
+        },
+        "all_integer": {
+          "type": "boolean"
+        },
+        "non_negative": {
+          "type": "boolean"
+        },
+        "has_nan": {
+          "type": "boolean"
+        },
+        "min": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "max": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "row_sum_median": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "row_sum_iqr": {
+          "type": "array",
+          "items": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "row_sum_cv": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "kind": {
+          "enum": [
+            "counts",
+            "normalised_total",
+            "log_normalised",
+            "scaled",
+            "unknown"
+          ]
+        }
+      },
+      "required": [
+        "shape",
+        "dtype",
+        "sparse",
+        "sampled_rows",
+        "all_integer",
+        "non_negative",
+        "has_nan",
+        "min",
+        "max",
+        "row_sum_median",
+        "row_sum_iqr",
+        "row_sum_cv",
+        "kind"
+      ],
+      "additionalProperties": false
+    },
+    "Var": {
+      "type": "object",
+      "properties": {
+        "gene_id_type": {
+          "enum": [
+            "ensembl",
+            "entrez",
+            "symbol",
+            "mixed",
+            "unknown"
+          ]
+        },
+        "species_guess": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "basis": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "n_genes": {
+          "type": "integer"
+        },
+        "duplicate_var_names": {
+          "type": "integer"
+        },
+        "columns": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "gene_id_type",
+        "species_guess",
+        "basis",
+        "n_genes",
+        "duplicate_var_names",
+        "columns"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

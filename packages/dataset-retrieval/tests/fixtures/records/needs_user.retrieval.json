@@ -1,0 +1,18 @@
+{
+  "schema_version": "1",
+  "accession": "GSE280167",
+  "portal": "geo",
+  "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE280167",
+  "status": "needs_user",
+  "chosen": [],
+  "rejected": [],
+  "blockers": [
+    {
+      "code": "ambiguous_choice",
+      "detail": "Four sample bundles; the request does not say which tissue."
+    }
+  ],
+  "questions": [
+    "Which tissue do you want: cortex or hippocampus?"
+  ]
+}

@@ -22,7 +22,7 @@ Each Bash call is a fresh, non-interactive shell, so an `alias` does not
 survive. Put this function at the start of every command that uses it:
 
 ```bash
-dataset-retrieval() { uvx -q --from "${DATASET_RETRIEVAL_FROM:-dataset-retrieval @ https://github.com/Cellular-Semantics/atlas-skills/archive/refs/tags/pkg-dataset-retrieval--v0.1.0.tar.gz#subdirectory=packages/dataset-retrieval}" dataset-retrieval "$@"; }
+dataset-retrieval() { uvx -q --from "${DATASET_RETRIEVAL_FROM:-dataset-retrieval @ https://github.com/Cellular-Semantics/atlas-skills/archive/refs/tags/pkg-dataset-retrieval--v0.2.0.tar.gz#subdirectory=packages/dataset-retrieval}" dataset-retrieval "$@"; }
 ```
 
 Needs `uv`. R with Seurat and SeuratDisk is needed only for RDS, and that path
@@ -30,12 +30,16 @@ is best effort. Every subcommand prints JSON.
 
 | Command | Does |
 |---|---|
-| `list-files ACCESSION_OR_URL` | `portal`, `kind` (`dataset`, `taxonomy_reference`, `unknown`), `landing_url`, `files` (`name`, `url`, `size_bytes`, `format`, `role_hint`; GEO tar members carry `archive`, CELLxGENE files `dataset_title` and `cell_count`, SCP files `blocker`), `directories` (ABC sub-prefixes), `blockers`, `notes`. Accepts `GSE…`, `SCP…`, `E-MTAB-…`, a CELLxGENE dataset or collection UUID or URL, `abc:PREFIX` or `s3://allen-brain-cell-atlas/…`, `CCN…`, `nemo:`/`dat-`/`bil:`, or any file URL |
+| `list-files ACCESSION_OR_URL` | `portal`, `kind` (`dataset`, `taxonomy_reference`), `landing_url`, `files` (`name`, `url`, `size_bytes`, `format`, `role_hint`; GEO tar members carry `archive`, CELLxGENE files `dataset_title` and `cell_count`, SCP files `blocker`), `directories` (ABC sub-prefixes), `blockers`, `notes`. Accepts `GSE…`, `SCP…`, `E-MTAB-…`, a CELLxGENE dataset or collection UUID or URL, `abc:PREFIX` or `s3://allen-brain-cell-atlas/…`, `CCN…`, `nemo:`/`dat-`/`bil:`, or any file URL |
 | `preflight PATH [--workdir DIR]` | `n_cells`, `n_genes`, `est_memory_gb`, `available_memory_gb`, `fits_memory`, `free_disk_gb`, `file_size_gb`, `notes`. Reports; never prompts |
 | `fetch URL --out DIR [--yes] [--max-bytes N]` | downloads, records sha256. Refuses with blocker `confirm_size` when the size is unknown or over 2 GiB without `--yes` |
 | `load PATH... --out OUT.h5ad` | one h5ad from h5ad, 10x mtx (`genes.tsv` or `features.tsv`), 10x `.h5`, loom, dense CSV/TSV, several samples (`obs['sample']`), exon+intron (`--sum`), a metadata table (`--metadata T --metadata-key COL`). Options include `--format`, `--genes-in rows\|cols\|auto`, `--sample-names` |
+| `validate FILE` | checks a `*.retrieval.json` against the record schema, offline. Prints `{file, valid}`; exit 2 with `problems` when it is not valid |
+| `schema [--record\|--listing\|--qc\|--preflight\|--fetch\|--load\|--blocker]` | prints a JSON Schema (default: the record) |
 | `qc H5AD` | `n_cells`, `n_genes`; per matrix (`X`, `raw_X`): `all_integer`, `non_negative`, row-sum median and CV, `kind` (`counts`, `normalised_total`, `log_normalised`, `scaled`, `unknown`); `var`: `gene_id_type`, `species_guess` with its `basis`, `duplicate_var_names`; `obs_columns`; `usable_counts` (`"X"`, `"raw.X"` or null); `warnings`. Samples up to 1000 rows; never loads the whole matrix |
 
+Every output below is checked against its schema (`dataset-retrieval schema
+--listing`, `--qc`, …) before it is printed, so the field names are fixed.
 A blocker from the CLI is JSON with `blocker` and `message`, and a nonzero
 exit: 2 bad input (`unreadable_input`, `unrecognised_identifier`, `not_found`,
 `no_overlap`, …), 3 `confirm_size`, 4 R (`r_unavailable`,
@@ -61,7 +65,9 @@ decide anything.
    or disk, stop (below).
 6. **`load`**, then **`qc`**. The `kind` of the matrix you will use is part of
    your answer.
-7. **Hand off** the choice of label column to `author-annotation-columns`.
+7. **Write the record**, `<accession>.retrieval.json` (below), then run
+   `dataset-retrieval validate` on it and fix what it reports.
+8. **Hand off** the choice of label column to `author-annotation-columns`.
    Do not pick one here.
 
 ## Choosing among files
@@ -143,9 +149,43 @@ Judge by what the file is, not what it is called.
 Asking is cheap; a 5 GB wrong download is not. Do not pass `--yes` to get
 past a size prompt the caller has not seen.
 
+## The record
+
+Every run ends with a **retrieval record**: `<accession>.retrieval.json` in the
+working directory, one per dataset (for a local file, its name without the
+extension). It is the written form of the report. Its schema is
+`dataset-retrieval schema`. Fields, always present: `schema_version` (`"1"`),
+`accession` (as given), `portal` (the listing's, or `local` for a file path),
+`landing_url` (or null), `status`, `chosen` and `rejected` (files, with a
+`reason` each), `blockers` (`code`, `detail`, optional `file`). Optional:
+`labels` (`in_obs`, `in_metadata_file`, `elsewhere`, `absent`, with `detail`)
+and `notes`. A blocker `code` is one of the CLI's, or `normalised_only`,
+`raw_reads_only`, `no_counts`, `labels_absent`, `wrong_modality`,
+`insufficient_memory`, `insufficient_disk`, `taxonomy_reference`,
+`ambiguous_choice`.
+
+| status | use when | guaranteed | never set |
+|---|---|---|---|
+| `loaded` | an h5ad was written and `qc`ed | `chosen` non-empty (role `counts`, `metadata`, `labels`, `other`); `output` (`h5ad`, `n_cells`, `n_genes`, optional `sha256`); `qc` (`matrix_used` `X` or `raw.X`, `kind`, `gene_id_type`, `species_guess`, `usable_counts`) copied from `qc` | `questions` |
+| `blocked` | nothing usable can be loaded | at least one `blockers` entry naming the specific thing | `output`, `qc`, `questions` |
+| `needs_user` | a choice or a big download needs the caller | non-empty `questions`, each answerable | `output`, `qc` |
+
+A `loaded` record may still carry blockers that qualify it (`labels_absent`,
+`normalised_only` when the caller asked for the TPM anyway). Never write a
+`loaded` record for a file you did not `load` and `qc`.
+
+Run `dataset-retrieval validate FILE` before you report; exit 2 lists the
+problems. If it says the record is invalid, fix the record, not the check.
+
+**Not guaranteed:** that the chosen files exist in the deposit, that `qc.kind`
+matches the matrix in the h5ad, that `output.sha256` is the file's, or that a
+`reason` is right. The schema checks shape only; those are checks against the
+deposit and the file (L3 hook checks), not this schema.
+
 ## Reporting
 
-State, for each dataset: the accession and portal; the files chosen; the files
+The chat answer summarises the record; the record is the full account. State,
+for each dataset: the accession and portal; the files chosen; the files
 rejected and why; and the `kind` from `qc` for the matrix you used, with
 `usable_counts`. Name every blocker as the specific thing it is. The CLI's codes
 (`login_required`, `manual`, `unsupported_format`, `r_unavailable`,
@@ -155,8 +195,8 @@ list and `qc`, so say what they rest on. Never silently
 substitute another file for the one that was blocked: if the counts are not
 reachable and the TPM is, say that, and offer it.
 
-If labels are absent (no metadata, or per-sample only), say that too. The
-dataset is then loaded but not annotated.
+If labels are absent (no metadata, or per-sample only), say that too, and set
+`labels.status` to `absent`. The dataset is then loaded but not annotated.
 
 ## Traps
 
