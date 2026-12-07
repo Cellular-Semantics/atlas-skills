@@ -1,0 +1,49 @@
+{
+ "collection_id": "af893e86-8e9f-41f1-a474-ef05359b1fb7",
+ "collection_url": "https://cellxgene.cziscience.com/collections/af893e86-8e9f-41f1-a474-ef05359b1fb7",
+ "name": "Single-cell transcriptomic atlas for adult human retina",
+ "doi": "10.1016/j.xgen.2023.100298",
+ "visibility": "PUBLIC",
+ "datasets": [
+  {
+   "dataset_id": "ed419b4e-db9b-40f1-8593-68fdf8dfb076",
+   "dataset_version_id": "c8da6eeb-84d7-4379-a332-1bf6107859d6",
+   "title": "Non-neuronal cells in human retina",
+   "cell_count": 18011,
+   "feature_count": 30172,
+   "organism": [
+    {
+     "label": "Homo sapiens",
+     "ontology_term_id": "NCBITaxon:9606"
+    }
+   ],
+   "assets": [
+    {
+     "filesize": 1433774383,
+     "filetype": "H5AD",
+     "url": "https://datasets.cellxgene.cziscience.com/c8da6eeb-84d7-4379-a332-1bf6107859d6.h5ad"
+    }
+   ]
+  },
+  {
+   "dataset_id": "aad97cb5-f375-45ef-ae9d-178e7f5d5180",
+   "dataset_version_id": "9db639c3-5c9c-4b8f-b285-25ed5d335417",
+   "title": "Retinal ganglion cells in human retina",
+   "cell_count": 11617,
+   "feature_count": 30172,
+   "organism": [
+    {
+     "label": "Homo sapiens",
+     "ontology_term_id": "NCBITaxon:9606"
+    }
+   ],
+   "assets": [
+    {
+     "filesize": 806170493,
+     "filetype": "H5AD",
+     "url": "https://datasets.cellxgene.cziscience.com/9db639c3-5c9c-4b8f-b285-25ed5d335417.h5ad"
+    }
+   ]
+  }
+ ]
+}

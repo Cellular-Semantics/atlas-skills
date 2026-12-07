@@ -20,12 +20,14 @@ packages/obs-column-eval/          gold sets and metrics for the picker benchmar
 packages/paper-access/             paper retrieval + `paper-access` CLI
 packages/gene-identity/            gene name → NCBI Gene claimants + `gene-id` CLI
 packages/gene-identity-eval/       NLM-Gene gold cases and metrics for the gene-id-curation benchmark
+packages/dataset-retrieval/        accession/URL → h5ad: file listing, fetch, load, QC + `dataset-retrieval` CLI
 packages/paper-access-eval/       gold cases and metrics for the paper-access benchmark (resolution, availability)
 plugins/remote-h5ad-obs/           one skill
 plugins/author-annotation-columns/ one skill + the two picker sub-agents
 plugins/paper-access/              one skill + the identifier-provenance hooks
 plugins/gene-identity/             one skill: gene or protein name → NCBI Gene
-plugins/atlas-tools/               a bundle of the two h5ad plugins; no skills of its own
+plugins/dataset-retrieval/          one skill: accession or URL → loaded, QC'd h5ad
+plugins/atlas-tools/               a bundle of three plugins (both h5ad plugins and dataset-retrieval); no skills of its own
 evals/<plugin>/                    repo-only evals per plugin: behaviour cases, benchmarks
 docs/                              what the benchmarks measured
 .claude-plugin/                    marketplace manifest
@@ -46,9 +48,9 @@ claude plugin install remote-h5ad-obs@atlas-skills --scope local
 ```
 
 Install whichever plugins you want; they are independent. `atlas-tools` is a
-convenience bundle that pulls in the two h5ad plugins and nothing else — it
-carries no skills itself, so installing it and installing both separately give
-the same result.
+convenience bundle that pulls in the two h5ad plugins and `dataset-retrieval`
+and nothing else — it carries no skills itself, so installing it and installing
+the three separately give the same result.
 
 `--scope local` writes `.claude/settings.local.json`, which is gitignored by
 convention: the plugin is available in this checkout, for you, and nowhere else.
@@ -138,6 +140,11 @@ uvx --from "https://github.com/Cellular-Semantics/atlas-skills/archive/refs/tags
 stdout is a JSON summary with stable field names, including byte accounting;
 the obs table goes to `--out`.
 
+```sh
+uvx --from "dataset-retrieval @ https://github.com/Cellular-Semantics/atlas-skills/archive/refs/tags/pkg-dataset-retrieval--v0.1.0.tar.gz#subdirectory=packages/dataset-retrieval" \
+    dataset-retrieval list-files GSE124847
+```
+
 `--profile` prints a per-column summary — kind, cardinality, and sample values
 spread across the table — instead of reading obs. It works on a URL, and on an
 obs table already pulled to disk:
@@ -155,6 +162,7 @@ h5ad-obs obs.parquet --profile text   # free
 | `author-annotation-columns` | `author-annotation-columns` | works out which `obs` columns hold the authors' own cell type, tissue, developmental stage or disease, as opposed to the portal's standardised fields, cluster indices, protocol and QC |
 | `paper-access` | `paper-access` | retrieves a list of papers as tagged article XML where it can be had, probes how much of each a search index holds, and names the papers nobody can reach |
 | `gene-identity` | `gene-id-curation` | finds the NCBI Gene a gene or protein name in a paper refers to (`PV`, `CB`, `NeuN`), or says why it names no single gene; disambiguates abbreviations several genes claim and catches region names that look like genes |
+| `dataset-retrieval` | `dataset-retrieval` | turns a GEO, CELLxGENE, Single Cell Portal, ArrayExpress or Allen accession or URL into a loaded, QC'd h5ad: lists the deposit, chooses counts over normalised and single-cell over spatial, checks memory before downloading, and names blockers (login wall, TPM-only, unsupported format) rather than substituting a file |
 | `paper-access` | `retrieve-supplements` | fetches a paper's supplementary files, reading the list and the publisher's captions out of the article XML, and refuses to download half a gigabyte without asking |
 
 `author-annotation-columns` takes a `field_type` of `cell_type`, `tissue`,
@@ -202,6 +210,16 @@ answers a question is a separate job, and a retrieval record deliberately has no
 relevance field so that "not yet judged" cannot be read as "judged
 irrelevant". See
 [`docs/supplement-retrieval-plan.md`](docs/supplement-retrieval-plan.md).
+
+### dataset-retrieval
+
+Takes an accession or URL it was given; it does not search for datasets. The
+`dataset-retrieval` CLI lists a deposit's files, fetches with a size guard,
+loads h5ad, 10x, loom, dense tables and per-sample bundles into one h5ad, and
+runs a QC that says whether the matrix is counts. The skill is the judgement
+around it: three versions of one matrix, spatial files next to single-cell
+ones, TPM-only deposits, login walls. Anything it cannot reach is reported as a
+named blocker, never replaced by a different file.
 
 ## Portal clients live elsewhere
 

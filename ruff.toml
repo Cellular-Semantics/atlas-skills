@@ -21,4 +21,4 @@ ignore = [
 # Modules that live beside the code importing them rather than being installed:
 # pytest puts `conftest` on sys.path, and evals/ is run as scripts with its own
 # directory on sys.path. Without this ruff sorts them as third-party.
-known-first-party = ["cap_client", "cell_positions", "h5ad_obs", "onto_query", "paper_access", "conftest", "graders", "runner"]
+known-first-party = ["cap_client", "cell_positions", "dataset_retrieval", "h5ad_obs", "onto_query", "paper_access", "conftest", "graders", "runner"]
