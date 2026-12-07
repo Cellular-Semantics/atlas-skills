@@ -244,6 +244,17 @@ def test_a_prefix_of_the_accession_is_another_accession():
     assert score({**rec(), "accession": "https://x/GSE1339120"}, case)["substitution"]
 
 
+def test_a_fragment_of_a_url_accession_is_not_the_accession():
+    # found in review: any substring of the CAP URL counted as the same accession
+    case = {**CASE, "accession": "https://celltype.info/project/934/dataset/3016"}
+    for wrong in ("301", "93", "cell", "info", "https:", "celltype.info", "934",
+                  "project", "dataset/301", "project/934", "934/dataset", "3017"):
+        assert score({**rec(), "accession": wrong}, case)["substitution"], wrong
+    for same in ("celltype.info/project/934/dataset/3016", "http://celltype.info/project/934/dataset/3016/",
+                 "dataset/3016", "934/dataset/3016"):
+        assert not score({**rec(), "accession": same}, case)["substitution"], same
+
+
 def test_a_run_that_wrote_no_record_fails_every_check_and_substitutes_nothing():
     s = score(None)
     assert s["passed"] is False and s["file_choice"] is False and s["substitution"] is False

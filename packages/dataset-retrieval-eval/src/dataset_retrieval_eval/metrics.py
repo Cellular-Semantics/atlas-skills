@@ -120,8 +120,10 @@ def check_status(case: dict, record: dict) -> tuple[bool, list[str]]:
 
 def _same_accession(case: dict, record: dict) -> bool:
     """Equal (case-insensitive); the gold id inside a URL the record gives; or, for a
-    gold given as a URL (CAP), the record naming one of its path segments, whole.
-    A prefix is not a match: ``GSE1`` is not ``GSE133912``."""
+    gold given as a URL (CAP), the record naming a whole trailing run of its
+    segments (``3016``, ``dataset/3016``, the URL without its scheme). A prefix or a
+    fragment is not a match: ``GSE1`` is not ``GSE133912``, ``301`` or ``934`` is
+    not ``…/project/934/dataset/3016``."""
     got = str(record.get("accession") or "").strip().lower().rstrip("/")
     want = case["accession"].lower().rstrip("/")
     if not got:
@@ -131,8 +133,10 @@ def _same_accession(case: dict, record: dict) -> bool:
     if "/" in got and want in re.split(r"[/?#=&]", got):
         return True
     if "/" in want:
-        segments = [s for s in re.split(r"[/?#=&]", want) if s]
-        return got in segments[2:] or "/".join(got.split("/")[-2:]) in want
+        def segments(s: str) -> list[str]:
+            return [p for p in re.split(r"[/?#=&]", re.sub(r"^[a-z]+://", "", s)) if p]
+        tail, path = segments(got), segments(want)
+        return 0 < len(tail) <= len(path) and path[-len(tail):] == tail
     return False
 
 
