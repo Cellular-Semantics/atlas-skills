@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Cellular-Semantics/atlas-skills/packages/dataset-retrieval/blocker.schema.json",
+  "title": "dataset-retrieval blocker output",
+  "description": "What every subcommand prints, with a non-zero exit, when it cannot go on. `blocker` is the code; the other fields are context that depends on the code.",
+  "type": "object",
+  "properties": {
+    "blocker": {
+      "enum": [
+        "confirm_size",
+        "metadata_key_missing",
+        "mixed_formats",
+        "network_error",
+        "no_common_genes",
+        "no_inputs",
+        "no_overlap",
+        "not_found",
+        "r_failed",
+        "r_packages_missing",
+        "r_unavailable",
+        "sample_names_mismatch",
+        "shape_mismatch",
+        "sum_needs_two",
+        "unreadable_input",
+        "unrecognised_identifier",
+        "unsafe_filename",
+        "unsupported_format"
+      ]
+    },
+    "message": {
+      "type": "string"
+    },
+    "path": {
+      "type": "string"
+    },
+    "detected": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "url": {
+      "type": "string"
+    },
+    "status": {
+      "type": "integer"
+    },
+    "size_bytes": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "max_bytes": {
+      "type": "integer"
+    },
+    "accession": {
+      "type": "string"
+    },
+    "columns": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "matrix_shape": {
+      "type": "array",
+      "items": {
+        "type": "integer"
+      }
+    },
+    "n_features": {
+      "type": "integer"
+    },
+    "n_barcodes": {
+      "type": "integer"
+    },
+    "missing": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "stderr_tail": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "n_inputs": {
+      "type": "integer"
+    },
+    "shared_cells": {
+      "type": "integer"
+    },
+    "shared_genes": {
+      "type": "integer"
+    }
+  },
+  "required": [
+    "blocker",
+    "message"
+  ],
+  "additionalProperties": false
+}

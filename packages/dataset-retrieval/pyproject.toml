@@ -1,6 +1,6 @@
 [project]
 name = "dataset-retrieval"
-version = "0.1.0"
+version = "0.2.0"
 description = "Get a single-cell dataset from an accession, URL or local file to a loaded, quality-checked AnnData h5ad: preflight, list files, fetch, load, QC. Deterministic checks only; the judgement stays with the caller."
 readme = "README.md"
 requires-python = ">=3.11"
@@ -10,11 +10,13 @@ keywords = ["single-cell", "anndata", "h5ad", "geo", "cellxgene", "dataset"]
 # Patch releases only: `uvx` resolves fresh on every cold cache and ignores
 # uv.lock, so these ranges are what hold a released tag to what was tested.
 # pandas stays on 2.x: anndata from 0.12.7 requires pandas<3 (as in cell-positions).
+# jsonschema validates the CLI's own output and the skill's records.
 # No scanpy: the loaders are scipy/h5py/pandas, which keeps a cold uvx install small.
 dependencies = [
     "anndata~=0.12.19",
     "h5py~=3.16.0",
     "httpx~=0.28.1",
+    "jsonschema~=4.26.0",
     "numpy~=2.4.6",
     "pandas~=2.3.3",
     "psutil~=7.2.2",
@@ -37,7 +39,7 @@ build-backend = "setuptools.build_meta"
 where = ["src"]
 
 [tool.setuptools.package-data]
-dataset_retrieval = ["r/*.R"]
+dataset_retrieval = ["r/*.R", "schemas/*.schema.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

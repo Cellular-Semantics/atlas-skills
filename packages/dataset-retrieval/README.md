@@ -6,16 +6,17 @@ reports what it finds (files, sizes, matrix kind, gene ids, what blocks it) and 
 decides which file or which label column is the right one. That judgement belongs to the
 skill or person calling it.
 
-Every subcommand prints JSON to stdout with stable snake_case fields. A blocker is JSON
+Every subcommand prints JSON to stdout with stable snake_case fields, declared in JSON
+Schemas (see `schema`). A blocker is JSON
 with a `blocker` field and a non-zero exit code.
 
 ```bash
-uvx --from "dataset-retrieval @ https://github.com/Cellular-Semantics/atlas-skills/archive/refs/tags/pkg-dataset-retrieval--v0.1.0.tar.gz#subdirectory=packages/dataset-retrieval" dataset-retrieval --help
+uvx --from "dataset-retrieval @ https://github.com/Cellular-Semantics/atlas-skills/archive/refs/tags/pkg-dataset-retrieval--v0.2.0.tar.gz#subdirectory=packages/dataset-retrieval" dataset-retrieval --help
 ```
 
 Or from a checkout: `pip install -e "packages/dataset-retrieval[test]"`.
 
-Dependencies are anndata, numpy, scipy, pandas, h5py, httpx and psutil. There is no
+Dependencies are anndata, numpy, scipy, pandas, h5py, httpx, psutil and jsonschema. There is no
 scanpy: the mtx, 10x h5, loom and dense-table readers are written against scipy, h5py and
 pandas. RDS conversion needs R with Seurat and SeuratDisk on the machine (see `load`).
 
@@ -140,6 +141,43 @@ ALLCAPS reads as `human_or_primate` and Capitalised as `mouse_or_rat`),
 `usable_counts` is `"X"`, `"raw.X"` or null, and `warnings` lists what to look at (for
 example counts only in `raw.X`). The check functions (`dataset_retrieval.qc`) are usable
 from Python.
+
+### `schema [--record|--listing|--qc|--preflight|--fetch|--load|--blocker]`
+
+Prints a JSON Schema (draft 2020-12) and exits 0. The default is `--record`. Every
+subcommand validates its own output, success or blocker, against the matching schema
+(`list-files` against `--listing`, and so on; blockers against `--blocker`) before it
+prints. A mismatch is a bug and raises instead of printing invalid JSON. The schemas
+ship as package data under `dataset_retrieval/schemas/`.
+
+### `validate FILE`
+
+Checks a retrieval record against the record schema. Schema only, offline. Exit 0 and
+`{"file": ..., "valid": true}` when valid; exit 2 and
+`{"file": ..., "valid": false, "problems": [...]}` when not (a file that is missing or
+not JSON is a problem too).
+
+## The record
+
+The skill writes one `<accession>.retrieval.json` per dataset (schema:
+`dataset-retrieval schema`). Top-level fields: `schema_version` (`"1"`), `accession`,
+`portal` (the `list-files` portals, or `local` for a file path), `landing_url`, `status`
+(`loaded`, `blocked`, `needs_user`), `chosen` (`name`, `url`, `role`, `reason`),
+`rejected` (`name`, `reason`), `blockers` (`code`, `detail`, optional `file`), and
+optionally `output`, `qc`, `labels`, `questions`, `notes`. Per status:
+
+- `loaded`: `chosen` non-empty, `output` (`h5ad`, `n_cells`, `n_genes`, optional
+  `sha256`) and `qc` (`matrix_used`, `kind`, `gene_id_type`, `species_guess`,
+  `usable_counts`) required; no `questions`.
+- `blocked`: `blockers` non-empty; no `output`, `qc` or `questions`.
+- `needs_user`: `questions` non-empty; no `output` or `qc`.
+
+A blocker `code` is any code the CLI can emit, `manual` or `login_required` from a
+listing, or one of the judgement codes `normalised_only`, `raw_reads_only`, `no_counts`,
+`labels_absent`, `wrong_modality`, `insufficient_memory`, `insufficient_disk`,
+`taxonomy_reference`, `ambiguous_choice`. The schema fixes shape and these rules. It does
+not prove that the chosen files exist in the deposit, that `qc.kind` matches the real
+matrix, or that a reason is right.
 
 ## Exit codes and blockers
 

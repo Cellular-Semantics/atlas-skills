@@ -1,0 +1,21 @@
+{
+  "schema_version": "1",
+  "accession": "SCP795",
+  "portal": "scp",
+  "landing_url": "https://singlecell.broadinstitute.org/single_cell/study/SCP795",
+  "status": "blocked",
+  "chosen": [],
+  "rejected": [
+    {
+      "name": "SCP795.expression.txt.gz",
+      "reason": "Needs a signed-in session to download."
+    }
+  ],
+  "blockers": [
+    {
+      "code": "login_required",
+      "detail": "Single Cell Portal downloads need a signed-in session.",
+      "file": "SCP795.expression.txt.gz"
+    }
+  ]
+}

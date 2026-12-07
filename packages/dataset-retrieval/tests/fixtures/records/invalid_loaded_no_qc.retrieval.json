@@ -1,0 +1,41 @@
+{
+  "schema_version": "1",
+  "accession": "GSE124847",
+  "portal": "geo",
+  "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE124847",
+  "status": "loaded",
+  "chosen": [
+    {
+      "name": "GSE124847_OLM_gene_counts.tsv.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE124nnn/GSE124847/suppl/GSE124847_OLM_gene_counts.tsv.gz",
+      "role": "counts",
+      "reason": "Raw integer gene counts, one column per cell."
+    },
+    {
+      "name": "GSE124847_OLM_metadata.csv.gz",
+      "url": null,
+      "role": "metadata",
+      "reason": "Per-cell table with the authors' cluster labels."
+    }
+  ],
+  "rejected": [
+    {
+      "name": "GSE124847_OLM_tpm.tsv.gz",
+      "reason": "Normalised (TPM); the counts file is preferred."
+    }
+  ],
+  "blockers": [],
+  "output": {
+    "h5ad": "GSE124847.h5ad",
+    "n_cells": 1234,
+    "n_genes": 24000,
+    "sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+  },
+  "labels": {
+    "status": "in_metadata_file",
+    "detail": "cluster and cell_type columns joined from the metadata table"
+  },
+  "notes": [
+    "Gene ids are symbols; map before comparing with Ensembl-keyed data."
+  ]
+}

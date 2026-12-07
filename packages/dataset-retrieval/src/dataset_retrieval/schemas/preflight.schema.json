@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Cellular-Semantics/atlas-skills/packages/dataset-retrieval/preflight.schema.json",
+  "title": "dataset-retrieval preflight output",
+  "description": "Memory and disk estimate for an input, without loading it.",
+  "type": "object",
+  "properties": {
+    "path": {
+      "type": "string"
+    },
+    "method": {
+      "enum": [
+        "h5ad_shape",
+        "10x_h5_shape",
+        "mtx_line_count",
+        "file_size_heuristic"
+      ]
+    },
+    "n_cells": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "n_genes": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "est_memory_gb": {
+      "type": "number"
+    },
+    "available_memory_gb": {
+      "type": "number"
+    },
+    "fits_memory": {
+      "type": "boolean"
+    },
+    "free_disk_gb": {
+      "type": "number"
+    },
+    "file_size_gb": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "path",
+    "method",
+    "n_cells",
+    "n_genes",
+    "est_memory_gb",
+    "available_memory_gb",
+    "fits_memory",
+    "free_disk_gb",
+    "file_size_gb",
+    "notes"
+  ],
+  "additionalProperties": false
+}

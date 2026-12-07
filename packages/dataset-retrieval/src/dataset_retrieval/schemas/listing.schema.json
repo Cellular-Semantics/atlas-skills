@@ -1,0 +1,205 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Cellular-Semantics/atlas-skills/packages/dataset-retrieval/listing.schema.json",
+  "title": "dataset-retrieval list-files output",
+  "description": "What `dataset-retrieval list-files` prints on success. role_hint is a guess from the file name, never a decision.",
+  "type": "object",
+  "properties": {
+    "accession": {
+      "type": "string"
+    },
+    "portal": {
+      "enum": [
+        "geo",
+        "cellxgene",
+        "biostudies",
+        "scp",
+        "abc",
+        "nemo",
+        "bil",
+        "url"
+      ]
+    },
+    "kind": {
+      "enum": [
+        "dataset",
+        "taxonomy_reference"
+      ]
+    },
+    "landing_url": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/File"
+      }
+    },
+    "directories": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "blockers": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ListingBlocker"
+      }
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "accession",
+    "portal",
+    "kind",
+    "landing_url",
+    "files",
+    "directories",
+    "blockers",
+    "notes"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "File": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "size_bytes": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "format": {
+          "enum": [
+            "h5ad",
+            "10x_h5",
+            "hdf5",
+            "mtx",
+            "barcodes",
+            "features",
+            "csv",
+            "tsv",
+            "txt_table",
+            "loom",
+            "rds",
+            "tar",
+            "mat",
+            "xlsx",
+            "other"
+          ]
+        },
+        "role_hint": {
+          "enum": [
+            "readme",
+            "raw_reads",
+            "spatial",
+            "archive",
+            "normalised",
+            "metadata",
+            "counts",
+            null
+          ]
+        },
+        "archive": {
+          "type": "string"
+        },
+        "dataset_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "dataset_title": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "cell_count": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "organism": {
+          "type": "array",
+          "items": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "blocker": {
+          "enum": [
+            "login_required"
+          ]
+        },
+        "section": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "scp_file_type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "key": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "url",
+        "size_bytes",
+        "format",
+        "role_hint"
+      ],
+      "additionalProperties": false,
+      "description": "archive: member of that tar (GEO). dataset_id, dataset_title, cell_count, organism: CELLxGENE. section, description: BioStudies. scp_file_type, blocker: Single Cell Portal. key: ABC bucket key."
+    },
+    "ListingBlocker": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "enum": [
+            "manual",
+            "login_required"
+          ]
+        },
+        "message": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

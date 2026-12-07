@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Cellular-Semantics/atlas-skills/packages/dataset-retrieval/load.schema.json",
+  "title": "dataset-retrieval load output",
+  "description": "The h5ad written by `load` and how it was assembled.",
+  "type": "object",
+  "properties": {
+    "out": {
+      "type": "string"
+    },
+    "n_cells": {
+      "type": "integer"
+    },
+    "n_genes": {
+      "type": "integer"
+    },
+    "format": {
+      "enum": [
+        "h5ad",
+        "mtx",
+        "10x_h5",
+        "loom",
+        "csv",
+        "tsv",
+        "rds"
+      ]
+    },
+    "inputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "format": {
+            "type": "string"
+          },
+          "sample": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "n_cells": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "path",
+          "format",
+          "sample",
+          "n_cells"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "mode": {
+      "enum": [
+        "single",
+        "merge",
+        "sum"
+      ]
+    },
+    "genes_dropped": {
+      "type": "object",
+      "additionalProperties": {
+        "oneOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "cells": {
+                "type": "integer"
+              },
+              "genes": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "cells",
+              "genes"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "description": "merge: genes dropped per input (integer). sum: cells and genes dropped per input."
+    },
+    "metadata_join": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "table": {
+              "type": "string"
+            },
+            "key": {
+              "type": "string"
+            },
+            "cells_matched": {
+              "type": "integer"
+            },
+            "cells_unmatched": {
+              "type": "integer"
+            },
+            "table_rows_unused": {
+              "type": "integer"
+            },
+            "columns_added": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "table",
+            "key",
+            "cells_matched",
+            "cells_unmatched",
+            "table_rows_unused",
+            "columns_added"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "out",
+    "n_cells",
+    "n_genes",
+    "format",
+    "inputs",
+    "mode",
+    "genes_dropped",
+    "metadata_join",
+    "notes"
+  ],
+  "additionalProperties": false
+}

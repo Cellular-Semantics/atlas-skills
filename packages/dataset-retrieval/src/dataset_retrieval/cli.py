@@ -1,12 +1,17 @@
-"""Command line: preflight, list-files, fetch, load, qc. Every subcommand prints JSON."""
+"""Command line: preflight, list-files, fetch, load, qc, validate, schema. Every subcommand prints JSON.
+
+Each result, success or blocker, is checked against its schema before it is printed; a
+mismatch raises instead of printing invalid JSON.
+"""
 
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from pathlib import Path
 
-from . import __version__
+from . import __version__, record
 from .common import Blocker, dumps
 
 
@@ -63,7 +68,33 @@ def build_parser() -> argparse.ArgumentParser:
 
     qc = sub.add_parser("qc", help="check what an h5ad holds: counts or normalised, gene ids")
     qc.add_argument("h5ad")
+
+    sc = sub.add_parser("schema", help="print a JSON Schema (default: the retrieval record)")
+    grp = sc.add_mutually_exclusive_group()
+    for name in record.NAMES:
+        flag = "--record" if name == "retrieval" else f"--{name}"
+        grp.add_argument(flag, dest="which", action="store_const", const=name)
+    sc.set_defaults(which="retrieval")
+
+    va = sub.add_parser(
+        "validate",
+        help="check a <accession>.retrieval.json against the record schema (offline)",
+    )
+    va.add_argument("file")
     return p
+
+
+def _validate_file(path: str) -> int:
+    try:
+        data = record.load(Path(path))
+        problems = record.validate(data, "retrieval")
+    except (OSError, ValueError) as exc:
+        problems = [str(exc)]
+    if problems:
+        print(json.dumps({"file": path, "valid": False, "problems": problems}, indent=2))
+        return 2
+    print(json.dumps({"file": path, "valid": True}, indent=2))
+    return 0
 
 
 def _run(args: argparse.Namespace) -> dict:
@@ -102,12 +133,21 @@ def _run(args: argparse.Namespace) -> dict:
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
+    if args.command == "schema":
+        print(json.dumps(record.schema(args.which), indent=2))
+        return 0
+    if args.command == "validate":
+        return _validate_file(args.file)
     try:
         result = _run(args)
     except Blocker as b:
-        print(dumps(b.to_dict()))
+        text = dumps(b.to_dict())
+        record.check_output(json.loads(text), "blocker")
+        print(text)
         return b.exit_code
-    print(dumps(result))
+    text = dumps(result)
+    record.check_output(json.loads(text), record.COMMAND_SCHEMAS[args.command])
+    print(text)
     return 0
 
 

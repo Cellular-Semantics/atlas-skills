@@ -1,0 +1,392 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Cellular-Semantics/atlas-skills/packages/dataset-retrieval/retrieval.schema.json",
+  "title": "dataset-retrieval record",
+  "description": "What the dataset-retrieval skill writes at the end of a run, one per dataset, in a file named <accession>.retrieval.json. It says which files were used and why, what blocked the run, and what the loaded h5ad holds. The schema fixes the shape and the per-status rules; whether the chosen files exist in the deposit, whether qc.kind matches the real matrix and whether the reasons are right are not checked here.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1"
+    },
+    "accession": {
+      "type": "string",
+      "minLength": 1
+    },
+    "portal": {
+      "enum": [
+        "geo",
+        "cellxgene",
+        "biostudies",
+        "scp",
+        "abc",
+        "nemo",
+        "bil",
+        "url",
+        "local"
+      ]
+    },
+    "landing_url": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "status": {
+      "enum": [
+        "loaded",
+        "blocked",
+        "needs_user"
+      ]
+    },
+    "chosen": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "role": {
+            "enum": [
+              "counts",
+              "metadata",
+              "labels",
+              "other"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "name",
+          "url",
+          "role",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "rejected": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "name",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "blockers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "enum": [
+              "ambiguous_choice",
+              "confirm_size",
+              "insufficient_disk",
+              "insufficient_memory",
+              "labels_absent",
+              "login_required",
+              "manual",
+              "metadata_key_missing",
+              "mixed_formats",
+              "network_error",
+              "no_common_genes",
+              "no_counts",
+              "no_inputs",
+              "no_overlap",
+              "normalised_only",
+              "not_found",
+              "r_failed",
+              "r_packages_missing",
+              "r_unavailable",
+              "raw_reads_only",
+              "sample_names_mismatch",
+              "shape_mismatch",
+              "sum_needs_two",
+              "taxonomy_reference",
+              "unreadable_input",
+              "unrecognised_identifier",
+              "unsafe_filename",
+              "unsupported_format",
+              "wrong_modality"
+            ]
+          },
+          "detail": {
+            "type": "string",
+            "minLength": 1
+          },
+          "file": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "detail"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "output": {
+      "type": "object",
+      "properties": {
+        "h5ad": {
+          "type": "string"
+        },
+        "n_cells": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "n_genes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "h5ad",
+        "n_cells",
+        "n_genes"
+      ],
+      "additionalProperties": false
+    },
+    "qc": {
+      "type": "object",
+      "properties": {
+        "matrix_used": {
+          "enum": [
+            "X",
+            "raw.X"
+          ]
+        },
+        "kind": {
+          "enum": [
+            "counts",
+            "normalised_total",
+            "log_normalised",
+            "scaled",
+            "unknown"
+          ]
+        },
+        "gene_id_type": {
+          "enum": [
+            "ensembl",
+            "entrez",
+            "symbol",
+            "mixed",
+            "unknown"
+          ]
+        },
+        "species_guess": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "usable_counts": {
+          "enum": [
+            "X",
+            "raw.X",
+            null
+          ]
+        }
+      },
+      "required": [
+        "matrix_used",
+        "kind",
+        "gene_id_type",
+        "species_guess",
+        "usable_counts"
+      ],
+      "additionalProperties": false
+    },
+    "labels": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "in_obs",
+            "in_metadata_file",
+            "elsewhere",
+            "absent"
+          ]
+        },
+        "detail": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "detail"
+      ],
+      "additionalProperties": false
+    },
+    "questions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "accession",
+    "portal",
+    "landing_url",
+    "status",
+    "chosen",
+    "rejected",
+    "blockers"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "loaded"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "output",
+          "qc"
+        ],
+        "properties": {
+          "chosen": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "blocked"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "output"
+              ]
+            },
+            {
+              "required": [
+                "qc"
+              ]
+            }
+          ]
+        },
+        "properties": {
+          "blockers": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "needs_user"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "questions"
+        ],
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "output"
+              ]
+            },
+            {
+              "required": [
+                "qc"
+              ]
+            }
+          ]
+        },
+        "properties": {
+          "questions": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "loaded",
+              "blocked"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "questions"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
