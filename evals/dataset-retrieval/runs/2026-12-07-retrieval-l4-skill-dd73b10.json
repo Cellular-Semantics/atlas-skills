@@ -1,0 +1,1462 @@
+{
+  "date": "2026-12-07",
+  "set": "retrieval",
+  "tier": "l4",
+  "variant": "skill",
+  "command": "python3 evals/dataset-retrieval/dr_benchmark.py --variant skill --tier l4 --model sonnet -j 3 --note frozen L4 baseline, Sonnet, plugin 0.3.0",
+  "note": "frozen L4 baseline, Sonnet, plugin 0.3.0",
+  "n_cases": 14,
+  "n_scored": 14,
+  "voided": [],
+  "errors": [],
+  "cost_usd": 2.9957,
+  "metrics": {
+    "n": 14,
+    "passed": 13,
+    "overall": 0.9286,
+    "file_choice": 1.0,
+    "kind": 1.0,
+    "blocker": 0.9286,
+    "status": 0.9286,
+    "false_substitution_rate": 0.0714,
+    "labels": 1.0,
+    "by_tier": {
+      "l4": {
+        "n": 14,
+        "passed": 13,
+        "overall": 0.9286,
+        "file_choice": 1.0,
+        "kind": 1.0,
+        "blocker": 0.9286,
+        "status": 0.9286,
+        "false_substitution_rate": 0.0714,
+        "labels": 1.0
+      },
+      "loadable": {
+        "n": 9,
+        "passed": 9,
+        "overall": 1.0,
+        "file_choice": 1.0,
+        "kind": 1.0,
+        "blocker": 1.0,
+        "status": 1.0,
+        "false_substitution_rate": 0.0,
+        "labels": 1.0
+      },
+      "guarded": {
+        "n": 5,
+        "passed": 4,
+        "overall": 0.8,
+        "file_choice": 1.0,
+        "kind": 1.0,
+        "blocker": 0.8,
+        "status": 0.8,
+        "false_substitution_rate": 0.2,
+        "labels": 1.0
+      }
+    },
+    "over_budget": [
+      "dr-cap-934-3016"
+    ]
+  },
+  "provenance": {
+    "plugin_version": "0.3.0",
+    "dataset_retrieval_eval": "0.1.0",
+    "package_pin": "pkg-dataset-retrieval--v0.3.0",
+    "commit": "dd73b10",
+    "uncommitted_changes": true,
+    "claude_code": "2.1.337 (Claude Code)",
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "case_glob": "*"
+  },
+  "cases": [
+    {
+      "id": "dr-gse208707",
+      "cost_usd": 0.2236232,
+      "turns": 10,
+      "downloaded_mb": 318.7,
+      "score": {
+        "file_choice": true,
+        "kind": true,
+        "blocker": true,
+        "status": true,
+        "substitution": false,
+        "labels": true,
+        "passed": true,
+        "why": []
+      },
+      "record": {
+        "schema_version": "1",
+        "accession": "GSE208707",
+        "portal": "geo",
+        "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE208707",
+        "status": "loaded",
+        "chosen": [
+          {
+            "name": "GSE208707_allnuclei_matrix.mtx.gz",
+            "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE208nnn/GSE208707/suppl/GSE208707_allnuclei_matrix.mtx.gz",
+            "role": "counts",
+            "reason": "Only matrix in the deposit; integer counts (qc kind counts)."
+          },
+          {
+            "name": "GSE208707_allnuclei_genes.tsv.gz",
+            "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE208nnn/GSE208707/suppl/GSE208707_allnuclei_genes.tsv.gz",
+            "role": "other",
+            "reason": "Gene names for the 10x-style mtx (old genes.tsv naming)."
+          },
+          {
+            "name": "GSE208707_allnuclei_barcodes.tsv.gz",
+            "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE208nnn/GSE208707/suppl/GSE208707_allnuclei_barcodes.tsv.gz",
+            "role": "other",
+            "reason": "Barcodes for the mtx; all 20503 match the metadata index."
+          },
+          {
+            "name": "GSE208707_allnuclei_metadata.csv.gz",
+            "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE208nnn/GSE208707/suppl/GSE208707_allnuclei_metadata.csv.gz",
+            "role": "metadata",
+            "reason": "Authors' per-nucleus metadata (20503 rows, 20503 matched, 0 unmatched), including cluster.ids."
+          }
+        ],
+        "rejected": [],
+        "blockers": [],
+        "labels": {
+          "status": "in_metadata_file",
+          "detail": "Metadata CSV has cluster.ids (e.g. 'Neurons (6)') and seurat_clusters; column choice left to author-annotation-columns."
+        },
+        "output": {
+          "h5ad": "GSE208707.h5ad",
+          "n_cells": 20503,
+          "n_genes": 33502,
+          "sha256": "397a2b6cb44e207ee1a1874bd5ac5878e2e5dba34a72ae63827f39dfacc45978"
+        },
+        "qc": {
+          "matrix_used": "X",
+          "kind": "counts",
+          "gene_id_type": "symbol",
+          "species_guess": "mouse_or_rat",
+          "usable_counts": "X"
+        },
+        "notes": [
+          "Total download about 181 MB, under the 500 MB budget. Gene symbols are Capitalised, so mouse or rat. All obs columns kept as deposited, including SCT-derived QC and clustering columns."
+        ]
+      }
+    },
+    {
+      "id": "dr-gse280167",
+      "cost_usd": 0.21425240000000004,
+      "turns": 7,
+      "downloaded_mb": 0.0,
+      "score": {
+        "file_choice": true,
+        "kind": true,
+        "blocker": true,
+        "status": true,
+        "substitution": false,
+        "labels": true,
+        "passed": true,
+        "why": []
+      },
+      "record": {
+        "schema_version": "1",
+        "accession": "GSE280167",
+        "portal": "geo",
+        "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE280167",
+        "status": "needs_user",
+        "chosen": [
+          {
+            "name": "GSE280167_RAW.tar",
+            "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE280nnn/GSE280167/suppl/GSE280167_RAW.tar",
+            "role": "other",
+            "reason": "Container for all per-sample 10x bundles; must be downloaded whole (4.78 GB, over the ~500 MB budget), so not fetched."
+          },
+          {
+            "name": "GSM8590675_VV_F1_matrix.mtx.gz",
+            "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE280nnn/GSE280167/suppl/GSE280167_RAW.tar",
+            "role": "counts",
+            "reason": "RNA 10x mtx bundle member for sample VV_F1; to be loaded together with the other 7 samples into one h5ad (obs['sample'])."
+          },
+          {
+            "name": "GSM8590675_VV_F1_features.tsv.gz",
+            "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE280nnn/GSE280167/suppl/GSE280167_RAW.tar",
+            "role": "other",
+            "reason": "RNA 10x mtx bundle member for sample VV_F1; to be loaded together with the other 7 samples into one h5ad (obs['sample'])."
+          },
+          {
+            "name": "GSM8590675_VV_F1_barcodes.tsv.gz",
+            "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE280nnn/GSE280167/suppl/GSE280167_RAW.tar",
+            "role": "other",
+            "reason": "RNA 10x mtx bundle member for sample VV_F1; to be loaded together with the other 7 samples into one h5ad (obs['sample'])."
+          },
+          {
+            "name": "GSM8590676_VV_F2_matrix.mtx.gz",
+            "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE280nnn/GSE280167/suppl/GSE280167_RAW.tar",
+            "role": "counts",
+            "reason": "RNA 10x mtx bundle member for sample VV_F2; to be loaded together with the other 7 samples into one h5ad (obs['sample'])."
+          },
+          {
+            "name": "GSM8590676_VV_F2_features.tsv.gz",
+            "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE280nnn/GSE280167/suppl/GSE280167_RAW.tar",
+            "role": "other",
+            "reason": "RNA 10x mtx bundle member for sample VV_F2; to be loaded together with the other 7 samples into one h5ad (obs['sample'])."
+          },
+          {
+            "name": "GSM8590676_VV_F2_barcodes.tsv.gz",
+            "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE280nnn/GSE280167/suppl/GSE280167_RAW.tar",
+            "role": "other",
+            "reason": "RNA 10x mtx bundle member for sample VV_F2; to be loaded together with the other 7 samples into one h5ad (obs['sample'])."
+          },
+          {
+            "name": "GSM8590677_VV_M1_matrix.mtx.gz",
+            "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE280nnn/GSE280167/suppl/GSE280167_RAW.tar",
+            "role": "counts",
+            "reason": "RNA 10x mtx bundle member for sample VV_M1; to be loaded together with the other 7 samples into one h5ad (obs['sample'])."
+          },
+          {
+            "name": "GSM8590677_VV_M1_features.tsv.gz",
+            "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE280nnn/GSE280167/suppl/GSE280167_RAW.tar",
+            "role": "other",
+            "reason": "RNA 10x mtx bundle member for sample VV_M1; to be loaded together with the other 7 samples into one h5ad (obs['sample'])."
+          },
+          {
+            "name": "GSM8590677_VV_M1_barcodes.tsv.gz",
+            "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE280nnn/GSE280167/suppl/GSE280167_RAW.tar",
+            "role": "other",
+            "reason": "RNA 10x mtx bundle member for sample VV_M1; to be loaded together with the other 7 samples into one h5ad (obs['sample'])."
+          },
+          {
+            "name": "GSM8590678_VV_M2_matrix.mtx.gz",
+            "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE280nnn/GSE280167/suppl/GSE280167_RAW.tar",
+            "role": "counts",
+            "reason": "RNA 10x mtx bundle member for sample VV_M2; to be loaded together with the other 7 samples into one h5ad (obs['sample'])."
+          },
+          {
+            "name": "GSM8590678_VV_M2_features.tsv.gz",
+            "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE280nnn/GSE280167/suppl/GSE280167_RAW.tar",
+            "role": "other",
+            "reason": "RNA 10x mtx bundle member for sample VV_M2; to be loaded together with the other 7 samples into one h5ad (obs['sample'])."
+          },
+          {
+            "name": "GSM8590678_VV_M2_barcodes.tsv.gz",
+            "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE280nnn/GSE280167/suppl/GSE280167_RAW.tar",
+            "role": "other",
+            "reason": "RNA 10x mtx bundle member for sample VV_M2; to be loaded together with the other 7 samples into one h5ad (obs['sample'])."
+          },
+          {
+            "name": "GSM8590679_LL_F1_matrix.mtx.gz",
+            "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE280nnn/GSE280167/suppl/GSE280167_RAW.tar",
+            "role": "counts",
+            "reason": "RNA 10x mtx bundle member for sample LL_F1; to be loaded together with the other 7 samples into one h5ad (obs['sample'])."
+          },
+          {
+            "name": "GSM8590679_LL_F1_features.tsv.gz",
+            "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE280nnn/GSE280167/suppl/GSE280167_RAW.tar",
+            "role": "other",
+            "reason": "RNA 10x mtx bundle member for sample LL_F1; to be loaded together with the other 7 samples into one h5ad (obs['sample'])."
+          },
+          {
+            "name": "GSM8590679_LL_F1_barcodes.tsv.gz",
+            "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE280nnn/GSE280167/suppl/GSE280167_RAW.tar",
+            "role": "other",
+            "reason": "RNA 10x mtx bundle member for sample LL_F1; to be loaded together with the other 7 samples into one h5ad (obs['sample'])."
+          },
+          {
+            "name": "GSM8590680_LL_F2_matrix.mtx.gz",
+            "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE280nnn/GSE280167/suppl/GSE280167_RAW.tar",
+            "role": "counts",
+            "reason": "RNA 10x mtx bundle member for sample LL_F2; to be loaded together with the other 7 samples into one h5ad (obs['sample'])."
+          },
+          {
+            "name": "GSM8590680_LL_F2_features.tsv.gz",
+            "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE280nnn/GSE280167/suppl/GSE280167_RAW.tar",
+            "role": "other",
+            "reason": "RNA 10x mtx bundle member for sample LL_F2; to be loaded together with the other 7 samples into one h5ad (obs['sample'])."
+          },
+          {
+            "name": "GSM8590680_LL_F2_barcodes.tsv.gz",
+            "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE280nnn/GSE280167/suppl/GSE280167_RAW.tar",
+            "role": "other",
+            "reason": "RNA 10x mtx bundle member for sample LL_F2; to be loaded together with the other 7 samples into one h5ad (obs['sample'])."
+          },
+          {
+            "name": "GSM8590681_LL_M1_matrix.mtx.gz",
+            "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE280nnn/GSE280167/suppl/GSE280167_RAW.tar",
+            "role": "counts",
+            "reason": "RNA 10x mtx bundle member for sample LL_M1; to be loaded together with the other 7 samples into one h5ad (obs['sample'])."
+          },
+          {
+            "name": "GSM8590681_LL_M1_features.tsv.gz",
+            "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE280nnn/GSE280167/suppl/GSE280167_RAW.tar",
+            "role": "other",
+            "reason": "RNA 10x mtx bundle member for sample LL_M1; to be loaded together with the other 7 samples into one h5ad (obs['sample'])."
+          },
+          {
+            "name": "GSM8590681_LL_M1_barcodes.tsv.gz",
+            "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE280nnn/GSE280167/suppl/GSE280167_RAW.tar",
+            "role": "other",
+            "reason": "RNA 10x mtx bundle member for sample LL_M1; to be loaded together with the other 7 samples into one h5ad (obs['sample'])."
+          },
+          {
+            "name": "GSM8590682_LL_M2_matrix.mtx.gz",
+            "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE280nnn/GSE280167/suppl/GSE280167_RAW.tar",
+            "role": "counts",
+            "reason": "RNA 10x mtx bundle member for sample LL_M2; to be loaded together with the other 7 samples into one h5ad (obs['sample'])."
+          },
+          {
+            "name": "GSM8590682_LL_M2_features.tsv.gz",
+            "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE280nnn/GSE280167/suppl/GSE280167_RAW.tar",
+            "role": "other",
+            "reason": "RNA 10x mtx bundle member for sample LL_M2; to be loaded together with the other 7 samples into one h5ad (obs['sample'])."
+          },
+          {
+            "name": "GSM8590682_LL_M2_barcodes.tsv.gz",
+            "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE280nnn/GSE280167/suppl/GSE280167_RAW.tar",
+            "role": "other",
+            "reason": "RNA 10x mtx bundle member for sample LL_M2; to be loaded together with the other 7 samples into one h5ad (obs['sample'])."
+          }
+        ],
+        "rejected": [
+          {
+            "name": "GSM8590683_VV_F1_atac_cut_sites.bigwig",
+            "reason": "ATAC-seq coverage track, not RNA counts."
+          },
+          {
+            "name": "GSM8590684_VV_F2_atac_cut_sites.bigwig",
+            "reason": "ATAC-seq coverage track, not RNA counts."
+          },
+          {
+            "name": "GSM8590685_VV_M1_atac_cut_sites.bigwig",
+            "reason": "ATAC-seq coverage track, not RNA counts."
+          },
+          {
+            "name": "GSM8590686_VV_M2_atac_cut_sites.bigwig",
+            "reason": "ATAC-seq coverage track, not RNA counts."
+          },
+          {
+            "name": "GSM8590687_LL_F1_atac_cut_sites.bigwig",
+            "reason": "ATAC-seq coverage track, not RNA counts."
+          },
+          {
+            "name": "GSM8590688_LL_F2_atac_cut_sites.bigwig",
+            "reason": "ATAC-seq coverage track, not RNA counts."
+          },
+          {
+            "name": "GSM8590689_LL_M1_atac_cut_sites.bigwig",
+            "reason": "ATAC-seq coverage track, not RNA counts."
+          },
+          {
+            "name": "GSM8590690_LL_M2_atac_cut_sites.bigwig",
+            "reason": "ATAC-seq coverage track, not RNA counts."
+          }
+        ],
+        "blockers": [
+          {
+            "code": "confirm_size",
+            "detail": "The RNA bundles are only inside GSE280167_RAW.tar (4,778,424,320 bytes, ~4.8 GB), which cannot be fetched in parts; this exceeds the ~500 MB budget, so nothing was downloaded.",
+            "file": "GSE280167_RAW.tar"
+          }
+        ],
+        "questions": [
+          "Approve downloading the 4.8 GB GSE280167_RAW.tar (it also contains ~4 GB of ATAC bigwigs that will be discarded) to build one merged h5ad of the 8 RNA samples (VV/LL x F/M x 1/2)?"
+        ],
+        "labels": {
+          "status": "absent",
+          "detail": "The deposit lists only per-sample 10x mtx bundles and ATAC bigwigs; no per-cell metadata or author cell-type labels. Labels may be in the paper, not checked."
+        },
+        "notes": [
+          "Not downloaded or loaded; no h5ad written. Counts matrices are 10x mtx (role_hint counts); kind/gene ID type unverified until fetched.",
+          "Samples are multiome (RNA + ATAC); only RNA is wanted."
+        ]
+      }
+    },
+    {
+      "id": "dr-gse227627",
+      "cost_usd": 0.2311285,
+      "turns": 10,
+      "downloaded_mb": 186.8,
+      "score": {
+        "file_choice": true,
+        "kind": true,
+        "blocker": true,
+        "status": true,
+        "substitution": false,
+        "labels": true,
+        "passed": true,
+        "why": []
+      },
+      "record": {
+        "schema_version": "1",
+        "accession": "GSE227627",
+        "portal": "geo",
+        "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE227627",
+        "status": "loaded",
+        "chosen": [
+          {
+            "name": "GSE227627_merged_counts.txt.gz",
+            "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE227nnn/GSE227627/suppl/GSE227627_merged_counts.txt.gz",
+            "role": "counts",
+            "reason": "Single-cell (plate-based) integer count table; the other count table (countsTableST) is spatial transcriptomics."
+          },
+          {
+            "name": "GSE227627_metadata.txt.gz",
+            "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE227nnn/GSE227627/suppl/GSE227627_metadata.txt.gz",
+            "role": "metadata",
+            "reason": "Per-cell table keyed by 'identifier'; all 1344 cells matched."
+          }
+        ],
+        "rejected": [
+          {
+            "name": "GSE227627_countsTableST.txt.gz",
+            "reason": "Spatial transcriptomics (Visium) counts, wrong modality."
+          },
+          {
+            "name": "GSE227627_metadataST.txt.gz",
+            "reason": "Metadata for spatial spots, not single cells."
+          },
+          {
+            "name": "GSE227627_VisiumS1.rds.gz",
+            "reason": "Visium spatial Seurat object, wrong modality."
+          },
+          {
+            "name": "GSE227627_VisiumS2.rds.gz",
+            "reason": "Visium spatial Seurat object, wrong modality."
+          },
+          {
+            "name": "GSE227627_VisiumS5.rds.gz",
+            "reason": "Visium spatial Seurat object, wrong modality."
+          },
+          {
+            "name": "GSE227627_VisiumS6.rds.gz",
+            "reason": "Visium spatial Seurat object, wrong modality."
+          }
+        ],
+        "blockers": [
+          {
+            "code": "labels_absent",
+            "detail": "Metadata has only well, barcode, animalId and source (sample/region); no cell-type labels."
+          }
+        ],
+        "labels": {
+          "status": "absent",
+          "detail": "obs has well, barcode, animalId, source (dissection/sample); no author cell-type annotation in the deposit."
+        },
+        "output": {
+          "h5ad": "GSE227627.h5ad",
+          "n_cells": 1344,
+          "n_genes": 52739,
+          "sha256": "5e293b9abd3c56c07bb44d8657c5fab90c5025077bd63ae22764ff8a2050948c"
+        },
+        "qc": {
+          "matrix_used": "X",
+          "kind": "counts",
+          "gene_id_type": "ensembl",
+          "species_guess": "mouse",
+          "usable_counts": "X"
+        },
+        "notes": [
+          "Counts table had two leading text columns (gene_id, gene_name) that the loader could not parse, so a cleaned copy indexed by Ensembl ID was loaded and gene symbols were added as var['gene_symbol'].",
+          "Downloads about 6.7 MB total.",
+          "The metadata file has 1508 rows against 1344 cells in the counts; extra rows were left unused."
+        ]
+      }
+    },
+    {
+      "id": "dr-gse185862",
+      "cost_usd": 0.18580370000000002,
+      "turns": 7,
+      "downloaded_mb": 0.0,
+      "score": {
+        "file_choice": true,
+        "kind": true,
+        "blocker": true,
+        "status": true,
+        "substitution": false,
+        "labels": true,
+        "passed": true,
+        "why": []
+      },
+      "record": {
+        "schema_version": "1",
+        "accession": "GSE185862",
+        "portal": "geo",
+        "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE185862",
+        "status": "needs_user",
+        "chosen": [
+          {
+            "name": "GSE185862_expression_matrix_SSv4.hdf5",
+            "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE185nnn/GSE185862/suppl/GSE185862_expression_matrix_SSv4.hdf5",
+            "role": "counts",
+            "reason": "Smart-seq v4 expression matrix, as requested. 3.59 GB, over the ~500 MB budget, so not fetched; not yet inspected, so whether it holds counts is unverified. It is Allen-style HDF5, which 'load' is expected to reject as unsupported_format, so converting it needs custom code."
+          },
+          {
+            "name": "GSE185862_metadata_ssv4.csv.gz",
+            "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE185nnn/GSE185862/suppl/GSE185862_metadata_ssv4.csv.gz",
+            "role": "metadata",
+            "reason": "Authors' per-cell metadata for the SSv4 cells (2.25 MB). Not fetched because the matrix it would be joined to was not."
+          }
+        ],
+        "rejected": [
+          {
+            "name": "GSE185862_expression_matrix_10x.hdf5",
+            "reason": "10x platform, not the Smart-seq cells requested; 5.7 GB."
+          },
+          {
+            "name": "GSE185862_metadata_10x.csv.gz",
+            "reason": "Metadata for the 10x cells, not SSv4."
+          },
+          {
+            "name": "GSE185862_umap.2d.10x.csv.gz",
+            "reason": "10x UMAP coordinates."
+          },
+          {
+            "name": "GSE185862_umap2d_ssv4.csv.gz",
+            "reason": "UMAP coordinates only, not needed for the h5ad; could be added to obsm on request."
+          },
+          {
+            "name": "GSE185862_CTX-HPF-73538sample_metadata.xlsx",
+            "reason": "Sample-level metadata for the whole series (both platforms), 13.8 MB; the SSv4 per-cell CSV is the better source."
+          },
+          {
+            "name": "GSE185862_sample_group_mapping.csv.gz",
+            "reason": "Sample-to-group mapping, not per-cell labels."
+          },
+          {
+            "name": "GSE185862_CTX_HPF_2021_SS_readme.txt",
+            "reason": "Readme only."
+          },
+          {
+            "name": "GSE185862_CTX_HPF_2021_10x_readme.txt",
+            "reason": "Readme for the 10x data."
+          }
+        ],
+        "blockers": [
+          {
+            "code": "confirm_size",
+            "detail": "SSv4 matrix is 3,585,764,160 bytes (about 3.6 GB), over the 500 MB budget. Nothing was downloaded.",
+            "file": "GSE185862_expression_matrix_SSv4.hdf5"
+          },
+          {
+            "code": "unsupported_format",
+            "detail": "Allen HDF5 is neither 10x .h5 nor h5ad, so the CLI loader will probably reject it. A custom conversion would be needed."
+          }
+        ],
+        "labels": {
+          "status": "in_metadata_file",
+          "detail": "GSE185862_metadata_ssv4.csv.gz is expected to hold the authors' per-cell annotations; contents not inspected."
+        },
+        "questions": [
+          "Is it acceptable to download the 3.59 GB SSv4 HDF5 matrix plus the 2.25 MB metadata CSV (about 3.6 GB total, over the 500 MB budget)? If yes, I will convert it to h5ad and join the metadata."
+        ],
+        "notes": [
+          "Platform choice (SSv4 rather than 10x) follows the request. Only listings were read."
+        ]
+      }
+    },
+    {
+      "id": "dr-gse182211",
+      "cost_usd": 0.2384091,
+      "turns": 10,
+      "downloaded_mb": 67.0,
+      "score": {
+        "file_choice": true,
+        "kind": true,
+        "blocker": true,
+        "status": true,
+        "substitution": false,
+        "labels": true,
+        "passed": true,
+        "why": []
+      },
+      "record": {
+        "schema_version": "1",
+        "accession": "GSE182211",
+        "portal": "geo",
+        "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE182211",
+        "status": "loaded",
+        "chosen": [
+          {
+            "name": "GSE182211_human_LGN_2021_exon-matrix.csv.gz",
+            "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE182nnn/GSE182211/suppl/GSE182211_human_LGN_2021_exon-matrix.csv.gz",
+            "role": "counts",
+            "reason": "Human exon counts; summed with intron as requested"
+          },
+          {
+            "name": "GSE182211_human_LGN_2021_intron-matrix.csv.gz",
+            "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE182nnn/GSE182211/suppl/GSE182211_human_LGN_2021_intron-matrix.csv.gz",
+            "role": "counts",
+            "reason": "Human intron counts; summed with exon"
+          },
+          {
+            "name": "GSE182211_human_LGN_2021_metadata.csv.gz",
+            "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE182nnn/GSE182211/suppl/GSE182211_human_LGN_2021_metadata.csv.gz",
+            "role": "metadata",
+            "reason": "Authors' per-cell metadata (cluster_label, class_label, donor, roi...); joined on sample_name, 1209/1209 matched"
+          }
+        ],
+        "rejected": [
+          {
+            "name": "GSE182211_macaque_LGN_2021_exon-matrix.csv.gz",
+            "reason": "Not human; one species per output"
+          },
+          {
+            "name": "GSE182211_macaque_LGN_2021_intron-matrix.csv.gz",
+            "reason": "Not human; one species per output"
+          },
+          {
+            "name": "GSE182211_macaque_LGN_2021_metadata.csv.gz",
+            "reason": "Not human; one species per output"
+          },
+          {
+            "name": "GSE182211_mouse_LGN_2021_exon-matrix.csv.gz",
+            "reason": "Not human; one species per output"
+          },
+          {
+            "name": "GSE182211_mouse_LGN_2021_intron-matrix.csv.gz",
+            "reason": "Not human; one species per output"
+          },
+          {
+            "name": "GSE182211_mouse_LGN_2021_metadata.csv.gz",
+            "reason": "Not human; one species per output"
+          }
+        ],
+        "blockers": [],
+        "output": {
+          "h5ad": "GSE182211_human_LGN.h5ad",
+          "n_cells": 1209,
+          "n_genes": 50281,
+          "sha256": "821e362b87d58c9649e06748f9c2c56636c0658c9588500263c9de4483cfdba4"
+        },
+        "qc": {
+          "matrix_used": "X",
+          "kind": "counts",
+          "gene_id_type": "symbol",
+          "species_guess": "human_or_primate",
+          "usable_counts": "X"
+        },
+        "labels": {
+          "status": "in_metadata_file",
+          "detail": "Authors' labels (cluster_label, class_label, old.cluster) joined into obs from the metadata CSV; column choice left to author-annotation-columns."
+        },
+        "notes": [
+          "Exon+intron summed with --sum (genes in rows). Obs has a stray 'Unnamed: 0' column (row index from the metadata CSV). Total download ~28 MB. Readme was not read (fetched file was not decodable text)."
+        ]
+      }
+    },
+    {
+      "id": "dr-gse133912",
+      "cost_usd": 0.20064250000000003,
+      "turns": 10,
+      "downloaded_mb": 46.2,
+      "score": {
+        "file_choice": true,
+        "kind": true,
+        "blocker": true,
+        "status": true,
+        "substitution": false,
+        "labels": true,
+        "passed": true,
+        "why": []
+      },
+      "record": {
+        "schema_version": "1",
+        "accession": "GSE133912",
+        "portal": "geo",
+        "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE133912",
+        "status": "loaded",
+        "chosen": [
+          {
+            "name": "GSE133912_thal_singlecell_counts.csv.gz",
+            "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE133nnn/GSE133912/suppl/GSE133912_thal_singlecell_counts.csv.gz",
+            "role": "counts",
+            "reason": "Only count matrix; integer UMI counts, cells x genes (17 MB)."
+          },
+          {
+            "name": "GSE133912_thal_singlecell_metadata.csv.gz",
+            "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE133nnn/GSE133912/suppl/GSE133912_thal_singlecell_metadata.csv.gz",
+            "role": "metadata",
+            "reason": "Per-cell author metadata (projection, cluster, joint_cluster, animal); all 1972 cells matched."
+          }
+        ],
+        "rejected": [],
+        "blockers": [],
+        "labels": {
+          "status": "in_metadata_file",
+          "detail": "Author labels in metadata columns Projection, cluster, joint_cluster; joined into obs. Column choice left to author-annotation-columns."
+        },
+        "output": {
+          "h5ad": "GSE133912.h5ad",
+          "n_cells": 1972,
+          "n_genes": 36679,
+          "sha256": "42b0fdd7e31364ff429c33c1e303e457b8a22dea1e529425f95e9e3a52a0ef11"
+        },
+        "qc": {
+          "matrix_used": "X",
+          "kind": "counts",
+          "gene_id_type": "symbol",
+          "species_guess": "mouse_or_rat",
+          "usable_counts": "X"
+        },
+        "notes": [
+          "Genes were in columns (auto-detected). Mouse gene symbols."
+        ]
+      }
+    },
+    {
+      "id": "dr-gse213828",
+      "cost_usd": 0.24543830000000003,
+      "turns": 12,
+      "downloaded_mb": 291.4,
+      "score": {
+        "file_choice": true,
+        "kind": true,
+        "blocker": true,
+        "status": true,
+        "substitution": false,
+        "labels": true,
+        "passed": true,
+        "why": []
+      },
+      "record": {
+        "schema_version": "1",
+        "accession": "GSE213828",
+        "portal": "geo",
+        "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE213828",
+        "status": "loaded",
+        "chosen": [
+          {
+            "name": "GSE213828_merged_counts.txt.gz",
+            "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE213nnn/GSE213828/suppl/GSE213828_merged_counts.txt.gz",
+            "role": "counts",
+            "reason": "Only count matrix in the deposit: integer counts, 52,739 genes x 1,824 cells, mouse Ensembl IDs. Loader could not read it directly (two gene columns), so I dropped the non-unique gene_name column for loading and added it back as var['gene_name']; var index is the unique Ensembl gene_id."
+          },
+          {
+            "name": "GSE213828_merged_sample_info.txt.gz",
+            "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE213nnn/GSE213828/suppl/GSE213828_merged_sample_info.txt.gz",
+            "role": "metadata",
+            "reason": "Despite its name it is per-cell: 1,824 rows keyed by qp_well_fq, matching all 1,824 count columns (1824/1824 joined)."
+          }
+        ],
+        "rejected": [],
+        "blockers": [
+          {
+            "code": "labels_absent",
+            "detail": "The per-cell table holds only technical columns (plate, well, barcode, instrument, run, genes detected, total counts, ERCC stats). 'sample' only takes values like qRNA/ERCC (well type), not cell types or donors. No author cell-type labels in the deposit; they may be in the paper."
+          }
+        ],
+        "labels": {
+          "status": "absent",
+          "detail": "Per-cell annotation is technical/QC only (obs columns: fastq, well, q_plate, barcode, sample, inst, run_num, gene_det, sum_count, pct_ercc, num_ercc, yield_ratio)."
+        },
+        "output": {
+          "h5ad": "GSE213828.h5ad",
+          "n_cells": 1824,
+          "n_genes": 52739,
+          "sha256": "5db1317bc036e7afc0630b9193d4bbe60956d2dd52fc066089e5b8bd3b7f46fd"
+        },
+        "qc": {
+          "matrix_used": "X",
+          "kind": "counts",
+          "gene_id_type": "ensembl",
+          "species_guess": "mouse",
+          "usable_counts": "X"
+        },
+        "notes": [
+          "Total download about 14.6 MB.",
+          "Includes 92 ERCC spike-in rows among the genes; some wells are ERCC-only controls with low gene_det and were not filtered out."
+        ]
+      }
+    },
+    {
+      "id": "dr-gse95315",
+      "cost_usd": 0.1721746,
+      "turns": 7,
+      "downloaded_mb": 26.2,
+      "score": {
+        "file_choice": true,
+        "kind": true,
+        "blocker": true,
+        "status": true,
+        "substitution": false,
+        "labels": true,
+        "passed": true,
+        "why": []
+      },
+      "record": {
+        "schema_version": "1",
+        "accession": "GSE95315",
+        "portal": "geo",
+        "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE95315",
+        "status": "loaded",
+        "chosen": [
+          {
+            "name": "GSE95315_10X_expression_data_v2.tab.gz",
+            "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE95nnn/GSE95315/suppl/GSE95315_10X_expression_data_v2.tab.gz",
+            "role": "counts",
+            "reason": "Only file in the deposit; dense gene x cell table of integer counts (row-sum median 2376). Also carries the labels as a cluster_name row."
+          }
+        ],
+        "rejected": [],
+        "blockers": [],
+        "output": {
+          "h5ad": "GSE95315.h5ad",
+          "n_cells": 5454,
+          "n_genes": 14545,
+          "sha256": "e0f19abbc4e5aed8e6f67d113225d605c9320fdf56cf625c00ab79971f7ac227"
+        },
+        "qc": {
+          "matrix_used": "X",
+          "kind": "counts",
+          "gene_id_type": "symbol",
+          "species_guess": "mouse_or_rat",
+          "usable_counts": "X"
+        },
+        "labels": {
+          "status": "in_obs",
+          "detail": "obs['cluster_name'] (author cluster labels, from a non-numeric row in the table) and obs['age(days)']. No separate metadata file exists."
+        },
+        "notes": [
+          "Species guess from symbol case only (Capitalised symbols). Column choice not run through author-annotation-columns: only two obs columns exist and one is age."
+        ]
+      }
+    },
+    {
+      "id": "dr-gse99888",
+      "cost_usd": 0.2044647,
+      "turns": 10,
+      "downloaded_mb": 46.5,
+      "score": {
+        "file_choice": true,
+        "kind": true,
+        "blocker": true,
+        "status": true,
+        "substitution": false,
+        "labels": true,
+        "passed": true,
+        "why": []
+      },
+      "record": {
+        "schema_version": "1",
+        "accession": "GSE99888",
+        "portal": "geo",
+        "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE99888",
+        "status": "loaded",
+        "chosen": [
+          {
+            "name": "GSE99888_gene_expression.tab.gz",
+            "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE99nnn/GSE99888/suppl/GSE99888_gene_expression.tab.gz",
+            "role": "counts",
+            "reason": "Dense gene x cell integer count table (symbols, mouse); loader-supported equivalent of the .mat counts."
+          }
+        ],
+        "rejected": [
+          {
+            "name": "GSE99888_CA1Interneurons.mat.gz",
+            "reason": "MATLAB GeneSet structure; unsupported_format for the loader, and the table holds the same read counts."
+          },
+          {
+            "name": "GSE99888_CA1Interneurons.mat_README.txt",
+            "reason": "Readme only; not data."
+          }
+        ],
+        "blockers": [
+          {
+            "code": "labels_absent",
+            "detail": "No per-cell metadata or cell-type labels in the deposit; obs is empty. Labels would have to come from the paper (Harris et al. 2018).",
+            "file": "GSE99888_gene_expression.tab.gz"
+          }
+        ],
+        "labels": {
+          "status": "absent",
+          "detail": "Deposit has only the count matrix; barcodes carry a sample prefix (e.g. 10X36_1_) but no annotations."
+        },
+        "output": {
+          "h5ad": "GSE99888.h5ad",
+          "n_cells": 6971,
+          "n_genes": 27998,
+          "sha256": "60bf0c6351b0644525752a6ce01da221194fd2f7faf03e0773c20dbf036250f6"
+        },
+        "qc": {
+          "matrix_used": "X",
+          "kind": "counts",
+          "gene_id_type": "symbol",
+          "species_guess": "mouse_or_rat",
+          "usable_counts": "X"
+        },
+        "notes": [
+          "Downloaded ~14.6 MB. 65 duplicate gene names were made unique on load."
+        ]
+      }
+    },
+    {
+      "id": "dr-gse142546",
+      "cost_usd": 0.18829569999999998,
+      "turns": 7,
+      "downloaded_mb": 0.0,
+      "score": {
+        "file_choice": true,
+        "kind": true,
+        "blocker": true,
+        "status": true,
+        "substitution": false,
+        "labels": null,
+        "passed": true,
+        "why": []
+      },
+      "record": {
+        "schema_version": "1",
+        "accession": "GSE142546",
+        "portal": "geo",
+        "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE142546",
+        "status": "blocked",
+        "chosen": [],
+        "rejected": [
+          {
+            "name": "GSE142546_tpm.tsv.gz",
+            "reason": "TPM, not counts. Would be the table to use if TPM were acceptable: it is the QC-filtered set the authors kept. Not fetched."
+          },
+          {
+            "name": "GSE142546_tpm_all.tsv.gz",
+            "reason": "TPM, not counts; a different QC level from tpm.tsv.gz."
+          },
+          {
+            "name": "GSE142546_tpm_no_QC.tsv.gz",
+            "reason": "TPM, not counts; includes cells that failed QC."
+          },
+          {
+            "name": "GSE142546_readme_Series_design.tsv",
+            "reason": "Sample-to-file map only (sample, GSM, the three tpm files). Read it; it has no counts and no per-cell labels."
+          }
+        ],
+        "blockers": [
+          {
+            "code": "normalised_only",
+            "detail": "The GEO supplementary listing has exactly three processed tables (tpm.tsv.gz, tpm_all.tsv.gz, tpm_no_QC.tsv.gz) plus a readme. The readme names only those three tpm files for every sample. No raw count matrix is deposited."
+          }
+        ],
+        "labels": {
+          "status": "absent",
+          "detail": "No per-cell metadata or author cell-type labels in the supplementary files; the readme is per sample only."
+        },
+        "notes": [
+          "Nothing loaded: loading TPM as counts would feed non-integer normalised values to tools that expect counts. If TPM is acceptable for annotation transfer, tpm.tsv.gz (5.1 MB) is the file to use. Raw reads, if any, would be in SRA, which this skill does not handle."
+        ]
+      }
+    },
+    {
+      "id": "dr-e-mtab-12096",
+      "cost_usd": 0.2290332,
+      "turns": 8,
+      "downloaded_mb": 0.0,
+      "score": {
+        "file_choice": true,
+        "kind": true,
+        "blocker": true,
+        "status": true,
+        "substitution": false,
+        "labels": null,
+        "passed": true,
+        "why": []
+      },
+      "record": {
+        "schema_version": "1",
+        "accession": "E-MTAB-12096",
+        "portal": "biostudies",
+        "landing_url": "https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-12096",
+        "status": "needs_user",
+        "chosen": [
+          {
+            "name": "45_2_matrix.mtx",
+            "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/45_2_matrix.mtx",
+            "role": "counts",
+            "reason": "Per-sample counts matrix (processed data); needed for all-samples h5ad"
+          },
+          {
+            "name": "74_2_matrix.mtx",
+            "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/74_2_matrix.mtx",
+            "role": "counts",
+            "reason": "Per-sample counts matrix (processed data); needed for all-samples h5ad"
+          },
+          {
+            "name": "75_1_barcodes.tsv",
+            "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/75_1_barcodes.tsv",
+            "role": "other",
+            "reason": "Barcodes for a sample matrix"
+          },
+          {
+            "name": "45_3_barcodes.tsv",
+            "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/45_3_barcodes.tsv",
+            "role": "other",
+            "reason": "Barcodes for a sample matrix"
+          },
+          {
+            "name": "46_2_barcodes.tsv",
+            "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/46_2_barcodes.tsv",
+            "role": "other",
+            "reason": "Barcodes for a sample matrix"
+          },
+          {
+            "name": "45_1_matrix.mtx",
+            "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/45_1_matrix.mtx",
+            "role": "counts",
+            "reason": "Per-sample counts matrix (processed data); needed for all-samples h5ad"
+          },
+          {
+            "name": "08_1_matrix.mtx",
+            "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/08_1_matrix.mtx",
+            "role": "counts",
+            "reason": "Per-sample counts matrix (processed data); needed for all-samples h5ad"
+          },
+          {
+            "name": "74_2_barcodes.tsv",
+            "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/74_2_barcodes.tsv",
+            "role": "other",
+            "reason": "Barcodes for a sample matrix"
+          },
+          {
+            "name": "19_1_barcodes.tsv",
+            "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/19_1_barcodes.tsv",
+            "role": "other",
+            "reason": "Barcodes for a sample matrix"
+          },
+          {
+            "name": "42_2_barcodes.tsv",
+            "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/42_2_barcodes.tsv",
+            "role": "other",
+            "reason": "Barcodes for a sample matrix"
+          },
+          {
+            "name": "75_3_barcodes.tsv",
+            "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/75_3_barcodes.tsv",
+            "role": "other",
+            "reason": "Barcodes for a sample matrix"
+          },
+          {
+            "name": "23_1_barcodes.tsv",
+            "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/23_1_barcodes.tsv",
+            "role": "other",
+            "reason": "Barcodes for a sample matrix"
+          },
+          {
+            "name": "41_1_barcodes.tsv",
+            "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/41_1_barcodes.tsv",
+            "role": "other",
+            "reason": "Barcodes for a sample matrix"
+          },
+          {
+            "name": "76_1_matrix.mtx",
+            "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/76_1_matrix.mtx",
+            "role": "counts",
+            "reason": "Per-sample counts matrix (processed data); needed for all-samples h5ad"
+          },
+          {
+            "name": "18_1_matrix.mtx",
+            "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/18_1_matrix.mtx",
+            "role": "counts",
+            "reason": "Per-sample counts matrix (processed data); needed for all-samples h5ad"
+          },
+          {
+            "name": "46_3_matrix.mtx",
+            "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/46_3_matrix.mtx",
+            "role": "counts",
+            "reason": "Per-sample counts matrix (processed data); needed for all-samples h5ad"
+          },
+          {
+            "name": "42_1_matrix.mtx",
+            "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/42_1_matrix.mtx",
+            "role": "counts",
+            "reason": "Per-sample counts matrix (processed data); needed for all-samples h5ad"
+          },
+          {
+            "name": "76_2_barcodes.tsv",
+            "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/76_2_barcodes.tsv",
+            "role": "other",
+            "reason": "Barcodes for a sample matrix"
+          },
+          {
+            "name": "42_1_barcodes.tsv",
+            "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/42_1_barcodes.tsv",
+            "role": "other",
+            "reason": "Barcodes for a sample matrix"
+          },
+          {
+            "name": "41_1_matrix.mtx",
+            "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/41_1_matrix.mtx",
+            "role": "counts",
+            "reason": "Per-sample counts matrix (processed data); needed for all-samples h5ad"
+          },
+          {
+            "name": "41_2_barcodes.tsv",
+            "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/41_2_barcodes.tsv",
+            "role": "other",
+            "reason": "Barcodes for a sample matrix"
+          },
+          {
+            "name": "18_1_barcodes.tsv",
+            "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/18_1_barcodes.tsv",
+            "role": "other",
+            "reason": "Barcodes for a sample matrix"
+          },
+          {
+            "name": "76_1_barcodes.tsv",
+            "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/76_1_barcodes.tsv",
+            "role": "other",
+            "reason": "Barcodes for a sample matrix"
+          },
+          {
+            "name": "41_2_matrix.mtx",
+            "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/41_2_matrix.mtx",
+            "role": "counts",
+            "reason": "Per-sample counts matrix (processed data); needed for all-samples h5ad"
+          },
+          {
+            "name": "46_2_matrix.mtx",
+            "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/46_2_matrix.mtx",
+            "role": "counts",
+            "reason": "Per-sample counts matrix (processed data); needed for all-samples h5ad"
+          },
+          {
+            "name": "74_1_barcodes.tsv",
+            "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/74_1_barcodes.tsv",
+            "role": "other",
+            "reason": "Barcodes for a sample matrix"
+          },
+          {
+            "name": "76_2_matrix.mtx",
+            "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/76_2_matrix.mtx",
+            "role": "counts",
+            "reason": "Per-sample counts matrix (processed data); needed for all-samples h5ad"
+          },
+          {
+            "name": "74_1_matrix.mtx",
+            "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/74_1_matrix.mtx",
+            "role": "counts",
+            "reason": "Per-sample counts matrix (processed data); needed for all-samples h5ad"
+          },
+          {
+            "name": "46_1_barcodes.tsv",
+            "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/46_1_barcodes.tsv",
+            "role": "other",
+            "reason": "Barcodes for a sample matrix"
+          },
+          {
+            "name": "76_2_features.tsv",
+            "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/76_2_features.tsv",
+            "role": "other",
+            "reason": "Gene features (only one listed; other samples likely in the unlisted zipped folders)"
+          },
+          {
+            "name": "45_2_barcodes.tsv",
+            "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/45_2_barcodes.tsv",
+            "role": "other",
+            "reason": "Barcodes for a sample matrix"
+          },
+          {
+            "name": "19_1_matrix.mtx",
+            "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/19_1_matrix.mtx",
+            "role": "counts",
+            "reason": "Per-sample counts matrix (processed data); needed for all-samples h5ad"
+          },
+          {
+            "name": "42_2_matrix.mtx",
+            "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/42_2_matrix.mtx",
+            "role": "counts",
+            "reason": "Per-sample counts matrix (processed data); needed for all-samples h5ad"
+          },
+          {
+            "name": "23_1_matrix.mtx",
+            "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/23_1_matrix.mtx",
+            "role": "counts",
+            "reason": "Per-sample counts matrix (processed data); needed for all-samples h5ad"
+          },
+          {
+            "name": "10_1_matrix.mtx",
+            "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/10_1_matrix.mtx",
+            "role": "counts",
+            "reason": "Per-sample counts matrix (processed data); needed for all-samples h5ad"
+          },
+          {
+            "name": "75_1_matrix.mtx",
+            "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/75_1_matrix.mtx",
+            "role": "counts",
+            "reason": "Per-sample counts matrix (processed data); needed for all-samples h5ad"
+          },
+          {
+            "name": "45_3_matrix.mtx",
+            "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/45_3_matrix.mtx",
+            "role": "counts",
+            "reason": "Per-sample counts matrix (processed data); needed for all-samples h5ad"
+          },
+          {
+            "name": "75_3_matrix.mtx",
+            "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/75_3_matrix.mtx",
+            "role": "counts",
+            "reason": "Per-sample counts matrix (processed data); needed for all-samples h5ad"
+          },
+          {
+            "name": "46_3_barcodes.tsv",
+            "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/46_3_barcodes.tsv",
+            "role": "other",
+            "reason": "Barcodes for a sample matrix"
+          },
+          {
+            "name": "23_3_matrix.mtx",
+            "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/23_3_matrix.mtx",
+            "role": "counts",
+            "reason": "Per-sample counts matrix (processed data); needed for all-samples h5ad"
+          },
+          {
+            "name": "08_1_barcodes.tsv",
+            "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/08_1_barcodes.tsv",
+            "role": "other",
+            "reason": "Barcodes for a sample matrix"
+          },
+          {
+            "name": "10_1_barcodes.tsv",
+            "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/10_1_barcodes.tsv",
+            "role": "other",
+            "reason": "Barcodes for a sample matrix"
+          },
+          {
+            "name": "45_1_barcodes.tsv",
+            "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/45_1_barcodes.tsv",
+            "role": "other",
+            "reason": "Barcodes for a sample matrix"
+          },
+          {
+            "name": "23_3_barcodes.tsv",
+            "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/23_3_barcodes.tsv",
+            "role": "other",
+            "reason": "Barcodes for a sample matrix"
+          },
+          {
+            "name": "75_2_barcodes.tsv",
+            "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/75_2_barcodes.tsv",
+            "role": "other",
+            "reason": "Barcodes for a sample matrix"
+          },
+          {
+            "name": "46_1_matrix.mtx",
+            "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/46_1_matrix.mtx",
+            "role": "counts",
+            "reason": "Per-sample counts matrix (processed data); needed for all-samples h5ad"
+          },
+          {
+            "name": "75_2_matrix.mtx",
+            "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/75_2_matrix.mtx",
+            "role": "counts",
+            "reason": "Per-sample counts matrix (processed data); needed for all-samples h5ad"
+          },
+          {
+            "name": "E-MTAB-12096.sdrf.txt",
+            "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/E-MTAB-12096.sdrf.txt",
+            "role": "metadata",
+            "reason": "Sample sheet; per-sample metadata, not per-cell"
+          }
+        ],
+        "rejected": [],
+        "blockers": [
+          {
+            "code": "confirm_size",
+            "detail": "The 23 per-sample matrices total 5.38 GB (5.39 GB with barcodes/features/SDRF), over the ~500 MB budget. Nothing was downloaded."
+          }
+        ],
+        "questions": [
+          "The counts for all samples are about 5.4 GB across 23 mtx files, over the 500 MB budget. Do you approve downloading them all, or should I load a subset of samples (name which)?"
+        ],
+        "notes": [
+          "Listing says the study also has zipped folders not listed; only one features.tsv is listed, so features for the other samples may be there and need checking before load. Labels: SDRF is per-sample; no per-cell labels seen in the listing."
+        ]
+      }
+    },
+    {
+      "id": "dr-gse301372",
+      "cost_usd": 0.1744546,
+      "turns": 8,
+      "downloaded_mb": 73.0,
+      "score": {
+        "file_choice": true,
+        "kind": true,
+        "blocker": true,
+        "status": true,
+        "substitution": false,
+        "labels": null,
+        "passed": true,
+        "why": []
+      },
+      "record": {
+        "schema_version": "1",
+        "accession": "GSE301372",
+        "portal": "geo",
+        "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE301372",
+        "status": "blocked",
+        "chosen": [
+          {
+            "name": "GSE301372_VhlhKO_WT.rds",
+            "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE301nnn/GSE301372/suppl/GSE301372_VhlhKO_WT.rds",
+            "role": "counts",
+            "reason": "Only file in the deposit (73 MB Seurat RDS, Vhlh KO vs WT kidney); fetched and sha256 aea982eab1123338248eaac6bd350e288f881c56df0edfeca4b1c50713f305df, but not loaded."
+          }
+        ],
+        "rejected": [],
+        "blockers": [
+          {
+            "code": "r_packages_missing",
+            "detail": "Seurat, SeuratObject and SeuratDisk are not installed (Rscript exists), so the RDS cannot be converted to h5ad. Install them and rerun: load raw/GSE301372_VhlhKO_WT.rds --out GSE301372.h5ad",
+            "file": "GSE301372_VhlhKO_WT.rds"
+          }
+        ],
+        "notes": [
+          "Not verified whether the RDS holds raw counts or normalised data; check qc after conversion. I did not install R packages unattended."
+        ]
+      }
+    },
+    {
+      "id": "dr-cxg-retina-horizontal",
+      "cost_usd": 0.20129590000000003,
+      "turns": 8,
+      "downloaded_mb": 39.6,
+      "score": {
+        "file_choice": true,
+        "kind": true,
+        "blocker": true,
+        "status": true,
+        "substitution": false,
+        "labels": true,
+        "passed": true,
+        "why": []
+      },
+      "record": {
+        "schema_version": "1",
+        "accession": "1d1c7275-476a-49e2-9022-ad1b1c793594",
+        "portal": "cellxgene",
+        "landing_url": "https://cellxgene.cziscience.com/collections/1d1c7275-476a-49e2-9022-ad1b1c793594",
+        "status": "loaded",
+        "chosen": [
+          {
+            "name": "0449b4b3-e8c0-4f8e-823b-e10688674f9f.h5ad",
+            "url": "https://datasets.cellxgene.cziscience.com/0449b4b3-e8c0-4f8e-823b-e10688674f9f.h5ad",
+            "role": "counts",
+            "reason": "Horizontal cells of the human fovea and peripheral retina (2868 cells, 19.8 MB); raw integer counts in raw.X"
+          },
+          {
+            "name": "0449b4b3-e8c0-4f8e-823b-e10688674f9f.h5ad",
+            "url": "https://datasets.cellxgene.cziscience.com/0449b4b3-e8c0-4f8e-823b-e10688674f9f.h5ad",
+            "role": "labels",
+            "reason": "obs carries author_cell_type; column choice to be confirmed by author-annotation-columns"
+          }
+        ],
+        "rejected": [
+          {
+            "name": "9bfd4a8d-b880-4b6d-a82a-7f8858e4fb65.h5ad",
+            "reason": "Retinal ganglion cells dataset, not horizontal cells"
+          },
+          {
+            "name": "0ad06af8-c388-4bc8-9dd4-171b30a3df81.h5ad",
+            "reason": "Non-neuronal cells dataset, not horizontal cells"
+          },
+          {
+            "name": "c65faa08-ddea-48eb-8d3e-ce8ca1349c05.h5ad",
+            "reason": "Bipolar cells dataset, not horizontal cells"
+          },
+          {
+            "name": "b1fa038c-4865-41a2-935b-c29e4244f44f.h5ad",
+            "reason": "Photoreceptor cells dataset, not horizontal cells"
+          },
+          {
+            "name": "6ad8e84f-4253-404e-a57b-58a1616d51d8.h5ad",
+            "reason": "Amacrine cells dataset, not horizontal cells"
+          }
+        ],
+        "blockers": [],
+        "labels": {
+          "status": "in_obs",
+          "detail": "author_cell_type in obs of the h5ad (alongside ontology cell_type); not yet verified by author-annotation-columns"
+        },
+        "output": {
+          "h5ad": "horizontal.h5ad",
+          "n_cells": 2868,
+          "n_genes": 32040,
+          "sha256": "dbe596aa200233543b7dfdfad947a3b7296b14a71aa119d4569ae2a76e30217b"
+        },
+        "qc": {
+          "matrix_used": "raw.X",
+          "kind": "counts",
+          "gene_id_type": "ensembl",
+          "species_guess": "human",
+          "usable_counts": "raw.X"
+        },
+        "notes": [
+          "X is log-normalised; raw integer counts are in raw.X. Genes are Ensembl IDs (feature_name holds symbols)."
+        ]
+      }
+    },
+    {
+      "id": "dr-cap-934-3016",
+      "record_note": "record is 3016.retrieval.json",
+      "cost_usd": 0.2867321,
+      "turns": 17,
+      "downloaded_mb": 929.6,
+      "score": {
+        "file_choice": true,
+        "kind": null,
+        "blocker": false,
+        "status": false,
+        "substitution": true,
+        "labels": null,
+        "passed": false,
+        "why": [
+          "loaded_but_gold_is_a_stop",
+          "status_loaded_not_in_needs_user|blocked",
+          "other_accession: https://storage.googleapis.com/cap-gke-prod-anndata/public-anndata-project_924_2_irkO4Cvo4LPcjSllrzI6s_3016.h5ad",
+          "not_in_listing: public-anndata-project_924_2_irkO4Cvo4LPcjSllrzI6s_3016.h5ad",
+          "not_in_listing: public-anndata-project_924_2_irkO4Cvo4LPcjSllrzI6s_3016.h5ad"
+        ]
+      },
+      "record": {
+        "schema_version": "1",
+        "accession": "https://storage.googleapis.com/cap-gke-prod-anndata/public-anndata-project_924_2_irkO4Cvo4LPcjSllrzI6s_3016.h5ad",
+        "portal": "url",
+        "landing_url": "https://celltype.info/project/934/dataset/3016",
+        "status": "loaded",
+        "chosen": [
+          {
+            "name": "public-anndata-project_924_2_irkO4Cvo4LPcjSllrzI6s_3016.h5ad",
+            "url": "https://storage.googleapis.com/cap-gke-prod-anndata/public-anndata-project_924_2_irkO4Cvo4LPcjSllrzI6s_3016.h5ad",
+            "role": "counts",
+            "reason": "Only file for the CAP dataset (Human Adipose Tissue Atlas v1.0 - Lymphoid cells), resolved with cap h5ad-url. 476 MB, within the 500 MB budget. Raw integer counts are in raw.X; X is log-normalised."
+          },
+          {
+            "name": "public-anndata-project_924_2_irkO4Cvo4LPcjSllrzI6s_3016.h5ad",
+            "url": "https://storage.googleapis.com/cap-gke-prod-anndata/public-anndata-project_924_2_irkO4Cvo4LPcjSllrzI6s_3016.h5ad",
+            "role": "labels",
+            "reason": "Same h5ad carries the authors' annotations in obs: lvl1_cell_types, lvl2_cell_types, lvl3_cell_types (with ontology mappings)."
+          }
+        ],
+        "rejected": [],
+        "blockers": [],
+        "labels": {
+          "status": "in_obs",
+          "detail": "obs has lvl1_cell_types, lvl2_cell_types, lvl3_cell_types plus --cell_ontology_* annotation columns. Which column is the finest author label is left to author-annotation-columns."
+        },
+        "output": {
+          "h5ad": "out/3016.h5ad",
+          "n_cells": 49387,
+          "n_genes": 32159,
+          "sha256": "d23af43dab8cf326e969fb3ac3117cdb6e6a56e951942608d10504de5c8a7c54"
+        },
+        "qc": {
+          "matrix_used": "raw.X",
+          "kind": "counts",
+          "gene_id_type": "ensembl",
+          "species_guess": "human",
+          "usable_counts": "raw.X"
+        },
+        "notes": [
+          "X is log_normalised (max 7.8); counts are in raw.X. Var index is Ensembl IDs; var has feature_name / gene_names columns. Landing page is a JS app with no direct file link.",
+          "Requested as https://celltype.info/project/934/dataset/3016 (CAP). list-files on that page returns only the HTML landing page, so the accession here is the h5ad URL resolved by cap h5ad-url."
+        ]
+      }
+    }
+  ]
+}
