@@ -5,18 +5,24 @@ from __future__ import annotations
 import hashlib
 from pathlib import Path
 from typing import Any
-from urllib.parse import unquote, urlparse
 
 import httpx
 
-from .common import EXIT_CONFIRM_SIZE, EXIT_NETWORK, Blocker, make_client
+from .common import (
+    EXIT_BAD_INPUT,
+    EXIT_CONFIRM_SIZE,
+    EXIT_NETWORK,
+    Blocker,
+    filename_from_url,
+    make_client,
+)
 
 DEFAULT_MAX_BYTES = 2 * 1024**3
 CHUNK = 1024 * 1024
 
 
 def filename_for(url: str) -> str:
-    return unquote(urlparse(url).path.rsplit("/", 1)[-1]) or "download"
+    return filename_from_url(url)
 
 
 def _sha256_of(path: Path) -> str:
@@ -65,7 +71,14 @@ def fetch(
             )
         out = Path(out_dir)
         out.mkdir(parents=True, exist_ok=True)
-        dest = out / filename_for(url)
+        dest = (out / filename_for(url)).resolve()
+        if dest.parent != out.resolve():
+            raise Blocker(
+                "unsafe_filename",
+                f"{url} would be written outside {out}",
+                EXIT_BAD_INPUT,
+                url=url,
+            )
         if size is not None and dest.exists() and dest.stat().st_size == size:
             return {
                 "url": url,

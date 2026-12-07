@@ -3,15 +3,14 @@
 from __future__ import annotations
 
 from typing import Any
-from urllib.parse import unquote, urlparse
 
 import httpx
 
-from ..common import file_entry, listing
+from ..common import file_entry, filename_from_url, listing
 
 
 def list_url(url: str, client: httpx.Client) -> dict[str, Any]:
-    name = unquote(urlparse(url).path.rsplit("/", 1)[-1]) or "download"
+    name = filename_from_url(url)
     size = None
     notes = []
     try:

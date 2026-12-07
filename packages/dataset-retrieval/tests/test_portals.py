@@ -122,6 +122,24 @@ def test_geo_filelist_members():
     assert all(n != "GSE280167_RAW.tar" for n in names)  # the Archive row is not a member
 
 
+TWO_TARS = (
+    "#Archive/File\tName\tTime\tSize\tType\n"
+    "Archive\tGSE1_RAW.tar\t01/01/2025 00:00:00\t100\tTAR\n"
+    "File\tGSM1_matrix.mtx.gz\t01/01/2025 00:00:00\t10\tMTX\n"
+    "Archive\tGSE1_other.tar\t01/01/2025 00:00:00\t200\tTAR\n"
+    "File\tGSM2_barcodes.tsv.gz\t01/01/2025 00:00:00\t20\tTSV\n"
+)
+
+
+def test_geo_filelist_assigns_members_to_their_own_archive():
+    a = geo.parse_filelist(TWO_TARS, "GSE1_RAW.tar", "http://x/GSE1_RAW.tar")
+    b = geo.parse_filelist(TWO_TARS, "GSE1_other.tar", "http://x/GSE1_other.tar")
+    assert [m["name"] for m in a] == ["GSM1_matrix.mtx.gz"]
+    assert [m["name"] for m in b] == ["GSM2_barcodes.tsv.gz"]
+    assert all(m["archive"] == "GSE1_other.tar" for m in b)
+    assert geo.parse_filelist(TWO_TARS, "GSE1_absent.tar", "http://x/a.tar") == []
+
+
 def _geo_transport(listing_html, filelist=None):
     def handler(request: httpx.Request) -> httpx.Response:
         url = str(request.url)

@@ -207,3 +207,18 @@ def listing(
         "blockers": blockers or [],
         "notes": notes or [],
     }
+
+
+def filename_from_url(url: str) -> str:
+    """The last path segment of `url`, decoded, reduced to a bare file name.
+
+    Decoding happens before the split, so an encoded slash (`..%2F..%2Fx`) cannot
+    smuggle a directory into the name; `.`, `..` and empty names become `download`.
+    """
+    from urllib.parse import unquote, urlparse
+
+    decoded = unquote(urlparse(url).path).replace("\\", "/")
+    name = decoded.rsplit("/", 1)[-1].strip()
+    if name in ("", ".", "..") or "\x00" in name:
+        return "download"
+    return name

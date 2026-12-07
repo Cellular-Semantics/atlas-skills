@@ -51,14 +51,23 @@ def parse_index(html: str, base_url: str) -> list[dict[str, Any]]:
 
 
 def parse_filelist(text: str, tar_name: str, tar_url: str) -> list[dict[str, Any]]:
-    """Members of a *_RAW.tar from GEO's filelist.txt (TSV: Archive/File, Name, Time, Size, Type)."""
-    members = []
-    lines = [ln for ln in text.splitlines() if ln.strip()]
-    if not lines:
-        return members
-    for line in lines[1:]:
+    """Members of one tar from GEO's filelist.txt (TSV: Archive/File, Name, Time, Size, Type).
+
+    A `File` row belongs to the `Archive` row above it, so only the rows under
+    `tar_name` are returned. A filelist with no `Archive` rows at all is taken to
+    describe `tar_name` whole; the caller only passes one tar in that case.
+    """
+    members: list[dict[str, Any]] = []
+    current: str | None = None
+    seen_archive = False
+    for line in text.splitlines():
         cols = line.split("\t")
-        if len(cols) < 4 or cols[0] != "File":
+        if len(cols) < 4 or line.startswith("#"):
+            continue
+        if cols[0] == "Archive":
+            current, seen_archive = cols[1], True
+            continue
+        if cols[0] != "File" or (seen_archive and current != tar_name):
             continue
         size = int(cols[3]) if cols[3].isdigit() else None
         members.append(file_entry(cols[1], tar_url, size, archive=tar_name))
@@ -107,11 +116,14 @@ def list_geo(accession: str, client: httpx.Client) -> dict[str, Any]:
     if tars and any(e["name"] == "filelist.txt" for e in raw_entries):
         fl = _get(client, base + "filelist.txt")
         if fl.status_code == 200:
+            has_archive_rows = any(ln.startswith("Archive\t") for ln in fl.text.splitlines())
             for tar in tars:
-                members = parse_filelist(fl.text, tar["name"], tar["url"])
-                # filelist.txt describes the RAW tar; ignore its rows if the names differ
-                if any(m["archive"] == tar["name"] for m in members):
-                    files.extend(members)
+                # Without Archive rows the members cannot be assigned to one of
+                # several tars, so list them only when there is a single tar.
+                if not has_archive_rows and len(tars) > 1:
+                    notes.append("filelist.txt names no archive; tar members not listed")
+                    break
+                files.extend(parse_filelist(fl.text, tar["name"], tar["url"]))
             notes.append(
                 "entries with an `archive` field are members of that tar, listed from "
                 "filelist.txt; the tar has to be downloaded whole"

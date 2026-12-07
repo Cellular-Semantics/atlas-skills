@@ -3,12 +3,13 @@
 from __future__ import annotations
 
 import hashlib
+from pathlib import Path
 
 import httpx
 import pytest
 
 from dataset_retrieval.common import Blocker
-from dataset_retrieval.fetch import fetch
+from dataset_retrieval.fetch import fetch, filename_for
 
 BODY = b"hello single cell" * 1000
 
@@ -72,3 +73,21 @@ def test_http_error_blocks(tmp_path):
     with pytest.raises(Blocker) as e:
         fetch("https://h/x.bin", tmp_path, client=_client(head_status=404))
     assert e.value.code == "network_error"
+
+
+@pytest.mark.parametrize(
+    "url",
+    [
+        "https://example.org/data/..%2F..%2F..%2Fhome%2Fuser%2F.bashrc",
+        "https://example.org/data/%2Fetc%2Fcron.d%2Fjob",
+        "https://example.org/data/..",
+        "https://example.org/data/..%5C..%5Cevil",
+    ],
+)
+def test_encoded_separators_cannot_leave_the_output_dir(tmp_path, url):
+    name = filename_for(url)
+    assert "/" not in name and "\\" not in name and name not in ("", ".", "..")
+    out = tmp_path / "out"
+    res = fetch(url, out, client=_client())
+    assert Path(res["path"]).parent == out.resolve()
+    assert [p.name for p in tmp_path.iterdir()] == ["out"]
