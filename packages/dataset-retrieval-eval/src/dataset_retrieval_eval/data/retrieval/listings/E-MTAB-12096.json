@@ -1,0 +1,454 @@
+{
+  "accession": "E-MTAB-12096",
+  "portal": "biostudies",
+  "kind": "dataset",
+  "landing_url": "https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-12096",
+  "files": [
+    {
+      "name": "45_2_matrix.mtx",
+      "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/45_2_matrix.mtx",
+      "size_bytes": 191597511,
+      "format": "mtx",
+      "role_hint": "counts",
+      "section": "processed-data",
+      "description": "Processed Data"
+    },
+    {
+      "name": "74_2_matrix.mtx",
+      "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/74_2_matrix.mtx",
+      "size_bytes": 246256239,
+      "format": "mtx",
+      "role_hint": "counts",
+      "section": "processed-data",
+      "description": "Processed Data"
+    },
+    {
+      "name": "75_1_barcodes.tsv",
+      "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/75_1_barcodes.tsv",
+      "size_bytes": 106818,
+      "format": "barcodes",
+      "role_hint": null,
+      "section": "processed-data",
+      "description": "Processed Data"
+    },
+    {
+      "name": "45_3_barcodes.tsv",
+      "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/45_3_barcodes.tsv",
+      "size_bytes": 109440,
+      "format": "barcodes",
+      "role_hint": null,
+      "section": "processed-data",
+      "description": "Processed Data"
+    },
+    {
+      "name": "46_2_barcodes.tsv",
+      "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/46_2_barcodes.tsv",
+      "size_bytes": 314241,
+      "format": "barcodes",
+      "role_hint": null,
+      "section": "processed-data",
+      "description": "Processed Data"
+    },
+    {
+      "name": "45_1_matrix.mtx",
+      "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/45_1_matrix.mtx",
+      "size_bytes": 116772479,
+      "format": "mtx",
+      "role_hint": "counts",
+      "section": "processed-data",
+      "description": "Processed Data"
+    },
+    {
+      "name": "08_1_matrix.mtx",
+      "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/08_1_matrix.mtx",
+      "size_bytes": 188035603,
+      "format": "mtx",
+      "role_hint": "counts",
+      "section": "processed-data",
+      "description": "Processed Data"
+    },
+    {
+      "name": "74_2_barcodes.tsv",
+      "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/74_2_barcodes.tsv",
+      "size_bytes": 164331,
+      "format": "barcodes",
+      "role_hint": null,
+      "section": "processed-data",
+      "description": "Processed Data"
+    },
+    {
+      "name": "19_1_barcodes.tsv",
+      "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/19_1_barcodes.tsv",
+      "size_bytes": 460427,
+      "format": "barcodes",
+      "role_hint": null,
+      "section": "processed-data",
+      "description": "Processed Data"
+    },
+    {
+      "name": "42_2_barcodes.tsv",
+      "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/42_2_barcodes.tsv",
+      "size_bytes": 136724,
+      "format": "barcodes",
+      "role_hint": null,
+      "section": "processed-data",
+      "description": "Processed Data"
+    },
+    {
+      "name": "75_3_barcodes.tsv",
+      "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/75_3_barcodes.tsv",
+      "size_bytes": 137997,
+      "format": "barcodes",
+      "role_hint": null,
+      "section": "processed-data",
+      "description": "Processed Data"
+    },
+    {
+      "name": "23_1_barcodes.tsv",
+      "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/23_1_barcodes.tsv",
+      "size_bytes": 529207,
+      "format": "barcodes",
+      "role_hint": null,
+      "section": "processed-data",
+      "description": "Processed Data"
+    },
+    {
+      "name": "41_1_barcodes.tsv",
+      "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/41_1_barcodes.tsv",
+      "size_bytes": 112385,
+      "format": "barcodes",
+      "role_hint": null,
+      "section": "processed-data",
+      "description": "Processed Data"
+    },
+    {
+      "name": "76_1_matrix.mtx",
+      "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/76_1_matrix.mtx",
+      "size_bytes": 197596739,
+      "format": "mtx",
+      "role_hint": "counts",
+      "section": "processed-data",
+      "description": "Processed Data"
+    },
+    {
+      "name": "18_1_matrix.mtx",
+      "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/18_1_matrix.mtx",
+      "size_bytes": 225534007,
+      "format": "mtx",
+      "role_hint": "counts",
+      "section": "processed-data",
+      "description": "Processed Data"
+    },
+    {
+      "name": "46_3_matrix.mtx",
+      "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/46_3_matrix.mtx",
+      "size_bytes": 224545100,
+      "format": "mtx",
+      "role_hint": "counts",
+      "section": "processed-data",
+      "description": "Processed Data"
+    },
+    {
+      "name": "42_1_matrix.mtx",
+      "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/42_1_matrix.mtx",
+      "size_bytes": 171886369,
+      "format": "mtx",
+      "role_hint": "counts",
+      "section": "processed-data",
+      "description": "Processed Data"
+    },
+    {
+      "name": "76_2_barcodes.tsv",
+      "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/76_2_barcodes.tsv",
+      "size_bytes": 108680,
+      "format": "barcodes",
+      "role_hint": null,
+      "section": "processed-data",
+      "description": "Processed Data"
+    },
+    {
+      "name": "42_1_barcodes.tsv",
+      "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/42_1_barcodes.tsv",
+      "size_bytes": 132411,
+      "format": "barcodes",
+      "role_hint": null,
+      "section": "processed-data",
+      "description": "Processed Data"
+    },
+    {
+      "name": "41_1_matrix.mtx",
+      "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/41_1_matrix.mtx",
+      "size_bytes": 193322576,
+      "format": "mtx",
+      "role_hint": "counts",
+      "section": "processed-data",
+      "description": "Processed Data"
+    },
+    {
+      "name": "41_2_barcodes.tsv",
+      "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/41_2_barcodes.tsv",
+      "size_bytes": 94525,
+      "format": "barcodes",
+      "role_hint": null,
+      "section": "processed-data",
+      "description": "Processed Data"
+    },
+    {
+      "name": "18_1_barcodes.tsv",
+      "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/18_1_barcodes.tsv",
+      "size_bytes": 206796,
+      "format": "barcodes",
+      "role_hint": null,
+      "section": "processed-data",
+      "description": "Processed Data"
+    },
+    {
+      "name": "76_1_barcodes.tsv",
+      "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/76_1_barcodes.tsv",
+      "size_bytes": 128858,
+      "format": "barcodes",
+      "role_hint": null,
+      "section": "processed-data",
+      "description": "Processed Data"
+    },
+    {
+      "name": "41_2_matrix.mtx",
+      "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/41_2_matrix.mtx",
+      "size_bytes": 149693523,
+      "format": "mtx",
+      "role_hint": "counts",
+      "section": "processed-data",
+      "description": "Processed Data"
+    },
+    {
+      "name": "46_2_matrix.mtx",
+      "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/46_2_matrix.mtx",
+      "size_bytes": 314600647,
+      "format": "mtx",
+      "role_hint": "counts",
+      "section": "processed-data",
+      "description": "Processed Data"
+    },
+    {
+      "name": "74_1_barcodes.tsv",
+      "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/74_1_barcodes.tsv",
+      "size_bytes": 229957,
+      "format": "barcodes",
+      "role_hint": null,
+      "section": "processed-data",
+      "description": "Processed Data"
+    },
+    {
+      "name": "76_2_matrix.mtx",
+      "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/76_2_matrix.mtx",
+      "size_bytes": 198042044,
+      "format": "mtx",
+      "role_hint": "counts",
+      "section": "processed-data",
+      "description": "Processed Data"
+    },
+    {
+      "name": "74_1_matrix.mtx",
+      "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/74_1_matrix.mtx",
+      "size_bytes": 291055123,
+      "format": "mtx",
+      "role_hint": "counts",
+      "section": "processed-data",
+      "description": "Processed Data"
+    },
+    {
+      "name": "46_1_barcodes.tsv",
+      "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/46_1_barcodes.tsv",
+      "size_bytes": 199975,
+      "format": "barcodes",
+      "role_hint": null,
+      "section": "processed-data",
+      "description": "Processed Data"
+    },
+    {
+      "name": "76_2_features.tsv",
+      "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/76_2_features.tsv",
+      "size_bytes": 1188358,
+      "format": "features",
+      "role_hint": null,
+      "section": "processed-data",
+      "description": "Processed Data"
+    },
+    {
+      "name": "45_2_barcodes.tsv",
+      "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/45_2_barcodes.tsv",
+      "size_bytes": 120308,
+      "format": "barcodes",
+      "role_hint": null,
+      "section": "processed-data",
+      "description": "Processed Data"
+    },
+    {
+      "name": "19_1_matrix.mtx",
+      "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/19_1_matrix.mtx",
+      "size_bytes": 423752767,
+      "format": "mtx",
+      "role_hint": "counts",
+      "section": "processed-data",
+      "description": "Processed Data"
+    },
+    {
+      "name": "42_2_matrix.mtx",
+      "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/42_2_matrix.mtx",
+      "size_bytes": 201772580,
+      "format": "mtx",
+      "role_hint": "counts",
+      "section": "processed-data",
+      "description": "Processed Data"
+    },
+    {
+      "name": "23_1_matrix.mtx",
+      "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/23_1_matrix.mtx",
+      "size_bytes": 386507634,
+      "format": "mtx",
+      "role_hint": "counts",
+      "section": "processed-data",
+      "description": "Processed Data"
+    },
+    {
+      "name": "10_1_matrix.mtx",
+      "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/10_1_matrix.mtx",
+      "size_bytes": 180365740,
+      "format": "mtx",
+      "role_hint": "counts",
+      "section": "processed-data",
+      "description": "Processed Data"
+    },
+    {
+      "name": "75_1_matrix.mtx",
+      "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/75_1_matrix.mtx",
+      "size_bytes": 198684596,
+      "format": "mtx",
+      "role_hint": "counts",
+      "section": "processed-data",
+      "description": "Processed Data"
+    },
+    {
+      "name": "45_3_matrix.mtx",
+      "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/45_3_matrix.mtx",
+      "size_bytes": 153154211,
+      "format": "mtx",
+      "role_hint": "counts",
+      "section": "processed-data",
+      "description": "Processed Data"
+    },
+    {
+      "name": "75_3_matrix.mtx",
+      "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/75_3_matrix.mtx",
+      "size_bytes": 239456544,
+      "format": "mtx",
+      "role_hint": "counts",
+      "section": "processed-data",
+      "description": "Processed Data"
+    },
+    {
+      "name": "46_3_barcodes.tsv",
+      "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/46_3_barcodes.tsv",
+      "size_bytes": 186276,
+      "format": "barcodes",
+      "role_hint": null,
+      "section": "processed-data",
+      "description": "Processed Data"
+    },
+    {
+      "name": "23_3_matrix.mtx",
+      "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/23_3_matrix.mtx",
+      "size_bytes": 422263498,
+      "format": "mtx",
+      "role_hint": "counts",
+      "section": "processed-data",
+      "description": "Processed Data"
+    },
+    {
+      "name": "08_1_barcodes.tsv",
+      "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/08_1_barcodes.tsv",
+      "size_bytes": 159030,
+      "format": "barcodes",
+      "role_hint": null,
+      "section": "processed-data",
+      "description": "Processed Data"
+    },
+    {
+      "name": "10_1_barcodes.tsv",
+      "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/10_1_barcodes.tsv",
+      "size_bytes": 146395,
+      "format": "barcodes",
+      "role_hint": null,
+      "section": "processed-data",
+      "description": "Processed Data"
+    },
+    {
+      "name": "45_1_barcodes.tsv",
+      "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/45_1_barcodes.tsv",
+      "size_bytes": 95304,
+      "format": "barcodes",
+      "role_hint": null,
+      "section": "processed-data",
+      "description": "Processed Data"
+    },
+    {
+      "name": "23_3_barcodes.tsv",
+      "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/23_3_barcodes.tsv",
+      "size_bytes": 543438,
+      "format": "barcodes",
+      "role_hint": null,
+      "section": "processed-data",
+      "description": "Processed Data"
+    },
+    {
+      "name": "75_2_barcodes.tsv",
+      "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/75_2_barcodes.tsv",
+      "size_bytes": 130340,
+      "format": "barcodes",
+      "role_hint": null,
+      "section": "processed-data",
+      "description": "Processed Data"
+    },
+    {
+      "name": "46_1_matrix.mtx",
+      "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/46_1_matrix.mtx",
+      "size_bytes": 245532538,
+      "format": "mtx",
+      "role_hint": "counts",
+      "section": "processed-data",
+      "description": "Processed Data"
+    },
+    {
+      "name": "75_2_matrix.mtx",
+      "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/75_2_matrix.mtx",
+      "size_bytes": 219579618,
+      "format": "mtx",
+      "role_hint": "counts",
+      "section": "processed-data",
+      "description": "Processed Data"
+    },
+    {
+      "name": "E-MTAB-12096.idf.txt",
+      "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/E-MTAB-12096.idf.txt",
+      "size_bytes": 3024,
+      "format": "txt_table",
+      "role_hint": null,
+      "section": "mt-E-MTAB-12096",
+      "description": "Investigation Design Format (IDF)"
+    },
+    {
+      "name": "E-MTAB-12096.sdrf.txt",
+      "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/096/E-MTAB-12096/Files/E-MTAB-12096.sdrf.txt",
+      "size_bytes": 231333,
+      "format": "txt_table",
+      "role_hint": null,
+      "section": "mt-E-MTAB-12096",
+      "description": "Sample and Data Relationship Format (SDRF)"
+    }
+  ],
+  "directories": [],
+  "blockers": [],
+  "notes": [
+    "the study also has zipped folders not listed here"
+  ]
+}

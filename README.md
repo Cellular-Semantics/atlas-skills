@@ -22,6 +22,7 @@ packages/gene-identity/            gene name → NCBI Gene claimants + `gene-id`
 packages/gene-identity-eval/       NLM-Gene gold cases and metrics for the gene-id-curation benchmark
 packages/dataset-retrieval/        accession/URL → h5ad: file listing, fetch, load, QC + `dataset-retrieval` CLI
 packages/paper-access-eval/       gold cases and metrics for the paper-access benchmark (resolution, availability)
+packages/dataset-retrieval-eval/   gold cases, pinned file listings and metrics for the dataset-retrieval benchmark
 plugins/remote-h5ad-obs/           one skill
 plugins/author-annotation-columns/ one skill + the two picker sub-agents
 plugins/paper-access/              one skill + the identifier-provenance hooks

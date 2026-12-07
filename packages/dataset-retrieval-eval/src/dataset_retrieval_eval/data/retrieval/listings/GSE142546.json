@@ -1,0 +1,39 @@
+{
+  "accession": "GSE142546",
+  "portal": "geo",
+  "kind": "dataset",
+  "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE142546",
+  "files": [
+    {
+      "name": "GSE142546_readme_Series_design.tsv",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE142nnn/GSE142546/suppl/GSE142546_readme_Series_design.tsv",
+      "size_bytes": 5924,
+      "format": "other",
+      "role_hint": "readme"
+    },
+    {
+      "name": "GSE142546_tpm.tsv.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE142nnn/GSE142546/suppl/GSE142546_tpm.tsv.gz",
+      "size_bytes": 5064654,
+      "format": "tsv",
+      "role_hint": "normalised"
+    },
+    {
+      "name": "GSE142546_tpm_all.tsv.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE142nnn/GSE142546/suppl/GSE142546_tpm_all.tsv.gz",
+      "size_bytes": 6405794,
+      "format": "tsv",
+      "role_hint": "normalised"
+    },
+    {
+      "name": "GSE142546_tpm_no_QC.tsv.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE142nnn/GSE142546/suppl/GSE142546_tpm_no_QC.tsv.gz",
+      "size_bytes": 5458709,
+      "format": "tsv",
+      "role_hint": "normalised"
+    }
+  ],
+  "directories": [],
+  "blockers": [],
+  "notes": []
+}

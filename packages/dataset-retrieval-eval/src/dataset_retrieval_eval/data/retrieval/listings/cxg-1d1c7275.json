@@ -1,0 +1,92 @@
+{
+  "accession": "1d1c7275-476a-49e2-9022-ad1b1c793594",
+  "portal": "cellxgene",
+  "kind": "dataset",
+  "landing_url": "https://cellxgene.cziscience.com/collections/1d1c7275-476a-49e2-9022-ad1b1c793594",
+  "files": [
+    {
+      "name": "9bfd4a8d-b880-4b6d-a82a-7f8858e4fb65.h5ad",
+      "url": "https://datasets.cellxgene.cziscience.com/9bfd4a8d-b880-4b6d-a82a-7f8858e4fb65.h5ad",
+      "size_bytes": 302207091,
+      "format": "h5ad",
+      "role_hint": null,
+      "dataset_id": "d319af7f-be2e-441e-8caa-3b8a88480e89",
+      "dataset_title": "Retinal ganglion cells of the human fovea and peripheral retina",
+      "cell_count": 11404,
+      "organism": [
+        "Homo sapiens"
+      ]
+    },
+    {
+      "name": "0ad06af8-c388-4bc8-9dd4-171b30a3df81.h5ad",
+      "url": "https://datasets.cellxgene.cziscience.com/0ad06af8-c388-4bc8-9dd4-171b30a3df81.h5ad",
+      "size_bytes": 147973728,
+      "format": "h5ad",
+      "role_hint": null,
+      "dataset_id": "bc7260e0-54cf-4b0b-823d-93f5b850f757",
+      "dataset_title": "Non-neuronal cells of the human fovea and peripheral retina",
+      "cell_count": 22125,
+      "organism": [
+        "Homo sapiens"
+      ]
+    },
+    {
+      "name": "c65faa08-ddea-48eb-8d3e-ce8ca1349c05.h5ad",
+      "url": "https://datasets.cellxgene.cziscience.com/c65faa08-ddea-48eb-8d3e-ce8ca1349c05.h5ad",
+      "size_bytes": 136801175,
+      "format": "h5ad",
+      "role_hint": null,
+      "dataset_id": "8623d55f-d91c-41c2-ae68-ed2072fd268d",
+      "dataset_title": "Bipolar cells of the human fovea and peripheral retina",
+      "cell_count": 25908,
+      "organism": [
+        "Homo sapiens"
+      ]
+    },
+    {
+      "name": "b1fa038c-4865-41a2-935b-c29e4244f44f.h5ad",
+      "url": "https://datasets.cellxgene.cziscience.com/b1fa038c-4865-41a2-935b-c29e4244f44f.h5ad",
+      "size_bytes": 58253310,
+      "format": "h5ad",
+      "role_hint": null,
+      "dataset_id": "7b75b2c4-6d99-40be-9a61-391455d859e6",
+      "dataset_title": "Photoreceptor cells of the human fovea and peripheral retina",
+      "cell_count": 9070,
+      "organism": [
+        "Homo sapiens"
+      ]
+    },
+    {
+      "name": "6ad8e84f-4253-404e-a57b-58a1616d51d8.h5ad",
+      "url": "https://datasets.cellxgene.cziscience.com/6ad8e84f-4253-404e-a57b-58a1616d51d8.h5ad",
+      "size_bytes": 123001445,
+      "format": "h5ad",
+      "role_hint": null,
+      "dataset_id": "5cdbb2ea-c622-466d-9ead-7884ad8cb99f",
+      "dataset_title": "Amacrine cells of the human fovea and peripheral retina",
+      "cell_count": 13607,
+      "organism": [
+        "Homo sapiens"
+      ]
+    },
+    {
+      "name": "0449b4b3-e8c0-4f8e-823b-e10688674f9f.h5ad",
+      "url": "https://datasets.cellxgene.cziscience.com/0449b4b3-e8c0-4f8e-823b-e10688674f9f.h5ad",
+      "size_bytes": 19787429,
+      "format": "h5ad",
+      "role_hint": null,
+      "dataset_id": "2f6a20f1-173d-4b8d-860b-c47ffea120fa",
+      "dataset_title": "Horizontal cells of the human fovea and peripheral retina",
+      "cell_count": 2868,
+      "organism": [
+        "Homo sapiens"
+      ]
+    }
+  ],
+  "directories": [],
+  "blockers": [],
+  "notes": [
+    "collection: Cell Atlas of The Human Fovea and Peripheral Retina",
+    "6 datasets; each h5ad has the author counts in raw.X and a normalised X (check with `qc`)"
+  ]
+}

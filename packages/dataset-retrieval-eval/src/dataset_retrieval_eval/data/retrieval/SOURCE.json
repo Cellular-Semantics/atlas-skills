@@ -1,0 +1,91 @@
+{
+  "snapshot_date": "2026-12-07",
+  "cli": "dataset-retrieval 0.3.0",
+  "sources": [
+    "NCBI GEO series suppl/ directories and filelist.txt (via dataset-retrieval list-files)",
+    "EBI BioStudies / ArrayExpress file API",
+    "CELLxGENE Discover curation API",
+    "celltype.info (CAP) dataset page, which the CLI lists as one URL"
+  ],
+  "n_cases": 14,
+  "listings": {
+    "GSE208707.json": {
+      "accession": "GSE208707",
+      "portal": "geo",
+      "n_files": 4
+    },
+    "GSE280167.json": {
+      "accession": "GSE280167",
+      "portal": "geo",
+      "n_files": 33
+    },
+    "GSE227627.json": {
+      "accession": "GSE227627",
+      "portal": "geo",
+      "n_files": 8
+    },
+    "GSE185862.json": {
+      "accession": "GSE185862",
+      "portal": "geo",
+      "n_files": 10
+    },
+    "GSE182211.json": {
+      "accession": "GSE182211",
+      "portal": "geo",
+      "n_files": 12
+    },
+    "GSE133912.json": {
+      "accession": "GSE133912",
+      "portal": "geo",
+      "n_files": 2
+    },
+    "GSE213828.json": {
+      "accession": "GSE213828",
+      "portal": "geo",
+      "n_files": 2
+    },
+    "GSE95315.json": {
+      "accession": "GSE95315",
+      "portal": "geo",
+      "n_files": 1
+    },
+    "GSE99888.json": {
+      "accession": "GSE99888",
+      "portal": "geo",
+      "n_files": 3
+    },
+    "GSE142546.json": {
+      "accession": "GSE142546",
+      "portal": "geo",
+      "n_files": 4
+    },
+    "E-MTAB-12096.json": {
+      "accession": "E-MTAB-12096",
+      "portal": "biostudies",
+      "n_files": 49
+    },
+    "GSE301372.json": {
+      "accession": "GSE301372",
+      "portal": "geo",
+      "n_files": 1
+    },
+    "cxg-1d1c7275.json": {
+      "accession": "1d1c7275-476a-49e2-9022-ad1b1c793594",
+      "portal": "cellxgene",
+      "n_files": 6
+    },
+    "cap-934-3016.json": {
+      "accession": "https://celltype.info/project/934/dataset/3016",
+      "portal": "url",
+      "n_files": 1
+    }
+  },
+  "added_cases": {
+    "dr-gse301372": "single-cell Seurat RDS gap. Found with an NCBI GEO DataSets query (rds[Supplementary Files] AND Seurat AND single-cell RNA-seq), listed live, then the 73 MB file downloaded and its decompressed bytes read (no R run): a Seurat object with nCount_RNA, seurat_clusters and a dgCMatrix, no image slot.",
+    "dr-cxg-retina-horizontal": "CELLxGENE gap. A 2,868-cell dataset (2f6a20f1-173d-4b8d-860b-c47ffea120fa) in collection 1d1c7275-476a-49e2-9022-ad1b1c793594, picked from the Discover index by cell count; fetched and qc'd: X log_normalised, raw.X counts.",
+    "dr-cap-934-3016": "CAP gap. The dataset URL the repo's own docs use for cap h5ad-url. list-files lists the page as one file named 3016."
+  },
+  "excluded": "The four plugin smoke accessions (GSE124847, GSE145273, SCP795, CCN20230722) are not in any tier: the smoke cases already cover them.",
+  "licence": "File names, sizes and URLs are bibliographic facts about public deposits. The cases hold no expression data and no article text.",
+  "limits": "Deposits change, so the truth is as of snapshot_date, and the listings are pinned so a run is scored against what the deposit held then, not what it holds now. A gold file name is one that appears in its pinned listing. The gold is a judgement written from the skill's own rules and a read of each deposit, not an independent annotation, and it was written before any agent run. Matrix kind (counts or normalised) for the GEO deposits rests on the skill's guidance and, for GSE95315 and GSE99888, on the first rows of the table being integers; it is not checked against a loaded h5ad except for the CELLxGENE case."
+}
