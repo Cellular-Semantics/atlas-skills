@@ -16,6 +16,8 @@ ignore = [
 # The cassette fixture dir goes on sys.path before onto_query is imported,
 # so these imports cannot come first.
 "packages/onto-query/tests/*" = ["E402"]
+# One-off scripts kept exactly as they were run.
+"analyses/*/explorations/*" = ["B", "RUF"]
 
 [lint.isort]
 # Modules that live beside the code importing them rather than being installed:
