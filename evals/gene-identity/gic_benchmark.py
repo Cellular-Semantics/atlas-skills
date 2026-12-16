@@ -76,11 +76,16 @@ REQUIRED_RUN_KEYS = {"date", "variant", "command", "n_cases", "n_scored", "passe
 # ── Cases ────────────────────────────────────────────────────────────────────
 
 
+def id_matches(cid: str, pattern: str) -> bool:
+    """Whether ``cid`` matches ``pattern``: one glob, or several separated by commas."""
+    return any(fnmatch.fnmatch(cid, p.strip()) for p in pattern.split(","))
+
+
 def load_cases(pattern: str = "*") -> dict[str, dict]:
     out = {}
     for f in sorted(CASES.glob("gic-*.json")):
         case = json.loads(f.read_text(encoding="utf-8"))
-        if fnmatch.fnmatch(case["id"], pattern):
+        if id_matches(case["id"], pattern):
             out[case["id"]] = case
     return out
 
@@ -119,7 +124,7 @@ def load_set(name: str, pattern: str = "*", tier: str | None = None) -> dict[str
     return {cid: {"id": cid, "name": c["input"]["name"], "input": c["input"],
                   "expected": c["expected"],
                   "baseline": metrics.baseline_record(c.get("resolver_baseline"))}
-            for cid, c in cases.items() if fnmatch.fnmatch(cid, pattern)}
+            for cid, c in cases.items() if id_matches(cid, pattern)}
 
 
 # ── Scoring (pure) ───────────────────────────────────────────────────────────
@@ -341,7 +346,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--set", choices=("gic", "nlm-gene"), default="gic", dest="case_set")
     ap.add_argument("--tier", help="nlm-gene only: a tier from gene-identity-eval, e.g. l4")
     ap.add_argument("--variant", choices=(*VARIANTS, "all"), default="all")
-    ap.add_argument("--case", default="*", help="glob over case ids, e.g. 'gic-0*'")
+    ap.add_argument("--case", default="*", help="glob over case ids, e.g. 'gic-0*'; several globs separated by commas")
     ap.add_argument("-j", "--jobs", type=int, default=4)
     ap.add_argument("--max-turns", type=int, default=25)
     ap.add_argument("--timeout", type=int, default=600, help="seconds per case")
