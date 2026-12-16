@@ -148,7 +148,22 @@ Rab7 → RAB7A), 1 wrong gene (CXCL4 → Pf4) and `BMP1` left `UNRESOLVED`. [A c
 finds 13 of the 15 are the gold labelling a family by one member, 2 ambiguous, none a
 clear skill error. The 19-case pilot of the same day
 (15/19, [run](runs/2026-11-30-nlm-gene-l4-quote-title-c6c4d67.json)) is a
-slice of this tier, not a baseline. A single run: no run-to-run variance yet.
+slice of this tier, not a baseline.
+
+**Plugin smoke after the hook fix (2026-12-16, plugin 0.3.4).** All eight cases of
+`plugins/gene-identity/evals/smoke/`, `--runs 1`: 8/8 at 1.00, $1.44, 63 s. The hook
+now also checks records after Bash writes; no case's score changed.
+
+**Stability of the failures (2026-12-16, plugin 0.3.4).** The 19 baseline failures,
+re-run twice by id (`--case` takes comma-separated globs), $5.03 each, nothing voided
+or errored: [run 1](runs/2026-12-16-nlm-gene-l4-quote-title-13e836f.json),
+[run 2](runs/2026-12-16-nlm-gene-l4-quote-title-13e836f-2.json). Both scored 1/19, and
+they agree on every case. The same 18 fail with the same outcome and gene each time;
+the one that passes, `nlm-27248656-08` (p38 → Mapk14, one of the three p38 mentions the
+gold names as MAPK14), had failed in the baseline. So the failures are not noise:
+each is a stable answer, and the 13 family cases keep answering `NO_SINGLE_GENE`. This
+is a sample of two re-runs of the failing slice only. It says nothing about the 149
+that passed, so the baseline's 149/168 remains a single run of the whole tier.
 
 **Per outcome.** Each case has a gold outcome and the skill's; a `GENE` counts
 as a true positive only with an accepted ID, so a wrong ID is a false positive

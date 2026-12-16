@@ -10,3 +10,5 @@ Macro-F1 averages the per-outcome F1 (`metrics.outcome_prf` in gene-identity-eva
 | [2026-11-27-quote-title-c3581fc](2026-11-27-quote-title-c3581fc.json) | gic | quote-title | 13/13 | 1.0 | — | — | 0 | 0 | 1.5642 | 0.2.1 | c3581fc |
 | [2026-11-30-nlm-gene-l4-quote-title-2ece8fb](2026-11-30-nlm-gene-l4-quote-title-2ece8fb.json) | nlm-gene l4 | quote-title | 149/168 | 0.8869 | 0.8903 | 0.6096 | 0 | 0 | 42.8824 | 0.3.2 | 2ece8fb |
 | [2026-11-30-nlm-gene-l4-quote-title-c6c4d67](2026-11-30-nlm-gene-l4-quote-title-c6c4d67.json) | nlm-gene l4 | quote-title | 15/19 | 0.7895 | 0.8377 | 0.6429 | 0 | 0 | 2.3016 | 0.3.2 | c6c4d67 |
+| [2026-12-16-nlm-gene-l4-quote-title-13e836f-2](2026-12-16-nlm-gene-l4-quote-title-13e836f-2.json) | nlm-gene l4 | quote-title | 1/19 | 0.0526 | 0.087 | 0.087 | 0 | 0 | 5.0391 | 0.3.4 | 13e836f |
+| [2026-12-16-nlm-gene-l4-quote-title-13e836f](2026-12-16-nlm-gene-l4-quote-title-13e836f.json) | nlm-gene l4 | quote-title | 1/19 | 0.0526 | 0.087 | 0.087 | 0 | 0 | 5.0341 | 0.3.4 | 13e836f |

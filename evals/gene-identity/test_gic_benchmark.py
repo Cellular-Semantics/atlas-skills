@@ -218,3 +218,10 @@ def test_committed_index_is_current():
     """runs/README.md is generated: regenerate it (``--reindex``) rather than edit it."""
     pytest.importorskip("gene_identity_eval")
     assert gb.INDEX.read_text() == gb.render_index()
+
+
+def test_case_accepts_several_comma_separated_globs():
+    assert gb.id_matches("nlm-1-01", "nlm-1*")
+    assert gb.id_matches("nlm-2-03", "nlm-1*, nlm-2-03")
+    assert not gb.id_matches("nlm-3-01", "nlm-1*,nlm-2-03")
+    assert len(gb.load_cases("gic-01*,gic-02*")) == 2
