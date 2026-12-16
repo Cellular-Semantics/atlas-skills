@@ -138,6 +138,16 @@ each run's macro-F1; `gic_benchmark.py --reindex` rebuilds it.
 | Gene-ID accuracy on cases expecting a gene | 86.2% | |
 | Family recall | 100% (30/30) | |
 
+**Scored view (denylist, [#114](https://github.com/Cellular-Semantics/atlas-skills/issues/114)).**
+The curators' advice was to leave the disputed terms out of the gold standard, and
+`gic_benchmark.py` now does so by default (`--include-denylisted` runs them). The
+package's [denylist](../../packages/gene-identity-eval/README.md#the-denylist) removes
+44 cases, 24 of them in `l4`. On the other 144 the frozen baseline is **144/144**
+(strict macro-F1 0.7061), because all 19 failures and 5 passes are among the 24.
+The 149/168 above is still the run as it was made, and the tests pin both views. On the
+scored tier nothing is left to fail, so it checks that the skill still gets the rest right;
+it does not measure family names, which are exactly what was removed.
+
 Always answering `NO_SINGLE_GENE` scores 95/168 (56.5%), and 42 of the skill's
 passes needed the `generic` allowance, so the strict row is the honest
 headline. By stratum: easy 29/30, `lookup_wrong` 24/28, `lookup_ambiguous`

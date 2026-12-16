@@ -167,3 +167,8 @@ baseline's failed cases, so it cannot drift from the run.
 **Update, 2026-12-16.** Re-running these 19 cases twice (see "Stability of the failures"
 in the [README](README.md#the-nlm-gene-tier)) gave the same 18 failures both times and one
 pass (`nlm-27248656-08`, p38 → Mapk14), so the pattern above is not run-to-run noise.
+
+**Denylist.** On the curators' advice (#114) the terms of all 19 failures are now
+[denylisted](../../packages/gene-identity-eval/README.md#the-denylist) on read, which
+leaves 144 scored cases in `l4` and the frozen baseline at 144/144. This review is the
+record of why each was set aside; CD8 and the GPCR phrase are the two that may be skill gaps.

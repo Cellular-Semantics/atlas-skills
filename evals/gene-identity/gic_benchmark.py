@@ -110,9 +110,12 @@ def prompt_for(case: dict, variant: str) -> str:
     return PROMPT.format(input=json.dumps(agent_input(case, variant), indent=2, ensure_ascii=False))
 
 
-def load_set(name: str, pattern: str = "*", tier: str | None = None) -> dict[str, dict]:
+def load_set(name: str, pattern: str = "*", tier: str | None = None,
+             include_denylisted: bool = False) -> dict[str, dict]:
     """``{id: {id, name, input, expected, baseline}}`` for either set: what the
-    agent sees, what it is scored against, and the lookup's own answer."""
+    agent sees, what it is scored against, and the lookup's own answer. The NLM-Gene
+    cases the package's denylist removes (issue #114) are left out unless
+    ``include_denylisted``."""
     if name == "gic":
         answers = load_answers()
         return {cid: {"id": cid, "name": c["name"], "input": c, "expected": answers[cid],
@@ -120,7 +123,11 @@ def load_set(name: str, pattern: str = "*", tier: str | None = None) -> dict[str
                 for cid, c in load_cases(pattern).items()}
     from gene_identity_eval import data, metrics
 
-    cases = data.tier_cases(tier) if tier else data.cases()
+    scored = not include_denylisted
+    if tier:
+        cases = data.tier_cases(tier, scored=scored)
+    else:
+        cases = data.scored_cases() if scored else data.cases()
     return {cid: {"id": cid, "name": c["input"]["name"], "input": c["input"],
                   "expected": c["expected"],
                   "baseline": metrics.baseline_record(c.get("resolver_baseline"))}
@@ -345,6 +352,9 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--set", choices=("gic", "nlm-gene"), default="gic", dest="case_set")
     ap.add_argument("--tier", help="nlm-gene only: a tier from gene-identity-eval, e.g. l4")
+    ap.add_argument("--include-denylisted", action="store_true",
+                    help="nlm-gene only: also run the cases the package's denylist removes "
+                         "from scoring (#114); the default leaves them out")
     ap.add_argument("--variant", choices=(*VARIANTS, "all"), default="all")
     ap.add_argument("--case", default="*", help="glob over case ids, e.g. 'gic-0*'; several globs separated by commas")
     ap.add_argument("-j", "--jobs", type=int, default=4)
@@ -363,7 +373,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"wrote {INDEX.relative_to(ROOT)}")
         return 0
 
-    cases = load_set(args.case_set, args.case, args.tier)
+    cases = load_set(args.case_set, args.case, args.tier, args.include_denylisted)
     if not cases:
         print(f"no case matches {args.case!r}", file=sys.stderr)
         return 1
@@ -428,6 +438,8 @@ def main(argv: list[str] | None = None) -> int:
                                      *(argv if argv is not None else sys.argv[1:])]),
                 "note": args.note, **summary,
                 "provenance": {**prov, "models": models, "case_glob": args.case},
+                **({"denylisted": "included" if args.include_denylisted else "excluded"}
+                   if args.case_set == "nlm-gene" else {}),
                 "cases": [{k: r.get(k) for k in ("id", "name", "passed", "why", "error",
                                                   "voided", "record", "cost_usd", "turns")}
                           for r in rows],

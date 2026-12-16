@@ -61,6 +61,37 @@ The taxon is the gold gene's species, supplied as the caller would. The
 evidence is the sentence holding the mention. A mention repeated in one
 abstract with the same answer is one case.
 
+## The denylist
+
+`data/nlm_gene/denylist.json` lists mention strings whose gold the skill cannot
+reasonably be held to, and the scored views leave their cases out. It came from
+the review of the 19 failures of the first l4 run
+([`evals/gene-identity/nlm-gene-l4-failures.md`](../../evals/gene-identity/nlm-gene-l4-failures.md))
+and the curators' reply on [#114](https://github.com/Cellular-Semantics/atlas-skills/issues/114):
+the gold should not count against the skill here.
+
+| Kind | Terms | Why |
+|---|---|---|
+| `family_gold_names_one_member` | Akt, Erk, p38, PI3K, NF-kappaB / NFkB, STAT5, eIF2B, TAP, H2B, RHO | the name is a family or complex, the abstract names no member, and the gold gives one conventional member |
+| `ambiguous` | Gr1, "G protein-coupled receptor", BMP1 | the text does not settle it |
+| `gold_arguable` | CD8, Rab7 | the skill's reading is defensible |
+| `gold_error` | CXCL4 | the gold gives the receptor, Cxcr4 |
+
+A case is denylisted when its mention, lowercased with everything but letters and
+digits removed, equals a term: 17 terms, **44 cases of the 1,441, 24 of the 168 in
+`l4`**. The snapshot, its hash and `tiers.json` are not touched, and `data.cases()`
+still returns every case (docs/evals.md rules 5 and 6). `data.scored_cases()` and
+`data.tier_cases(tier, scored=True)` drop them, `gene-identity-eval cases` drops them
+unless given `--include-denylisted`, and `gic_benchmark.py` skips them unless given the
+same flag.
+
+What it does to the numbers: the frozen l4 baseline (149/168) is **144/144** on the
+scored view, because all 19 of its failures are denylisted, and so are 5 cases it
+passed. Nothing on this tier can now fail for these reasons, so it no longer measures
+the skill on family names, and CD8 and the GPCR phrase may be real gaps in the skill
+that are now out of sight. Read the scored tier as a check that the skill still gets
+the rest right, and the review document as the record of what was set aside.
+
 ## Strata and tiers
 
 Each case carries `resolver_baseline`: what `gene-id resolve --taxon` alone
@@ -90,7 +121,7 @@ lift over the lookup on the same cases, accuracy split by `names_gene` /
 
 ```
 gene-identity-eval info              # provenance, strata, tiers
-gene-identity-eval cases --tier l4   # JSON lines
+gene-identity-eval cases --tier l4   # JSON lines; the denylisted cases are left out
 ```
 
 The agent runs are in the repo: `evals/gene-identity/gic_benchmark.py --set

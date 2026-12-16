@@ -279,4 +279,42 @@ def test_cli_info_and_cases(capsys):
     assert info["license"] == "cc-zero" and "l4" in info["tiers"]
     assert cli.main(["cases", "--tier", "l4"]) == 0
     lines = capsys.readouterr().out.splitlines()
-    assert len(lines) == len(data.tiers()["l4"]["ids"])
+    assert len(lines) == len(data.tier_cases("l4", scored=True))
+
+
+# ── The denylist (issue #114) ────────────────────────────────────────────────
+
+
+def test_denylist_leaves_the_snapshot_and_the_tiers_alone():
+    assert len(data.cases()) == 1441
+    assert len(data.tier_cases("l4")) == 168
+
+
+def test_denylist_terms_match_exactly_the_cases_it_lists():
+    """Every listed id is a case whose mention is the term, and no other case has it."""
+    cases = data.cases()
+    for t in data.denylist()["terms"]:
+        by_key = sorted(i for i, c in cases.items()
+                        if data.denylist_key(c["input"]["name"]) == t["term"])
+        assert by_key and by_key == t["case_ids"], t["term"]
+        assert t["kind"] in {"family_gold_names_one_member", "gold_error",
+                             "gold_arguable", "ambiguous"} and t["reason"], t["term"]
+    assert len(data.denied_ids()) == 44
+
+
+def test_scored_views_drop_the_denylisted_cases():
+    denied = data.denied_ids()
+    assert not denied & set(data.scored_cases())
+    assert len(data.scored_cases()) == 1441 - 44
+    scored = data.tier_cases("l4", scored=True)
+    assert len(scored) == 144 and not denied & set(scored)
+    assert len(denied & set(data.tiers()["l4"]["ids"])) == 24
+
+
+def test_cli_cases_drops_denylisted_unless_asked(capsys):
+    assert cli.main(["cases", "--tier", "l4"]) == 0
+    assert len(capsys.readouterr().out.splitlines()) == 144
+    assert cli.main(["cases", "--tier", "l4", "--include-denylisted"]) == 0
+    assert len(capsys.readouterr().out.splitlines()) == 168
+    assert cli.main(["info"]) == 0
+    assert json.loads(capsys.readouterr().out)["denylisted"]["cases"] == 44

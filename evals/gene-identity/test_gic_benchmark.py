@@ -207,6 +207,29 @@ def test_l4_baseline_f1_is_frozen():
     assert gb.run_f1(run) == (0.8903, 0.6096)
 
 
+def test_l4_baseline_on_the_scored_view_is_frozen():
+    """The baseline minus the denylisted cases (#114): 144 of 144, strict macro-F1 0.7061.
+    The full-tier numbers above stay true; this is the same run, fewer cases."""
+    pytest.importorskip("gene_identity_eval")
+    from gene_identity_eval import data, metrics
+
+    run = json.loads(L4_BASELINE.read_text())
+    denied = data.denied_ids()
+    assert len({c["id"] for c in run["cases"]} & denied) == 24
+    rows = [c for c in run["cases"] if c["id"] not in denied]
+    assert (len(rows), sum(c["passed"] for c in rows)) == (144, 144)
+    prf = metrics.outcome_prf(rows, data.cases())
+    assert (prf["lenient"]["macro_f1"], prf["strict"]["macro_f1"]) == (1.0, 0.7061)
+    assert {c["id"] for c in run["cases"] if c["id"] in denied and not c["passed"]} \
+        == {c["id"] for c in run["cases"] if not c["passed"]}   # all 19 failures are denylisted
+
+
+def test_the_driver_skips_denylisted_cases_unless_asked():
+    pytest.importorskip("gene_identity_eval")
+    assert len(gb.load_set("nlm-gene", tier="l4")) == 144
+    assert len(gb.load_set("nlm-gene", tier="l4", include_denylisted=True)) == 168
+
+
 def test_run_f1_refuses_a_run_whose_cases_left_the_snapshot():
     pytest.importorskip("gene_identity_eval")
     run = {"cases": [{"id": "nlm-0-01", "name": "x", "passed": True,
