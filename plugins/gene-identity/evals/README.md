@@ -116,8 +116,4 @@ each, and two things were wrong, both in the setup and not in the skill:
   case for a rationale that names them. The recorded runs above used the fixed graders.
 - `gene-table-offline` and `lookup-failed-reported` scored 1.00 on their first try.
 
-**Third run (2026-12-16, after the hook fix of #95, plugin 0.3.4):** all eight cases,
-`--runs 1`, 8/8 at 1.00, $1.44, 63 s. The hook now also checks records after Bash
-writes, and this run showed no change in the cases' scores.
-
 The results directory is not committed (`plugins/*/evals/results/` is ignored).

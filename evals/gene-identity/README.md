@@ -150,6 +150,10 @@ clear skill error. The 19-case pilot of the same day
 (15/19, [run](runs/2026-11-30-nlm-gene-l4-quote-title-c6c4d67.json)) is a
 slice of this tier, not a baseline.
 
+**Plugin smoke after the hook fix (2026-12-16, plugin 0.3.4).** All eight cases of
+`plugins/gene-identity/evals/smoke/`, `--runs 1`: 8/8 at 1.00, $1.44, 63 s. The hook
+now also checks records after Bash writes; no case's score changed.
+
 **Stability of the failures (2026-12-16, plugin 0.3.4).** The 19 baseline failures,
 re-run twice by id (`--case` takes comma-separated globs), $5.03 each, nothing voided
 or errored: [run 1](runs/2026-12-16-nlm-gene-l4-quote-title-13e836f.json),
