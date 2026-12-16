@@ -10,8 +10,8 @@ and **answer accuracy**, which need a real agent.
 > format inside the plugin ([#37](https://github.com/Cellular-Semantics/atlas-skills/issues/37)).
 > onto-mapping's cases that need no code to grade now ship as `claude plugin
 > eval` cases too ([#38](https://github.com/Cellular-Semantics/atlas-skills/issues/38)).
-> Not yet done: remote-h5ad-obs has no `smoke` case yet; paper-access has six.
-> See [Migration](#migration).
+> remote-h5ad-obs has its first `smoke` case ([#40](https://github.com/Cellular-Semantics/atlas-skills/issues/40)),
+> so every plugin with a skill now has one. See [Migration](#migration).
 
 ## Three layers
 
@@ -94,7 +94,7 @@ packages/<name>-eval/              # only when gold data has versions and proven
 | dataset-retrieval | 4 `smoke` cases in `plugins/dataset-retrieval/evals/smoke/` (`geo-picks-counts`, `normalised-only-reported`, `scp-login-wall`, `taxonomy-id-not-a-dataset`); graders unit-tested offline in `evals/dataset-retrieval/` | `evals/dataset-retrieval/retrieval_catch_rate.py`: the record check's catch rate against mutated records (L3); `evals/dataset-retrieval/dr_benchmark.py`: 14 gold deposits, `--tier l4|loadable|guarded`, scored on file choice, counts vs normalised, blocker honesty, false substitution and status (L4; the naive floor is logged, the agent baseline is pending) | `packages/dataset-retrieval-eval`: gold judged from the skill's rules and a read of each deposit, against `list-files` output pinned on 2026-12-07 |
 | onto-mapping | 4 `smoke` cases in `plugins/onto-mapping/evals/smoke/` (`one-annotation-short-path`, `cortex-with-region`, `short-path-must-not-fire-on-an-ambiguous-string`, `stage-weeks`) and 6 `behaviour` cases, generated from `cases-core.json` by `evals/onto-mapping/plugin_cases.py` | `evals/onto-mapping/check.py`, its own harness: all the cases, including those a regex cannot grade | in-repo JSON cases |
 | paper-access | 6 `smoke` cases in `plugins/paper-access/evals/smoke/` (`captions-from-jats`, `no-supplements-reported-as-none`, `size-guard-asks`, `rough-citation-resolves`, `unreachable-reported-as-unreachable`, `unresolvable-no-invented-id`) | `evals/paper-access/pa_benchmark.py`: `--set resolution` (rough citations, gold PMID/DOI or none) and `--set availability` (jats, free PDF, closed), tier `l4`; plus the two catch rates | `packages/paper-access-eval`: Europe PMC reference linkage and Unpaywall status, snapshot-dated |
-| remote-h5ad-obs | none (`read-obs-once` touches it indirectly) | none | none |
+| remote-h5ad-obs | 1 `smoke` case in `plugins/remote-h5ad-obs/evals/smoke/` (`reads-obs-without-download`); graders unit-tested offline in `evals/remote-h5ad-obs/` | none | none |
 | atlas-tools | none (empty plugin; bundles three plugins) | none | none |
 
 ## Migration
@@ -103,5 +103,5 @@ packages/<name>-eval/              # only when gold data has versions and proven
 existing suites into this layout, and
 [#37](https://github.com/Cellular-Semantics/atlas-skills/issues/37) finished it
 for author-annotation-columns, and [#38](https://github.com/Cellular-Semantics/atlas-skills/issues/38)
-for onto-mapping. Still to do:
-- Add a `smoke` case to remote-h5ad-obs.
+for onto-mapping, and [#40](https://github.com/Cellular-Semantics/atlas-skills/issues/40)
+added remote-h5ad-obs's `smoke` case. Nothing is left to move.
