@@ -13,6 +13,14 @@ python evals/onto-mapping/check.py <run-file.json>
 
 ## What a report has to say
 
+The report's shape is declared by the skill, in
+`plugins/onto-mapping/skills/map-to-ontology/report.schema.json`: one object per
+record, carrying the ontology and the release each backend served
+(`ontology_release`) beside the term. `check.py` validates every report against
+it and gives a soft warning for each departure, so drift shows without turning a
+right mapping into a failure. `test_report_schema.py` keeps the schema in step
+with `moves.py` and the skill's Report section.
+
 The skill reports which **moves** it made and which one produced the answer.
 That replaced a single `rung` integer, which stopped having a referent when the
 ladder became a funnel: Find is a menu selected by the last failure signal, so
@@ -43,6 +51,8 @@ failure mode and used to be invisible.
   that ship. `--check` exits 1 if the files are out of date.
 - `test_plugin_cases.py` — runs the shipped graders offline against good and
   bad replies, reports and Bash calls, and fails if the generated files drift.
+- `test_report_schema.py` — the report schema: well formed, strict where it
+  says it is, and in step with the move vocabulary and SKILL.md.
 - `moves.py` — the move vocabulary, shared by the cases and the scorer.
 - `test_check.py` — tests for the scorer. It decides whether a run passed, so a
   bug in it either passes a bad run or fails a good one, and neither announces

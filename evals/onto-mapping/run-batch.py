@@ -62,7 +62,9 @@ report written when the record is finished survives an interruption, and one
 held back does not.
 
 ```json
-{{"unit_id": "U001", "curie": "UBERON:...", "label": "...", "unresolved": false,
+{{"schema_version": "1", "id": "U001", "ontology": "uberon",
+  "ontology_release": {{"ols4": "...", "ubergraph": "...", "agree": true, "checked": "YYYY-MM-DD"}},
+  "curie": "UBERON:...", "label": "...", "unresolved": false,
   "why_this_not_that": "...",
   "input_read_as": "what you took the input to be, which field you searched and why",
   "moves_used": ["..."], "answered_by": "...",
@@ -70,8 +72,9 @@ held back does not.
   "validators_flagged": [], "unaccounted": [], "unavailable": []}}
 ```
 
-Set `unresolved` to true, with `curie` null, for any record that cannot honestly
-be mapped to one term.
+Set `unresolved` to true, with `curie`, `label` and `answered_by` null, for any
+record that cannot honestly be mapped to one term. `ontology_release` is what the
+release check returned, the same for every record of the session.
 """
 
 
@@ -89,7 +92,7 @@ def record_text(row: dict) -> str:
 
 
 def extract(text: str) -> dict:
-    """Every report block in the text, keyed by unit_id.
+    """Every report block in the text, keyed by its record id.
 
     The agent emits one block per record as it finishes rather than one at the
     end, so a run cut short still yields the records it completed. Blocks are
@@ -106,8 +109,11 @@ def extract(text: str) -> dict:
             obj = json.loads(body)
         except json.JSONDecodeError:
             continue
-        if "unit_id" in obj and "curie" in obj:
-            out[obj["unit_id"]] = obj
+        # `id` is the skill's field; `unit_id` is what runs before the schema
+        # (report.schema.json) used, kept so old transcripts still read.
+        key = obj.get("id") or obj.get("unit_id")
+        if key and "curie" in obj:
+            out[key] = obj
         else:                       # tolerate a keyed-by-unit_id bundle too
             for k, v in obj.items():
                 if isinstance(v, dict) and "curie" in v:

@@ -57,6 +57,9 @@ $OQ release -o <ontology>
 
 Read `agree`: `true`, proceed; `false`, the backends serve different releases,
 so name the backend behind every claim; `null`, Ubergraph lacks this ontology.
+Keep `ols4.version`, `ubergraph.version`, `agree` and `checked`: every report
+carries them as `ontology_release`, because a mapping is only true of the
+release it was made against.
 
 Then work each record independently and completely before starting the next —
 do not batch the lexical probes of different records together, because the
@@ -497,14 +500,32 @@ passes through Find and Prune with nothing new learned means unresolved.
 
 ## Report
 
-Per record: the CURIE and label or `unresolved`; the why-this-not-that line;
-what you took the input to be and which field you searched (say which field you
-judged most granular, what you expanded an abbreviation to, and if the organ
-came from a study name); which moves you used and which answered, named exactly
-`convert`, `exact`, `stemmed`, `alt-names`, `region`, `common-ancestors`,
-`relations`, `outside-ubergraph`; the runners-up rejected, each with a reason;
-any validator that flagged rather than rejected; anything unaccounted for; and
-any move unavailable because the ontology is not in Ubergraph.
+One JSON object per record; several records make a JSON list. The shape is
+declared in [`report.schema.json`](report.schema.json) beside this file, and
+every field below is required unless marked optional:
+
+- `schema_version` — `"1"`.
+- `id` — the record's id as given, or one you assign.
+- `ontology` — the ontology as you passed it to `-o`, e.g. `uberon`.
+- `ontology_release` — `{ols4, ubergraph, agree, checked}` from the release
+  check, copied as it returned them (`null` where it returned `null`).
+- `curie` and `label`, or both `null` with `unresolved: true`.
+- `unresolved` — `true` or `false`.
+- `input_read_as` — what you took the input to be and which field you searched:
+  which field you judged most granular, what you expanded an abbreviation to,
+  and whether the organ came from a study name.
+- `moves_used` and `answered_by` — named exactly `convert`, `exact`, `stemmed`,
+  `alt-names`, `region`, `common-ancestors`, `relations`, `outside-ubergraph`;
+  `answered_by` is one of `moves_used`, or `null` when unresolved.
+- `why_this_not_that` — the Judge line; when unresolved, why no term fits.
+- `rejected` — the runners-up, each `{curie, label (optional), reason}`.
+- Optional: `validators_flagged` (any validator that flagged rather than
+  rejected), `unaccounted` (anything you could not account for),
+  `unavailable` (any move unavailable because the ontology is not in Ubergraph)
+  and `notes`.
+
+No other fields, and no score or confidence: the evidence is the
+why-this-not-that line, the moves and the rejections.
 
 **The rejections are the audit trail.** A mapping without them cannot be
 debugged six months later, which is the state this skill exists to escape.

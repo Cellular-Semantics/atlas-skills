@@ -185,11 +185,26 @@ def test_the_answer_pattern_reads_only_the_answer_line():
 
 
 REPORT = json.dumps([{
-    "id": "r1", "curie": "HsapDv:0000050", "label": "12th week post-fertilization stage",
-    "unresolved": False, "moves_used": ["convert"], "answered_by": "convert",
+    "schema_version": "1", "id": "r1", "ontology": "hsapdv",
+    "ontology_release": {"ols4": "2020-03-10", "ubergraph": "2020-03-10",
+                         "agree": True, "checked": "2026-12-16"},
+    "curie": "HsapDv:0000050", "label": "12th week post-fertilization stage",
+    "unresolved": False, "input_read_as": "12 completed weeks post-fertilization",
+    "moves_used": ["convert"], "answered_by": "convert",
     "why_this_not_that": "completed weeks plus one; narrow synonym only",
     "rejected": [{"curie": "HsapDv:0000049", "reason": "ordinal 11"}], "notes": "",
 }], indent=2)
+
+
+def test_every_case_checks_the_release_is_recorded():
+    g = _graders("stage-weeks")["reports-release"]
+    assert _regex_passes(g, REPORT)
+    assert not _regex_passes(g, REPORT.replace('"ontology_release"', '"release"'))
+    assert not _regex_passes(g, REPORT.replace('"checked": "2026-12-16"', '"checked": "today"'))
+    # a backend that lacks the ontology gives null, which still counts as recorded
+    assert _regex_passes(g, REPORT.replace('"ubergraph": "2020-03-10"', '"ubergraph": null'))
+    for case in shipped():
+        assert "reports-release" in _graders(case["id"]), case["id"]
 
 
 def test_the_rival_must_be_rejected_not_answered():
