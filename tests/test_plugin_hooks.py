@@ -735,9 +735,10 @@ def test_a_bash_write_of_a_records_file_is_checked(tmp_path):
     assert run_genes(payload, gene_cache(tmp_path)).returncode == 2
 
 
-def test_a_bash_command_naming_no_records_file_is_ignored():
+def test_a_bash_command_naming_no_records_file_is_ignored(tmp_path):
     payload = {"tool_input": {"command": "ls -la && echo records.json"}}
-    result = run(CHECK_GENES, payload, env={"GENE_ID_BIN": "/nonexistent"})
+    result = run(CHECK_GENES, payload, env={
+        "GENE_ID_BIN": "/nonexistent", "GENE_IDENTITY_CACHE": str(tmp_path / "state")})
     assert result.returncode == 0 and result.stderr == "" and result.stdout == ""
 
 
@@ -752,7 +753,8 @@ def test_unchecked_reaches_the_model_as_additional_context(tmp_path):
 
 def test_only_a_gene_records_file_is_checked(tmp_path):
     other = records_file(tmp_path, [{"nonsense": True}], name="records.json")
-    result = run(CHECK_GENES, write_of(str(other)), env={"GENE_ID_BIN": "/nonexistent"})
+    result = run(CHECK_GENES, write_of(str(other)), env={
+        "GENE_ID_BIN": "/nonexistent", "GENE_IDENTITY_CACHE": str(tmp_path / "state")})
     assert result.returncode == 0
     assert result.stderr == ""
 
@@ -760,7 +762,8 @@ def test_only_a_gene_records_file_is_checked(tmp_path):
 def test_a_gene_checker_that_cannot_run_says_so(tmp_path):
     path = records_file(tmp_path, [DRD1])
     result = run(CHECK_GENES, write_of(str(path)),
-                 env={"GENE_ID_BIN": "/nonexistent/gene-id"})
+                 env={"GENE_ID_BIN": "/nonexistent/gene-id",
+                      "GENE_IDENTITY_CACHE": str(tmp_path / "state")})
     assert result.returncode == 0
     assert "unchecked" in result.stderr
 
@@ -781,10 +784,138 @@ def test_the_gene_records_manifest_runs_after_the_write():
     assert set(events) == {"PostToolUse"}
     (entry,) = events["PostToolUse"]
     assert "Write" in entry["matcher"] and "Edit" in entry["matcher"]
+    assert "Bash" in entry["matcher"]
     (hook,) = entry["hooks"]
     assert hook["command"].endswith('/hooks/check_gene_records.py"')
     assert "${CLAUDE_PLUGIN_ROOT}" in hook["command"]
     assert CHECK_GENES.is_file()
+
+
+# -- a checker failure is not a failing record, and shell-built names (issue #95)
+
+def fake_gene_id(tmp_path: Path, code: int, stderr: str = "", verdict: bool = False) -> Path:
+    """A stand-in for ``gene-id``: logs the path it is given, then exits ``code``.
+
+    ``verdict`` prints ``gene-id check``'s own header for that path before ``stderr``.
+    """
+    script = tmp_path / "fake-gene-id"
+    header = ("printf '%s: 1 problem(s)\\n  [0] (D1).symbol is 'Drd1'\\n' \"$2\" >&2\n"
+              if verdict else "")
+    script.write_text("#!/bin/sh\n"
+                      f"echo \"$2\" >> {tmp_path / 'checked.log'}\n"
+                      f"{header}"
+                      f"printf '%s' {json.dumps(stderr)} >&2\n"
+                      f"exit {code}\n")
+    script.chmod(0o755)
+    return script
+
+
+def run_fake_genes(tmp_path: Path, payload, code=2, stderr="", verdict=True):
+    fake = fake_gene_id(tmp_path, code, stderr, verdict)
+    return run(CHECK_GENES, payload, env={
+        "GENE_ID_BIN": str(fake), "GENE_IDENTITY_CACHE": str(tmp_path / "state")})
+
+
+def gene_bash_at(cwd: Path, command: str) -> dict:
+    return {"tool_name": "Bash", "tool_input": {"command": command}, "cwd": str(cwd)}
+
+
+def gene_checked(tmp_path: Path) -> list[str]:
+    log = tmp_path / "checked.log"
+    return log.read_text().split() if log.exists() else []
+
+
+@pytest.mark.parametrize("stderr", [
+    # argparse on an install without `check`
+    "usage: gene-id [-h] ...\ngene-id: error: argument cmd: invalid choice: 'check'",
+    # uvx unable to fetch the pinned archive (offline, tag not yet published)
+    "error: Failed to download distribution",
+])
+def test_a_gene_exit_2_that_is_not_the_checkers_verdict_fails_open(tmp_path, stderr):
+    path = records_file(tmp_path, [DRD1])
+    result = run_fake_genes(tmp_path, write_of(str(path)), stderr=stderr, verdict=False)
+    assert result.returncode == 0
+    assert "unchecked" in result.stderr
+    assert "additionalContext" in result.stdout
+    assert "Do not report a record" not in result.stderr
+
+
+def test_a_gene_exit_2_with_the_checkers_verdict_is_flagged(tmp_path):
+    path = records_file(tmp_path, [DRD1])
+    result = run_fake_genes(tmp_path, write_of(str(path)))
+    assert result.returncode == 2
+    assert "(D1).symbol" in result.stderr
+    assert "from `gene-id resolve`" in result.stderr
+
+
+def test_a_verdict_header_for_another_file_is_not_a_verdict(tmp_path):
+    path = records_file(tmp_path, [DRD1])
+    result = run_fake_genes(tmp_path, write_of(str(path)), verdict=False,
+                            stderr="/elsewhere/x.gene-records.json: 1 problem(s)\n")
+    assert result.returncode == 0 and "unchecked" in result.stderr
+
+
+GENE_VAR_WRITE = 'SYMBOL=Drd1\nOUT="${SYMBOL}.gene-records.json"\ncat > "$OUT" <<EOF\n[]\nEOF'
+
+
+@pytest.mark.parametrize("where", [".", "out"])
+def test_a_gene_record_named_through_a_shell_variable_is_still_checked(tmp_path, where):
+    work = tmp_path / "work"
+    (work / where).mkdir(parents=True, exist_ok=True)
+    rec = records_file(work / where, [DRD1], name="Drd1.gene-records.json")
+    result = run_fake_genes(tmp_path, gene_bash_at(work, GENE_VAR_WRITE))
+    assert result.returncode == 2 and "(D1).symbol" in result.stderr
+    assert gene_checked(tmp_path) == [str(rec.resolve())]
+
+
+def test_an_unchanged_gene_record_is_not_rechecked_after_every_command(tmp_path):
+    work = tmp_path / "work"
+    work.mkdir()
+    rec = records_file(work, [DRD1], name="Drd1.gene-records.json")
+    assert run_fake_genes(tmp_path, gene_bash_at(work, GENE_VAR_WRITE)).returncode == 2
+    assert run_fake_genes(tmp_path, gene_bash_at(work, "ls")).returncode == 0
+    assert len(gene_checked(tmp_path)) == 1
+    rec.write_text(json.dumps([{**DRD1, "rationale": "changed"}]))
+    os.utime(rec, ns=(rec.stat().st_atime_ns, rec.stat().st_mtime_ns + 10**9))
+    assert run_fake_genes(tmp_path, gene_bash_at(work, "ls")).returncode == 2
+    assert len(gene_checked(tmp_path)) == 2
+
+
+def test_an_old_gene_record_is_not_swept_up_by_an_unrelated_command(tmp_path):
+    work = tmp_path / "work"
+    work.mkdir()
+    rec = records_file(work, [DRD1], name="Drd1.gene-records.json")
+    old = rec.stat().st_mtime - 3600
+    os.utime(rec, (old, old))
+    assert run_fake_genes(tmp_path, gene_bash_at(work, "ls")).returncode == 0
+    assert gene_checked(tmp_path) == []
+
+
+def test_a_gene_check_that_could_not_run_is_retried(tmp_path):
+    work = tmp_path / "work"
+    work.mkdir()
+    records_file(work, [DRD1], name="Drd1.gene-records.json")
+    first = run_fake_genes(tmp_path, gene_bash_at(work, GENE_VAR_WRITE), code=1, verdict=False)
+    assert first.returncode == 0
+    assert run_fake_genes(tmp_path, gene_bash_at(work, "ls")).returncode == 2
+    assert len(gene_checked(tmp_path)) == 2
+
+
+def test_a_built_gene_records_name_that_turns_up_nowhere_is_reported_unchecked(tmp_path):
+    work = tmp_path / "work"
+    work.mkdir()
+    result = run_fake_genes(tmp_path, gene_bash_at(work, GENE_VAR_WRITE))
+    assert result.returncode == 0
+    assert "cannot resolve" in result.stderr and "additionalContext" in result.stdout
+    assert gene_checked(tmp_path) == []
+
+
+def test_hidden_directories_are_not_scanned_for_gene_records(tmp_path):
+    work = tmp_path / "work"
+    (work / ".venv").mkdir(parents=True)
+    records_file(work / ".venv", [DRD1], name="Drd1.gene-records.json")
+    assert run_fake_genes(tmp_path, gene_bash_at(work, "ls")).returncode == 0
+    assert gene_checked(tmp_path) == []
 
 
 # -- dataset-retrieval: the retrieval record check ----------------------
