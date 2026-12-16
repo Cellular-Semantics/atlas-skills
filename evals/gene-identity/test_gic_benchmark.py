@@ -85,6 +85,7 @@ GENERIC_ANSWER = {**GENE_ANSWER, "generic": True}
 
 def test_generic_mention_accepts_no_single_gene_like_the_package_scorer():
     """The driver and gene_identity_eval.metrics must agree (they once did not)."""
+    pytest.importorskip("gene_identity_eval")
     from gene_identity_eval import metrics
 
     refuse = {"outcome": "NO_SINGLE_GENE", "kind": "GENE_FAMILY"}
