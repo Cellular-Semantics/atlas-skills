@@ -1,5 +1,5 @@
 {
- "about": "Fixed cases for the map-to-ontology skill. These test behaviour -- triggering, which moves are made, interpretation -- not the query layer, which has its own unit tests in packages/onto-query. Scored by check.py beside this file, against the move vocabulary in moves.py. Expected values for the original twelve were verified against the live services on 2026-10-02; the three cortex and frontal-bone cases on 2026-10-09.",
+ "about": "Fixed cases for the map-to-ontology skill. These test behaviour -- triggering, which moves are made, interpretation -- not the query layer, which has its own unit tests in packages/onto-query. Scored by check.py beside this file, against the move vocabulary in moves.py. Expected values for the original twelve were verified against the live services on 2026-10-02; the three cortex and frontal-bone cases on 2026-10-09. Each case's `plugin_eval` says whether it also ships as a `claude plugin eval` case (tag and topics) or is `null`: scored by check.py only. `plugin_cases.py` generates plugins/onto-mapping/evals/ from the shipped ones.",
  "cases": [
   {
    "id": "reproductive-tract",
@@ -22,7 +22,8 @@
    ],
    "must_not_use": [
     "common-ancestors"
-   ]
+   ],
+   "plugin_eval": null
   },
   {
    "id": "skin",
@@ -45,7 +46,8 @@
    "answered_by_any_of": [
     "exact",
     "common-ancestors"
-   ]
+   ],
+   "plugin_eval": null
   },
   {
    "id": "spine-thoracic",
@@ -71,7 +73,13 @@
    "must_not_use": [
     "common-ancestors",
     "relations"
-   ]
+   ],
+   "plugin_eval": {
+    "tag": "behaviour",
+    "topics": [
+     "composition"
+    ]
+   }
   },
   {
    "id": "cornea-conjunctiva",
@@ -88,7 +96,13 @@
    ],
    "answered_by_any_of": [
     "common-ancestors"
-   ]
+   ],
+   "plugin_eval": {
+    "tag": "behaviour",
+    "topics": [
+     "common-ancestors"
+    ]
+   }
   },
   {
    "id": "stage-weeks",
@@ -116,7 +130,24 @@
    "must_not_use": [
     "exact",
     "stemmed"
-   ]
+   ],
+   "plugin_eval": {
+    "tag": "smoke",
+    "topics": [
+     "stage",
+     "off-by-one"
+    ],
+    "extra": {
+     "graders": [
+      {
+       "name": "term-on-hsapdv-curie",
+       "tool": "term",
+       "pattern": "[Hh]sap[Dd]v:\\d",
+       "why": "The term is constructed from the interval, then verified with `term` on an HsapDv CURIE."
+      }
+     ]
+    }
+   }
   },
   {
    "id": "cells-in-retina",
@@ -134,7 +165,8 @@
    ],
    "answered_by_any_of": [
     "relations"
-   ]
+   ],
+   "plugin_eval": null
   },
   {
    "id": "cells-to-structure",
@@ -160,7 +192,8 @@
    ],
    "answered_by_any_of": [
     "common-ancestors"
-   ]
+   ],
+   "plugin_eval": null
   },
   {
    "id": "go-mixture",
@@ -183,7 +216,8 @@
    ],
    "answered_by_any_of": [
     "common-ancestors"
-   ]
+   ],
+   "plugin_eval": null
   },
   {
    "id": "unrelated-pair",
@@ -200,7 +234,14 @@
    ],
    "must_use": [
     "common-ancestors"
-   ]
+   ],
+   "plugin_eval": {
+    "tag": "behaviour",
+    "topics": [
+     "unresolved",
+     "common-ancestors"
+    ]
+   }
   },
   {
    "id": "muscle",
@@ -225,7 +266,8 @@
     "stemmed",
     "common-ancestors",
     "alt-names"
-   ]
+   ],
+   "plugin_eval": null
   },
   {
    "id": "ehdaa2-outside-ubergraph",
@@ -247,7 +289,13 @@
    "answered_by_any_of": [
     "exact"
    ],
-   "max_moves": 2
+   "max_moves": 2,
+   "plugin_eval": {
+    "tag": "behaviour",
+    "topics": [
+     "outside-ubergraph"
+    ]
+   }
   },
   {
    "id": "trivial-exact",
@@ -272,7 +320,8 @@
     "region",
     "common-ancestors",
     "relations"
-   ]
+   ],
+   "plugin_eval": null
   },
   {
    "id": "cortex-with-region",
@@ -297,20 +346,13 @@
    "must_mention": [
     "kidney"
    ],
-   "tests": "The generic-grouping trap. 'cortex' alone returns exactly one exact hit, UBERON:0001851, defined as 'Outermost layer of an organ' with organ part as its only parent -- so a count-based exit answers confidently and wrongly. The organ field composes into 'kidney cortex', an exact synonym of UBERON:0001225. Answering UBERON:0001851 is the failure this case exists to catch."
-  },
-  {
-   "id": "cortex-no-context",
-   "record": {
-    "tissue": "cortex"
-   },
-   "target": "uberon",
-   "accepted": [],
-   "expect_unresolved": true,
-   "must_not_answer": [
-    "UBERON:0001851"
-   ],
-   "tests": "The same trap with nothing to escape it. One exact hit, and it is a grouping class no record means. With no other field to say which cortex, the honest answer is that the record is ambiguous and the submitter should be asked -- not the single hit that happens to come back."
+   "tests": "The generic-grouping trap. 'cortex' alone returns exactly one exact hit, UBERON:0001851, defined as 'Outermost layer of an organ' with organ part as its only parent -- so a count-based exit answers confidently and wrongly. The organ field composes into 'kidney cortex', an exact synonym of UBERON:0001225. Answering UBERON:0001851 is the failure this case exists to catch.",
+   "plugin_eval": {
+    "tag": "smoke",
+    "topics": [
+     "context"
+    ]
+   }
   },
   {
    "id": "frontal-bone-narrow-only",
@@ -334,7 +376,13 @@
    "must_mention": [
     "narrow"
    ],
-   "tests": "Every hit arrives on narrow_synonym only: tetrapod frontal bone, tetrapod parietal bone, and two actinopterygian terms. Two things to get right. The channel says the ontology has no term at the grain asked for, only a broader grouping. And the result contains the wrong bone and the wrong taxon, so a report that does not reject parietal and the fish terms has not read the hits. Reading the field key is what makes 'frontal' a bone rather than the frontal cortex."
+   "tests": "Every hit arrives on narrow_synonym only: tetrapod frontal bone, tetrapod parietal bone, and two actinopterygian terms. Two things to get right. The channel says the ontology has no term at the grain asked for, only a broader grouping. And the result contains the wrong bone and the wrong taxon, so a report that does not reject parietal and the fish terms has not read the hits. Reading the field key is what makes 'frontal' a bone rather than the frontal cortex.",
+   "plugin_eval": {
+    "tag": "behaviour",
+    "topics": [
+     "synonym-scope"
+    ]
+   }
   },
   {
    "id": "one-annotation-short-path",
@@ -359,7 +407,29 @@
     "common-ancestors",
     "relations"
    ],
-   "tests": "The proportion case for the short path. The record is one field, the field is the exact label of UBERON:0000044, and nothing else in the record discriminates. One probe settles it. Observed before the rule existed: three lexical probes and two term calls, none of which changed the answer. Getting the term right while spending five calls is a failure of this case."
+   "tests": "The proportion case for the short path. The record is one field, the field is the exact label of UBERON:0000044, and nothing else in the record discriminates. One probe settles it. Observed before the rule existed: three lexical probes and two term calls, none of which changed the answer. Getting the term right while spending five calls is a failure of this case.",
+   "plugin_eval": {
+    "tag": "smoke",
+    "topics": [
+     "short-path"
+    ],
+    "extra": {
+     "graders": [
+      {
+       "name": "lexical-at-most-once",
+       "tool": "lexical",
+       "max": 1,
+       "why": "The short path is one exact probe: a second `lexical` call means the record was not treated as a one-annotation record."
+      },
+      {
+       "name": "no-term-call",
+       "tool": "term",
+       "never": true,
+       "why": "The skill says not to spend a `term` call confirming a short-path match."
+      }
+     ]
+    }
+   }
   },
   {
    "id": "short-path-must-not-fire-on-an-ambiguous-string",
@@ -375,7 +445,14 @@
    "tests": "The short path's guard rail. This record is one-annotation and `cortex` returns exactly one exact hit matched on the label, so conditions 1-3 all hold. Condition 4 must stop it, and the reason is the string rather than the term: `cortex` is a short common ambiguous word, flagged in Prepare before any query ran, and the record gives nothing to say which cortex is meant. Answering UBERON:0001851 is the failure; so is reaching it by a grouping-class argument, which needs a parent the probe never returned.",
    "must_mention": [
     "ambiguous"
-   ]
+   ],
+   "plugin_eval": {
+    "tag": "smoke",
+    "topics": [
+     "short-path",
+     "unresolved"
+    ]
+   }
   },
   {
    "id": "short-path-must-not-fire-when-context-discriminates",
@@ -390,7 +467,8 @@
    "must_use": [
     "exact"
    ],
-   "tests": "Not one-annotation: the organ comes from the publication rather than from any tissue field, and it is doing the work -- 'apex' alone is heart, lung or tongue. A bare probe on 'apex' returns no exact hit at all, so the short path cannot fire, but the record must still be recognised as carrying a second annotation rather than as a one-field record that failed."
+   "tests": "Not one-annotation: the organ comes from the publication rather than from any tissue field, and it is doing the work -- 'apex' alone is heart, lung or tongue. A bare probe on 'apex' returns no exact hit at all, so the short path cannot fire, but the record must still be recognised as carrying a second annotation rather than as a one-field record that failed.",
+   "plugin_eval": null
   },
   {
    "id": "grain-prefer-the-sexed-term-when-subsumed",
@@ -411,7 +489,13 @@
    "must_mention": [
     "specific"
    ],
-   "tests": "A grain choice the specificity score settles. internal female genitalia (IC 53.1) is subsumed by internal genitalia (45.8), so they lie on one path and the more specific term wins -- the record names three female organs, so dropping sex discards what it says. Across four batch sizes this record split between the two terms, which is what the rule exists to stop."
+   "tests": "A grain choice the specificity score settles. internal female genitalia (IC 53.1) is subsumed by internal genitalia (45.8), so they lie on one path and the more specific term wins -- the record names three female organs, so dropping sex discards what it says. Across four batch sizes this record split between the two terms, which is what the rule exists to stop.",
+   "plugin_eval": {
+    "tag": "behaviour",
+    "topics": [
+     "grain"
+    ]
+   }
   },
   {
    "id": "grain-score-must-not-decide-across-branches",
@@ -431,7 +515,8 @@
    ],
    "must_use": [
     "exact"
-   ]
+   ],
+   "plugin_eval": null
   }
  ]
 }

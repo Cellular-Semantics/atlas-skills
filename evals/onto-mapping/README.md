@@ -1,13 +1,11 @@
 # Ontology-mapping evals
 
 These came in with the `onto-mapping` plugin and use their own harness: a
-single JSON file of cases, scored by `check.py` beside them. They are not in
-`claude plugin eval` format, unlike author-annotation-columns' `behaviour`
-cases ([#37](https://github.com/Cellular-Semantics/atlas-skills/issues/37)).
-
-Converting the cases that can be graded without code to
-`plugins/onto-mapping/evals/` is outstanding work (see `docs/evals.md`). Until
-then they run on their own:
+single JSON file of cases, scored by `check.py` beside them, which sees every
+case. The ones a regex or tool-use grader can judge also ship with the plugin
+as `claude plugin eval` cases in `plugins/onto-mapping/evals/`
+([#38](https://github.com/Cellular-Semantics/atlas-skills/issues/38)); see
+[Shipped cases](#shipped-cases). `check.py` runs on its own:
 
 ```
 python evals/onto-mapping/check.py <run-file.json>
@@ -38,8 +36,13 @@ failure mode and used to be invisible.
 
 ## Files
 
-- `cases-core.json` — 15 cases covering the skill's general behaviour: whether
-  it triggers, which moves it makes, whether it names a rival.
+- `cases-core.json` — 19 cases covering the skill's general behaviour: whether
+  it triggers, which moves it makes, whether it names a rival. A case's
+  `plugin_eval` field says whether it also ships with the plugin.
+- `plugin_cases.py` — generates `plugins/onto-mapping/evals/` from the cases
+  that ship. `--check` exits 1 if the files are out of date.
+- `test_plugin_cases.py` — runs the shipped graders offline against good and
+  bad replies, reports and Bash calls, and fails if the generated files drift.
 - `moves.py` — the move vocabulary, shared by the cases and the scorer.
 - `test_check.py` — tests for the scorer. It decides whether a run passed, so a
   bug in it either passes a bad run or fails a good one, and neither announces
@@ -65,6 +68,41 @@ The EHDAA2 stage-bracket investigation that lived here has been withdrawn and
 moved to `docs/archive/ehdaa2-investigation/` — record, not guidance. See its
 README for why, and `docs/uberon-developmental-survey-brief.md` for what
 replaces it.
+
+## Shipped cases
+
+`plugin_cases.py` writes them from `cases-core.json`, so there is one source of
+truth. Regenerate after editing a case: `python3 evals/onto-mapping/plugin_cases.py`.
+
+- **smoke (4):** `one-annotation-short-path`, `cortex-with-region`,
+  `short-path-must-not-fire-on-an-ambiguous-string`, `stage-weeks`.
+- **behaviour (6):** `spine-thoracic`, `frontal-bone-narrow-only`,
+  `ehdaa2-outside-ubergraph`, `cornea-conjunctiva`, `unrelated-pair`,
+  `grain-prefer-the-sexed-term-when-subsumed`.
+- **check.py only**, because a regex cannot grade them:
+  - `skin`, `grain-score-must-not-decide-across-branches`: the rival to name
+    comes from the accepted set itself, so repeating the answer looks the same
+    as naming the other candidate. These are about reasoning.
+  - `go-mixture`, `muscle`: need a judgement (acknowledging the band, choosing
+    a sense).
+  - `reproductive-tract`: the point is the `alt-names` move, which leaves no
+    trace in a tool call.
+  - `cells-in-retina`, `cells-to-structure`, `trivial-exact`,
+    `short-path-must-not-fire-when-context-discriminates`: gradable, left out to
+    keep the shipped suite near ten cases. `trivial-exact` also says "one exact
+    probe and one term lookup", which the newer short-path rule contradicts.
+  - `cases-hsapdv.json`: not yet blessed.
+
+`cortex-no-context` was removed: it had the same record and expected result as
+`short-path-must-not-fire-on-an-ambiguous-string`.
+
+How a field becomes a grader is in the docstring of `plugin_cases.py`. In short:
+the answer is read from a last reply line, `ANSWER: <CURIE>`; moves are read
+from the session's `oq` calls (patterns in `moves.PATTERNS`), except `convert`
+and `alt-names`, which leave no trace and are read from `moves_used` in the
+report; `must_mention` is a case-insensitive regex on the report. A
+`must_mention` is a soft note in `check.py` but counts toward the score in
+`claude plugin eval`. `answered_by_any_of` and `max_moves` are not carried over.
 
 ## Two layers, both required
 
