@@ -144,7 +144,9 @@ headline. By stratum: easy 29/30, `lookup_wrong` 24/28, `lookup_ambiguous`
 27/40, `lookup_no_match` 39/40, `family` 30/30. The 19 failures are 15 times the
 skill answering `NO_SINGLE_GENE` where the gold names one member (Akt, NF-kB,
 p38, PI3K, Erk, STAT5, TAP, eIF2B, ...), 2 wrong member of a pair (CD8 → CD8A,
-Rab7 → RAB7A), 1 wrong gene (CXCL4 → Pf4) and `BMP1` left `UNRESOLVED`. The 19-case pilot of the same day
+Rab7 → RAB7A), 1 wrong gene (CXCL4 → Pf4) and `BMP1` left `UNRESOLVED`. [A case-by-case review](nlm-gene-l4-failures.md)
+finds 13 of the 15 are the gold labelling a family by one member, 2 ambiguous, none a
+clear skill error. The 19-case pilot of the same day
 (15/19, [run](runs/2026-11-30-nlm-gene-l4-quote-title-c6c4d67.json)) is a
 slice of this tier, not a baseline. A single run: no run-to-run variance yet.
 
