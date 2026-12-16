@@ -179,6 +179,16 @@ def test_write_run_never_overwrites(tmp_path, monkeypatch):
 L4_BASELINE = gb.RUNS / "2026-11-30-nlm-gene-l4-quote-title-2ece8fb.json"
 
 
+def test_the_failure_review_covers_exactly_the_baselines_failures():
+    """nlm-gene-l4-failures.md reviews every failed case of the frozen baseline and
+    no other, so it cannot drift from the run it describes."""
+    run = json.loads(L4_BASELINE.read_text())
+    failed = {c["id"] for c in run["cases"] if not c["passed"]}
+    review = (gb.RUNS.parent / "nlm-gene-l4-failures.md").read_text()
+    assert set(re.findall(r"nlm-\d+-\d+", review)) == failed
+    assert len(failed) == 19
+
+
 def test_l4_baseline_f1_is_frozen():
     """Per-outcome F1 of the frozen baseline, recomputed from its records. A
     change means the scoring or the snapshot moved under a committed run."""
