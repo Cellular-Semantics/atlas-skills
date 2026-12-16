@@ -1,5 +1,6 @@
 """Unit tests for the accuracy benchmark's own supporting code (gold-set
-provenance, pick recovery, the picks cache): free and offline.
+provenance, pick recovery, the picks cache, infrastructure-stop classification): free and
+offline.
 
 The behaviour cases themselves -- what a good or bad answer to each one looks
 like -- now ship with the plugin as `claude plugin eval` cases, in
@@ -10,6 +11,7 @@ from __future__ import annotations
 
 import json
 import pathlib
+import subprocess
 
 import pytest
 
@@ -175,3 +177,40 @@ def test_a_cached_pick_is_reused_only_from_the_same_picker(tmp_path, monkeypatch
     assert (got is not None) is reused
     if reused:
         assert got["cached"] and got["cost_usd"] == 0.0
+
+
+# --- infrastructure stops versus regressions ---------------------------------
+
+def test_a_spend_limit_is_classified_as_infrastructure():
+    """A harness stop must be distinguishable from a skill regression, or a real
+    failure gets buried under noise."""
+    import benchmark
+
+    assert benchmark.classify_error("You've hit your monthly spend limit · raise it at ...") \
+        == "spend limit"
+    assert benchmark.classify_error("API Error: 429 rate limit exceeded") == "rate limit"
+    assert benchmark.classify_error("STMN1 is detected in 47% of Tuft Cells") is None
+
+
+def _agent_event(result: str) -> subprocess.CompletedProcess:
+    return subprocess.CompletedProcess(args=[], returncode=0, stdout=json.dumps({
+        "is_error": True, "subtype": "error_during_execution", "num_turns": 1,
+        "result": result}))
+
+
+@pytest.mark.parametrize("result, infra", [
+    ("You've hit your monthly spend limit", "spend limit"),
+    ("The agent refused to pick anything", None),
+])
+def test_pick_records_an_infrastructure_stop_and_caches_nothing(tmp_path, monkeypatch,
+                                                                  result, infra):
+    """The guard is only useful if `pick` still applies it: an agent error is named
+    as infrastructure or not, is never cached, and always keeps its `error`."""
+    import benchmark
+
+    monkeypatch.setattr(benchmark, "PICKS_CACHE", tmp_path / "picks")
+    monkeypatch.setattr(benchmark, "_run", lambda cmd, **kw: _agent_event(result))
+    row = benchmark.pick("d1", tmp_path / "profile.txt", 10, key={})
+    assert row["infra_error"] == infra
+    assert row["error"].startswith("agent error (error_during_execution")
+    assert not list((tmp_path / "picks").glob("*.json"))

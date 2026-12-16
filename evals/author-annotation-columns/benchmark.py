@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Score the picker against the CL_KG gold set.
 
-A different question from `runner.py`. That one asks whether the skill behaves
--- right tool, right flag, right reading of the result. This one asks how often
-the picker is *correct*, on datasets where curators have written down the
-answer.
+A different question from the plugin's `behaviour` cases (`claude plugin eval
+... --tag behaviour`). Those ask whether the skill behaves -- right tool, right
+flag, right reading of the result. This one asks how often the picker is
+*correct*, on datasets where curators have written down the answer.
 
     python3 evals/author-annotation-columns/benchmark.py                  # the six default datasets
     python3 evals/author-annotation-columns/benchmark.py --all            # all 187 (n73 + l4); slow, not free
@@ -39,8 +39,6 @@ import sys
 import time
 
 from run_log import build_record, write_run
-
-from graders import classify_error
 
 HERE = pathlib.Path(__file__).parent
 ROOT = HERE.parents[1]  # the repo
@@ -317,6 +315,19 @@ def cached_pick(dsid: str, key: dict) -> dict | None:
     row["cached"] = True
     row["cost_usd"] = 0.0  # already paid for; do not count it twice
     return row
+
+
+#: Result text that means the harness stopped the run, not that the agent did badly.
+#: Scoring these as failures buries a real regression under noise. `pick` records
+#: the marker as `infra_error`, and `main` lists those runs for a rerun.
+INFRA_MARKERS = ("spend limit", "usage limit", "rate limit", "overloaded",
+                 "credit balance", "authentication_error", "please run /login")
+
+
+def classify_error(text: str) -> str | None:
+    """Return the infrastructure marker this result text carries, if any."""
+    low = (text or "").lower()
+    return next((m for m in INFRA_MARKERS if m in low), None)
 
 
 def pick(dsid: str, path: pathlib.Path, timeout: int, *, key: dict, force: bool = False,
