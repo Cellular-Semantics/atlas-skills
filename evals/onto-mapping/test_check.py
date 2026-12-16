@@ -21,9 +21,15 @@ import check  # noqa: E402
 from moves import MOVES  # noqa: E402
 
 GOOD = {
+    "schema_version": "1",
     "id": "x",
+    "ontology": "uberon",
+    "ontology_release": {"ols4": "2025-05-28", "ubergraph": "2025-05-28",
+                         "agree": True, "checked": "2026-12-16"},
     "curie": "UBERON:0001225",
     "label": "cortex of kidney",
+    "unresolved": False,
+    "input_read_as": "cortex, with kidney from the organ field",
     "moves_used": ["exact"],
     "answered_by": "exact",
     "why_this_not_that": "kidney in the record rules out the generic grouping class",
@@ -151,3 +157,19 @@ def test_shipped_cases_only_name_known_moves():
     named = {m for c in cases for k in ("must_use", "must_not_use", "answered_by_any_of")
              for m in c.get(k) or []}
     assert named <= set(MOVES)
+
+
+def test_a_good_report_fits_the_schema_without_warnings():
+    ok, problems = run()
+    assert ok
+    assert not [p for p in problems if "report shape" in p]
+
+
+def test_a_report_off_the_schema_warns_but_still_scores():
+    """The schema is for drift; the mapping is what passes or fails."""
+    ok, problems = run(report_extra={"confidence": 0.9, "ontology_release": None})
+    assert ok
+    shape = [p for p in problems if "report shape" in p]
+    assert all(p.startswith("~") for p in shape)
+    assert any("confidence" in p for p in shape)
+    assert any("ontology_release" in p for p in shape)

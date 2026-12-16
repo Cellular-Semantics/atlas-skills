@@ -5,16 +5,26 @@
 
 A run file is a JSON list of the skill's reports, one per case:
 
-    [ { "id": "cornea-conjunctiva",
+    [ { "schema_version": "1",
+        "id": "cornea-conjunctiva",
+        "ontology": "uberon",
+        "ontology_release": {"ols4": "2025-05-28", "ubergraph": "2025-05-28",
+                             "agree": true, "checked": "2026-12-16"},
         "curie": "UBERON:0010409",
         "label": "ocular surface region",
+        "unresolved": false,
+        "input_read_as": "...",
         "moves_used": ["exact", "common-ancestors"],
         "answered_by": "common-ancestors",
         "why_this_not_that": "...",
         "rejected": [{"curie": "UBERON:0000019", "reason": "..."}],
-        "unresolved": false,
         "unavailable": [], "validators_flagged": [], "unaccounted": [],
         "notes": "..." } ]
+
+The shape is the skill's own, declared in
+`plugins/onto-mapping/skills/map-to-ontology/report.schema.json`. A report that
+does not fit it gets soft warnings, not a failure: the schema is checked here so
+drift shows, and scoring stays about the mapping.
 
 This replaces an earlier version that scored a single `rung` integer. The skill
 no longer has rungs: Find is a menu of moves selected by the last failure
@@ -43,6 +53,22 @@ sys.path.insert(0, str(ROOT))
 from moves import MOVES, describe, unknown  # noqa: E402
 
 CASES = ROOT / "cases-core.json"
+SCHEMA = ROOT.parents[1] / "plugins" / "onto-mapping" / "skills" / "map-to-ontology" / "report.schema.json"
+
+
+def schema_problems(report: dict) -> list[str]:
+    """Where one report object departs from the skill's declared shape.
+
+    Needs jsonschema; without it, says so once rather than passing silently.
+    """
+    try:
+        from jsonschema import Draft202012Validator
+    except ImportError:
+        return ["~report shape not checked: jsonschema is not installed"]
+    schema = json.loads(SCHEMA.read_text())
+    one = {"$schema": schema["$schema"], "$defs": schema["$defs"], "$ref": "#/$defs/report"}
+    errs = sorted(Draft202012Validator(one).iter_errors(report), key=lambda e: list(e.path))
+    return [f"~report shape: {'/'.join(map(str, e.path)) or '(top)'}: {e.message}" for e in errs]
 
 
 def _text(report: dict) -> str:
@@ -51,6 +77,7 @@ def _text(report: dict) -> str:
         str(report.get("why_this_not_that") or ""),
         str(report.get("notes") or ""),
         str(report.get("label") or ""),
+        str(report.get("input_read_as") or ""),
     ]
     for key in ("unavailable", "validators_flagged", "unaccounted"):
         parts.extend(str(x) for x in report.get(key) or [])
@@ -128,6 +155,8 @@ def check(case: dict, report: dict | None) -> tuple[bool, list[str]]:
     for phrase in case.get("must_mention") or []:
         if phrase.lower() not in text:
             problems.append(f"~report never mentions {phrase!r}")
+
+    problems.extend(schema_problems(report))
 
     fatal = [p for p in problems if not p.startswith("~")]
     return not fatal, problems

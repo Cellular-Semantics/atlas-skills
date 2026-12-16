@@ -14,7 +14,10 @@ Each case gives a metadata record and a target ontology, and asks for a report i
 `result.mapping.json` and a last reply line, `ANSWER: <CURIE>` or `ANSWER:
 unresolved`. The prompt does not name the skill, so a case also tests that it
 fires. Every case checks that the skill fired, that `oq` ran from its pinned
-source archive, and that the report was written.
+source archive, that the report was written, and that it records the ontology
+release it was made against (`ontology_release`). The report's full shape is the
+skill's own, in `skills/map-to-ontology/report.schema.json`; `check.py` warns
+where a report departs from it.
 
 ## `smoke/`
 

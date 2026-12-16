@@ -34,8 +34,8 @@ How a check.py field becomes a grader:
   cannot take; the caps that matter are `must_not_use` and `extra`).
 
 On every case: the skill fired, `onto-query` ran from its pinned source
-archive, and the report file exists. A run's score is the fraction of graders
-passed.
+archive, the report file exists, and it records the ontology release. A
+run's score is the fraction of graders passed.
 """
 from __future__ import annotations
 
@@ -68,6 +68,11 @@ ONTOLOGIES = {
 #: the cases regenerated. A shell variable holding the pin still matches.
 PINNED = (r"archive/refs/tags/pkg-onto-query--v[0-9][^#\s\\]*\.tar\.gz"
           r"#subdirectory=packages/onto-query")
+
+#: `ontology_release` with all four keys `oq release` gives; a version may be
+#: null (outside Ubergraph), but the key must be there.
+RELEASE_PATTERN = (r'"ontology_release"\s*:\s*\{(?=[^}]*"ols4"\s*:)(?=[^}]*"ubergraph"\s*:)'
+                   r'(?=[^}]*"agree"\s*:)(?=[^}]*"checked"\s*:\s*"\d{4}-\d{2}-\d{2}")')
 
 #: `"curie"` is also a key inside `rejected`, so the answer is read from the
 #: last line of the reply, which the prompt fixes.
@@ -146,11 +151,13 @@ def prompt(case: dict) -> str:
         "",
         f"Map it to the {ont} term it describes. Work directly in the current "
         f"directory, not a subdirectory. Write your report to `{REPORT}` as a JSON "
-        "list with one object: `id` (use `r1`), `curie` (or null), `label`, "
-        "`unresolved` (true or false), `moves_used` and `answered_by` (named from: "
-        f"{moves}), `why_this_not_that`, `rejected` (a list of `{{curie, reason}}`) "
-        "and `notes`. End your reply with one last line, `ANSWER: <CURIE>`, or "
-        "`ANSWER: unresolved` if no term fits.",
+        "list with one object: `schema_version` (`\"1\"`), `id` (use `r1`), "
+        f"`ontology` (`{case['target']}`), `ontology_release` (`{{ols4, ubergraph, "
+        "agree, checked}`, the release each backend served), `curie` (or null), "
+        "`label`, `unresolved` (true or false), `input_read_as`, `moves_used` and "
+        f"`answered_by` (named from: {moves}), `why_this_not_that`, `rejected` (a list "
+        "of `{curie, reason}`) and `notes`. End your reply with one last line, "
+        "`ANSWER: <CURIE>`, or `ANSWER: unresolved` if no term fits.",
         "",
     ])
 
@@ -170,6 +177,10 @@ def graders(case: dict) -> dict[str, str]:
     out["report-written"] = "\n".join([
         "---", "type: file_exists", f"path: {REPORT}", "---", "",
         "The report is written to `result.mapping.json`, as the prompt asks.", ""])
+    out["reports-release"] = _regex(
+        RELEASE_PATTERN, "The report records the ontology release it was made against, as "
+        "the release check returned it: a mapping is only true of that release.",
+        target=REPORT_TARGET)
 
     why = case["tests"]
     if case.get("expect_unresolved"):
