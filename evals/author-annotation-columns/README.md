@@ -126,13 +126,10 @@ benchmark.py                        profile -> pick -> score, for the accuracy a
 run_log.py                          builds and writes a run record, regenerates runs/README.md
 smoke_cases.py                      generates plugins/author-annotation-columns/evals/smoke/ from the gold set
 picks_catch_rate.py                 the picks hook's catch rate against mutated picks
-graders.py                          classify_error (infra vs. regression) for benchmark.py,
-                                     plus KINDS/grade_one/grade/score -- shared with
-                                     cap_skills, kept for portability, unused in this repo
-                                     now that checks.json is gone (#37)
-test_cases.py                       unit tests for the gold-set provenance, pick recovery
-                                     and the picks cache (free, offline)
-test_graders.py, test_smoke_cases.py, test_picks_catch_rate.py, test_run_log.py
+test_cases.py                       unit tests for the gold-set provenance, pick recovery,
+                                     the picks cache and infrastructure-stop
+                                     classification (free, offline)
+test_smoke_cases.py, test_picks_catch_rate.py, test_run_log.py
                                      unit tests for the files above
 fixtures/profiles/                  committed obs profiles, one per gold dataset
 runs/                                one committed JSON file per accuracy-benchmark run
@@ -191,8 +188,8 @@ obs columns behind it are not.
 ## Infrastructure versus regression
 
 A run stopped by a spend or rate limit is reported separately and not counted as
-a failure in the accuracy benchmark — `graders.classify_error` and
-`graders.INFRA_MARKERS` list what that looks like. Scoring those as failures
+a failure in the accuracy benchmark — `classify_error` and
+`INFRA_MARKERS` in `benchmark.py` list what that looks like. Scoring those as failures
 buries a real regression under noise. Rerun them. `claude plugin eval` reports
 the `smoke` and `behaviour` suites' own infrastructure stops separately in the
 same way.
