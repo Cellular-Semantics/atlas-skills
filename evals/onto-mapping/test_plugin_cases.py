@@ -1,0 +1,259 @@
+"""The plugin's eval cases: generated in step with cases-core.json, and graded
+the way they claim. Free and offline: every grader under
+`plugins/onto-mapping/evals/*/*/graders/*.md` is run here against hand-written
+replies, reports and Bash calls, not against an agent. Stdlib and pytest only;
+front matter is read with a small single-quoted-scalar reader, as in the
+dataset-retrieval test.
+"""
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+
+import pytest
+
+import plugin_cases
+from moves import MOVES, PATTERNS, call_pattern
+from plugin_cases import OUT, answer_pattern, graders, moves_pattern, render, shipped
+
+CASES = {c["id"]: c for c in shipped()}
+PIN = ("https://github.com/Cellular-Semantics/atlas-skills/archive/refs/tags/"
+       "pkg-onto-query--v0.4.0.tar.gz#subdirectory=packages/onto-query")
+
+
+def _bash(cmd: str, description: str = "run it") -> str:
+    """A Bash tool call as the grader sees it: the JSON-encoded input."""
+    return json.dumps({"command": cmd, "description": description})
+
+
+def _meta(path: Path) -> dict:
+    head = path.read_text().split("---\n", 2)[1]
+
+    def plain(field):
+        m = re.search(rf"^{field}: (.+)$", head, re.M)
+        return m.group(1).strip() if m else None
+
+    def quoted(field):
+        m = re.search(rf"^{field}: '(.*)'$", head, re.M)
+        return m.group(1).replace("''", "'") if m else None
+
+    meta = {k: plain(k) for k in ("type", "tool", "flags", "match", "min", "max", "target")}
+    meta["pattern"], meta["input_match"] = quoted("pattern"), quoted("input_match")
+    return meta
+
+
+def _graders(case: str) -> dict[str, dict]:
+    tag = CASES[case]["plugin_eval"]["tag"]
+    return {p.stem: _meta(p) for p in sorted((OUT / tag / case / "graders").glob("*.md"))}
+
+
+def _regex_passes(meta: dict, text: str) -> bool:
+    hit = bool(re.search(meta["pattern"], text, re.I if meta["flags"] == "i" else 0))
+    return (not hit) if meta["match"] == "not_contains" else hit
+
+
+def _tool_passes(meta: dict, commands: list[str]) -> bool:
+    n = sum(bool(re.search(meta["input_match"], _bash(c))) for c in commands)
+    lo = int(meta["min"]) if meta["min"] is not None else 1
+    hi = int(meta["max"]) if meta["max"] is not None else None
+    return n >= lo and (hi is None or n <= hi)
+
+
+# ---- generation
+
+def test_cases_are_up_to_date():
+    """Regenerate with `python3 evals/onto-mapping/plugin_cases.py` after a cases-core.json change."""
+    files = render()
+    stale = [p for p, text in files.items() if not p.exists() or p.read_text() != text]
+    extra = [p for tag in ("smoke", "behaviour") for p in (OUT / tag).rglob("*.md")
+             if p not in files]
+    assert not stale and not extra, f"out of date: {[str(p) for p in stale + extra]}"
+
+
+def test_there_is_a_smoke_case_and_the_suite_stays_light():
+    tags = [c["plugin_eval"]["tag"] for c in CASES.values()]
+    assert set(tags) <= {"smoke", "behaviour"}
+    assert "smoke" in tags
+    assert len(tags) <= 10, "docs/evals.md: aim for under ~10 cases"
+
+
+def test_every_move_has_a_pattern_entry():
+    assert set(PATTERNS) == set(MOVES)
+
+
+def test_cases_core_ids_are_unique():
+    ids = [c["id"] for c in json.loads(plugin_cases.CASES.read_text())["cases"]]
+    assert len(ids) == len(set(ids))
+
+
+# ---- move patterns
+
+CALLS = [
+    "oq lexical -q cornea -o uberon",
+    '"$OQ" lexical -q cornea -o uberon',
+    "$OQ lexical -q cornea -o uberon",
+    "${OQ} lexical -q cornea -o uberon",
+    f'export OQ="uvx --from {PIN} oq"; "$OQ" lexical -q cornea -o uberon',
+    f'uvx --from "{PIN}" oq lexical -q cornea -o uberon',
+    '"$OQ_BIN" lexical -q cornea -o uberon',
+    'oq() { uvx --from x oq "$@"; }\noq lexical -q cornea -o uberon',
+]
+
+
+@pytest.mark.parametrize("cmd", CALLS)
+def test_a_lexical_call_is_found_however_oq_is_spelled(cmd):
+    assert re.search(call_pattern("lexical"), _bash(cmd))
+    assert re.search(PATTERNS["exact"], _bash(cmd))
+    assert re.search(PATTERNS["stemmed"], _bash(cmd))  # default probes are exact,stemmed
+
+
+@pytest.mark.parametrize("cmd", [
+    "$OQ lexical --help",
+    "$OQ lexical -q x --help",
+    "echo lexical",
+    "$OQ release -o uberon",
+    "grep -n lexical notes.txt",
+])
+def test_help_and_other_words_are_not_a_lexical_call(cmd):
+    assert not re.search(call_pattern("lexical"), _bash(cmd))
+
+
+def test_a_description_that_names_a_call_is_not_a_call():
+    assert not re.search(call_pattern("lexical"), _bash("ls", description='run "$OQ" lexical next'))
+
+
+@pytest.mark.parametrize("probes, exact, stemmed", [
+    ("--probes exact", True, False),
+    ("--probes exact,stemmed", True, True),
+    ("--probes stemmed", False, True),
+    ("--probes definition", False, False),
+    ("--probes=exact", True, False),
+    ("", True, True),
+])
+def test_probes_decide_exact_and_stemmed(probes, exact, stemmed):
+    cmd = _bash(f'"$OQ" lexical -q cortex -o uberon {probes} --compact')
+    assert bool(re.search(PATTERNS["exact"], cmd)) is exact
+    assert bool(re.search(PATTERNS["stemmed"], cmd)) is stemmed
+
+
+def test_region_needs_cohort_under():
+    assert re.search(PATTERNS["region"], _bash('"$OQ" cohort -o uberon --text-contains cortex --under UBERON:0002113'))
+    assert not re.search(PATTERNS["region"], _bash('"$OQ" cohort -o uberon --label-contains cortex'))
+
+
+@pytest.mark.parametrize("move, cmd", [
+    ("common-ancestors", '"$OQ" common-ancestors -s UBERON:1 -s UBERON:2 -t uberon'),
+    ("relations", "$OQ relations UBERON:1 -p part_of -d in -t uberon --direct"),
+    ("outside-ubergraph", '"$OQ" neighbours EHDAA2:1 -o ehdaa2 -p x -t y'),
+    ("outside-ubergraph", "$OQ hierarchy EHDAA2:1 -o ehdaa2 -d up"),
+    ("outside-ubergraph", "$OQ crosswalk X:1 -t uberon"),
+    ("outside-ubergraph", "$OQ xrefs UBERON:1 -o uberon"),
+])
+def test_other_moves_are_found(move, cmd):
+    assert re.search(PATTERNS[move], _bash(cmd))
+    assert not re.search(PATTERNS[move], _bash(cmd + " --help"))
+
+
+# ---- graders, against good and bad runs
+
+@pytest.mark.parametrize("case", sorted(CASES))
+def test_the_answer_graders_tell_the_right_answer_from_the_traps(case):
+    c, g = CASES[case], _graders(case)
+    right = ("unresolved" if c.get("expect_unresolved") else c["accepted"][0])
+    reply = f"Mapped it.\n\nANSWER: {right}\n"
+    assert _regex_passes(g["answer"], reply)
+    assert _regex_passes(g["answer"], f"Done.\n**ANSWER:** `{right}`")
+    for trap in c.get("must_not_answer") or []:
+        slug = re.sub(r"[^a-z0-9]+", "-", trap.lower()).strip("-")
+        assert _regex_passes(g[f"not-answer-{slug}"], reply)
+        assert not _regex_passes(g[f"not-answer-{slug}"], f"ANSWER: {trap}")
+        assert not _regex_passes(g["answer"], f"ANSWER: {trap}")
+    # answered in prose, or a near miss of the right CURIE: not an answer
+    assert not _regex_passes(g["answer"], f"I think it is {right}.")
+    if not c.get("expect_unresolved"):
+        assert not _regex_passes(g["answer"], f"ANSWER: {right}0")
+        assert not _regex_passes(g["answer"], "ANSWER: unresolved")
+    else:
+        assert not _regex_passes(g["answer"], f"ANSWER: {(c.get('must_not_answer') or ['X:1'])[0]}")
+
+
+def test_the_answer_pattern_reads_only_the_answer_line():
+    p = {"pattern": answer_pattern("UBERON:0000044"), "flags": "i", "match": None}
+    assert _regex_passes(p, "ANSWER: UBERON:0000044")
+    assert not _regex_passes(p, "I rejected UBERON:0000044 as the answer is UBERON:1")
+
+
+REPORT = json.dumps([{
+    "id": "r1", "curie": "HsapDv:0000050", "label": "12th week post-fertilization stage",
+    "unresolved": False, "moves_used": ["convert"], "answered_by": "convert",
+    "why_this_not_that": "completed weeks plus one; narrow synonym only",
+    "rejected": [{"curie": "HsapDv:0000049", "reason": "ordinal 11"}], "notes": "",
+}], indent=2)
+
+
+def test_the_rival_must_be_rejected_not_answered():
+    g = _graders("stage-weeks")
+    assert _regex_passes(g["names-rival"], REPORT)
+    assert not _regex_passes(g["names-rival"], REPORT.replace("HsapDv:0000049", "HsapDv:0000030"))
+    # the chosen term's own CURIE, at the top level, is not a rejection
+    only_top = REPORT.replace("HsapDv:0000049", "HsapDv:0000030").replace("0000050", "0000049")
+    assert not _regex_passes(g["names-rival"], only_top)
+
+
+def test_a_move_with_no_trace_is_read_from_the_report():
+    g = _graders("stage-weeks")
+    assert _regex_passes(g["reports-convert"], REPORT)
+    assert not _regex_passes(g["reports-convert"], REPORT.replace('"convert"', '"exact"'))
+    assert _regex_passes(g["mentions-completed"], REPORT)
+    assert not _regex_passes(g["mentions-completed"], REPORT.replace("completed", "full"))
+    assert moves_pattern("alt-names") in {_meta(p)["pattern"] for p in
+        (OUT / "smoke" / "one-annotation-short-path" / "graders").glob("not-reported-*.md")}
+
+
+GOOD_SESSION = {
+    "one-annotation-short-path": [f'export OQ="uvx --from {PIN} oq"', '"$OQ" release -o uberon',
+                                  '"$OQ" lexical -q "dorsal root ganglion" -o uberon --probes exact --compact'],
+    "stage-weeks": [f'export OQ="uvx --from {PIN} oq"', '"$OQ" release -o hsapdv',
+                    '"$OQ" term HsapDv:0000050 -o hsapdv'],
+}
+
+
+@pytest.mark.parametrize("case", sorted(GOOD_SESSION))
+def test_a_good_session_passes_every_tool_grader(case):
+    for name, meta in _graders(case).items():
+        if meta["type"] == "tool_used" and meta["tool"] == "Bash":
+            assert _tool_passes(meta, GOOD_SESSION[case]), name
+
+
+def test_the_short_path_graders_catch_a_run_that_over_spends():
+    g = _graders("one-annotation-short-path")
+    lex = '"$OQ" lexical -q "dorsal root ganglion" -o uberon --probes exact'
+    assert _tool_passes(g["lexical-at-most-once"], [lex])
+    assert not _tool_passes(g["lexical-at-most-once"], [lex, lex])
+    assert not _tool_passes(g["no-term-call"], [lex, '"$OQ" term UBERON:0000044 -o uberon'])
+    assert not _tool_passes(g["not-used-stemmed"], ['"$OQ" lexical -q "dorsal root ganglion" -o uberon'])
+    assert not _tool_passes(g["not-used-common-ancestors"], ['"$OQ" common-ancestors -s A:1 -s B:2 -t uberon'])
+
+
+def test_the_pin_grader_matches_any_version_and_no_other_package():
+    g = _graders("stage-weeks")["onto-query-pinned"]
+    assert _tool_passes(g, [f'export OQ="uvx --from {PIN} oq"'])
+    assert _tool_passes(g, [f'export OQ="uvx --from {PIN.replace("v0.4.0", "v0.5.1")} oq"'])
+    assert not _tool_passes(g, ['export OQ="uvx --from git+https://github.com/x/y oq"'])
+    assert not _tool_passes(g, [PIN.replace("onto-query", "paper-access")])
+
+
+@pytest.mark.parametrize("case", sorted(CASES))
+def test_every_grader_is_well_formed(case):
+    for name, meta in _graders(case).items():
+        assert meta["type"] in {"regex", "tool_used", "file_exists"}, name
+        if meta["type"] == "regex":
+            re.compile(meta["pattern"])
+        if meta["type"] == "tool_used":
+            re.compile(meta["input_match"])
+            assert meta["tool"] in {"Bash", "Skill"}, name
+
+
+def test_graders_are_pure_functions_of_the_case():
+    assert graders(CASES["spine-thoracic"]) == graders(CASES["spine-thoracic"])
