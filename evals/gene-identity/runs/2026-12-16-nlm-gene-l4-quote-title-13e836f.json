@@ -1,0 +1,542 @@
+{
+  "date": "2026-12-16",
+  "set": "nlm-gene",
+  "tier": "l4",
+  "variant": "quote-title",
+  "command": "python3 evals/gene-identity/gic_benchmark.py --set nlm-gene --tier l4 --variant quote-title --case nlm-26937641-04,nlm-22905138-15,nlm-25751262-26,nlm-26515759-14,nlm-28106131-13,nlm-12486105-11,nlm-19023445-03,nlm-20226780-14,nlm-21664439-07,nlm-25439058-03,nlm-25980581-08,nlm-25980581-15,nlm-26551667-21,nlm-26937641-03,nlm-27248656-08,nlm-27322685-08,nlm-27798239-09,nlm-28968468-13,nlm-28687666-04 -j 6 --note stability re-run 1 of 2: the 19 failures of the frozen l4 baseline (2ece8fb run), by id",
+  "note": "stability re-run 1 of 2: the 19 failures of the frozen l4 baseline (2ece8fb run), by id",
+  "n_cases": 19,
+  "n_scored": 19,
+  "passed": 1,
+  "accuracy": 0.0526,
+  "voided": [],
+  "errors": [],
+  "cost_usd": 5.0341,
+  "metrics": {
+    "n_cases": 19,
+    "n_scored": 19,
+    "passed": 1,
+    "accuracy": 0.0526,
+    "baseline_accuracy": 0.0526,
+    "refuse_all_accuracy": 0.1053,
+    "lift": 0.0,
+    "gene_id_accuracy": 0.0526,
+    "family_recall": null,
+    "by_name_match": {
+      "generic": {
+        "n": 2,
+        "passed": 0,
+        "accuracy": 0.0,
+        "baseline_accuracy": 0.0
+      },
+      "names_gene": {
+        "n": 17,
+        "passed": 1,
+        "accuracy": 0.0588,
+        "baseline_accuracy": 0.0588
+      }
+    },
+    "passed_by_generic_allowance": 0,
+    "outcome_prf": {
+      "lenient": {
+        "per_outcome": {
+          "GENE": {
+            "support": 19,
+            "tp": 1,
+            "fp": 3,
+            "fn": 18,
+            "precision": 0.25,
+            "recall": 0.0526,
+            "f1": 0.087
+          },
+          "NO_SINGLE_GENE": {
+            "support": 0,
+            "tp": 0,
+            "fp": 14,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "UNRESOLVED": {
+            "support": 0,
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "macro_f1": 0.087
+      },
+      "strict": {
+        "per_outcome": {
+          "GENE": {
+            "support": 19,
+            "tp": 1,
+            "fp": 3,
+            "fn": 18,
+            "precision": 0.25,
+            "recall": 0.0526,
+            "f1": 0.087
+          },
+          "NO_SINGLE_GENE": {
+            "support": 0,
+            "tp": 0,
+            "fp": 14,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "UNRESOLVED": {
+            "support": 0,
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "macro_f1": 0.087
+      }
+    },
+    "per_stratum": {
+      "easy": {
+        "n": 1,
+        "passed": 0,
+        "accuracy": 0.0,
+        "baseline_accuracy": 1.0
+      },
+      "lookup_wrong": {
+        "n": 4,
+        "passed": 0,
+        "accuracy": 0.0,
+        "baseline_accuracy": 0.0
+      },
+      "lookup_ambiguous": {
+        "n": 13,
+        "passed": 1,
+        "accuracy": 0.0769,
+        "baseline_accuracy": 0.0
+      },
+      "lookup_no_match": {
+        "n": 1,
+        "passed": 0,
+        "accuracy": 0.0,
+        "baseline_accuracy": 0.0
+      }
+    },
+    "voided": [],
+    "errors": []
+  },
+  "provenance": {
+    "plugin_version": "0.3.4",
+    "commit": "13e836f",
+    "claude_code": "2.1.348 (Claude Code)",
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "case_glob": "nlm-26937641-04,nlm-22905138-15,nlm-25751262-26,nlm-26515759-14,nlm-28106131-13,nlm-12486105-11,nlm-19023445-03,nlm-20226780-14,nlm-21664439-07,nlm-25439058-03,nlm-25980581-08,nlm-25980581-15,nlm-26551667-21,nlm-26937641-03,nlm-27248656-08,nlm-27322685-08,nlm-27798239-09,nlm-28968468-13,nlm-28687666-04"
+  },
+  "cases": [
+    {
+      "id": "nlm-26937641-04",
+      "name": "Akt",
+      "passed": false,
+      "why": "outcome NO_SINGLE_GENE (want GENE)",
+      "error": null,
+      "voided": null,
+      "record": {
+        "name": "Akt",
+        "taxon": "NCBITaxon:10116",
+        "outcome": "NO_SINGLE_GENE",
+        "kind": "GENE_FAMILY",
+        "antibody": null,
+        "evidence": "\"Serum amyloid A potently activated IkappaB kinase, c-Jun N-terminal kinase (JNK), Erk and Akt and enhanced NF-kappaB-dependent luciferase activity in primary human and rat HSCs.\"",
+        "rationale": "In this run, gene-id resolve for rat (NCBITaxon:10116) returned UNIQUE_SYNONYM -> Akt1 (NCBIGene:24185). But a single match only means one gene lists the string. The source uses 'Akt' for kinase activation in a signalling list, next to other family-level names (JNK, Erk). It names no isoform (Akt1/PKBalpha, Akt2 or Akt3), and 'Akt' in signalling papers conventionally means the Akt/PKB family (Akt1-3), whose activation is usually measured with pan-Akt antibodies. This is a field convention, not a definition in the paper. So 'Akt' here names a gene family, not Akt1 alone.",
+        "claimants": []
+      },
+      "cost_usd": 0.2651674,
+      "turns": 4
+    },
+    {
+      "id": "nlm-22905138-15",
+      "name": "CXCL4",
+      "passed": false,
+      "why": "gene NCBIGene:56744 Pf4 (want NCBIGene:12767)",
+      "error": null,
+      "voided": null,
+      "record": {
+        "name": "CXCL4",
+        "taxon": "NCBITaxon:10090",
+        "outcome": "GENE",
+        "ncbi_gene_id": "NCBIGene:56744",
+        "symbol": "Pf4",
+        "gene_taxon": "NCBITaxon:10090",
+        "method": "UNIQUE_SYNONYM",
+        "kind": null,
+        "antibody": null,
+        "evidence": "\"The results showed that CXCL9 and CXCL10, but not CXCL11 or CXCL4, significantly inhibited the gene expressions of Col1α1, Col3α1 and α-SMA, indicating the potential anti-fibrosis effect of CXCL9 and CXCL10 in schistosomiasis.\"",
+        "rationale": "Looking up 'CXCL4' in mouse returned one gene as UNIQUE_SYNONYM: Pf4 (NCBIGene:56744), which was also an EXACT_SYMBOL hit for 'Pf4'. The source lists CXCL4 with the chemokines CXCL9, CXCL10 and CXCL11 tested on liver cells, so it means a single CXC chemokine gene. That fits Pf4 (platelet factor 4), whose chemokine name is CXCL4.",
+        "claimants": []
+      },
+      "cost_usd": 0.2646002,
+      "turns": 4
+    },
+    {
+      "id": "nlm-25751262-26",
+      "name": "RHO",
+      "passed": false,
+      "why": "outcome NO_SINGLE_GENE (want GENE)",
+      "error": null,
+      "voided": null,
+      "record": {
+        "name": "RHO",
+        "taxon": "NCBITaxon:9606",
+        "outcome": "NO_SINGLE_GENE",
+        "kind": "GENE_FAMILY",
+        "antibody": null,
+        "evidence": "\"pull-down experiments focusing on the small GTPase RAS, RAC, CDC42, and RHO revealed a reduced level of growth and migration signal transduction\"",
+        "rationale": "The source uses RHO as a small GTPase, alongside RAS, RAC and CDC42, in a paper about small GTPase regulatory proteins (GEFs, GAPs, GDI). In this run the human lookup matched 'RHO' exactly to the symbol RHO (NCBIGene:6010), which is rhodopsin, a photoreceptor GPCR. That does not fit the quote, so it is rejected. In this field RHO means the Rho subfamily of GTPases (RhoA, RhoB, RhoC). The quote names no member, and RAS and RAC in the same sentence are also family-level names. Calling it a family therefore rests on the field's naming convention, not on a definition in the source. RHO cannot be pinned to a single gene."
+      },
+      "cost_usd": 0.2669558,
+      "turns": 4
+    },
+    {
+      "id": "nlm-26515759-14",
+      "name": "CD8",
+      "passed": false,
+      "why": "gene NCBIGene:925 CD8A (want NCBIGene:926)",
+      "error": null,
+      "voided": null,
+      "record": {
+        "name": "CD8",
+        "taxon": "NCBITaxon:9606",
+        "outcome": "GENE",
+        "ncbi_gene_id": "NCBIGene:925",
+        "symbol": "CD8A",
+        "gene_taxon": "NCBITaxon:9606",
+        "method": "UNIQUE_SYNONYM",
+        "kind": null,
+        "antibody": null,
+        "evidence": "\"RC cells had the following immunophenotype: positive for CD10, CD19, CD20, CD22, CD38, CD43, CD44, and CD79b and negative for CD3, CD4, CD5, CD8, CD11c, CD14, CD30, CD56, and CD200\"",
+        "rationale": "In human, the lookup in this run returned 'CD8' as a UNIQUE_SYNONYM of CD8A (NCBIGene:925), with no other claimants. The source uses CD8 as one surface marker in a lymphoma immunophenotyping panel and does not define it. The CD8 co-receptor is a CD8αα homodimer or a CD8αβ heterodimer (CD8B is NCBIGene:926). By the clinical flow-cytometry convention, a 'CD8' marker means CD8α, the chain present on all CD8+ cells, so CD8A fits. This choice rests on field convention, not on anything the source says, so a reviewer should treat it as such."
+      },
+      "cost_usd": 0.27175299999999997,
+      "turns": 4
+    },
+    {
+      "id": "nlm-28106131-13",
+      "name": "NFkB",
+      "passed": false,
+      "why": "outcome NO_SINGLE_GENE (want GENE)",
+      "error": null,
+      "voided": null,
+      "record": {
+        "name": "NFkB",
+        "taxon": "NCBITaxon:10116",
+        "outcome": "NO_SINGLE_GENE",
+        "kind": "GENE_FAMILY",
+        "antibody": null,
+        "evidence": "\"Moreover, we demonstrate that HIF-1α inhibition promotes renal cell infiltrates by inducing IL-1β, TNF-α, MCP-1 and VCAM-1, through NFkB activity.\"",
+        "rationale": "NF-κB is a family of dimeric transcription factors (subunits RelA/p65, RelB, c-Rel, p50/NF-κB1 and p52/NF-κB2), not a single gene. The source says 'NFkB activity' without naming a subunit (for example p65 or RelA), so the name refers to the family or complex as a whole. Per Step 1, family names are not looked up, so gene-id resolve was not run."
+      },
+      "cost_usd": 0.24366420000000003,
+      "turns": 3
+    },
+    {
+      "id": "nlm-12486105-11",
+      "name": "TAP",
+      "passed": false,
+      "why": "outcome NO_SINGLE_GENE (want GENE)",
+      "error": null,
+      "voided": null,
+      "record": {
+        "name": "TAP",
+        "taxon": "NCBITaxon:10090",
+        "outcome": "NO_SINGLE_GENE",
+        "kind": "GENE_FAMILY",
+        "antibody": null,
+        "evidence": "\"for MHC class I, the DCs had to express transporter of antigenic peptides (TAP) transporters.\"",
+        "rationale": "The paper defines TAP as 'transporter of antigenic peptides' and refers to 'TAP transporters' in the plural, meaning the MHC class I peptide transporter. That transporter is a heterodimer of TAP1 and TAP2, so the name covers two genes, not one. In this run, the mouse lookup of 'TAP' returned AMBIGUOUS with claimants Sec14l2, Sec14l4, Ly6a, Nxf1, Uso1 and Tap1; the Name Resolver candidates also included Tap2, Tapbp, Tapbpl and Abcb9. Separate lookups of Tap1 (NCBIGene:21354) and Tap2 (NCBIGene:21355) each matched an exact symbol. The source names no subunit, so picking only Tap1 would be wrong. GENE_FAMILY is used because the schema has no kind for a heterodimeric complex."
+      },
+      "cost_usd": 0.28058520000000003,
+      "turns": 4
+    },
+    {
+      "id": "nlm-19023445-03",
+      "name": "eIF2B",
+      "passed": false,
+      "why": "outcome NO_SINGLE_GENE (want GENE)",
+      "error": null,
+      "voided": null,
+      "record": {
+        "name": "eIF2B",
+        "taxon": "NCBITaxon:9606",
+        "outcome": "NO_SINGLE_GENE",
+        "kind": "GENE_FAMILY",
+        "antibody": null,
+        "evidence": "\"Mutations in eukaryotic translation initiation factor 2B (eIF2B) cause Childhood Ataxia with CNS Hypomyelination (CACH), also known as Vanishing White Matter disease (VWM).\" (PMID:19023445)",
+        "rationale": "The source defines eIF2B as eukaryotic translation initiation factor 2B, which is a heteropentameric complex made of five subunits (alpha to epsilon), each encoded by a separate gene (EIF2B1 to EIF2B5). The source uses the name for the whole complex, and Vanishing White Matter disease is caused by mutations in any of the five subunit genes. The quote names no single subunit, so the name does not refer to one gene. Classified at Step 1 as a multi-gene complex, so no gene lookup was run."
+      },
+      "cost_usd": 0.2469466,
+      "turns": 3
+    },
+    {
+      "id": "nlm-20226780-14",
+      "name": "BMP1",
+      "passed": false,
+      "why": "outcome UNRESOLVED (want GENE)",
+      "error": null,
+      "voided": null,
+      "record": {
+        "name": "BMP1",
+        "taxon": "NCBITaxon:7955",
+        "outcome": "UNRESOLVED",
+        "kind": "AMBIGUOUS",
+        "antibody": null,
+        "evidence": "\"Chl, like Chd, dorsalizes embryos upon overexpression and is cleaved by BMP1, which antagonizes this activity.\"",
+        "rationale": "Lookup of 'BMP1' in zebrafish (NCBITaxon:7955) returned AMBIGUOUS. The two claimants were bmp1l (NCBIGene:30204) and bmp10l (NCBIGene:571601). bmp10l clearly does not fit: the quote describes the chordin-cleaving metalloprotease. The evidence does not say which zebrafish gene is meant, and it may refer to the BMP1 protease generically or to a recombinant protein used in a cleavage assay. Zebrafish has paralogs bmp1a (NCBIGene:572452) and bmp1b (NCBIGene:559877), which the lookup found by exact symbol but which are not claimants of 'BMP1'. Neither the quote nor a field convention settles which gene is meant, so this is left unresolved.",
+        "claimants": [
+          {
+            "ncbi_gene_id": "NCBIGene:30204",
+            "symbol": "bmp1l"
+          },
+          {
+            "ncbi_gene_id": "NCBIGene:571601",
+            "symbol": "bmp10l"
+          }
+        ]
+      },
+      "cost_usd": 0.2737778,
+      "turns": 4
+    },
+    {
+      "id": "nlm-21664439-07",
+      "name": "p38",
+      "passed": false,
+      "why": "outcome NO_SINGLE_GENE (want GENE)",
+      "error": null,
+      "voided": null,
+      "record": {
+        "name": "p38",
+        "taxon": "NCBITaxon:10116",
+        "outcome": "NO_SINGLE_GENE",
+        "kind": "GENE_FAMILY",
+        "antibody": null,
+        "evidence": "\"The role of MAPK pathways in TGF-β1-dependent signaling was determined by treatment with specific inhibitors of ERK, JNK and p38.\"",
+        "rationale": "The rat lookup returned AMBIGUOUS. Claimants were Crk (NCBIGene:54245) and Mapk14 (NCBIGene:81649). Name Resolver candidates also included Mapk12, Mapk13, Syp, Rpp38 and Aimp2. The evidence lists p38 next to ERK and JNK as one of the 'MAPK pathways' blocked with specific inhibitors. So p38 here means the p38 MAP kinase pathway, not Crk, synaptophysin or the other p38 proteins. The source never names an isoform such as p38α/Mapk14, and p38 inhibitors act on the pathway at family level, mainly the α and β isoforms (Mapk14, Mapk11), with γ and δ (Mapk12, Mapk13) also in the family. That calls into question this is the p38 MAPK family, not a single gene. ERK and JNK in the same sentence are also used at family level."
+      },
+      "cost_usd": 0.2708042,
+      "turns": 4
+    },
+    {
+      "id": "nlm-25439058-03",
+      "name": "H2B",
+      "passed": false,
+      "why": "outcome NO_SINGLE_GENE (want GENE)",
+      "error": null,
+      "voided": null,
+      "record": {
+        "name": "H2B",
+        "taxon": "NCBITaxon:3702",
+        "outcome": "NO_SINGLE_GENE",
+        "kind": "GENE_FAMILY",
+        "antibody": null,
+        "evidence": "\"the expression of genes involved in chromatin remodelling via histone 2B (H2B) ubiquitination/de-ubiquitination\"",
+        "rationale": "The source writes H2B for histone 2B as a protein class, the target of ubiquitination/de-ubiquitination in chromatin remodelling, and does not name any HTB gene. In Arabidopsis histone H2B is encoded by several HTB genes. The lookup in NCBITaxon:3702 returned AMBIGUOUS with claimants HTB2 (NCBIGene:832352) and HTB9 (NCBIGene:823741). Its name-resolver candidates also included HTB1, HTB4 and several other H2B-like loci. Picking one claimant would be arbitrary, so this is a family name."
+      },
+      "cost_usd": 0.2800524,
+      "turns": 4
+    },
+    {
+      "id": "nlm-25980581-08",
+      "name": "PI3K",
+      "passed": false,
+      "why": "outcome NO_SINGLE_GENE (want GENE)",
+      "error": null,
+      "voided": null,
+      "record": {
+        "name": "PI3K",
+        "taxon": "NCBITaxon:9606",
+        "outcome": "NO_SINGLE_GENE",
+        "kind": "GENE_FAMILY",
+        "antibody": null,
+        "evidence": "\"The induction of Bax hypoexpression, Bcl-2, survivin, 14-3-3, PI3K, p-Akt and p70S6K overexpression by ING5 decreased apoptosis in SGC-7901 cells.\"",
+        "rationale": "PI3K (phosphoinositide 3-kinase) is a family of enzymes, not one gene. In humans its subunits come from several genes, including the catalytic PIK3CA, PIK3CB, PIK3CD and PIK3CG and the regulatory PIK3R1, PIK3R2 and PIK3R3. The evidence and title say only 'PI3K', with no class, subunit or isoform (such as p110α or p85α), so no single gene can be chosen. Because the decision was made at Step 1, no gene lookup was run."
+      },
+      "cost_usd": 0.2462626,
+      "turns": 3
+    },
+    {
+      "id": "nlm-25980581-15",
+      "name": "NF-kappaB",
+      "passed": false,
+      "why": "outcome NO_SINGLE_GENE (want GENE)",
+      "error": null,
+      "voided": null,
+      "record": {
+        "name": "NF-kappaB",
+        "taxon": "NCBITaxon:9606",
+        "outcome": "NO_SINGLE_GENE",
+        "kind": "GENE_FAMILY",
+        "antibody": null,
+        "evidence": "\"ING5 overexpression might activate both beta-catenin and NF-kappaB pathways in SGC-7901 cells, and promote the expression of down-stream genes (c-myc, VEGF, Cyclin D1, survivin, and interleukins).\"",
+        "rationale": "The source uses NF-kappaB to mean a signalling pathway ('NF-kappaB pathways') and does not name a subunit. NF-kappaB is a family of dimeric transcription factors made from several Rel-family genes. The human lookup returned AMBIGUOUS with two claimants, RELA (NCBIGene:5970) and NFKB1 (NCBIGene:4790), which confirms that the name does not identify one gene."
+      },
+      "cost_usd": 0.2691618,
+      "turns": 4
+    },
+    {
+      "id": "nlm-26551667-21",
+      "name": "NF-kappaB",
+      "passed": false,
+      "why": "outcome NO_SINGLE_GENE (want GENE)",
+      "error": null,
+      "voided": null,
+      "record": {
+        "name": "NF-kappaB",
+        "taxon": "NCBITaxon:9606",
+        "outcome": "NO_SINGLE_GENE",
+        "kind": "GENE_FAMILY",
+        "antibody": null,
+        "evidence": "\"... MAPK1, BRAF, CARD11 and PRKG1 mutations driving increased MAPK, NF-kappaB and NFAT activity upon T cell receptor stimulation.\"",
+        "rationale": "NF-kappaB is a family of transcription factors made up of dimers of several subunits (p50/p105, p52/p100, RelA/p65, RelB, c-Rel), each with its own gene. The source refers to NF-kappaB signalling activity downstream of T cell receptor stimulation, listed next to MAPK and NFAT, which are also pathway or family names. It does not name a subunit, so no single gene is meant. Not looked up, since only GENE names go through Steps 2-3."
+      },
+      "cost_usd": 0.2472672,
+      "turns": 3
+    },
+    {
+      "id": "nlm-26937641-03",
+      "name": "Erk",
+      "passed": false,
+      "why": "outcome NO_SINGLE_GENE (want GENE)",
+      "error": null,
+      "voided": null,
+      "record": {
+        "name": "Erk",
+        "taxon": "NCBITaxon:9606",
+        "outcome": "NO_SINGLE_GENE",
+        "kind": "GENE_FAMILY",
+        "antibody": null,
+        "evidence": "\"Serum amyloid A potently activated IkappaB kinase, c-Jun N-terminal kinase (JNK), Erk and Akt and enhanced NF-kappaB-dependent luciferase activity in primary human and rat HSCs.\" (PMID:26937641)",
+        "rationale": "Lookup in NCBITaxon:9606 returned AMBIGUOUS with claimants EPHB2 (NCBIGene:2048) and MAPK1 (NCBIGene:5594). The evidence uses 'Erk' alongside IKK, JNK and Akt as a signalling kinase that is activated, so EPHB2 does not fit. The source gives no isoform (ERK1 or ERK2). By field convention (background knowledge, not stated in the quote), unqualified 'Erk' in signalling-activation studies refers to ERK1/2, i.e. MAPK3 and MAPK1 together. Picking only MAPK1 would misrepresent the source, so this is treated as a gene family."
+      },
+      "cost_usd": 0.27160660000000003,
+      "turns": 4
+    },
+    {
+      "id": "nlm-27248656-08",
+      "name": "p38",
+      "passed": true,
+      "why": "gene NCBIGene:81649",
+      "error": null,
+      "voided": null,
+      "record": {
+        "name": "p38",
+        "taxon": "NCBITaxon:10116",
+        "outcome": "GENE",
+        "ncbi_gene_id": "NCBIGene:81649",
+        "symbol": "Mapk14",
+        "gene_taxon": "NCBITaxon:10116",
+        "method": "FIELD_CONVENTION",
+        "kind": null,
+        "antibody": null,
+        "evidence": "\"Hsp90beta might play the key role in non-pressure-related effects of salt loading through a series of cellular signalling events, including the NF-kappaB, p38 activation and Bcl-2 inactivation.\"",
+        "rationale": "In the rat lookup, 'p38' was AMBIGUOUS between two genes: Crk (NCBIGene:54245) and Mapk14 (NCBIGene:81649). The quote talks about 'p38 activation' in a signalling cascade alongside NF-kappaB and Bcl-2, so p38 here is the stress-activated p38 MAP kinase, not the Crk adaptor. The paper does not define p38. Choosing Mapk14 relies on a field convention: in signal-transduction papers, unqualified 'p38' means p38 MAPK, whose prototypical and main isoform is p38alpha (Mapk14). Caveat: p38 MAPK is a family of four genes (Mapk14, Mapk11, Mapk12, Mapk13). 'p38 activation' is usually measured with phospho-p38 antibodies that may detect more than one isoform, so a stricter curator could record this as NO_SINGLE_GENE (GENE_FAMILY). Mapk14 is the only MAPK among the lookup's claimants. Looking up Mapk14 on its own returned an EXACT_SYMBOL match to NCBIGene:81649.",
+        "claimants": []
+      },
+      "cost_usd": 0.2743242,
+      "turns": 4
+    },
+    {
+      "id": "nlm-27322685-08",
+      "name": "STAT5",
+      "passed": false,
+      "why": "outcome NO_SINGLE_GENE (want GENE)",
+      "error": null,
+      "voided": null,
+      "record": {
+        "name": "STAT5",
+        "taxon": "NCBITaxon:9606",
+        "outcome": "NO_SINGLE_GENE",
+        "ncbi_gene_id": null,
+        "symbol": null,
+        "gene_taxon": null,
+        "method": null,
+        "kind": "GENE_FAMILY",
+        "antibody": null,
+        "evidence": "\"examinations of AUTS2 transcriptional regulation in T-ALL cells revealed activation by IL7-IL7R-STAT5-signalling and MEF2C.\"",
+        "rationale": "Lookup in NCBITaxon:9606 returned AMBIGUOUS with two claimants, STAT5A (NCBIGene:6776) and STAT5B (NCBIGene:6777). In human, 'STAT5' is the collective name for these two paralogous genes, and the source uses it generically for the IL7-IL7R-STAT5 signalling pathway without naming either one. That is a family reference, not one gene.",
+        "claimants": []
+      },
+      "cost_usd": 0.26560100000000003,
+      "turns": 4
+    },
+    {
+      "id": "nlm-27798239-09",
+      "name": "Rab7",
+      "passed": false,
+      "why": "gene NCBIGene:7879 RAB7A (want NCBIGene:338382)",
+      "error": null,
+      "voided": null,
+      "record": {
+        "name": "Rab7",
+        "taxon": "NCBITaxon:9606",
+        "outcome": "GENE",
+        "ncbi_gene_id": "NCBIGene:7879",
+        "symbol": "RAB7A",
+        "gene_taxon": "NCBITaxon:9606",
+        "method": "FIELD_CONVENTION",
+        "kind": null,
+        "antibody": null,
+        "evidence": "\"reduced colocalization of MT1-MMP with membranes containing the endosomal markers Rab5 and Rab7 but increased localization with the exocytic Rab8\"",
+        "rationale": "Lookup of 'Rab7' in human returned AMBIGUOUS with claimants RAB7A (NCBIGene:7879) and RAB7B (NCBIGene:338382). The evidence uses Rab7 as an endosomal marker alongside Rab5 but does not define which paralog it means. By cell-biology convention, unqualified 'Rab7' as an endosomal marker refers to the canonical Rab7, i.e. RAB7A; the paralog is explicitly written 'Rab7b'. Decision rests on field convention, not an explicit definition in the source. Lookup of 'RAB7A' returned EXACT_SYMBOL NCBIGene:7879 RAB7A.",
+        "claimants": []
+      },
+      "cost_usd": 0.2712442,
+      "turns": 4
+    },
+    {
+      "id": "nlm-28968468-13",
+      "name": "Gr1",
+      "passed": false,
+      "why": "outcome NO_SINGLE_GENE (want GENE)",
+      "error": null,
+      "voided": null,
+      "record": {
+        "name": "Gr1",
+        "taxon": "NCBITaxon:10090",
+        "outcome": "NO_SINGLE_GENE",
+        "kind": "GENE_FAMILY",
+        "antibody": "Gr1",
+        "evidence": "\"CD11b+Gr1+ cells from naïve or infected Irf8-/- mice suppressed CD4+ T cell proliferation and parasite-specific IL-4 secretion in vitro albeit less efficiently than B6 mice.\"",
+        "rationale": "The evidence uses Gr1 as a surface marker alongside CD11b to gate myeloid-derived suppressor cells. That is the Gr-1 antibody (clone RB6-8C5) convention in mouse immunology. The antibody binds a shared epitope on Ly6G and on Ly6C (Ly6c1/Ly6c2), so CD11b+Gr1+ cells cover both granulocytic (Ly6G+) and monocytic (Ly6C+) MDSC. Gr1 therefore names more than one gene. The source does not narrow it to one Ly6 protein. In this run the mouse lookup of 'Gr1' came back AMBIGUOUS, with claimants Ly6g (NCBIGene:546644) and Gsr (NCBIGene:14782). Gsr is glutathione reductase: it matches the string but is not what the source means. The exact-symbol lookups found Ly6g (NCBIGene:546644), Ly6c1 (NCBIGene:17067) and Ly6c2 (NCBIGene:100041546)."
+      },
+      "cost_usd": 0.2766274,
+      "turns": 4
+    },
+    {
+      "id": "nlm-28687666-04",
+      "name": "G protein-coupled receptor",
+      "passed": false,
+      "why": "outcome NO_SINGLE_GENE (want GENE)",
+      "error": null,
+      "voided": null,
+      "record": {
+        "name": "G protein-coupled receptor",
+        "taxon": "NCBITaxon:7227",
+        "outcome": "NO_SINGLE_GENE",
+        "kind": "GENE_FAMILY",
+        "antibody": null,
+        "evidence": "\"In Drosophila melanogaster, a single G protein-coupled receptor, Trapped in endoderm 1 (Tre1), mediates germ cell polarization at the onset of active migration...\"",
+        "rationale": "'G protein-coupled receptor' names a large receptor superfamily, not one gene. The sentence uses it only as a class noun ('a single G protein-coupled receptor') and names the gene separately in apposition: Trapped in endoderm 1 (Tre1). The family name itself does not map to one gene; the specific gene should be curated from the mention 'Tre1' / 'Trapped in endoderm 1'. No lookup was run because Step 1 rules out GENE."
+      },
+      "cost_usd": 0.24770160000000002,
+      "turns": 3
+    }
+  ]
+}

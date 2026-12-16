@@ -163,3 +163,7 @@ for f in (x for x in run["cases"] if not x["passed"]):
 
 `test_gic_benchmark.py` checks that the case IDs in this document are exactly the
 baseline's failed cases, so it cannot drift from the run.
+
+**Update, 2026-12-16.** Re-running these 19 cases twice (see "Stability of the failures"
+in the [README](README.md#the-nlm-gene-tier)) gave the same 18 failures both times and one
+pass (`nlm-27248656-08`, p38 → Mapk14), so the pattern above is not run-to-run noise.
