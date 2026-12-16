@@ -1,0 +1,171 @@
+{
+  "issue": "https://github.com/Cellular-Semantics/atlas-skills/issues/114",
+  "why": "Cases whose gold the skill cannot reasonably be held to, removed from scoring on read (docs/evals.md rule 5). Suggested by the curators on #114. The snapshot, its hash and tiers.json are untouched; every case is still in data.cases().",
+  "match": "a case is denylisted when its mention, lowercased with everything but letters and digits removed, equals a term (so 'NF-kappaB', 'AKT,' and 'Stat5)' match)",
+  "review": "evals/gene-identity/nlm-gene-l4-failures.md",
+  "terms": [
+    {
+      "term": "akt",
+      "kind": "family_gold_names_one_member",
+      "reason": "The name stands for a family or complex and the abstract names no member; the gold gives one conventional member (the NLM-Gene -333 convention, dropped from the release).",
+      "case_ids": [
+        "nlm-20459769-11",
+        "nlm-20459769-12",
+        "nlm-23376484-14",
+        "nlm-25849622-21",
+        "nlm-25980581-09",
+        "nlm-26110643-17",
+        "nlm-26356837-11",
+        "nlm-26937641-04",
+        "nlm-27491646-02",
+        "nlm-27517319-04",
+        "nlm-27871326-12",
+        "nlm-28101574-04"
+      ]
+    },
+    {
+      "term": "erk",
+      "kind": "family_gold_names_one_member",
+      "reason": "The name stands for a family or complex and the abstract names no member; the gold gives one conventional member (the NLM-Gene -333 convention, dropped from the release).",
+      "case_ids": [
+        "nlm-21664439-05",
+        "nlm-26356837-03",
+        "nlm-26937641-03"
+      ]
+    },
+    {
+      "term": "p38",
+      "kind": "family_gold_names_one_member",
+      "reason": "The name stands for a family or complex and the abstract names no member; the gold gives one conventional member (the NLM-Gene -333 convention, dropped from the release).",
+      "case_ids": [
+        "nlm-21664439-07",
+        "nlm-25849622-20",
+        "nlm-27248656-08"
+      ]
+    },
+    {
+      "term": "pi3k",
+      "kind": "family_gold_names_one_member",
+      "reason": "The name stands for a family or complex and the abstract names no member; the gold gives one conventional member (the NLM-Gene -333 convention, dropped from the release).",
+      "case_ids": [
+        "nlm-25980581-08",
+        "nlm-26356837-13",
+        "nlm-27491646-01",
+        "nlm-27871326-11"
+      ]
+    },
+    {
+      "term": "nfkb",
+      "kind": "family_gold_names_one_member",
+      "reason": "The name stands for a family or complex and the abstract names no member; the gold gives one conventional member (the NLM-Gene -333 convention, dropped from the release).",
+      "case_ids": [
+        "nlm-28106131-13"
+      ]
+    },
+    {
+      "term": "nfkappab",
+      "kind": "family_gold_names_one_member",
+      "reason": "The name stands for a family or complex and the abstract names no member; the gold gives one conventional member (the NLM-Gene -333 convention, dropped from the release).",
+      "case_ids": [
+        "nlm-25479410-03",
+        "nlm-25980581-15",
+        "nlm-26551667-21",
+        "nlm-27248656-07"
+      ]
+    },
+    {
+      "term": "stat5",
+      "kind": "family_gold_names_one_member",
+      "reason": "The name stands for a family or complex and the abstract names no member; the gold gives one conventional member (the NLM-Gene -333 convention, dropped from the release).",
+      "case_ids": [
+        "nlm-24586582-02",
+        "nlm-24586582-16",
+        "nlm-27322685-08"
+      ]
+    },
+    {
+      "term": "eif2b",
+      "kind": "family_gold_names_one_member",
+      "reason": "The name stands for a family or complex and the abstract names no member; the gold gives one conventional member (the NLM-Gene -333 convention, dropped from the release).",
+      "case_ids": [
+        "nlm-19023445-03"
+      ]
+    },
+    {
+      "term": "tap",
+      "kind": "family_gold_names_one_member",
+      "reason": "The name stands for a family or complex and the abstract names no member; the gold gives one conventional member (the NLM-Gene -333 convention, dropped from the release).",
+      "case_ids": [
+        "nlm-12486105-11"
+      ]
+    },
+    {
+      "term": "h2b",
+      "kind": "family_gold_names_one_member",
+      "reason": "The name stands for a family or complex and the abstract names no member; the gold gives one conventional member (the NLM-Gene -333 convention, dropped from the release).",
+      "case_ids": [
+        "nlm-25439058-03"
+      ]
+    },
+    {
+      "term": "rho",
+      "kind": "family_gold_names_one_member",
+      "reason": "The name stands for a family or complex and the abstract names no member; the gold gives one conventional member (the NLM-Gene -333 convention, dropped from the release). The gold is also inconsistent for this name (RHOD here, RHOA elsewhere).",
+      "case_ids": [
+        "nlm-20507639-19",
+        "nlm-25751262-26"
+      ]
+    },
+    {
+      "term": "gr1",
+      "kind": "ambiguous",
+      "reason": "Antibody clone RB6-8C5 binds both Ly6G and Ly6C; the gold gives Ly6g.",
+      "case_ids": [
+        "nlm-28968468-13"
+      ]
+    },
+    {
+      "term": "gproteincoupledreceptor",
+      "kind": "ambiguous",
+      "reason": "Class phrase in apposition to Tre1 ('a single G protein-coupled receptor, Trapped in endoderm 1 (Tre1)'); the gold gives Tre1 here and Gpr34 for the other occurrence. May be a skill gap: SKILL.md has no rule for apposition.",
+      "case_ids": [
+        "nlm-17319906-06",
+        "nlm-28687666-04"
+      ]
+    },
+    {
+      "term": "cxcl4",
+      "kind": "gold_error",
+      "reason": "CXCL4 is platelet factor 4 (Pf4); the gold gives Cxcr4, the receptor. The same abstract labels CXCL9, 10 and 11 with their own genes.",
+      "case_ids": [
+        "nlm-22905138-15"
+      ]
+    },
+    {
+      "term": "cd8",
+      "kind": "gold_arguable",
+      "reason": "CD8 is a CD8A/CD8B heterodimer; the gold is CD8B and generic, and the skill's CD8A counts as wrong although NO_SINGLE_GENE would pass. May be a skill gap.",
+      "case_ids": [
+        "nlm-12486105-03",
+        "nlm-21182077-02",
+        "nlm-26515759-14"
+      ]
+    },
+    {
+      "term": "rab7",
+      "kind": "gold_arguable",
+      "reason": "The gold gives RAB7B; the skill read an unqualified 'Rab7' as RAB7A, the usual reading.",
+      "case_ids": [
+        "nlm-27798239-09"
+      ]
+    },
+    {
+      "term": "bmp1",
+      "kind": "ambiguous",
+      "reason": "Zebrafish has bmp1a, bmp1b and bmp1l and the quote does not say which; the skill's refusal is reasoned, the gold gives bmp1l.",
+      "case_ids": [
+        "nlm-20226780-14"
+      ]
+    }
+  ]
+}
