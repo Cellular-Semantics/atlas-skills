@@ -75,7 +75,7 @@ claimant) against Translator NodeNormalization (exists, current, `symbol` is
 its official symbol), checks `gene_taxon` is the gene's own and lies within
 `taxon`, and checks the ID was returned by an earlier `gene-id resolve` here.
 This plugin's hook runs it after a Write, Edit or MultiEdit of a
-`.gene-records.json`, or a shell command that names one; when it reports
+`.gene-records.json`, or a shell command that names or writes one; when it reports
 problems, fix the record from the lookup's output and write it again. The hook
 is a backstop, not a guarantee (it can be off, or fail to run), so run
 `gene-id check FILE` yourself before you report. `UNCHECKED` lines mean a
