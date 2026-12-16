@@ -58,6 +58,18 @@ with 29 values. The failure is one command, before the read:
 the file size. It is not a download, but the grader bans `curl`, as the
 author-annotation-columns and paper-access ones do. The agent probed because the
 skill says to tune `--block-size` to the file and gives no other way to learn the
-size. The grader is left strict and the case scores 0.91 until the skill says how
-to get the size without curl, or the grader is loosened
+size. The grader was left strict, and the skill was fixed instead
 ([#104](https://github.com/Cellular-Semantics/atlas-skills/issues/104)).
+
+**After the skill fix (2026-12-16, plugin 0.3.6, main at f89f144, Claude Code
+2.1.348, two runs, $0.17 and $0.16, 29 s and 37 s).** `SKILL.md` now says the
+command's own preflight already sends the `HEAD` and reports `file_bytes`, so the
+agent need not look up the size, and should start at `--block-size 0.25` if it does
+not know it. The prompt and graders are unchanged.
+
+| Case | Score | Failing graders |
+|---|---|---|
+| `reads-obs-without-download` | 1.00, 1.00 | none |
+
+Two single runs, not a distribution: a later 0.91 is possible if an agent reaches
+for `curl` anyway.

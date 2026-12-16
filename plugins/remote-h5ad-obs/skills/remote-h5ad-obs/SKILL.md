@@ -63,6 +63,14 @@ badly — measured on a 30.6 MB CELLxGENE dataset:
 Smaller fetches fewer bytes but makes more round trips, so on a high-latency link
 larger is faster. Under ~100 MB, start at 0.25.
 
+**You do not need to look up the file size first, and should not `curl` the URL to
+find it.** The command's own preflight already sends the `HEAD`, refuses a host
+without range support, and reports `file_bytes` in the summary it prints. If you
+do not know the size, start at `--block-size 0.25`: a smaller block costs round
+trips, not bytes, so it is a safe first guess for a file of any size. Read
+`mb_fetched` against `file_bytes` in the summary, and re-run with another value only
+if the first read overshot.
+
 ## Cost
 
 Measured on a 476 MB atlas, 49,387 cells x 51 obs columns:
