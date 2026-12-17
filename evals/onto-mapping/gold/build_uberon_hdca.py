@@ -28,6 +28,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import json
 import pathlib
 import sys
@@ -38,6 +39,7 @@ CORPUS = ROOT / "docs" / "hdca-fetal-tissue"
 SCORED = CORPUS / "results-opus-scored.xls"
 SHEET = CORPUS / "review-sheet.tsv"
 OUT = HERE / "uberon-hdca.json"
+PROVENANCE = HERE / "PROVENANCE.json"
 
 #: The columns of the review sheet the skill is shown, verbatim.
 RECORD_COLUMNS = ("publication_id", "tissue_obs", "tissue_dataset_metadata",
@@ -106,18 +108,44 @@ def render(data: dict) -> str:
     return json.dumps(data, indent=1, ensure_ascii=False) + "\n"
 
 
+def sha256(path: pathlib.Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def provenance(gold_text: str) -> dict:
+    """What the gold was built from, pinned by hash, as gene-identity's gic set
+    pins evidencell. A test re-hashes the sources: a re-scored sheet fails it
+    until the gold is rebuilt (and the baseline re-scored, or a new tier added)."""
+    return {
+        "source": "docs/hdca-fetal-tissue/ in this repository",
+        "converted": "rows with agree = 1 from the scored .xls, records verbatim from "
+                     "review-sheet.tsv; see build_uberon_hdca.py",
+        "files_sha256": {str(p.relative_to(ROOT)): sha256(p) for p in (SCORED, SHEET)},
+        "output_sha256": {str(OUT.relative_to(ROOT)):
+                          hashlib.sha256(gold_text.encode()).hexdigest()},
+    }
+
+
+def render_provenance(gold_text: str) -> str:
+    return json.dumps(provenance(gold_text), indent=2) + "\n"
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--check", action="store_true")
     args = ap.parse_args(argv)
     text = render(build())
+    prov = render_provenance(text)
     if args.check:
-        if not OUT.exists() or OUT.read_text() != text:
-            print(f"{OUT} is stale; rebuild it", file=sys.stderr)
+        stale = [p for p, want in ((OUT, text), (PROVENANCE, prov))
+                 if not p.exists() or p.read_text() != want]
+        if stale:
+            print(f"stale: {', '.join(p.name for p in stale)}; rebuild", file=sys.stderr)
             return 1
         print("ok")
         return 0
     OUT.write_text(text)
+    PROVENANCE.write_text(prov)
     print(f"wrote {OUT.relative_to(ROOT)}: {len(json.loads(text)['cases'])} cases")
     return 0
 

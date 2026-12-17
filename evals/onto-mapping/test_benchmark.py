@@ -59,14 +59,27 @@ def test_the_gold_states_its_limits():
     assert len(GOLD["about"]["limits"]) >= 3
 
 
+def test_the_gold_sources_are_the_ones_it_was_built_from():
+    """PROVENANCE.json pins the scored sheet and the review sheet by hash, so a
+    re-scored sheet fails here until the gold is rebuilt; no xlrd needed."""
+    import hashlib
+
+    root = HERE.parents[1]
+    prov = json.loads((HERE / "gold" / "PROVENANCE.json").read_text())
+    for rel, digest in {**prov["files_sha256"], **prov["output_sha256"]}.items():
+        assert hashlib.sha256((root / rel).read_bytes()).hexdigest() == digest, rel
+
+
 def test_the_gold_file_matches_its_builder():
     """Rebuilt from the .xls when xlrd is available; otherwise skipped."""
     pytest.importorskip("xlrd")
     sys.path.insert(0, str(HERE / "gold"))
     import build_uberon_hdca
 
-    assert build_uberon_hdca.render(build_uberon_hdca.build()) == \
-        (HERE / "gold" / "uberon-hdca.json").read_text()
+    text = build_uberon_hdca.render(build_uberon_hdca.build())
+    assert text == (HERE / "gold" / "uberon-hdca.json").read_text()
+    assert build_uberon_hdca.render_provenance(text) == \
+        (HERE / "gold" / "PROVENANCE.json").read_text()
 
 
 # ── Cases and prompts ────────────────────────────────────────────────────────
@@ -251,3 +264,29 @@ def test_the_committed_run_log_is_well_formed():
         assert set(r) >= REQUIRED, f.name
     if bm.run_files():
         assert bm.INDEX.read_text() == bm.render_index()
+
+
+# ── The frozen baseline ──────────────────────────────────────────────────────
+
+#: The first full Sonnet run of uberon-hdca / agreed (README: "The benchmark").
+BASELINE = HERE / "runs" / "2026-12-17-uberon-hdca-agreed-sonnet-427e804.json"
+
+
+def test_the_sonnet_baseline_rescores_to_its_frozen_numbers():
+    """Re-scored from its own reports against today's gold and scoring: 38/42,
+    with these four wrong. A gold or scoring change that moves it fails here;
+    such a change adds a tier or re-scores the baseline in the same commit."""
+    run = json.loads(BASELINE.read_text())
+    cases = bm.load_cases("uberon-hdca", "agreed")
+    assert set(cases) == {c["id"] for c in run["cases"]}
+    rescored = {c["id"]: bm.score(cases[c["id"]], c["report"])["outcome"] for c in run["cases"]}
+    assert rescored == {c["id"]: c["score"]["outcome"] for c in run["cases"]}
+    wrong = sorted(i for i, o in rescored.items() if o == "wrong")
+    assert wrong == ["U047", "U067", "U081", "U102"]
+    assert sum(o in ("correct", "correctly_unresolved") for o in rescored.values()) == 38
+    assert run["metrics"]["accuracy"] == 0.9048
+
+
+def test_the_baseline_is_what_baseline_for_returns():
+    found = bm.baseline_for("uberon-hdca", "agreed", "sonnet")
+    assert found and found[0] == BASELINE

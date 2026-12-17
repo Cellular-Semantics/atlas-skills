@@ -288,11 +288,12 @@ def _git(*args: str) -> str:
 def provenance() -> dict:
     plugin = json.loads((PLUGIN / ".claude-plugin" / "plugin.json").read_text())["version"]
     skill = (PLUGIN / "skills" / "map-to-ontology" / "SKILL.md").read_text()
-    pin = re.search(r"pkg-onto-query--v([\d.]+)", skill)
+    pin = re.search(r"pkg-onto-query--v(\d+(?:\.\d+)*)", skill)
     out = {"plugin_version": plugin, "onto_query_pin": pin.group(1) if pin else None}
     if sha := _git("rev-parse", "--short", "HEAD"):
         out["commit"] = sha
-        if _git("status", "--porcelain", "--", "plugins/onto-mapping", "evals/onto-mapping/gold"):
+        if _git("status", "--porcelain", "--", "plugins/onto-mapping",
+                "evals/onto-mapping/gold/uberon-hdca.json"):
             out["uncommitted_changes"] = True
     v = subprocess.run(["claude", "--version"], capture_output=True, text=True).stdout.strip()
     if v:
@@ -412,6 +413,8 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     full = args.case == "*"
+    # Before the run: what was under test, not what the tree became meanwhile.
+    prov = provenance()
     print(f"{len(cases)} case(s), set {args.case_set}, tier {args.tier}, "
           f"model {args.model or 'default'}, -j {args.jobs}", file=sys.stderr)
     rows: list[dict] = []
@@ -436,7 +439,7 @@ def main(argv: list[str] | None = None) -> int:
         "command": " ".join(["python3", "evals/onto-mapping/benchmark.py",
                              *(argv if argv is not None else sys.argv[1:])]),
         "note": args.note, **totals(rows), "metrics": metrics,
-        "provenance": provenance(), "cases": rows,
+        "provenance": prov, "cases": rows,
     }
     print(json.dumps({k: record[k] for k in ("n_cases", "n_scored", "voided", "errors",
                                              "cost_usd")} | {"metrics": metrics}, indent=1))
