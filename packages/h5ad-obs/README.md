@@ -7,7 +7,7 @@ Works against any host honouring HTTP range requests — GCS, S3, Sanger COG,
 CELLxGENE's CDN, plain static hosts.
 
 ```sh
-uvx --from "https://github.com/Cellular-Semantics/atlas-skills/archive/refs/tags/pkg-h5ad-obs--v0.4.0.tar.gz#subdirectory=packages/h5ad-obs" \
+uvx --from "https://github.com/Cellular-Semantics/atlas-skills/archive/refs/tags/pkg-h5ad-obs--v0.5.0.tar.gz#subdirectory=packages/h5ad-obs" \
     h5ad-obs https://datasets.cellxgene.cziscience.com/<id>.h5ad --list-columns
 ```
 
@@ -22,12 +22,29 @@ stdout is a JSON summary including byte accounting; the obs table itself goes to
 | column list | stdout of `--list-columns` | [`columns.schema.json`](src/h5ad_obs/schemas/columns.schema.json) |
 | profile | stdout of `--profile json` | [`profile.schema.json`](src/h5ad_obs/schemas/profile.schema.json), format 1 |
 | profile, as a table | stdout of `--profile text` | the same data; layout fixed by format 1 |
+| check verdict | stdout of `--check FILE` | [`check.schema.json`](src/h5ad_obs/schemas/check.schema.json) |
 | obs table | the `--out` file | passthrough, with the floor below |
 
 Every JSON document is checked against its schema before it is printed. A
 mismatch is a bug in this package: nothing goes to stdout, the error goes to
 stderr, and the exit code is 3 (1 is a read failure, 2 a usage error).
-`h5ad-obs --schema summary|columns|profile` prints a schema.
+`h5ad-obs --schema summary|columns|profile|check` prints a schema.
+
+### Checking a file afterwards
+
+`h5ad-obs FILE --check` checks a file already on disk: one the CLI wrote, or,
+more usefully, one derived from it. Exit 0 passes; exit 1 prints a verdict with
+a stable code per problem.
+
+| file | passes when | codes |
+|---|---|---|
+| obs table (`.parquet`, `.csv`, `.tsv`) | it has rows; the cell ids are there as `cell_id` (the index or a column), unique and never null; a `.tsv` is tab-separated, a `.csv` comma-separated | `missing_cell_id`, `duplicate_cell_id`, `null_cell_id`, `empty_table`, `wrong_separator` |
+| profile (`.json`) | it matches `profile.schema.json`, and adds up: `n_columns` is the column count, names are unique, nothing scanned that is not there, an exact count no larger than what it counts, a categorical's count is its category count, an estimate is flagged as one, a constant column has one value, a numeric range is ordered | `schema`, `n_columns_mismatch`, `duplicate_column`, `scanned_exceeds_rows`, `unique_count_mismatch`, `unique_exceeds_rows`, `unique_exceeds_scan`, `estimate_flag_wrong`, `constant_contradiction`, `numeric_range_disordered` |
+
+It cannot tell whether the values are the file's own: a relabelled value, a
+renamed column or a dropped row leaves a well-formed file. The catch rate,
+against mutated tables and profiles, is measured in
+`evals/remote-h5ad-obs/obs_catch_rate.py`.
 
 ### The obs table: passthrough, with a floor
 

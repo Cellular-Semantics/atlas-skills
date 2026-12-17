@@ -71,8 +71,13 @@ def build_parser() -> argparse.ArgumentParser:
                     version=f"h5ad-obs {__version__} (profile format {PROFILE_FORMAT})")
     ap.add_argument("--schema", choices=SCHEMA_NAMES,
                     help="Print the JSON Schema for one of the outputs and exit: "
-                         "summary (a read), columns (--list-columns) or profile "
-                         "(--profile json)")
+                         "summary (a read), columns (--list-columns), profile "
+                         "(--profile json) or check (--check)")
+    ap.add_argument("--check", action="store_true",
+                    help="Check a file instead of reading one: TARGET is an obs table "
+                         "(.parquet/.csv/.tsv; cell_id present, unique, never null) or a "
+                         "profile (.json; schema, and whether it adds up). Prints a JSON "
+                         "verdict; exit 0 when it passes, 1 when it does not")
     ap.add_argument("target", nargs="?",
                     help="URL of a remote .h5ad, on a host honouring range requests. "
                          "With --profile this may instead be a local obs table "
@@ -144,6 +149,17 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if not args.target:
         parser.error("the following arguments are required: target")
+    if args.check:
+        from .check import check_file
+        try:
+            verdict = check_file(args.target)
+            _emit(verdict, "check")
+        except OutputSchemaError as e:
+            print(str(e), file=sys.stderr)
+            return 3
+        for p in verdict["problems"]:
+            print(f"{args.target}: {p['code']}: {p['message']}", file=sys.stderr)
+        return 0 if verdict["ok"] else 1
     try:
         if args.profile:
             return run_profile(args)

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Cellular-Semantics/atlas-skills/packages/h5ad-obs/check.schema.json",
+  "title": "h5ad-obs check verdict",
+  "description": "What `h5ad-obs --check FILE` prints on stdout: the verdict on one obs table or profile. Exit 0 when `ok`, 1 when not.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["path", "kind", "ok", "problems"],
+  "properties": {
+    "path": {"type": "string"},
+    "kind": {"enum": ["obs-table", "profile", null]},
+    "ok": {"type": "boolean"},
+    "problems": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["code", "message"],
+        "properties": {
+          "code": {"enum": [
+            "unknown_kind", "missing_file", "unreadable", "not_json", "not_a_profile",
+            "empty_table", "wrong_separator", "missing_cell_id", "null_cell_id",
+            "duplicate_cell_id",
+            "schema", "n_columns_mismatch", "duplicate_column", "scanned_exceeds_rows",
+            "unique_count_mismatch", "unique_exceeds_rows", "unique_exceeds_scan",
+            "estimate_flag_wrong", "constant_contradiction", "numeric_range_disordered"
+          ]},
+          "message": {"type": "string", "minLength": 1}
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"ok": {"const": true}}},
+      "then": {"properties": {"problems": {"maxItems": 0}}},
+      "else": {"properties": {"problems": {"minItems": 1}}}
+    }
+  ]
+}

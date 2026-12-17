@@ -1,7 +1,7 @@
 """The JSON shapes `h5ad-obs` prints on stdout, and a check against them.
 
-Three outputs, one schema each: the read summary (`summary`), `--list-columns`
-(`columns`) and `--profile json` (`profile`). The CLI validates every one before
+Four outputs, one schema each: the read summary (`summary`), `--list-columns`
+(`columns`), `--profile json` (`profile`) and the `--check` verdict (`check`). The CLI validates every one before
 printing it, so a shape change cannot ship without the schema changing with it.
 
 The obs *table* the read writes is passthrough and has no schema: it is the
@@ -16,7 +16,7 @@ from typing import Any
 
 from jsonschema import Draft202012Validator
 
-NAMES = ("summary", "columns", "profile")
+NAMES = ("summary", "columns", "profile", "check")
 
 
 class OutputSchemaError(RuntimeError):
