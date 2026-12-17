@@ -1,0 +1,51 @@
+{
+ "id": "allen-merfish-section-69-20240330",
+ "host": "s3",
+ "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/MERFISH-C57BL6J-638850-sections/20240330/C57BL6J-638850.69-log2.h5ad",
+ "head": {
+  "status": 200,
+  "bytes": 23282141,
+  "accept_ranges": "bytes",
+  "etag": "\"42b82d9a562b4dc507b7c8448f60c7b4-3\"",
+  "last_modified": "Wed, 07 Feb 2024 22:40:46 GMT"
+ },
+ "file": {
+  "bytes": 23282141,
+  "sha256": "a18c190977d1677855b98f461c34f520ed9d7f6b637728eb860a7062a574e825",
+  "download_seconds": 4.3
+ },
+ "encoding": {
+  "root": {
+   "encoding_type": "anndata",
+   "encoding_version": "0.1.0"
+  },
+  "obs": {
+   "encoding_type": "dataframe",
+   "encoding_version": "0.2.0",
+   "index_key": "cell_label",
+   "legacy_categories": false
+  },
+  "column_encodings": {
+   "categorical": 1
+  },
+  "unlisted_columns": []
+ },
+ "index_name": "cell_label",
+ "truth": {
+  "canon_version": 1,
+  "n_obs": 14877,
+  "columns": [
+   "brain_section_label"
+  ],
+  "index_sha256": "0a0e469b2b86fc6edd427c72f9f3cfdaff9556d0529df88a93f4d51ebe3f4ddd",
+  "column_truth": {
+   "brain_section_label": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "4626c95f677cce2752a78d5c8085e4463c90a4770b5303b87fc0f434054905d5"
+   }
+  }
+ },
+ "built": "2026-12-17",
+ "unlisted_truth": {}
+}

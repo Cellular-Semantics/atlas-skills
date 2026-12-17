@@ -1,0 +1,743 @@
+{
+ "id": "bc474348-6dbd-483a-acb7-f295d1521fa2",
+ "host": "cellxgene-cdn",
+ "url": "https://datasets.cellxgene.cziscience.com/bc474348-6dbd-483a-acb7-f295d1521fa2.h5ad",
+ "head": {
+  "status": 200,
+  "bytes": 23925686,
+  "accept_ranges": "bytes",
+  "etag": "\"f51433f6661453a622f7b35ff971c9e8-3\"",
+  "last_modified": "Tue, 19 Mar 2024 19:06:18 GMT"
+ },
+ "file": {
+  "bytes": 23925686,
+  "sha256": "cad95de8556390154b7e72a58c50d54746b61b9d8ca85aa54df867eba0728b28",
+  "download_seconds": 3.8
+ },
+ "encoding": {
+  "root": {
+   "encoding_type": "anndata",
+   "encoding_version": "0.1.0"
+  },
+  "obs": {
+   "encoding_type": "dataframe",
+   "encoding_version": "0.2.0",
+   "index_key": "Cell",
+   "legacy_categories": false
+  },
+  "column_encodings": {
+   "array": 77,
+   "categorical": 38,
+   "string-array": 1
+  },
+  "unlisted_columns": []
+ },
+ "index_name": "Cell",
+ "truth": {
+  "canon_version": 1,
+  "n_obs": 636,
+  "columns": [
+   "Number",
+   "Slice",
+   "Date",
+   "Sample",
+   "donor_id",
+   "Mouse date of birth",
+   "Mouse age",
+   "Mouse genotype",
+   "Targeted layer",
+   "Inferred layer",
+   "Cre",
+   "Exon reads",
+   "Intron reads",
+   "Intergenic reads",
+   "Sequencing batch",
+   "Number of genes detected",
+   "RNA family",
+   "BICCN_cluster_label",
+   "RNA type confidence",
+   "RNA type top-3",
+   "ALMVISp top-3",
+   "Length (bp)",
+   "Yield (pgµl)",
+   "User",
+   "Hold Time (min)",
+   "Soma depth (µm)",
+   "Soma depth (4x)",
+   "Cortical thickness (4x)",
+   "Cortical thickness (µm)",
+   "Traced",
+   "Exclusion reasons",
+   "\"apical\" branch points",
+   "\"apical\" height",
+   "\"apical\" log1p number of outer bifurcations",
+   "\"apical\" mean bifurcation distance",
+   "\"apical\" robust height",
+   "\"apical\" robust width",
+   "\"apical\" std bifurcation distance",
+   "\"apical\" total length",
+   "\"apical\" width",
+   "EMD axon dendrite",
+   "Log1p fraction of axon above dendrite",
+   "Log1p fraction of axon below dendrite",
+   "Log1p fraction of dendrite above axon",
+   "axon above soma",
+   "axon bifurcation standard deviation",
+   "axon branch points",
+   "axon first bifurcation moment",
+   "axon height",
+   "axon log min tortuosity",
+   "axon max Euclidean dist",
+   "axon max branch order",
+   "axon max path distance to soma",
+   "axon max segment length",
+   "axon mean neurite radius",
+   "axon min branch angle",
+   "axon robust height",
+   "axon robust width",
+   "axon tips",
+   "axon total length",
+   "axon width",
+   "axon x-bias",
+   "axon z-bias",
+   "dendrite above soma",
+   "dendrite bifurcation standard deviation",
+   "dendrite branch points",
+   "dendrite first bifurcation moment",
+   "dendrite height",
+   "dendrite log max tortuosity",
+   "dendrite log median tortuosity",
+   "dendrite log min tortuosity",
+   "dendrite max Euclidean dist",
+   "dendrite max branch order",
+   "dendrite max path distance to soma",
+   "dendrite max segment length",
+   "dendrite mean neurite radius",
+   "dendrite median path angle",
+   "dendrite min branch angle",
+   "dendrite robust height",
+   "dendrite robust width",
+   "dendrite tips",
+   "dendrite total length",
+   "dendrite width",
+   "dendrite x-bias",
+   "dendrite z-bias",
+   "mean initial segment radius",
+   "normalized depth",
+   "soma radius",
+   "stems",
+   "stems exiting down",
+   "stems exiting to the sides",
+   "stems exiting up",
+   "normalized layer",
+   "cell class",
+   "BICCN_ontology_term_id",
+   "BICCN_subclass_label",
+   "disease_ontology_term_id",
+   "assay_ontology_term_id",
+   "tissue_ontology_term_id",
+   "cell_type_ontology_term_id",
+   "is_primary_data",
+   "development_stage_ontology_term_id",
+   "self_reported_ethnicity_ontology_term_id",
+   "sex_ontology_term_id",
+   "organism_ontology_term_id",
+   "suspension_type",
+   "tissue_type",
+   "cell_type",
+   "assay",
+   "disease",
+   "organism",
+   "sex",
+   "tissue",
+   "self_reported_ethnicity",
+   "development_stage",
+   "observation_joinid"
+  ],
+  "index_sha256": "01ccb771d8e1eec198d861d71b93906c063126cf22f8bc7567f3483fc5cf5ae1",
+  "column_truth": {
+   "Number": {
+    "kind": "int",
+    "n_null": 0,
+    "sha256": "3ba202bc30732dd1f03b7c146278b6381f7d09210df0abf6f24bfdc3f9f39602"
+   },
+   "Slice": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "4de8752d772df872569799fe011a499917522094ddab39f6a933ed68e46a0a50"
+   },
+   "Date": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "7748429ed18f801d12b070b12734882060a17f330a6f86f2c35d2605511741f2"
+   },
+   "Sample": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "bdeadd3bd59ba8eacc394989946d18350016412e8fc2c6d26a161937ddc81a4e"
+   },
+   "donor_id": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "065aab9fd6af1f2c763510d5662a8104b768b6c6836e2ad41251358e30d6b87c"
+   },
+   "Mouse date of birth": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "cdaca18815637550f5681274106f55f17a47a398b2d0a0a1facd945245dff16b"
+   },
+   "Mouse age": {
+    "kind": "int",
+    "n_null": 0,
+    "sha256": "25c47e98448a4fec251d86096a135af8f05e5140c00df370c22b996381036179"
+   },
+   "Mouse genotype": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "24c9dab24afc97420191ff16a17dbb3bb218ccf5e4025ebfabd449a5ed137820"
+   },
+   "Targeted layer": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "15bcdc4a8a59fe226627be4132ff1f87c0c6192910064ee981272d77b48aeb31"
+   },
+   "Inferred layer": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "2e6f7b26113235da46e3833bb8117a7eae82e32105ad897adef3a2a0a04adf6c"
+   },
+   "Cre": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "3856569ae3156e5fdde466bd7dd236a77d1f3a7dd09f29f2160aab40d1867cc3"
+   },
+   "Exon reads": {
+    "kind": "int",
+    "n_null": 0,
+    "sha256": "546c473f795bd157c9f0e4799995131a364ecfb5622d6805b79b8aacf3ccc596"
+   },
+   "Intron reads": {
+    "kind": "int",
+    "n_null": 0,
+    "sha256": "ec7fc6828ea60ad84bc98a0306fbf24d56c39654428b3deee0bb747a170bac3a"
+   },
+   "Intergenic reads": {
+    "kind": "int",
+    "n_null": 0,
+    "sha256": "2ad5678adcc0f0c9d46ce84e313404dbb83a5686dae7002ad516bde99b44f524"
+   },
+   "Sequencing batch": {
+    "kind": "int",
+    "n_null": 0,
+    "sha256": "7db0333673dbc9b19432f01f8e614cfd5cf7643f468c00bcabc92965b12ab335"
+   },
+   "Number of genes detected": {
+    "kind": "int",
+    "n_null": 0,
+    "sha256": "6a82c48d80fb06f3befba94ff196509e5a3988dc029eb13d4fb36fd6adc3cb48"
+   },
+   "RNA family": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "ea7b48708da5f6e47dd04b4bf87c0a445df426c005724ce5decb025947ec62ad"
+   },
+   "BICCN_cluster_label": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "157eb3493c69ed526f57c8df1bc01f76139a70743ae8a2adf1c5319a16265e13"
+   },
+   "RNA type confidence": {
+    "kind": "float",
+    "n_null": 0,
+    "sha256": "d3ee3becbe897001738dd0d9e9abbf298ee1ba384c66e661be4a1cf35b270a48"
+   },
+   "RNA type top-3": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "1c193bebe3a5044e73feb8dc85a26f3468a69bae57adc9526b072d614dade19b"
+   },
+   "ALMVISp top-3": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "3fba88690d3160c0884f98bb4594fb15f66f2ed5c28e6bce7085014545499335"
+   },
+   "Length (bp)": {
+    "kind": "float",
+    "n_null": 6,
+    "sha256": "b05951f6b21608f5aaf46ea7e8900cd5ecdfa78c23ccace6a9af314b6dcd2a12"
+   },
+   "Yield (pgµl)": {
+    "kind": "float",
+    "n_null": 6,
+    "sha256": "d98ea5161271ef06056f1db43bc7dc5f46e0f0028383b82c45f42ca290fddc3d"
+   },
+   "User": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "bafaddf62fdbb72e24009acc6e53cf901650a86f1c555dd2e00a370618f14b03"
+   },
+   "Hold Time (min)": {
+    "kind": "float",
+    "n_null": 0,
+    "sha256": "8695657d77557215416599fc8674cda06aa09145666e9db5cbed5415ed9410af"
+   },
+   "Soma depth (µm)": {
+    "kind": "float",
+    "n_null": 0,
+    "sha256": "ee1440fec0ae62a507e6f124125ad2f48f65f8f7d9d8a55cfa74792aaec22648"
+   },
+   "Soma depth (4x)": {
+    "kind": "float",
+    "n_null": 0,
+    "sha256": "a4cb148279d64829ba62124cd057fe0314bb90352391c6c78bbe5854ca5ddb56"
+   },
+   "Cortical thickness (4x)": {
+    "kind": "float",
+    "n_null": 0,
+    "sha256": "546fa4d61ff502d1ec072140f8e187e2c2e507a26b8f87b9363b7e52cfad22ca"
+   },
+   "Cortical thickness (µm)": {
+    "kind": "float",
+    "n_null": 0,
+    "sha256": "b4d53da4bee10f18d80c2198ad9b0839c174fb945275e27495b362614369a99b"
+   },
+   "Traced": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "e23b4996025a8084dd85971a1c5807b0db60e3cfb4c75935ecdac274727d9c41"
+   },
+   "Exclusion reasons": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "e2846215edc3bfb24301cf6dd5126243822003f55e885cc78c8557d89c66f139"
+   },
+   "\"apical\" branch points": {
+    "kind": "float",
+    "n_null": 367,
+    "sha256": "9cf4705d818a98b7ca7d45ee689cd84c2fcb63f28fe00e23a81e76f8a3f4814e"
+   },
+   "\"apical\" height": {
+    "kind": "float",
+    "n_null": 367,
+    "sha256": "2d521ae000f8c6feae5b396bbca16997691a8e53701da61702c9014522b20d3b"
+   },
+   "\"apical\" log1p number of outer bifurcations": {
+    "kind": "float",
+    "n_null": 367,
+    "sha256": "51f8d8b47cd34a2dc482336f784ea46023f587be20d3806cc5d71601dc66b6e7"
+   },
+   "\"apical\" mean bifurcation distance": {
+    "kind": "float",
+    "n_null": 367,
+    "sha256": "1a40dba15811879c581c41e688eaec21d1876946f31be991c5a287767d2ac2b8"
+   },
+   "\"apical\" robust height": {
+    "kind": "float",
+    "n_null": 367,
+    "sha256": "326d8935f3be4512427af73aea16094769b5462b8dd21083beaf79d377e23a73"
+   },
+   "\"apical\" robust width": {
+    "kind": "float",
+    "n_null": 367,
+    "sha256": "d934cfc7f4f6f41a7a0a8efdd5942d985f7dfc84fdd2a351f5cf57ad0a255cc3"
+   },
+   "\"apical\" std bifurcation distance": {
+    "kind": "float",
+    "n_null": 367,
+    "sha256": "0483e7efcb86f855fb407c3d459c64196f44f49dfc3de8af2a74892dd3ccb4be"
+   },
+   "\"apical\" total length": {
+    "kind": "float",
+    "n_null": 367,
+    "sha256": "9da223231116ca2bb4378966facf7b57d9040f4de183beccc3f235d99c534769"
+   },
+   "\"apical\" width": {
+    "kind": "float",
+    "n_null": 367,
+    "sha256": "76fc3a268c8307d86003cf3907717fa9b60ada844e36a534175ca3e6c7aa691e"
+   },
+   "EMD axon dendrite": {
+    "kind": "float",
+    "n_null": 269,
+    "sha256": "556449ded6b20eea21eed8d287f2a4f22280d323462e9e58f8a13c290c52728c"
+   },
+   "Log1p fraction of axon above dendrite": {
+    "kind": "float",
+    "n_null": 269,
+    "sha256": "325e583d4627e2c02990b8ba164f89b7860f910aaf4816685b65f72d0bcdbd24"
+   },
+   "Log1p fraction of axon below dendrite": {
+    "kind": "float",
+    "n_null": 269,
+    "sha256": "773a555051f8d1ecf2827bdff3ac60b38e9ce20f84b8395a0cb28a666c6d0126"
+   },
+   "Log1p fraction of dendrite above axon": {
+    "kind": "float",
+    "n_null": 269,
+    "sha256": "715fa6480add1450a3cba218752716b8740e436f9e14117e051c44571ad97803"
+   },
+   "axon above soma": {
+    "kind": "float",
+    "n_null": 269,
+    "sha256": "0ffc49fdc4f43f6b16f6de654dd9f511dd8c4fd4105478e03cfc66699b863bc8"
+   },
+   "axon bifurcation standard deviation": {
+    "kind": "float",
+    "n_null": 269,
+    "sha256": "8597aa67a8f831548bd66c011cfc3425add2cc41bbcb75f35f1a52dfa285d6c1"
+   },
+   "axon branch points": {
+    "kind": "float",
+    "n_null": 269,
+    "sha256": "f0818258fcc6bd1c719721712d51678fda8d28dd2b32b625e72eb4d6b1c73ce7"
+   },
+   "axon first bifurcation moment": {
+    "kind": "float",
+    "n_null": 269,
+    "sha256": "f7f57feef8f742c327ad01c2d31adecb12826b7064d042341132a7c494fc3821"
+   },
+   "axon height": {
+    "kind": "float",
+    "n_null": 269,
+    "sha256": "577673eb1bb4919f67baa963a0ac3be97f76cd43b4a35c1ca85ffd702e3ec380"
+   },
+   "axon log min tortuosity": {
+    "kind": "float",
+    "n_null": 269,
+    "sha256": "fe94ac6bbaa589386fb62040af8d9d91ba7b7b5fbdba41ebfd5fd183ee2de504"
+   },
+   "axon max Euclidean dist": {
+    "kind": "float",
+    "n_null": 269,
+    "sha256": "df54d104a74524e8fba869f78c579aeabb6aa7dd43382f7bc8aa27ed09180417"
+   },
+   "axon max branch order": {
+    "kind": "float",
+    "n_null": 269,
+    "sha256": "c2599eef6ec44604d5f348441417099873961d42830a126f2f66675d95d48133"
+   },
+   "axon max path distance to soma": {
+    "kind": "float",
+    "n_null": 269,
+    "sha256": "144e3fdd230479ae51f2bf5d4866a53da7ec4f514c6e5cb83b89f8d88d4c23e7"
+   },
+   "axon max segment length": {
+    "kind": "float",
+    "n_null": 269,
+    "sha256": "19cdfd19d4f3242c9d4c12d2af129b18d761b85ae849871cbc2a4b6ee24ca47b"
+   },
+   "axon mean neurite radius": {
+    "kind": "float",
+    "n_null": 269,
+    "sha256": "b286b68655bf1b1d4c047117c3473383972598dc345634bf44c7a8bf19494515"
+   },
+   "axon min branch angle": {
+    "kind": "float",
+    "n_null": 269,
+    "sha256": "dbfc0506c44fa5df90720b6e200d6768083ff862e948bda7551f072e85e004f9"
+   },
+   "axon robust height": {
+    "kind": "float",
+    "n_null": 269,
+    "sha256": "6d395733374d51e69d0501a5afa80f0ab7b5c967b8089b70d6b0ab5f3e9f6037"
+   },
+   "axon robust width": {
+    "kind": "float",
+    "n_null": 269,
+    "sha256": "67967b4258d741fc299075499bbdd10964d3120f4419e9f0f35b3020b4664fde"
+   },
+   "axon tips": {
+    "kind": "float",
+    "n_null": 269,
+    "sha256": "c4d2b8976702dda9d751465e6102a6552e7a9b2fe012295c8d8ef7ca55fb9052"
+   },
+   "axon total length": {
+    "kind": "float",
+    "n_null": 269,
+    "sha256": "3e4ba1a27a437c5e3040b8ea693df015840101cf8319dd78b6a547e71c8e567b"
+   },
+   "axon width": {
+    "kind": "float",
+    "n_null": 269,
+    "sha256": "f425753f00bcd6be1b2ccb453c5f31b7937d8d7fad91617749bf35a2d006a809"
+   },
+   "axon x-bias": {
+    "kind": "float",
+    "n_null": 269,
+    "sha256": "8d27c421fe03819dd033cb3afdd18903916107920ad5480dfae47fa80818d04e"
+   },
+   "axon z-bias": {
+    "kind": "float",
+    "n_null": 269,
+    "sha256": "1e4d7ee50cc2ba0d8b586a2bc8cc6a7bd5901ece2e1d50052378074200fba0bf"
+   },
+   "dendrite above soma": {
+    "kind": "float",
+    "n_null": 269,
+    "sha256": "d50bbbe3b74aae3373e8541f8786eac3d65923468e6e98d6b5538d5ae1b73134"
+   },
+   "dendrite bifurcation standard deviation": {
+    "kind": "float",
+    "n_null": 0,
+    "sha256": "965c1991aae55629e1f7c0bdcc18f5559bfd610a9677195debbcb3e28c0817d8"
+   },
+   "dendrite branch points": {
+    "kind": "float",
+    "n_null": 0,
+    "sha256": "447117a4eb8d1085bd537b61ad16d89c71211a7ea05eaa881f33e316a92a22f0"
+   },
+   "dendrite first bifurcation moment": {
+    "kind": "float",
+    "n_null": 0,
+    "sha256": "d10946e6a156ffb79d82af01ac30300b0c71ecbd85b7bf882155f8b7c84dc542"
+   },
+   "dendrite height": {
+    "kind": "float",
+    "n_null": 0,
+    "sha256": "7a7aaf89d49d0a1c2bb30fe9284467518e43c02389ee2da5126204313dee49f6"
+   },
+   "dendrite log max tortuosity": {
+    "kind": "float",
+    "n_null": 0,
+    "sha256": "e8ffd46d81b0288a443794be52c9c3d55a94860dd76fc3187f0b74885bb9a662"
+   },
+   "dendrite log median tortuosity": {
+    "kind": "float",
+    "n_null": 269,
+    "sha256": "164d2fbe5c617a69a6e9b0243a514c51c62e51183f6330695fb1d67e8e0de6e1"
+   },
+   "dendrite log min tortuosity": {
+    "kind": "float",
+    "n_null": 0,
+    "sha256": "11efdc4bc03416c1f4ab6a9eff91bde046a7f8481b965c08f38c761539cfb091"
+   },
+   "dendrite max Euclidean dist": {
+    "kind": "float",
+    "n_null": 0,
+    "sha256": "222be8c324dac0722ad3fb2220eff7f3c6ecf5b2124f3b8f0c494fe39de4c9c6"
+   },
+   "dendrite max branch order": {
+    "kind": "float",
+    "n_null": 0,
+    "sha256": "17dd711a0cc90a38c57396c68024db8808d2b287ba74ebb3bc58d1d936af88f5"
+   },
+   "dendrite max path distance to soma": {
+    "kind": "float",
+    "n_null": 0,
+    "sha256": "c10a5b8dc992130feba1b738e9be26cc7d09ef215a2a9d772194dfcb5e632e10"
+   },
+   "dendrite max segment length": {
+    "kind": "float",
+    "n_null": 0,
+    "sha256": "e406c97a77fd12101ad7cabb2a0cf5d16057814665f370d2d6ea97d58d0d1a64"
+   },
+   "dendrite mean neurite radius": {
+    "kind": "float",
+    "n_null": 0,
+    "sha256": "b06e4f1425c2b1e226400b6173462b14ca77b774b278b0bec2c2ad8580eeb4bd"
+   },
+   "dendrite median path angle": {
+    "kind": "float",
+    "n_null": 367,
+    "sha256": "6c7df25fa05a841e87168631b001f857c8950ed8349cc14bb4867ce0be9c39f4"
+   },
+   "dendrite min branch angle": {
+    "kind": "float",
+    "n_null": 367,
+    "sha256": "221f2b0173f6dedb2336cf8526858edcc846b1059adcc73d4d6c07e54899ef07"
+   },
+   "dendrite robust height": {
+    "kind": "float",
+    "n_null": 0,
+    "sha256": "51201dcd8bb240959fbd4f705b8e2da1097a617ac9f359e89aad68c548f7ef99"
+   },
+   "dendrite robust width": {
+    "kind": "float",
+    "n_null": 0,
+    "sha256": "fad5caf718152e086cb2b29b8fd2cd2fbe514946c37e6e3e34af2f2e40ac9e59"
+   },
+   "dendrite tips": {
+    "kind": "float",
+    "n_null": 0,
+    "sha256": "fce5b9b79281157579e6329eec9e0312b39094d9bf6f9072637b8cc102fc33c0"
+   },
+   "dendrite total length": {
+    "kind": "float",
+    "n_null": 0,
+    "sha256": "475fd63067add5ea525a9cdb6beed089c4c1c0ad32ab8619602dcb4ae1df203e"
+   },
+   "dendrite width": {
+    "kind": "float",
+    "n_null": 0,
+    "sha256": "bab69285ce53f58432e164c06cab31bd368a16f20e1c8eb891a904b0210f90c3"
+   },
+   "dendrite x-bias": {
+    "kind": "float",
+    "n_null": 0,
+    "sha256": "3ffac4bf7ebeb174ad0e5d5fdf9f2a2d9ee2acaebe20188e3ba328102a00df99"
+   },
+   "dendrite z-bias": {
+    "kind": "float",
+    "n_null": 0,
+    "sha256": "92011a224d02bc44304f21eb8fd14d4785b7b2cfba3bb40a548780be4100e2a4"
+   },
+   "mean initial segment radius": {
+    "kind": "float",
+    "n_null": 269,
+    "sha256": "d9a63b711b083b7fc58386bb3e0057b92eec162ad6918746ad021434fc3b71e9"
+   },
+   "normalized depth": {
+    "kind": "float",
+    "n_null": 0,
+    "sha256": "03323add8184a62934063132f4d1c17fd043f517f8c3fdd162d1012fb0f78412"
+   },
+   "soma radius": {
+    "kind": "float",
+    "n_null": 0,
+    "sha256": "6bd06c00636ad57b54da2781160a43f48e57dbaa5c1a2fca09401bc568631e5c"
+   },
+   "stems": {
+    "kind": "float",
+    "n_null": 0,
+    "sha256": "6a932f42221cfbf33e372e19566ecb9ea68f096c7a609788bd71f95d5e1067b8"
+   },
+   "stems exiting down": {
+    "kind": "float",
+    "n_null": 0,
+    "sha256": "6537812f0bc1d117ed3f5c99369d645975855326b4d8588ce1421c34a94dee8d"
+   },
+   "stems exiting to the sides": {
+    "kind": "float",
+    "n_null": 0,
+    "sha256": "4f7b430098094f69ff7274993f6fe13d2855ddd0475441607b634a1fb6714145"
+   },
+   "stems exiting up": {
+    "kind": "float",
+    "n_null": 0,
+    "sha256": "6057e856f7728e473b842de771e090b43f802083e80f8ee89ac3ac29d99a9bf9"
+   },
+   "normalized layer": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "2e6f7b26113235da46e3833bb8117a7eae82e32105ad897adef3a2a0a04adf6c"
+   },
+   "cell class": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "0a376c106dfc80f6dd6a655d61610e884223925ce0c8218cd342ceff43d7af85"
+   },
+   "BICCN_ontology_term_id": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "64da0669f6e1b5649844d7011449b893b5bccdb37532f973dd3c09aa19ec9f71"
+   },
+   "BICCN_subclass_label": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "bd1eced101e7090913a1e10e13c52363aaef45d7dbda7812e9c72e753f5e4562"
+   },
+   "disease_ontology_term_id": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "d4a9b91887027cb802926efcf32a4b5dade2aca0fb98cfff82a8f5cdb8059231"
+   },
+   "assay_ontology_term_id": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "614dc550d0d353ba6ec68aaa561f60f5a34f67e9113f20f77ee39da2fc26a83e"
+   },
+   "tissue_ontology_term_id": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "afb9bf237056a704f61e957442969faf08c295f0de3b67747e0bcae7c901f0a0"
+   },
+   "cell_type_ontology_term_id": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "6992178df3bb384bb17f9aa0632a2c4d64e82af93a0b61c0c52cd079efe22a5c"
+   },
+   "is_primary_data": {
+    "kind": "bool",
+    "n_null": 0,
+    "sha256": "69117b1fbde9d22263682d5b1ed9d0eb019d8503c90f5a31badd8a3589782b5f"
+   },
+   "development_stage_ontology_term_id": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "0c6372630734a9584c0acc0acf50231a9a7b2f7d22282d987f0732d477474cfe"
+   },
+   "self_reported_ethnicity_ontology_term_id": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "4569b2c6ad9102e5a77eec3383eef43dcab8d8f70ad12d42fcd88127d0bfe18f"
+   },
+   "sex_ontology_term_id": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "2e54b4714bf02ebd597be1b2304851190f0414d1518ab135aca0129373a9f1ee"
+   },
+   "organism_ontology_term_id": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "8d8047c1e6ec069a172e0c78c7918b112d09374b5825a65f2bbaf3eb97f01247"
+   },
+   "suspension_type": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "16ed637910dbc269e8a9449bc47cacf90b9679dee57c920e195581cbe29ef002"
+   },
+   "tissue_type": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "699f9ea970bf97639f43dab221a91f58eee8a2e8a4bc4f8dfadf3ef7d25770b1"
+   },
+   "cell_type": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "a96c0262f3bd66f13fda950aad34cd239748c597060c427cebefce922734518f"
+   },
+   "assay": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "eed24c390d52caac8cc94f72474813d4662110c10f59831dad3925395df53c95"
+   },
+   "disease": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "8275ae41143adc8fcd493d70a498d12157297213c95989add4e4bf0a73b21bd2"
+   },
+   "organism": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "f39738f04ef267e1bc3f6e4a57288acb7bff6ee45231629fa875c456a80ecc3a"
+   },
+   "sex": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "b5def0a8f2eab30a772c72728dbbd71af4473f9721eff6188c8423b2890f0c1d"
+   },
+   "tissue": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "525a04b89b7305d9eedeb77afac135c0a7bea8425e2410246ac40c5d8d7d21dc"
+   },
+   "self_reported_ethnicity": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "4569b2c6ad9102e5a77eec3383eef43dcab8d8f70ad12d42fcd88127d0bfe18f"
+   },
+   "development_stage": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "2b76edc124b547b28e2cca3bcd926dc4285dd106af53637437059aafb3f41e16"
+   },
+   "observation_joinid": {
+    "kind": "string",
+    "n_null": 0,
+    "sha256": "976156ade841d424f84cc9a038b1f481c938abcee4dd4dd1421cc0095137465a"
+   }
+  }
+ },
+ "built": "2026-12-17",
+ "unlisted_truth": {}
+}

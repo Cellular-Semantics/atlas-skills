@@ -1,0 +1,197 @@
+{
+ "what": "Cases built from a known DataFrame (truth by construction) or expected to fail. Served locally by the runner, except the withdrawn assets.",
+ "built_by": "build_constructed.py; anndata 0.12.19",
+ "cases": [
+  {
+   "id": "nullable-types",
+   "file": "nullable-types.h5ad",
+   "serve": "ranges",
+   "expect": "table",
+   "truth": {
+    "canon_version": 1,
+    "n_obs": 50,
+    "columns": [
+     "int_plain",
+     "int_nullable",
+     "bool_plain",
+     "bool_nullable",
+     "str_plain",
+     "str_nullable",
+     "float_nan",
+     "cat",
+     "cat_missing",
+     "cat_numeric"
+    ],
+    "index_sha256": "e041d6b7044cd2ee993996b63936983990c4b9ac63334d7f2b82ec709ee1309c",
+    "column_truth": {
+     "int_plain": {
+      "kind": "int",
+      "n_null": 0,
+      "sha256": "fe55f5286d94f27570f5b593040b3f975926ecc21eaaa93e1d88d245bafea037"
+     },
+     "int_nullable": {
+      "kind": "int",
+      "n_null": 8,
+      "sha256": "2cc6f50fe2e5e2655a2c74c98d21bb81a99c0feabb639f7967cc6a1382b99ba3"
+     },
+     "bool_plain": {
+      "kind": "bool",
+      "n_null": 0,
+      "sha256": "944db41cf2485672c3cf6a09ffc4e1a8db8aa5b2e494e28de860ad9eb8d594e9"
+     },
+     "bool_nullable": {
+      "kind": "bool",
+      "n_null": 10,
+      "sha256": "115e42cdca54280d707ec8da3dd27bfe5c186cea59d14a7b618974c798c785bd"
+     },
+     "str_plain": {
+      "kind": "string",
+      "n_null": 0,
+      "sha256": "21caa9e8fb5e1ac81698ee7d18825709bf6c69d3b9d2dfa1c8a94c22fb39897b"
+     },
+     "str_nullable": {
+      "kind": "string",
+      "n_null": 9,
+      "sha256": "f117202bedcd1d62b66a716d00b78ad841571d7165f291065713eacd8e1e336c"
+     },
+     "float_nan": {
+      "kind": "float",
+      "n_null": 13,
+      "sha256": "bda040ca42615d2023fcb3f165777fdee3d723c58368063080ec49d78e9bbb44"
+     },
+     "cat": {
+      "kind": "categorical",
+      "n_null": 0,
+      "sha256": "f1b8460e1bc253643cc9c17ccdebdab281cfb924c945b88fc1b8419799408cb9"
+     },
+     "cat_missing": {
+      "kind": "categorical",
+      "n_null": 7,
+      "sha256": "dc514d2fae45eae1d1ec83439a053c8d9bf8089552a9cd0592467c6838aba4c4"
+     },
+     "cat_numeric": {
+      "kind": "categorical",
+      "n_null": 0,
+      "sha256": "d12fb53a9ecad6d60592252151b63c12243cf5f3df23e232e812f1a6d7767e1f"
+     }
+    }
+   }
+  },
+  {
+   "id": "legacy-categorical",
+   "file": "legacy-categorical.h5ad",
+   "serve": "ranges",
+   "expect": "table",
+   "truth": {
+    "canon_version": 1,
+    "n_obs": 50,
+    "columns": [
+     "int_plain",
+     "bool_plain",
+     "str_plain",
+     "float_nan",
+     "cat"
+    ],
+    "index_sha256": "e041d6b7044cd2ee993996b63936983990c4b9ac63334d7f2b82ec709ee1309c",
+    "column_truth": {
+     "int_plain": {
+      "kind": "int",
+      "n_null": 0,
+      "sha256": "fe55f5286d94f27570f5b593040b3f975926ecc21eaaa93e1d88d245bafea037"
+     },
+     "bool_plain": {
+      "kind": "bool",
+      "n_null": 0,
+      "sha256": "944db41cf2485672c3cf6a09ffc4e1a8db8aa5b2e494e28de860ad9eb8d594e9"
+     },
+     "str_plain": {
+      "kind": "string",
+      "n_null": 0,
+      "sha256": "21caa9e8fb5e1ac81698ee7d18825709bf6c69d3b9d2dfa1c8a94c22fb39897b"
+     },
+     "float_nan": {
+      "kind": "float",
+      "n_null": 13,
+      "sha256": "bda040ca42615d2023fcb3f165777fdee3d723c58368063080ec49d78e9bbb44"
+     },
+     "cat": {
+      "kind": "categorical",
+      "n_null": 0,
+      "sha256": "f1b8460e1bc253643cc9c17ccdebdab281cfb924c945b88fc1b8419799408cb9"
+     }
+    }
+   }
+  },
+  {
+   "id": "recarray-obs",
+   "file": "recarray-obs.h5ad",
+   "serve": "ranges",
+   "expect": "table",
+   "truth": {
+    "canon_version": 1,
+    "n_obs": 50,
+    "columns": [
+     "int_plain",
+     "bool_plain",
+     "str_plain",
+     "float_nan",
+     "cat"
+    ],
+    "index_sha256": "e041d6b7044cd2ee993996b63936983990c4b9ac63334d7f2b82ec709ee1309c",
+    "column_truth": {
+     "int_plain": {
+      "kind": "int",
+      "n_null": 0,
+      "sha256": "fe55f5286d94f27570f5b593040b3f975926ecc21eaaa93e1d88d245bafea037"
+     },
+     "bool_plain": {
+      "kind": "bool",
+      "n_null": 0,
+      "sha256": "944db41cf2485672c3cf6a09ffc4e1a8db8aa5b2e494e28de860ad9eb8d594e9"
+     },
+     "str_plain": {
+      "kind": "string",
+      "n_null": 0,
+      "sha256": "21caa9e8fb5e1ac81698ee7d18825709bf6c69d3b9d2dfa1c8a94c22fb39897b"
+     },
+     "float_nan": {
+      "kind": "float",
+      "n_null": 13,
+      "sha256": "bda040ca42615d2023fcb3f165777fdee3d723c58368063080ec49d78e9bbb44"
+     },
+     "cat": {
+      "kind": "categorical",
+      "n_null": 0,
+      "sha256": "f1b8460e1bc253643cc9c17ccdebdab281cfb924c945b88fc1b8419799408cb9"
+     }
+    }
+   }
+  },
+  {
+   "id": "not-an-h5ad",
+   "file": "not-an-h5ad.h5ad",
+   "serve": "ranges",
+   "expect": "failure"
+  },
+  {
+   "id": "no-range-host",
+   "file": "nullable-types.h5ad",
+   "serve": "no-ranges",
+   "expect": "failure"
+  },
+  {
+   "id": "withdrawn-3006a39e",
+   "host": "cellxgene-cdn",
+   "url": "https://datasets.cellxgene.cziscience.com/3006a39e-5be2-477a-b18f-13d8cd6a0194.h5ad",
+   "expect": "failure",
+   "why": "HTTP 403 since 2026-11-17; recorded as withdrawn in the author-annotation-columns profile provenance"
+  },
+  {
+   "id": "withdrawn-b1b7e4e0",
+   "host": "cellxgene-cdn",
+   "url": "https://datasets.cellxgene.cziscience.com/b1b7e4e0-d31d-47f5-ad35-1181fe2647d7.h5ad",
+   "expect": "failure",
+   "why": "HTTP 403 since 2026-11-17; recorded as withdrawn in the author-annotation-columns profile provenance"
+  }
+ ]
+}

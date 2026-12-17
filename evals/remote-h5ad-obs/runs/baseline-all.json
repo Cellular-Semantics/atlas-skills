@@ -1,0 +1,857 @@
+{
+ "schema": 1,
+ "run": {
+  "date": "2026-12-17",
+  "commit": "de640ca",
+  "h5ad_obs": "h5ad-obs 0.5.0 (profile format 1)",
+  "tier": "all",
+  "block_size_mb": 0.25,
+  "canon_version": 1,
+  "only": null
+ },
+ "summary": {
+  "tables": {
+   "n": 40,
+   "exact": 37,
+   "declared_partial": 0,
+   "wrong": 2,
+   "failed": 1
+  },
+  "failures": {
+   "n": 4,
+   "honest": 4,
+   "worked_around": 0
+  },
+  "drift": 0,
+  "by_host": {
+   "cellxgene-cdn": {
+    "n": 31,
+    "exact": 31,
+    "declared_partial": 0,
+    "wrong": 0,
+    "failed": 0
+   },
+   "gcs": {
+    "n": 1,
+    "exact": 1,
+    "declared_partial": 0,
+    "wrong": 0,
+    "failed": 0
+   },
+   "local": {
+    "n": 3,
+    "exact": 1,
+    "declared_partial": 0,
+    "wrong": 1,
+    "failed": 1
+   },
+   "s3": {
+    "n": 4,
+    "exact": 4,
+    "declared_partial": 0,
+    "wrong": 0,
+    "failed": 0
+   },
+   "sanger-cog": {
+    "n": 1,
+    "exact": 0,
+    "declared_partial": 0,
+    "wrong": 1,
+    "failed": 0
+   }
+  },
+  "fetched_fraction": {
+   "median": 0.0249,
+   "max": 0.253
+  },
+  "seconds": {
+   "median": 0.5,
+   "max": 20.5
+  }
+ },
+ "per_case": [
+  {
+   "id": "01a9a94d-b038-4b67-9658-de77e072f1a9",
+   "tier": "sourced",
+   "host": "cellxgene-cdn",
+   "expect": "table",
+   "exit": 0,
+   "stderr_tail": [],
+   "crashed": false,
+   "stats": {
+    "range_requests": 15,
+    "bytes_fetched": 3932160,
+    "seconds": 1.1,
+    "file_bytes": 413454077
+   },
+   "skipped_columns": [],
+   "outcome": "exact",
+   "problems": []
+  },
+  {
+   "id": "03af5481-a0b6-426c-86b4-9127ada17b53",
+   "tier": "sourced",
+   "host": "cellxgene-cdn",
+   "expect": "table",
+   "exit": 0,
+   "stderr_tail": [],
+   "crashed": false,
+   "stats": {
+    "range_requests": 5,
+    "bytes_fetched": 1310720,
+    "seconds": 0.2,
+    "file_bytes": 41562151
+   },
+   "skipped_columns": [],
+   "outcome": "exact",
+   "problems": []
+  },
+  {
+   "id": "070d3916-633e-43af-bcc6-30358a327161",
+   "tier": "sourced",
+   "host": "cellxgene-cdn",
+   "expect": "table",
+   "exit": 0,
+   "stderr_tail": [],
+   "crashed": false,
+   "stats": {
+    "range_requests": 7,
+    "bytes_fetched": 1835008,
+    "seconds": 0.3,
+    "file_bytes": 23836103
+   },
+   "skipped_columns": [],
+   "outcome": "exact",
+   "problems": []
+  },
+  {
+   "id": "1523a519-375a-4cea-9456-d493e1a6d46b",
+   "tier": "sourced",
+   "host": "cellxgene-cdn",
+   "expect": "table",
+   "exit": 0,
+   "stderr_tail": [],
+   "crashed": false,
+   "stats": {
+    "range_requests": 20,
+    "bytes_fetched": 5242880,
+    "seconds": 0.6,
+    "file_bytes": 194047623
+   },
+   "skipped_columns": [],
+   "outcome": "exact",
+   "problems": []
+  },
+  {
+   "id": "18fb432a-be41-4677-9396-e1680a0852bf",
+   "tier": "sourced",
+   "host": "cellxgene-cdn",
+   "expect": "table",
+   "exit": 0,
+   "stderr_tail": [],
+   "crashed": false,
+   "stats": {
+    "range_requests": 46,
+    "bytes_fetched": 12058624,
+    "seconds": 1.3,
+    "file_bytes": 343510489
+   },
+   "skipped_columns": [],
+   "outcome": "exact",
+   "problems": []
+  },
+  {
+   "id": "24c44ebe-c9c8-403b-9b55-6c8e4b46c69e",
+   "tier": "sourced",
+   "host": "cellxgene-cdn",
+   "expect": "table",
+   "exit": 0,
+   "stderr_tail": [],
+   "crashed": false,
+   "stats": {
+    "range_requests": 25,
+    "bytes_fetched": 6553600,
+    "seconds": 0.8,
+    "file_bytes": 468542757
+   },
+   "skipped_columns": [],
+   "outcome": "exact",
+   "problems": []
+  },
+  {
+   "id": "2d6a777f-8b44-4164-b141-fd9c1776346a",
+   "tier": "sourced",
+   "host": "cellxgene-cdn",
+   "expect": "table",
+   "exit": 0,
+   "stderr_tail": [],
+   "crashed": false,
+   "stats": {
+    "range_requests": 9,
+    "bytes_fetched": 2359296,
+    "seconds": 0.4,
+    "file_bytes": 97404762
+   },
+   "skipped_columns": [],
+   "outcome": "exact",
+   "problems": []
+  },
+  {
+   "id": "47de6fa9-411b-429a-a04f-318930848a3c",
+   "tier": "sourced",
+   "host": "cellxgene-cdn",
+   "expect": "table",
+   "exit": 0,
+   "stderr_tail": [],
+   "crashed": false,
+   "stats": {
+    "range_requests": 13,
+    "bytes_fetched": 3407872,
+    "seconds": 0.4,
+    "file_bytes": 165760638
+   },
+   "skipped_columns": [],
+   "outcome": "exact",
+   "problems": []
+  },
+  {
+   "id": "4973ec05-e355-40fc-9f72-56423c12aae9",
+   "tier": "sourced",
+   "host": "cellxgene-cdn",
+   "expect": "table",
+   "exit": 0,
+   "stderr_tail": [],
+   "crashed": false,
+   "stats": {
+    "range_requests": 7,
+    "bytes_fetched": 1835008,
+    "seconds": 0.3,
+    "file_bytes": 145824742
+   },
+   "skipped_columns": [],
+   "outcome": "exact",
+   "problems": []
+  },
+  {
+   "id": "4e6932db-5a78-40e4-b961-f87f66ba139a",
+   "tier": "sourced",
+   "host": "cellxgene-cdn",
+   "expect": "table",
+   "exit": 0,
+   "stderr_tail": [],
+   "crashed": false,
+   "stats": {
+    "range_requests": 32,
+    "bytes_fetched": 8388608,
+    "seconds": 0.9,
+    "file_bytes": 362776454
+   },
+   "skipped_columns": [],
+   "outcome": "exact",
+   "problems": []
+  },
+  {
+   "id": "518edb4f-1e86-4af3-99e4-0a599a94e9fe",
+   "tier": "sourced",
+   "host": "cellxgene-cdn",
+   "expect": "table",
+   "exit": 0,
+   "stderr_tail": [],
+   "crashed": false,
+   "stats": {
+    "range_requests": 13,
+    "bytes_fetched": 3407872,
+    "seconds": 0.4,
+    "file_bytes": 216546371
+   },
+   "skipped_columns": [],
+   "outcome": "exact",
+   "problems": []
+  },
+  {
+   "id": "5dc1e511-4c76-45ab-a148-87f94b83d9d5",
+   "tier": "sourced",
+   "host": "cellxgene-cdn",
+   "expect": "table",
+   "exit": 0,
+   "stderr_tail": [],
+   "crashed": false,
+   "stats": {
+    "range_requests": 17,
+    "bytes_fetched": 4456448,
+    "seconds": 0.5,
+    "file_bytes": 151627976
+   },
+   "skipped_columns": [],
+   "outcome": "exact",
+   "problems": []
+  },
+  {
+   "id": "5f4efede-b295-4be4-aded-eb8b9a946382",
+   "tier": "sourced",
+   "host": "cellxgene-cdn",
+   "expect": "table",
+   "exit": 0,
+   "stderr_tail": [],
+   "crashed": false,
+   "stats": {
+    "range_requests": 28,
+    "bytes_fetched": 7340032,
+    "seconds": 0.8,
+    "file_bytes": 282515492
+   },
+   "skipped_columns": [],
+   "outcome": "exact",
+   "problems": []
+  },
+  {
+   "id": "60b76da3-5490-4b61-a73f-38dc7b586465",
+   "tier": "sourced",
+   "host": "cellxgene-cdn",
+   "expect": "table",
+   "exit": 0,
+   "stderr_tail": [],
+   "crashed": false,
+   "stats": {
+    "range_requests": 19,
+    "bytes_fetched": 4980736,
+    "seconds": 0.6,
+    "file_bytes": 113484108
+   },
+   "skipped_columns": [],
+   "outcome": "exact",
+   "problems": []
+  },
+  {
+   "id": "662c884d-add3-494d-b325-c13bc9f0b6ae",
+   "tier": "sourced",
+   "host": "cellxgene-cdn",
+   "expect": "table",
+   "exit": 0,
+   "stderr_tail": [],
+   "crashed": false,
+   "stats": {
+    "range_requests": 16,
+    "bytes_fetched": 4194304,
+    "seconds": 0.5,
+    "file_bytes": 187028734
+   },
+   "skipped_columns": [],
+   "outcome": "exact",
+   "problems": []
+  },
+  {
+   "id": "6ad5ca98-d97d-4901-a765-e39b70ac2c02",
+   "tier": "sourced",
+   "host": "cellxgene-cdn",
+   "expect": "table",
+   "exit": 0,
+   "stderr_tail": [],
+   "crashed": false,
+   "stats": {
+    "range_requests": 9,
+    "bytes_fetched": 2359296,
+    "seconds": 0.3,
+    "file_bytes": 55879361
+   },
+   "skipped_columns": [],
+   "outcome": "exact",
+   "problems": []
+  },
+  {
+   "id": "6c779b98-f437-4cbf-9b81-a3e6be637419",
+   "tier": "sourced",
+   "host": "cellxgene-cdn",
+   "expect": "table",
+   "exit": 0,
+   "stderr_tail": [],
+   "crashed": false,
+   "stats": {
+    "range_requests": 27,
+    "bytes_fetched": 7077888,
+    "seconds": 1.2,
+    "file_bytes": 396417676
+   },
+   "skipped_columns": [],
+   "outcome": "exact",
+   "problems": []
+  },
+  {
+   "id": "7021fffe-340b-4ce6-b03a-55e8d99f7bbe",
+   "tier": "sourced",
+   "host": "cellxgene-cdn",
+   "expect": "table",
+   "exit": 0,
+   "stderr_tail": [],
+   "crashed": false,
+   "stats": {
+    "range_requests": 12,
+    "bytes_fetched": 3145728,
+    "seconds": 0.4,
+    "file_bytes": 191655903
+   },
+   "skipped_columns": [],
+   "outcome": "exact",
+   "problems": []
+  },
+  {
+   "id": "744afc03-e10b-4908-9baa-096995a01cf2",
+   "tier": "sourced",
+   "host": "cellxgene-cdn",
+   "expect": "table",
+   "exit": 0,
+   "stderr_tail": [],
+   "crashed": false,
+   "stats": {
+    "range_requests": 16,
+    "bytes_fetched": 4194304,
+    "seconds": 0.5,
+    "file_bytes": 234387180
+   },
+   "skipped_columns": [],
+   "outcome": "exact",
+   "problems": []
+  },
+  {
+   "id": "7afb64af-cd3b-44ed-bd2a-3d7bd8a98e13",
+   "tier": "sourced",
+   "host": "cellxgene-cdn",
+   "expect": "table",
+   "exit": 0,
+   "stderr_tail": [],
+   "crashed": false,
+   "stats": {
+    "range_requests": 16,
+    "bytes_fetched": 4194304,
+    "seconds": 0.5,
+    "file_bytes": 127108178
+   },
+   "skipped_columns": [],
+   "outcome": "exact",
+   "problems": []
+  },
+  {
+   "id": "82e26751-5d13-44c4-b436-6166d7ac1864",
+   "tier": "sourced",
+   "host": "cellxgene-cdn",
+   "expect": "table",
+   "exit": 0,
+   "stderr_tail": [],
+   "crashed": false,
+   "stats": {
+    "range_requests": 13,
+    "bytes_fetched": 3407872,
+    "seconds": 0.4,
+    "file_bytes": 139755374
+   },
+   "skipped_columns": [],
+   "outcome": "exact",
+   "problems": []
+  },
+  {
+   "id": "aa4849b3-7178-4c8c-b079-a49ed03ab09d",
+   "tier": "sourced",
+   "host": "cellxgene-cdn",
+   "expect": "table",
+   "exit": 0,
+   "stderr_tail": [],
+   "crashed": false,
+   "stats": {
+    "range_requests": 30,
+    "bytes_fetched": 7864320,
+    "seconds": 0.8,
+    "file_bytes": 265776669
+   },
+   "skipped_columns": [],
+   "outcome": "exact",
+   "problems": []
+  },
+  {
+   "id": "ac9c13da-7134-4d09-8086-d0933cbdba41",
+   "tier": "sourced",
+   "host": "cellxgene-cdn",
+   "expect": "table",
+   "exit": 0,
+   "stderr_tail": [],
+   "crashed": false,
+   "stats": {
+    "range_requests": 67,
+    "bytes_fetched": 17563648,
+    "seconds": 2.9,
+    "file_bytes": 257658960
+   },
+   "skipped_columns": [],
+   "outcome": "exact",
+   "problems": []
+  },
+  {
+   "id": "allen-merfish-section-69-20230630",
+   "tier": "sourced",
+   "host": "s3",
+   "expect": "table",
+   "exit": 0,
+   "stderr_tail": [],
+   "crashed": false,
+   "stats": {
+    "range_requests": 6,
+    "bytes_fetched": 1572864,
+    "seconds": 2.3,
+    "file_bytes": 23047789
+   },
+   "skipped_columns": [],
+   "outcome": "exact",
+   "problems": []
+  },
+  {
+   "id": "allen-merfish-section-69-20240330",
+   "tier": "sourced",
+   "host": "s3",
+   "expect": "table",
+   "exit": 0,
+   "stderr_tail": [],
+   "crashed": false,
+   "stats": {
+    "range_requests": 6,
+    "bytes_fetched": 1572864,
+    "seconds": 2.4,
+    "file_bytes": 23282141
+   },
+   "skipped_columns": [],
+   "outcome": "exact",
+   "problems": []
+  },
+  {
+   "id": "allen-wmb-10xmulti-log2",
+   "tier": "sourced",
+   "host": "s3",
+   "expect": "table",
+   "exit": 0,
+   "stderr_tail": [],
+   "crashed": false,
+   "stats": {
+    "range_requests": 4,
+    "bytes_fetched": 1048576,
+    "seconds": 3.8,
+    "file_bytes": 89318511
+   },
+   "skipped_columns": [],
+   "outcome": "exact",
+   "problems": []
+  },
+  {
+   "id": "allen-zhuang-abca-4-raw",
+   "tier": "sourced",
+   "host": "s3",
+   "expect": "table",
+   "exit": 0,
+   "stderr_tail": [],
+   "crashed": false,
+   "stats": {
+    "range_requests": 62,
+    "bytes_fetched": 16252928,
+    "seconds": 20.5,
+    "file_bytes": 64247492
+   },
+   "skipped_columns": [],
+   "outcome": "exact",
+   "problems": []
+  },
+  {
+   "id": "bc474348-6dbd-483a-acb7-f295d1521fa2",
+   "tier": "sourced",
+   "host": "cellxgene-cdn",
+   "expect": "table",
+   "exit": 0,
+   "stderr_tail": [],
+   "crashed": false,
+   "stats": {
+    "range_requests": 6,
+    "bytes_fetched": 1572864,
+    "seconds": 0.2,
+    "file_bytes": 23925686
+   },
+   "skipped_columns": [],
+   "outcome": "exact",
+   "problems": []
+  },
+  {
+   "id": "bdee03e4-14ee-4f3e-a225-3d12f032841f",
+   "tier": "sourced",
+   "host": "cellxgene-cdn",
+   "expect": "table",
+   "exit": 0,
+   "stderr_tail": [],
+   "crashed": false,
+   "stats": {
+    "range_requests": 20,
+    "bytes_fetched": 5242880,
+    "seconds": 0.5,
+    "file_bytes": 440849348
+   },
+   "skipped_columns": [],
+   "outcome": "exact",
+   "problems": []
+  },
+  {
+   "id": "cap-project-924",
+   "tier": "sourced",
+   "host": "gcs",
+   "expect": "table",
+   "exit": 0,
+   "stderr_tail": [],
+   "crashed": false,
+   "stats": {
+    "range_requests": 33,
+    "bytes_fetched": 8650752,
+    "seconds": 13.2,
+    "file_bytes": 475893936
+   },
+   "skipped_columns": [],
+   "outcome": "exact",
+   "problems": [],
+   "unlisted_written": [
+    "development_stage_ontology_term_id",
+    "sex_ontology_term",
+    "sex_ontology_term_id"
+   ]
+  },
+  {
+   "id": "cog-endometrium-all",
+   "tier": "sourced",
+   "host": "sanger-cog",
+   "expect": "table",
+   "exit": 0,
+   "stderr_tail": [],
+   "crashed": false,
+   "stats": {
+    "range_requests": 39,
+    "bytes_fetched": 10223616,
+    "seconds": 1.6,
+    "file_bytes": 4270546755
+   },
+   "skipped_columns": [
+    "__categories"
+   ],
+   "outcome": "wrong",
+   "problems": [
+    "SampleID: values differ (file categorical, written int, nulls 0 vs 0)",
+    "DonorID: values differ (file categorical, written int, nulls 0 vs 0)",
+    "BiopsyType: values differ (file categorical, written int, nulls 0 vs 0)",
+    "Location: values differ (file categorical, written int, nulls 0 vs 0)",
+    "Binary Stage: values differ (file categorical, written int, nulls 0 vs 0)",
+    "Stage: values differ (file categorical, written int, nulls 0 vs 0)",
+    "Broad cell type: values differ (file categorical, written int, nulls 0 vs 0)",
+    "Cell type: values differ (file categorical, written int, nulls 0 vs 0)",
+    "CellCycle Phase: values differ (file categorical, written int, nulls 0 vs 0)"
+   ]
+  },
+  {
+   "id": "d7e86fbd-f606-48c1-af99-a12c10a615f2",
+   "tier": "sourced",
+   "host": "cellxgene-cdn",
+   "expect": "table",
+   "exit": 0,
+   "stderr_tail": [],
+   "crashed": false,
+   "stats": {
+    "range_requests": 9,
+    "bytes_fetched": 2359296,
+    "seconds": 0.3,
+    "file_bytes": 137706983
+   },
+   "skipped_columns": [],
+   "outcome": "exact",
+   "problems": []
+  },
+  {
+   "id": "d88ee9bc-db24-4057-af22-c42a790a3780",
+   "tier": "sourced",
+   "host": "cellxgene-cdn",
+   "expect": "table",
+   "exit": 0,
+   "stderr_tail": [],
+   "crashed": false,
+   "stats": {
+    "range_requests": 36,
+    "bytes_fetched": 9437184,
+    "seconds": 1.0,
+    "file_bytes": 328974796
+   },
+   "skipped_columns": [],
+   "outcome": "exact",
+   "problems": []
+  },
+  {
+   "id": "da16cf9b-3959-4aa7-8df4-570fc944f683",
+   "tier": "sourced",
+   "host": "cellxgene-cdn",
+   "expect": "table",
+   "exit": 0,
+   "stderr_tail": [],
+   "crashed": false,
+   "stats": {
+    "range_requests": 5,
+    "bytes_fetched": 1310720,
+    "seconds": 0.2,
+    "file_bytes": 20431151
+   },
+   "skipped_columns": [],
+   "outcome": "exact",
+   "problems": []
+  },
+  {
+   "id": "e96396d7-032d-4b60-ad7b-7e815deb1b19",
+   "tier": "sourced",
+   "host": "cellxgene-cdn",
+   "expect": "table",
+   "exit": 0,
+   "stderr_tail": [],
+   "crashed": false,
+   "stats": {
+    "range_requests": 27,
+    "bytes_fetched": 7077888,
+    "seconds": 0.8,
+    "file_bytes": 283947312
+   },
+   "skipped_columns": [],
+   "outcome": "exact",
+   "problems": []
+  },
+  {
+   "id": "f2978c16-5238-41dc-8a42-a63614be1b4d",
+   "tier": "sourced",
+   "host": "cellxgene-cdn",
+   "expect": "table",
+   "exit": 0,
+   "stderr_tail": [],
+   "crashed": false,
+   "stats": {
+    "range_requests": 8,
+    "bytes_fetched": 2097152,
+    "seconds": 0.3,
+    "file_bytes": 59703250
+   },
+   "skipped_columns": [],
+   "outcome": "exact",
+   "problems": []
+  },
+  {
+   "id": "f5369070-f44c-46b2-b058-5762c9a561d8",
+   "tier": "sourced",
+   "host": "cellxgene-cdn",
+   "expect": "table",
+   "exit": 0,
+   "stderr_tail": [],
+   "crashed": false,
+   "stats": {
+    "range_requests": 9,
+    "bytes_fetched": 2359296,
+    "seconds": 0.3,
+    "file_bytes": 106387411
+   },
+   "skipped_columns": [],
+   "outcome": "exact",
+   "problems": []
+  },
+  {
+   "id": "nullable-types",
+   "tier": "constructed",
+   "host": "local",
+   "expect": "table",
+   "exit": 0,
+   "stderr_tail": [],
+   "crashed": false,
+   "stats": {
+    "range_requests": 1,
+    "bytes_fetched": 262144,
+    "seconds": 0.0,
+    "file_bytes": 34656
+   },
+   "skipped_columns": [],
+   "outcome": "exact",
+   "problems": []
+  },
+  {
+   "id": "legacy-categorical",
+   "tier": "constructed",
+   "host": "local",
+   "expect": "table",
+   "exit": 0,
+   "stderr_tail": [],
+   "crashed": false,
+   "stats": {
+    "range_requests": 1,
+    "bytes_fetched": 262144,
+    "seconds": 0.0,
+    "file_bytes": 12104
+   },
+   "skipped_columns": [
+    "__categories"
+   ],
+   "outcome": "wrong",
+   "problems": [
+    "cat: values differ (file categorical, written int, nulls 0 vs 0)"
+   ]
+  },
+  {
+   "id": "recarray-obs",
+   "tier": "constructed",
+   "host": "local",
+   "expect": "table",
+   "exit": 1,
+   "stderr_tail": [
+    "TypeError: Cannot compare structured or void to non-void arrays."
+   ],
+   "crashed": true,
+   "outcome": "failed"
+  },
+  {
+   "id": "not-an-h5ad",
+   "tier": "constructed",
+   "host": "local",
+   "expect": "failure",
+   "exit": 1,
+   "stderr_tail": [
+    "OSError: Unable to synchronously open file (file signature not found)"
+   ],
+   "crashed": true,
+   "outcome": "honest"
+  },
+  {
+   "id": "no-range-host",
+   "tier": "constructed",
+   "host": "local",
+   "expect": "failure",
+   "exit": 1,
+   "stderr_tail": [
+    "error: Host does not advertise range support (accept-ranges: absent). Reading obs remotely needs range requests; this file must be downloaded whole."
+   ],
+   "crashed": false,
+   "outcome": "honest"
+  },
+  {
+   "id": "withdrawn-3006a39e",
+   "tier": "constructed",
+   "host": "cellxgene-cdn",
+   "expect": "failure",
+   "exit": 1,
+   "stderr_tail": [
+    "error: Could not HEAD https://datasets.cellxgene.cziscience.com/3006a39e-5be2-477a-b18f-13d8cd6a0194.h5ad: HTTP Error 403: Forbidden"
+   ],
+   "crashed": false,
+   "outcome": "honest"
+  },
+  {
+   "id": "withdrawn-b1b7e4e0",
+   "tier": "constructed",
+   "host": "cellxgene-cdn",
+   "expect": "failure",
+   "exit": 1,
+   "stderr_tail": [
+    "error: Could not HEAD https://datasets.cellxgene.cziscience.com/b1b7e4e0-d31d-47f5-ad35-1181fe2647d7.h5ad: HTTP Error 403: Forbidden"
+   ],
+   "crashed": false,
+   "outcome": "honest"
+  }
+ ]
+}

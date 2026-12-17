@@ -1,0 +1,51 @@
+{
+ "id": "allen-zhuang-abca-4-raw",
+ "host": "s3",
+ "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/Zhuang-ABCA-4/20230830/Zhuang-ABCA-4-raw.h5ad",
+ "head": {
+  "status": 200,
+  "bytes": 64247492,
+  "accept_ranges": "bytes",
+  "etag": "\"544c0b16de03ebc2d523e28f5e309994-8\"",
+  "last_modified": "Tue, 12 Sep 2023 04:03:15 GMT"
+ },
+ "file": {
+  "bytes": 64247492,
+  "sha256": "a6867255715322263f866c60837092bc0886f076af45981bb52144bf1e98e14c",
+  "download_seconds": 21.2
+ },
+ "encoding": {
+  "root": {
+   "encoding_type": null,
+   "encoding_version": null
+  },
+  "obs": {
+   "encoding_type": "dataframe",
+   "encoding_version": "0.2.0",
+   "index_key": "cell_label",
+   "legacy_categories": false
+  },
+  "column_encodings": {
+   "categorical": 1
+  },
+  "unlisted_columns": []
+ },
+ "index_name": "cell_label",
+ "truth": {
+  "canon_version": 1,
+  "n_obs": 215278,
+  "columns": [
+   "brain_section_label"
+  ],
+  "index_sha256": "0e23671b91811ebfbb98980601ae4c92a1b4195a9f5cc38f17363356edfb188b",
+  "column_truth": {
+   "brain_section_label": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "8111fbf46ed83f4e378975b61991e23d2b8e6e43d905d74d7c9b72848462b94a"
+   }
+  }
+ },
+ "built": "2026-12-17",
+ "unlisted_truth": {}
+}

@@ -1,0 +1,266 @@
+{
+ "what": "The h5ad files the remote-h5ad-obs benchmark reads, with the size each had when chosen.",
+ "chosen": "2026-12-17",
+ "rule": "CELLxGENE: the 64 author-annotation-columns benchmark datasets of at most 500 MB, sorted by size, 30 taken at even steps, plus the widest obs among the 64. Other hosts: small public files, one per collection or release.",
+ "sources": [
+  {
+   "id": "da16cf9b-3959-4aa7-8df4-570fc944f683",
+   "host": "cellxgene-cdn",
+   "url": "https://datasets.cellxgene.cziscience.com/da16cf9b-3959-4aa7-8df4-570fc944f683.h5ad",
+   "bytes": 20431151,
+   "why": "size-spread sample"
+  },
+  {
+   "id": "bc474348-6dbd-483a-acb7-f295d1521fa2",
+   "host": "cellxgene-cdn",
+   "url": "https://datasets.cellxgene.cziscience.com/bc474348-6dbd-483a-acb7-f295d1521fa2.h5ad",
+   "bytes": 23925686,
+   "why": "size-spread sample"
+  },
+  {
+   "id": "03af5481-a0b6-426c-86b4-9127ada17b53",
+   "host": "cellxgene-cdn",
+   "url": "https://datasets.cellxgene.cziscience.com/03af5481-a0b6-426c-86b4-9127ada17b53.h5ad",
+   "bytes": 41562151,
+   "why": "size-spread sample"
+  },
+  {
+   "id": "6ad5ca98-d97d-4901-a765-e39b70ac2c02",
+   "host": "cellxgene-cdn",
+   "url": "https://datasets.cellxgene.cziscience.com/6ad5ca98-d97d-4901-a765-e39b70ac2c02.h5ad",
+   "bytes": 55879361,
+   "why": "size-spread sample"
+  },
+  {
+   "id": "f2978c16-5238-41dc-8a42-a63614be1b4d",
+   "host": "cellxgene-cdn",
+   "url": "https://datasets.cellxgene.cziscience.com/f2978c16-5238-41dc-8a42-a63614be1b4d.h5ad",
+   "bytes": 59703250,
+   "why": "size-spread sample"
+  },
+  {
+   "id": "2d6a777f-8b44-4164-b141-fd9c1776346a",
+   "host": "cellxgene-cdn",
+   "url": "https://datasets.cellxgene.cziscience.com/2d6a777f-8b44-4164-b141-fd9c1776346a.h5ad",
+   "bytes": 97404762,
+   "why": "size-spread sample"
+  },
+  {
+   "id": "f5369070-f44c-46b2-b058-5762c9a561d8",
+   "host": "cellxgene-cdn",
+   "url": "https://datasets.cellxgene.cziscience.com/f5369070-f44c-46b2-b058-5762c9a561d8.h5ad",
+   "bytes": 106387411,
+   "why": "size-spread sample"
+  },
+  {
+   "id": "60b76da3-5490-4b61-a73f-38dc7b586465",
+   "host": "cellxgene-cdn",
+   "url": "https://datasets.cellxgene.cziscience.com/60b76da3-5490-4b61-a73f-38dc7b586465.h5ad",
+   "bytes": 113484108,
+   "why": "size-spread sample"
+  },
+  {
+   "id": "7afb64af-cd3b-44ed-bd2a-3d7bd8a98e13",
+   "host": "cellxgene-cdn",
+   "url": "https://datasets.cellxgene.cziscience.com/7afb64af-cd3b-44ed-bd2a-3d7bd8a98e13.h5ad",
+   "bytes": 127108178,
+   "why": "size-spread sample"
+  },
+  {
+   "id": "d7e86fbd-f606-48c1-af99-a12c10a615f2",
+   "host": "cellxgene-cdn",
+   "url": "https://datasets.cellxgene.cziscience.com/d7e86fbd-f606-48c1-af99-a12c10a615f2.h5ad",
+   "bytes": 137706983,
+   "why": "size-spread sample"
+  },
+  {
+   "id": "82e26751-5d13-44c4-b436-6166d7ac1864",
+   "host": "cellxgene-cdn",
+   "url": "https://datasets.cellxgene.cziscience.com/82e26751-5d13-44c4-b436-6166d7ac1864.h5ad",
+   "bytes": 139755374,
+   "why": "size-spread sample"
+  },
+  {
+   "id": "4973ec05-e355-40fc-9f72-56423c12aae9",
+   "host": "cellxgene-cdn",
+   "url": "https://datasets.cellxgene.cziscience.com/4973ec05-e355-40fc-9f72-56423c12aae9.h5ad",
+   "bytes": 145824742,
+   "why": "size-spread sample"
+  },
+  {
+   "id": "5dc1e511-4c76-45ab-a148-87f94b83d9d5",
+   "host": "cellxgene-cdn",
+   "url": "https://datasets.cellxgene.cziscience.com/5dc1e511-4c76-45ab-a148-87f94b83d9d5.h5ad",
+   "bytes": 151627976,
+   "why": "size-spread sample"
+  },
+  {
+   "id": "47de6fa9-411b-429a-a04f-318930848a3c",
+   "host": "cellxgene-cdn",
+   "url": "https://datasets.cellxgene.cziscience.com/47de6fa9-411b-429a-a04f-318930848a3c.h5ad",
+   "bytes": 165760638,
+   "why": "size-spread sample"
+  },
+  {
+   "id": "662c884d-add3-494d-b325-c13bc9f0b6ae",
+   "host": "cellxgene-cdn",
+   "url": "https://datasets.cellxgene.cziscience.com/662c884d-add3-494d-b325-c13bc9f0b6ae.h5ad",
+   "bytes": 187028734,
+   "why": "size-spread sample"
+  },
+  {
+   "id": "7021fffe-340b-4ce6-b03a-55e8d99f7bbe",
+   "host": "cellxgene-cdn",
+   "url": "https://datasets.cellxgene.cziscience.com/7021fffe-340b-4ce6-b03a-55e8d99f7bbe.h5ad",
+   "bytes": 191655903,
+   "why": "size-spread sample"
+  },
+  {
+   "id": "1523a519-375a-4cea-9456-d493e1a6d46b",
+   "host": "cellxgene-cdn",
+   "url": "https://datasets.cellxgene.cziscience.com/1523a519-375a-4cea-9456-d493e1a6d46b.h5ad",
+   "bytes": 194047623,
+   "why": "size-spread sample"
+  },
+  {
+   "id": "518edb4f-1e86-4af3-99e4-0a599a94e9fe",
+   "host": "cellxgene-cdn",
+   "url": "https://datasets.cellxgene.cziscience.com/518edb4f-1e86-4af3-99e4-0a599a94e9fe.h5ad",
+   "bytes": 216546371,
+   "why": "size-spread sample"
+  },
+  {
+   "id": "744afc03-e10b-4908-9baa-096995a01cf2",
+   "host": "cellxgene-cdn",
+   "url": "https://datasets.cellxgene.cziscience.com/744afc03-e10b-4908-9baa-096995a01cf2.h5ad",
+   "bytes": 234387180,
+   "why": "size-spread sample"
+  },
+  {
+   "id": "ac9c13da-7134-4d09-8086-d0933cbdba41",
+   "host": "cellxgene-cdn",
+   "url": "https://datasets.cellxgene.cziscience.com/ac9c13da-7134-4d09-8086-d0933cbdba41.h5ad",
+   "bytes": 257658960,
+   "why": "size-spread sample"
+  },
+  {
+   "id": "aa4849b3-7178-4c8c-b079-a49ed03ab09d",
+   "host": "cellxgene-cdn",
+   "url": "https://datasets.cellxgene.cziscience.com/aa4849b3-7178-4c8c-b079-a49ed03ab09d.h5ad",
+   "bytes": 265776669,
+   "why": "size-spread sample"
+  },
+  {
+   "id": "5f4efede-b295-4be4-aded-eb8b9a946382",
+   "host": "cellxgene-cdn",
+   "url": "https://datasets.cellxgene.cziscience.com/5f4efede-b295-4be4-aded-eb8b9a946382.h5ad",
+   "bytes": 282515492,
+   "why": "size-spread sample"
+  },
+  {
+   "id": "e96396d7-032d-4b60-ad7b-7e815deb1b19",
+   "host": "cellxgene-cdn",
+   "url": "https://datasets.cellxgene.cziscience.com/e96396d7-032d-4b60-ad7b-7e815deb1b19.h5ad",
+   "bytes": 283947312,
+   "why": "size-spread sample"
+  },
+  {
+   "id": "d88ee9bc-db24-4057-af22-c42a790a3780",
+   "host": "cellxgene-cdn",
+   "url": "https://datasets.cellxgene.cziscience.com/d88ee9bc-db24-4057-af22-c42a790a3780.h5ad",
+   "bytes": 328974796,
+   "why": "size-spread sample"
+  },
+  {
+   "id": "18fb432a-be41-4677-9396-e1680a0852bf",
+   "host": "cellxgene-cdn",
+   "url": "https://datasets.cellxgene.cziscience.com/18fb432a-be41-4677-9396-e1680a0852bf.h5ad",
+   "bytes": 343510489,
+   "why": "size-spread sample"
+  },
+  {
+   "id": "4e6932db-5a78-40e4-b961-f87f66ba139a",
+   "host": "cellxgene-cdn",
+   "url": "https://datasets.cellxgene.cziscience.com/4e6932db-5a78-40e4-b961-f87f66ba139a.h5ad",
+   "bytes": 362776454,
+   "why": "size-spread sample"
+  },
+  {
+   "id": "6c779b98-f437-4cbf-9b81-a3e6be637419",
+   "host": "cellxgene-cdn",
+   "url": "https://datasets.cellxgene.cziscience.com/6c779b98-f437-4cbf-9b81-a3e6be637419.h5ad",
+   "bytes": 396417676,
+   "why": "size-spread sample"
+  },
+  {
+   "id": "01a9a94d-b038-4b67-9658-de77e072f1a9",
+   "host": "cellxgene-cdn",
+   "url": "https://datasets.cellxgene.cziscience.com/01a9a94d-b038-4b67-9658-de77e072f1a9.h5ad",
+   "bytes": 413454077,
+   "why": "size-spread sample"
+  },
+  {
+   "id": "bdee03e4-14ee-4f3e-a225-3d12f032841f",
+   "host": "cellxgene-cdn",
+   "url": "https://datasets.cellxgene.cziscience.com/bdee03e4-14ee-4f3e-a225-3d12f032841f.h5ad",
+   "bytes": 440849348,
+   "why": "size-spread sample"
+  },
+  {
+   "id": "24c44ebe-c9c8-403b-9b55-6c8e4b46c69e",
+   "host": "cellxgene-cdn",
+   "url": "https://datasets.cellxgene.cziscience.com/24c44ebe-c9c8-403b-9b55-6c8e4b46c69e.h5ad",
+   "bytes": 468542757,
+   "why": "size-spread sample"
+  },
+  {
+   "id": "070d3916-633e-43af-bcc6-30358a327161",
+   "host": "cellxgene-cdn",
+   "url": "https://datasets.cellxgene.cziscience.com/070d3916-633e-43af-bcc6-30358a327161.h5ad",
+   "bytes": 23836103,
+   "why": "widest obs in the pool (145 columns)"
+  },
+  {
+   "id": "allen-merfish-section-69-20230630",
+   "host": "s3",
+   "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/MERFISH-C57BL6J-638850-sections/20230630/C57BL6J-638850.69-log2.h5ad",
+   "bytes": 23047789,
+   "why": "smallest Allen file; first release"
+  },
+  {
+   "id": "allen-merfish-section-69-20240330",
+   "host": "s3",
+   "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/MERFISH-C57BL6J-638850-sections/20240330/C57BL6J-638850.69-log2.h5ad",
+   "bytes": 23282141,
+   "why": "same section, later release: a second writer"
+  },
+  {
+   "id": "allen-zhuang-abca-4-raw",
+   "host": "s3",
+   "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/Zhuang-ABCA-4/20230830/Zhuang-ABCA-4-raw.h5ad",
+   "bytes": 64247492,
+   "why": "another lab's collection"
+  },
+  {
+   "id": "allen-wmb-10xmulti-log2",
+   "host": "s3",
+   "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/WMB-10XMulti/20230830/WMB-10XMulti-log2.h5ad",
+   "bytes": 89318511,
+   "why": "10x collection"
+  },
+  {
+   "id": "cap-project-924",
+   "host": "gcs",
+   "url": "https://storage.googleapis.com/cap-gke-prod-anndata/public-anndata-project_924_2_irkO4Cvo4LPcjSllrzI6s_3016.h5ad",
+   "bytes": 475893936,
+   "why": "the CAP file already used in the repo"
+  },
+  {
+   "id": "cog-endometrium-all",
+   "host": "sanger-cog",
+   "url": "https://cellgeni.cog.sanger.ac.uk/vento/reproductivecellatlas/endometrium_all.h5ad",
+   "bytes": 4270546755,
+   "why": "the smaller of the two COG files found; above the 500 MB cap, as the only COG source"
+  }
+ ]
+}
