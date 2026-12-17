@@ -1,0 +1,947 @@
+{
+ "about": {
+  "set": "uberon-hdca",
+  "source": "docs/hdca-fetal-tissue/results-opus-scored.xls (curator verdicts) and review-sheet.tsv (records, verbatim)",
+  "rule": "a record is gold only when the curator's agree is 1; its gold answer is the term agreed with, or unresolved where none was given",
+  "verdicts_in_source": {
+   "0": 1,
+   "1": 42,
+   "?": 1,
+   "blank": 5
+  },
+  "tiers": {
+   "agreed": "every curator-agreed record"
+  },
+  "limits": [
+   "one curator agreeing with one model's answer; alternatives the curator might accept were not recorded, so a score is a lower bound",
+   "not a sample of the 181 descriptions: the source run was stopped part way",
+   "agreement was with Opus's answers, which favours answers like Opus's"
+  ],
+  "built_by": "evals/onto-mapping/gold/build_uberon_hdca.py"
+ },
+ "cases": [
+  {
+   "id": "U001",
+   "record": {
+    "publication_id": "bayraktar_2024_heart",
+    "tissue_obs": "{\"region\": \"aorta\"}",
+    "tissue_dataset_metadata": "{}",
+    "tissue_study_level": "",
+    "tissue_caveat": "",
+    "libraries": "4",
+    "donors": "2",
+    "n_cells": "28120",
+    "stages": "16th week post-fertilization stage; 21st week post-fertilization stage"
+   },
+   "accepted": [
+    "UBERON:0000947"
+   ],
+   "gold_label": "aorta",
+   "curator_note": null,
+   "tiers": [
+    "agreed"
+   ]
+  },
+  {
+   "id": "U002",
+   "record": {
+    "publication_id": "bayraktar_2024_heart",
+    "tissue_obs": "{\"region\": \"apex\"}",
+    "tissue_dataset_metadata": "{}",
+    "tissue_study_level": "",
+    "tissue_caveat": "",
+    "libraries": "1",
+    "donors": "1",
+    "n_cells": "2742",
+    "stages": "10th week post-fertilization stage"
+   },
+   "accepted": [
+    "UBERON:0002098"
+   ],
+   "gold_label": "apex of heart",
+   "curator_note": null,
+   "tiers": [
+    "agreed"
+   ]
+  },
+  {
+   "id": "U007",
+   "record": {
+    "publication_id": "bayraktar_2024_heart",
+    "tissue_obs": "{\"region\": \"heart without node\"}",
+    "tissue_dataset_metadata": "{}",
+    "tissue_study_level": "",
+    "tissue_caveat": "",
+    "libraries": "5",
+    "donors": "2",
+    "n_cells": "9657",
+    "stages": "15th week post-fertilization stage; 16th week post-fertilization stage"
+   },
+   "accepted": [
+    "UBERON:0000948"
+   ],
+   "gold_label": "heart",
+   "curator_note": "Correctly found excluded structure, but reasonable to go with heart alone",
+   "tiers": [
+    "agreed"
+   ]
+  },
+  {
+   "id": "U008",
+   "record": {
+    "publication_id": "bayraktar_2024_heart",
+    "tissue_obs": "{\"region\": \"left ventricle\"}",
+    "tissue_dataset_metadata": "{}",
+    "tissue_study_level": "",
+    "tissue_caveat": "",
+    "libraries": "1",
+    "donors": "1",
+    "n_cells": "5829",
+    "stages": "21st week post-fertilization stage"
+   },
+   "accepted": [
+    "UBERON:0002084"
+   ],
+   "gold_label": "heart left ventricle",
+   "curator_note": null,
+   "tiers": [
+    "agreed"
+   ]
+  },
+  {
+   "id": "U012",
+   "record": {
+    "publication_id": "bayraktar_2024_heart",
+    "tissue_obs": "{\"region\": \"right ventricle and papillaries\"}",
+    "tissue_dataset_metadata": "{}",
+    "tissue_study_level": "",
+    "tissue_caveat": "",
+    "libraries": "1",
+    "donors": "1",
+    "n_cells": "6427",
+    "stages": "21st week post-fertilization stage"
+   },
+   "accepted": [
+    "UBERON:0002080"
+   ],
+   "gold_label": "heart right ventricle",
+   "curator_note": null,
+   "tiers": [
+    "agreed"
+   ]
+  },
+  {
+   "id": "U014",
+   "record": {
+    "publication_id": "bayraktar_2024_heart",
+    "tissue_obs": "{\"region\": \"whole sample\"}",
+    "tissue_dataset_metadata": "{}",
+    "tissue_study_level": "",
+    "tissue_caveat": "",
+    "libraries": "13",
+    "donors": "7",
+    "n_cells": "76176",
+    "stages": "10th week post-fertilization stage; 11th week post-fertilization stage; 13th week post-fertilization stage; 14th week post-fertilization stage; 9th week post-fertilization stage"
+   },
+   "accepted": [
+    "UBERON:0000948"
+   ],
+   "gold_label": "heart",
+   "curator_note": null,
+   "tiers": [
+    "agreed"
+   ]
+  },
+  {
+   "id": "U015",
+   "record": {
+    "publication_id": "braun_2023_brain",
+    "tissue_obs": "{\"Region\": \"Cerebellum\", \"Subregion\": \"Cerebellum\", \"dissection\": \"Cerebellum\"}",
+    "tissue_dataset_metadata": "{}",
+    "tissue_study_level": "",
+    "tissue_caveat": "",
+    "libraries": "16",
+    "donors": "6",
+    "n_cells": "70731",
+    "stages": "12th week post-fertilization stage; 13th week post-fertilization stage; 15th week post-fertilization stage; 9th week post-fertilization stage"
+   },
+   "accepted": [
+    "UBERON:0002037"
+   ],
+   "gold_label": "cerebellum",
+   "curator_note": null,
+   "tiers": [
+    "agreed"
+   ]
+  },
+  {
+   "id": "U017",
+   "record": {
+    "publication_id": "braun_2023_brain",
+    "tissue_obs": "{\"Region\": \"Diencephalon\", \"Subregion\": \"Thalamus\", \"dissection\": \"Thalamus\"}",
+    "tissue_dataset_metadata": "{}",
+    "tissue_study_level": "",
+    "tissue_caveat": "",
+    "libraries": "10",
+    "donors": "4",
+    "n_cells": "45039",
+    "stages": "15th week post-fertilization stage; 9th week post-fertilization stage"
+   },
+   "accepted": [
+    "UBERON:0001897"
+   ],
+   "gold_label": "dorsal plus ventral thalamus",
+   "curator_note": "A more human friendly name would be good here, but is out of scope (for now)",
+   "tiers": [
+    "agreed"
+   ]
+  },
+  {
+   "id": "U020",
+   "record": {
+    "publication_id": "braun_2023_brain",
+    "tissue_obs": "{\"Region\": \"Forebrain\", \"Subregion\": \"Subcortex\", \"dissection\": \"Subcortex\"}",
+    "tissue_dataset_metadata": "{}",
+    "tissue_study_level": "",
+    "tissue_caveat": "",
+    "libraries": "6",
+    "donors": "1",
+    "n_cells": "28814",
+    "stages": "13th week post-fertilization stage"
+   },
+   "accepted": [
+    "UBERON:0000454"
+   ],
+   "gold_label": "cerebral subcortex",
+   "curator_note": null,
+   "tiers": [
+    "agreed"
+   ]
+  },
+  {
+   "id": "U026",
+   "record": {
+    "publication_id": "braun_2023_brain",
+    "tissue_obs": "{\"Region\": \"Midbrain\", \"Subregion\": \"Midbrain\", \"dissection\": \"Mesencephalon\"}",
+    "tissue_dataset_metadata": "{}",
+    "tissue_study_level": "",
+    "tissue_caveat": "",
+    "libraries": "15",
+    "donors": "5",
+    "n_cells": "72107",
+    "stages": "10th week post-fertilization stage; 12th week post-fertilization stage; 13th week post-fertilization stage; 9th week post-fertilization stage"
+   },
+   "accepted": [
+    "UBERON:0001891"
+   ],
+   "gold_label": "midbrain",
+   "curator_note": "Good enough given no guidance on using stage + \"lineage\" (develops_from) chains",
+   "tiers": [
+    "agreed"
+   ]
+  },
+  {
+   "id": "U028",
+   "record": {
+    "publication_id": "braun_2023_brain",
+    "tissue_obs": "{\"Region\": \"Pons\", \"Subregion\": \"Pons\", \"dissection\": \"Pons/Cereb\"}",
+    "tissue_dataset_metadata": "{}",
+    "tissue_study_level": "",
+    "tissue_caveat": "",
+    "libraries": "4",
+    "donors": "1",
+    "n_cells": "15856",
+    "stages": "10th week post-fertilization stage"
+   },
+   "accepted": [
+    "UBERON:0000988"
+   ],
+   "gold_label": "pons",
+   "curator_note": null,
+   "tiers": [
+    "agreed"
+   ]
+  },
+  {
+   "id": "U030",
+   "record": {
+    "publication_id": "braun_2023_brain",
+    "tissue_obs": "{\"Region\": \"Telencephalon\", \"Subregion\": \"Cortex\", \"dissection\": \"Enthorinal cortex\"}",
+    "tissue_dataset_metadata": "{}",
+    "tissue_study_level": "",
+    "tissue_caveat": "",
+    "libraries": "3",
+    "donors": "1",
+    "n_cells": "10839",
+    "stages": "13th week post-fertilization stage"
+   },
+   "accepted": [
+    "UBERON:0002728"
+   ],
+   "gold_label": "entorhinal cortex",
+   "curator_note": "Excessive effort for simple mapping?",
+   "tiers": [
+    "agreed"
+   ]
+  },
+  {
+   "id": "U031",
+   "record": {
+    "publication_id": "braun_2023_brain",
+    "tissue_obs": "{\"Region\": \"Telencephalon\", \"Subregion\": \"Cortex\", \"dissection\": \"Forebrain cortex\"}",
+    "tissue_dataset_metadata": "{}",
+    "tissue_study_level": "",
+    "tissue_caveat": "",
+    "libraries": "2",
+    "donors": "1",
+    "n_cells": "15788",
+    "stages": "10th week post-fertilization stage"
+   },
+   "accepted": [
+    "UBERON:0000956"
+   ],
+   "gold_label": "cerebral cortex",
+   "curator_note": "Seems to be the best we have, but is disappointing",
+   "tiers": [
+    "agreed"
+   ]
+  },
+  {
+   "id": "U034",
+   "record": {
+    "publication_id": "braun_2023_brain",
+    "tissue_obs": "{\"Region\": \"Telencephalon\", \"Subregion\": \"Cortex\", \"dissection\": \"Occipital cortex\"}",
+    "tissue_dataset_metadata": "{}",
+    "tissue_study_level": "",
+    "tissue_caveat": "",
+    "libraries": "4",
+    "donors": "2",
+    "n_cells": "13353",
+    "stages": "12th week post-fertilization stage; 14th week post-fertilization stage"
+   },
+   "accepted": [
+    "UBERON:0016540"
+   ],
+   "gold_label": "occipital cortex",
+   "curator_note": null,
+   "tiers": [
+    "agreed"
+   ]
+  },
+  {
+   "id": "U036",
+   "record": {
+    "publication_id": "braun_2023_brain",
+    "tissue_obs": "{\"Region\": \"Telencephalon\", \"Subregion\": \"Hippocampus\", \"dissection\": \"Hippocampus\"}",
+    "tissue_dataset_metadata": "{}",
+    "tissue_study_level": "",
+    "tissue_caveat": "",
+    "libraries": "6",
+    "donors": "2",
+    "n_cells": "15605",
+    "stages": "13th week post-fertilization stage; 15th week post-fertilization stage"
+   },
+   "accepted": [
+    "UBERON:0002421"
+   ],
+   "gold_label": "hippocampal formation",
+   "curator_note": null,
+   "tiers": [
+    "agreed"
+   ]
+  },
+  {
+   "id": "U037",
+   "record": {
+    "publication_id": "braun_2023_brain",
+    "tissue_obs": "{\"Region\": \"Telencephalon\", \"Subregion\": \"Striatum\", \"dissection\": \"Caudate-Putamen\"}",
+    "tissue_dataset_metadata": "{}",
+    "tissue_study_level": "",
+    "tissue_caveat": "",
+    "libraries": "4",
+    "donors": "1",
+    "n_cells": "13184",
+    "stages": "15th week post-fertilization stage"
+   },
+   "accepted": [
+    "UBERON:0005382"
+   ],
+   "gold_label": "dorsal striatum",
+   "curator_note": "Subtle but reasonable case for choosing parent term.  But should be brtoad match?",
+   "tiers": [
+    "agreed"
+   ]
+  },
+  {
+   "id": "U038",
+   "record": {
+    "publication_id": "calvanese_2022_agm_liver",
+    "tissue_obs": "{\"author_sample_id\": \"liver 11 week\"}",
+    "tissue_dataset_metadata": "{}",
+    "tissue_study_level": "",
+    "tissue_caveat": "author_sample_id is an identifier carrying a tissue word, not a tissue field",
+    "libraries": "1",
+    "donors": "1",
+    "n_cells": "2395",
+    "stages": "12th week post-fertilization stage"
+   },
+   "accepted": [
+    "UBERON:0002107"
+   ],
+   "gold_label": "liver",
+   "curator_note": null,
+   "tiers": [
+    "agreed"
+   ]
+  },
+  {
+   "id": "U041",
+   "record": {
+    "publication_id": "collin_2021_cornea_conjunctiva",
+    "tissue_obs": "{}",
+    "tissue_dataset_metadata": "{}",
+    "tissue_study_level": "cornea/conjunctiva",
+    "tissue_caveat": "",
+    "libraries": "17",
+    "donors": "17",
+    "n_cells": "89843",
+    "stages": "11th week post-fertilization stage; 13th week post-fertilization stage; 14th week post-fertilization stage; 15th week post-fertilization stage; 17th week post-fertilization stage; 18th week post-fertilization stage; 19th week post-fertilization stage; 21st week post-fertilization stage; 22nd week post-fertilization stage"
+   },
+   "accepted": [
+    "UBERON:0010409"
+   ],
+   "gold_label": "ocular surface region",
+   "curator_note": "Nice use of combo",
+   "tiers": [
+    "agreed"
+   ]
+  },
+  {
+   "id": "U042",
+   "record": {
+    "publication_id": "dong_2020_adrenal_embryo",
+    "tissue_obs": "{}",
+    "tissue_dataset_metadata": "{}",
+    "tissue_study_level": "adrenal gland",
+    "tissue_caveat": "",
+    "libraries": "4",
+    "donors": "4",
+    "n_cells": "49209",
+    "stages": "14th week post-fertilization stage; 15th week post-fertilization stage; 9th week post-fertilization stage"
+   },
+   "accepted": [
+    "UBERON:0002369"
+   ],
+   "gold_label": "adrenal gland",
+   "curator_note": null,
+   "tiers": [
+    "agreed"
+   ]
+  },
+  {
+   "id": "U043",
+   "record": {
+    "publication_id": "garcia_alonso_2022_gonads",
+    "tissue_obs": "{\"location\": \"Extragonadal\"}",
+    "tissue_dataset_metadata": "{}",
+    "tissue_study_level": "",
+    "tissue_caveat": "",
+    "libraries": "1",
+    "donors": "1",
+    "n_cells": "4541",
+    "stages": "15th week post-fertilization stage"
+   },
+   "accepted": [],
+   "gold_label": null,
+   "curator_note": "Reasonable not to map.  More research on sample needed.",
+   "tiers": [
+    "agreed"
+   ],
+   "expect_unresolved": true
+  },
+  {
+   "id": "U047",
+   "record": {
+    "publication_id": "garcia_alonso_2022_gonads",
+    "tissue_obs": "{\"location@garcia_alonso_2022_gonads_female\": \"Extragonadal\", \"location@lorenzi_2025_reproductive_tract\": \"upper tract\"}",
+    "tissue_dataset_metadata": "{}",
+    "tissue_study_level": "",
+    "tissue_caveat": "",
+    "libraries": "1",
+    "donors": "1",
+    "n_cells": "4877",
+    "stages": "9th week post-fertilization stage"
+   },
+   "accepted": [
+    "UBERON:0003890"
+   ],
+   "gold_label": "Mullerian duct",
+   "curator_note": "Impressive reasoning from latent knoweldge over stage. (In future we will pin this down further)",
+   "tiers": [
+    "agreed"
+   ]
+  },
+  {
+   "id": "U050",
+   "record": {
+    "publication_id": "garcia_alonso_2022_gonads",
+    "tissue_obs": "{\"location@garcia_alonso_2022_gonads_female\": \"Gonad_and_extragonadal\", \"location@lorenzi_2025_reproductive_tract\": \"fallopian tube\"}",
+    "tissue_dataset_metadata": "{}",
+    "tissue_study_level": "",
+    "tissue_caveat": "",
+    "libraries": "4",
+    "donors": "2",
+    "n_cells": "25875",
+    "stages": "11th week post-fertilization stage; 14th week post-fertilization stage"
+   },
+   "accepted": [
+    "UBERON:0000474"
+   ],
+   "gold_label": "female reproductive system",
+   "curator_note": null,
+   "tiers": [
+    "agreed"
+   ]
+  },
+  {
+   "id": "U057",
+   "record": {
+    "publication_id": "gopee_2024_skin",
+    "tissue_obs": "{\"organ\": \"LI\"}",
+    "tissue_dataset_metadata": "{\"Characteristics[organism part]\": \"liver\"}",
+    "tissue_study_level": "",
+    "tissue_caveat": "",
+    "libraries": "31",
+    "donors": "9",
+    "n_cells": "140532",
+    "stages": "10th week post-fertilization stage; 12th week post-fertilization stage; 13th week post-fertilization stage; 15th week post-fertilization stage; 17th week post-fertilization stage; 18th week post-fertilization stage"
+   },
+   "accepted": [
+    "UBERON:0002107"
+   ],
+   "gold_label": "liver",
+   "curator_note": "Best effort considering clash with 'skin'",
+   "tiers": [
+    "agreed"
+   ]
+  },
+  {
+   "id": "U058",
+   "record": {
+    "publication_id": "gopee_2024_skin",
+    "tissue_obs": "{}",
+    "tissue_dataset_metadata": "{\"Characteristics[organism part]\": \"skin\"}",
+    "tissue_study_level": "",
+    "tissue_caveat": "",
+    "libraries": "43",
+    "donors": "6",
+    "n_cells": "262092",
+    "stages": "10th week post-fertilization stage; 11th week post-fertilization stage; 15th week post-fertilization stage; 18th week post-fertilization stage"
+   },
+   "accepted": [
+    "UBERON:0002097"
+   ],
+   "gold_label": "skin of body",
+   "curator_note": null,
+   "tiers": [
+    "agreed"
+   ]
+  },
+  {
+   "id": "U059",
+   "record": {
+    "publication_id": "haniffa_2026_fetus",
+    "tissue_obs": "{\"Anatomical segment(s) (see diagram in link)\": \"1, 4, 5 & 8 (brain)\", \"Characteristics[organism part]\": \"1, 4, 5 & 8 (brain)\"}",
+    "tissue_dataset_metadata": "{}",
+    "tissue_study_level": "",
+    "tissue_caveat": "",
+    "libraries": "2",
+    "donors": "1",
+    "n_cells": "97334",
+    "stages": "12th week post-fertilization stage"
+   },
+   "accepted": [
+    "UBERON:0000955"
+   ],
+   "gold_label": "brain",
+   "curator_note": null,
+   "tiers": [
+    "agreed"
+   ]
+  },
+  {
+   "id": "U063",
+   "record": {
+    "publication_id": "haniffa_2026_fetus",
+    "tissue_obs": "{\"Anatomical segment(s) (see diagram in link)\": \"12 (3rd to 6th rib, right)\", \"Characteristics[organism part]\": \"12 (3rd to 6th rib, right)\"}",
+    "tissue_dataset_metadata": "{}",
+    "tissue_study_level": "",
+    "tissue_caveat": "",
+    "libraries": "3",
+    "donors": "1",
+    "n_cells": "115081",
+    "stages": "12th week post-fertilization stage"
+   },
+   "accepted": [
+    "UBERON:0002228"
+   ],
+   "gold_label": "rib",
+   "curator_note": "Reasomnable mapping given text, but perhaps we should flag these are no cleanly mappable?",
+   "tiers": [
+    "agreed"
+   ]
+  },
+  {
+   "id": "U067",
+   "record": {
+    "publication_id": "haniffa_2026_fetus",
+    "tissue_obs": "{\"Anatomical segment(s) (see diagram in link)\": \"16 (liver to posterior, right)\", \"Characteristics[organism part]\": \"16 (liver to posterior, right)\"}",
+    "tissue_dataset_metadata": "{}",
+    "tissue_study_level": "",
+    "tissue_caveat": "",
+    "libraries": "3",
+    "donors": "1",
+    "n_cells": "79989",
+    "stages": "12th week post-fertilization stage"
+   },
+   "accepted": [
+    "UBERON:0002100"
+   ],
+   "gold_label": "trunk",
+   "curator_note": "Reasomnable mapping given text, but perhaps we should flag these are no cleanly mappable?",
+   "tiers": [
+    "agreed"
+   ]
+  },
+  {
+   "id": "U071",
+   "record": {
+    "publication_id": "haniffa_2026_fetus",
+    "tissue_obs": "{\"Anatomical segment(s) (see diagram in link)\": \"2 & 3 (brain)\", \"Characteristics[organism part]\": \"2 & 3 (brain)\"}",
+    "tissue_dataset_metadata": "{}",
+    "tissue_study_level": "",
+    "tissue_caveat": "",
+    "libraries": "3",
+    "donors": "1",
+    "n_cells": "90225",
+    "stages": "12th week post-fertilization stage"
+   },
+   "accepted": [
+    "UBERON:0000955"
+   ],
+   "gold_label": "brain",
+   "curator_note": null,
+   "tiers": [
+    "agreed"
+   ]
+  },
+  {
+   "id": "U072",
+   "record": {
+    "publication_id": "haniffa_2026_fetus",
+    "tissue_obs": "{\"Anatomical segment(s) (see diagram in link)\": \"2 & 3 (scalp)\", \"Characteristics[organism part]\": \"2 & 3 (scalp)\"}",
+    "tissue_dataset_metadata": "{}",
+    "tissue_study_level": "",
+    "tissue_caveat": "",
+    "libraries": "3",
+    "donors": "1",
+    "n_cells": "106319",
+    "stages": "12th week post-fertilization stage"
+   },
+   "accepted": [
+    "UBERON:0000403"
+   ],
+   "gold_label": "scalp",
+   "curator_note": "Reasomnable mapping given text, but perhaps we should flag these are no cleanly mappable?",
+   "tiers": [
+    "agreed"
+   ]
+  },
+  {
+   "id": "U077",
+   "record": {
+    "publication_id": "haniffa_2026_fetus",
+    "tissue_obs": "{\"Anatomical segment(s) (see diagram in link)\": \"24 (left pelvis)\", \"Characteristics[organism part]\": \"24 (left pelvis)\"}",
+    "tissue_dataset_metadata": "{}",
+    "tissue_study_level": "",
+    "tissue_caveat": "",
+    "libraries": "1",
+    "donors": "1",
+    "n_cells": "26562",
+    "stages": "12th week post-fertilization stage"
+   },
+   "accepted": [
+    "UBERON:0002355"
+   ],
+   "gold_label": "pelvic region of trunk",
+   "curator_note": "Reasomnable mapping given text, but perhaps we should flag these are no cleanly mappable?",
+   "tiers": [
+    "agreed"
+   ]
+  },
+  {
+   "id": "U081",
+   "record": {
+    "publication_id": "haniffa_2026_fetus",
+    "tissue_obs": "{\"Anatomical segment(s) (see diagram in link)\": \"28 (right leg)\", \"Characteristics[organism part]\": \"28 (right leg)\"}",
+    "tissue_dataset_metadata": "{}",
+    "tissue_study_level": "",
+    "tissue_caveat": "",
+    "libraries": "1",
+    "donors": "1",
+    "n_cells": "32212",
+    "stages": "12th week post-fertilization stage"
+   },
+   "accepted": [
+    "UBERON:8300003"
+   ],
+   "gold_label": "right hindlimb",
+   "curator_note": null,
+   "tiers": [
+    "agreed"
+   ]
+  },
+  {
+   "id": "U089",
+   "record": {
+    "publication_id": "lawrence_2024_spine",
+    "tissue_obs": "{\"region\": \"thoracic\"}",
+    "tissue_dataset_metadata": "{}",
+    "tissue_study_level": "",
+    "tissue_caveat": "",
+    "libraries": "16",
+    "donors": "5",
+    "n_cells": "51098",
+    "stages": "10th week post-fertilization stage; 11th week post-fertilization stage; 13th week post-fertilization stage; 14th week post-fertilization stage"
+   },
+   "accepted": [
+    "UBERON:0006073"
+   ],
+   "gold_label": "thoracic region of vertebral column",
+   "curator_note": null,
+   "tiers": [
+    "agreed"
+   ]
+  },
+  {
+   "id": "U094",
+   "record": {
+    "publication_id": "lorenzi_2025_reproductive_tract",
+    "tissue_obs": "{\"location\": \"epididymis\"}",
+    "tissue_dataset_metadata": "{\"Characteristics[organism part]\": \"epididymis\"}",
+    "tissue_study_level": "",
+    "tissue_caveat": "",
+    "libraries": "1",
+    "donors": "1",
+    "n_cells": "4956",
+    "stages": "18th week post-fertilization stage"
+   },
+   "accepted": [
+    "UBERON:0001301"
+   ],
+   "gold_label": "epididymis",
+   "curator_note": null,
+   "tiers": [
+    "agreed"
+   ]
+  },
+  {
+   "id": "U097",
+   "record": {
+    "publication_id": "lorenzi_2025_reproductive_tract",
+    "tissue_obs": "{\"location\": \"epididymis\"}",
+    "tissue_dataset_metadata": "{\"Characteristics[organism part]\": \"lower reproductive tract; epididymis\"}",
+    "tissue_study_level": "",
+    "tissue_caveat": "",
+    "libraries": "1",
+    "donors": "1",
+    "n_cells": "6404",
+    "stages": "16th week post-fertilization stage"
+   },
+   "accepted": [
+    "UBERON:0001301"
+   ],
+   "gold_label": "epididymis",
+   "curator_note": null,
+   "tiers": [
+    "agreed"
+   ]
+  },
+  {
+   "id": "U101",
+   "record": {
+    "publication_id": "lorenzi_2025_reproductive_tract",
+    "tissue_obs": "{\"location\": \"external genitalia\"}",
+    "tissue_dataset_metadata": "{\"Characteristics[organism part]\": \"external genitalia; full reproductive tract; external genitalia\"}",
+    "tissue_study_level": "",
+    "tissue_caveat": "",
+    "libraries": "2",
+    "donors": "2",
+    "n_cells": "11197",
+    "stages": "13th week post-fertilization stage; 21st week post-fertilization stage"
+   },
+   "accepted": [
+    "UBERON:0004176"
+   ],
+   "gold_label": "external genitalia",
+   "curator_note": null,
+   "tiers": [
+    "agreed"
+   ]
+  },
+  {
+   "id": "U102",
+   "record": {
+    "publication_id": "lorenzi_2025_reproductive_tract",
+    "tissue_obs": "{\"location\": \"fallopian tube | uterus | cervix | vagina\"}",
+    "tissue_dataset_metadata": "{\"Characteristics[organism part]\": \"fallopian tube, uterus, cervix, vagina\"}",
+    "tissue_study_level": "",
+    "tissue_caveat": "",
+    "libraries": "1",
+    "donors": "1",
+    "n_cells": "3244",
+    "stages": "21st week post-fertilization stage"
+   },
+   "accepted": [
+    "UBERON:0000993"
+   ],
+   "gold_label": "oviduct",
+   "curator_note": "Strong argument given for grouping",
+   "tiers": [
+    "agreed"
+   ]
+  },
+  {
+   "id": "U106",
+   "record": {
+    "publication_id": "lorenzi_2025_reproductive_tract",
+    "tissue_obs": "{\"location\": \"lower tract\"}",
+    "tissue_dataset_metadata": "{\"Characteristics[organism part]\": \"full reproductive tract; lower reproductive tract\"}",
+    "tissue_study_level": "",
+    "tissue_caveat": "",
+    "libraries": "1",
+    "donors": "1",
+    "n_cells": "2547",
+    "stages": "12th week post-fertilization stage"
+   },
+   "accepted": [
+    "UBERON:0000990"
+   ],
+   "gold_label": "reproductive system",
+   "curator_note": null,
+   "tiers": [
+    "agreed"
+   ]
+  },
+  {
+   "id": "U113",
+   "record": {
+    "publication_id": "lorenzi_2025_reproductive_tract",
+    "tissue_obs": "{\"location\": \"upper tract\"}",
+    "tissue_dataset_metadata": "{\"Characteristics[organism part]\": \"uterus, cervix, vagina, external genitalia; upper reproductive tract\"}",
+    "tissue_study_level": "",
+    "tissue_caveat": "",
+    "libraries": "1",
+    "donors": "1",
+    "n_cells": "5658",
+    "stages": "11th week post-fertilization stage"
+   },
+   "accepted": [
+    "UBERON:0003975"
+   ],
+   "gold_label": "internal female genitalia",
+   "curator_note": null,
+   "tiers": [
+    "agreed"
+   ]
+  },
+  {
+   "id": "U129",
+   "record": {
+    "publication_id": "lu_2024_drg",
+    "tissue_obs": "{}",
+    "tissue_dataset_metadata": "{}",
+    "tissue_study_level": "dorsal root ganglion",
+    "tissue_caveat": "",
+    "libraries": "12",
+    "donors": "12",
+    "n_cells": "104163",
+    "stages": "10th week post-fertilization stage; 11th week post-fertilization stage; 13th week post-fertilization stage; 15th week post-fertilization stage; 16th week post-fertilization stage; 18th week post-fertilization stage; 22nd week post-fertilization stage; 9th week post-fertilization stage"
+   },
+   "accepted": [
+    "UBERON:0000044"
+   ],
+   "gold_label": "dorsal root ganglion",
+   "curator_note": "Lots of thought went into making a simple mapping.  There must be some way we can tune effort in future to stop when such a clear mapping… but edge/corner cases  may also make that hard.",
+   "tiers": [
+    "agreed"
+   ]
+  },
+  {
+   "id": "U134",
+   "record": {
+    "publication_id": "sridhar_2020_retina",
+    "tissue_obs": "{}",
+    "tissue_dataset_metadata": "{}",
+    "tissue_study_level": "retina; central",
+    "tissue_caveat": "",
+    "libraries": "2",
+    "donors": "2",
+    "n_cells": "24382",
+    "stages": "12th week post-fertilization stage; 18th week post-fertilization stage"
+   },
+   "accepted": [
+    "UBERON:8000004"
+   ],
+   "gold_label": "central retina",
+   "curator_note": "Centreal might bbe an upstream hallucination (on input)",
+   "tiers": [
+    "agreed"
+   ]
+  },
+  {
+   "id": "U148",
+   "record": {
+    "publication_id": "to_2024_skeletal_integration",
+    "tissue_obs": "{\"anatomical_site\": \"calvaria\", \"bone\": \"frontal\"}",
+    "tissue_dataset_metadata": "{\"Characteristics[organism part]\": \"calvaria\"}",
+    "tissue_study_level": "",
+    "tissue_caveat": "",
+    "libraries": "3",
+    "donors": "3",
+    "n_cells": "15749",
+    "stages": "10th week post-fertilization stage; 11th week post-fertilization stage; 12th week post-fertilization stage"
+   },
+   "accepted": [
+    "UBERON:0000209"
+   ],
+   "gold_label": "tetrapod frontal bone",
+   "curator_note": "A more human friendly name would be good here, but is out of scope (for now)",
+   "tiers": [
+    "agreed"
+   ]
+  },
+  {
+   "id": "U155",
+   "record": {
+    "publication_id": "to_2024_skeletal_integration",
+    "tissue_obs": "{\"anatomical_site\": \"skullbase\", \"bone\": \"frontal\"}",
+    "tissue_dataset_metadata": "{\"Characteristics[organism part]\": \"calvaria/skull base\"}",
+    "tissue_study_level": "",
+    "tissue_caveat": "",
+    "libraries": "2",
+    "donors": "1",
+    "n_cells": "7739",
+    "stages": "12th week post-fertilization stage"
+   },
+   "accepted": [
+    "UBERON:0000209"
+   ],
+   "gold_label": "tetrapod frontal bone",
+   "curator_note": "A more human friendly name would be good here, but is out of scope (for now)",
+   "tiers": [
+    "agreed"
+   ]
+  }
+ ]
+}

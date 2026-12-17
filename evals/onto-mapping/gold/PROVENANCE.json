@@ -1,0 +1,11 @@
+{
+  "source": "docs/hdca-fetal-tissue/ in this repository",
+  "converted": "rows with agree = 1 from the scored .xls, records verbatim from review-sheet.tsv; see build_uberon_hdca.py",
+  "files_sha256": {
+    "docs/hdca-fetal-tissue/results-opus-scored.xls": "8850e69b45ba23030c1df612b6736cd6eff6e731ae4d48692d0e7d0e22940d5e",
+    "docs/hdca-fetal-tissue/review-sheet.tsv": "c22d5f0ff2fdeb44215e8e5655a14fc6effd4aa21306133663b609a9a1d0e298"
+  },
+  "output_sha256": {
+    "evals/onto-mapping/gold/uberon-hdca.json": "da05e246e3b4641c98e2ba21ead315d31cb3b43442eed512191e0660407df282"
+  }
+}

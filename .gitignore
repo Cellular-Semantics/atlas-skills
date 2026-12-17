@@ -29,6 +29,8 @@ docs/archive/ehdaa2-investigation/sweep-latest.json
 # agent reasoning. The derived review TSV is committed; these are not.
 evals/onto-mapping/runs/transcripts/
 evals/onto-mapping/runs/*.json
+# ...except benchmark.py's run log, which is committed (docs/evals.md, rule 4).
+!evals/onto-mapping/runs/[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]-*.json
 .DS_Store
 
 # Per-worker slice files are scratch for a particular parallel run; the named

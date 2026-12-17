@@ -58,6 +58,11 @@ failure mode and used to be invisible.
 - `mapping_catch_rate.py` — how much of what can go wrong in a report
   `oq check` (and so the plugin's hook) catches; pinned by
   `test_mapping_catch_rate.py`. See "The report check's catch rate" below.
+- `om_benchmark.py` — the L4 benchmark: one headless run per gold record, scored
+  on the term, logged to `runs/`. See "The benchmark (L4)" below;
+  `test_om_benchmark.py` tests it offline.
+- `gold/uberon-hdca.json` — the 42 curator-agreed Uberon answers, built from
+  `docs/hdca-fetal-tissue/` by `gold/build_uberon_hdca.py`.
 - `moves.py` — the move vocabulary, shared by the cases and the scorer.
 - `test_check.py` — tests for the scorer. It decides whether a run passed, so a
   bug in it either passes a bad run or fails a good one, and neither announces
@@ -144,6 +149,58 @@ rival's term drops that rival first, or "rival is the answer" would catch it).
 
 What the check cannot do is the skill's judgement: the not-catchable row is the
 same failure the smoke cases and the batch harness measure.
+
+## The benchmark (L4)
+
+```sh
+python3 evals/onto-mapping/om_benchmark.py --model sonnet -j 6      # all 42, about $4-6
+python3 evals/onto-mapping/om_benchmark.py --model sonnet --case 'U01*'
+python3 evals/onto-mapping/om_benchmark.py --dry-run                 # the prompts
+```
+
+L2 asks whether the skill follows its method on hand-picked traps; this asks
+how often its answer is right on real records. One `claude -p` run per record,
+with the working tree's plugin (`--plugin-dir`, hooks included) in an empty
+temporary directory, user settings and MCP servers left out. A run whose tool
+calls touch the gold or the corpus is voided. The plugin's onto-query pin has
+to be released.
+
+**Gold.** `gold/uberon-hdca.json`: the 42 of the 49 records in
+`docs/hdca-fetal-tissue/results-opus-scored.xls` a curator agreed with (`agree`
+1), each with its record verbatim from `review-sheet.tsv`. One (U043) is gold
+*unresolved*. Its limits are in the file: one curator agreeing with one model's
+answer, with no alternatives recorded, so a score is a lower bound; not a sample
+of the 181 descriptions; and the agreement was with Opus's answers. Rebuild with
+`uv run --with xlrd python3 evals/onto-mapping/gold/build_uberon_hdca.py`.
+
+**Scoring.** The report's `curie` against the gold, as one of `correct`,
+`wrong`, `unresolved_but_gold_answers`, `answered_but_gold_unresolved` or
+`correctly_unresolved`. Accuracy counts the first and last. Alongside: precision
+of the answers it gave, whether a rival was named, the report's shape, records
+whose `ANSWER:` line disagrees with the report, and runs that never called `oq`.
+The reasoning is not scored.
+
+**Run log.** `runs/`, one file per run, never overwritten; `runs/README.md` is
+generated. The first full run of a set, tier and model is its frozen baseline,
+and a later full run prints the cases whose outcome changed.
+`test_om_benchmark.py` re-scores the baseline from its own reports against
+today's gold and scoring and pins the result, as gene-identity does for gic.
+The gold's sources are pinned by sha256 in `gold/PROVENANCE.json`.
+
+**Sonnet baseline (2026-12-17, plugin 0.7.0, onto-query 0.5.0, $4.53).** 38/42
+(0.905): 37 terms right and U043 correctly unresolved, no voided runs or errors,
+every run called `oq`, every report valid, a rival named in 23 of 42. The four
+misses:
+
+| Record | Input | Gold | Sonnet | Read |
+|---|---|---|---|---|
+| U081 | `28 (right leg)` | right hindlimb | hindlimb | a skill miss: SKILL.md keeps side where the record states it |
+| U047 | extragonadal, upper tract, female | Mullerian duct | female reproductive system | contestable; it rejected Mullerian duct as more specific than the record says, and the curator's note expects this to be pinned down further |
+| U067 | `16 (liver to posterior, right)` | trunk | liver | contestable; the curator's note asks whether these segments should be flagged as not cleanly mappable; no rival named |
+| U102 | `fallopian tube \| uterus \| cervix \| vagina` | oviduct | female reproductive system | the gold is worth a second look: oviduct is one of the four organs |
+
+So 0.905 is a lower bound, as the gold says of itself; U047, U067 and U102 are
+for the curator.
 
 ## Two layers, both required
 

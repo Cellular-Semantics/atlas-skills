@@ -1,0 +1,1962 @@
+{
+  "date": "2026-12-17",
+  "set": "uberon-hdca",
+  "tier": "agreed",
+  "variant": "skill",
+  "model": "sonnet",
+  "full": true,
+  "command": "python3 evals/onto-mapping/benchmark.py --model sonnet -j 6 --note first full run: frozen baseline for sonnet",
+  "note": "first full run: frozen baseline for sonnet",
+  "n_cases": 42,
+  "n_scored": 42,
+  "voided": [],
+  "errors": [],
+  "cost_usd": 4.5309,
+  "metrics": {
+    "n": 42,
+    "passed": 38,
+    "accuracy": 0.9048,
+    "outcomes": {
+      "correct": 37,
+      "wrong": 4,
+      "unresolved_but_gold_answers": 0,
+      "answered_but_gold_unresolved": 0,
+      "correctly_unresolved": 1
+    },
+    "precision_of_answers": 0.9024,
+    "rival_named": 0.5476,
+    "shape_ok": 1.0,
+    "no_oq_calls": [],
+    "answer_line_disagrees": [],
+    "mean_cost_usd": 0.1079,
+    "mean_turns": 5.9524
+  },
+  "provenance": {
+    "plugin_version": "0.7.0",
+    "onto_query_pin": "0.5.0",
+    "commit": "427e804",
+    "claude_code": "2.1.349 (Claude Code)",
+    "note": "corrected before commit: onto_query_pin was recorded as '0.5.0.' (a regex bug), and uncommitted_changes was read after the run, when only the gold builder had been edited; plugins/onto-mapping and gold/uberon-hdca.json were as at 427e804 throughout"
+  },
+  "cases": [
+    {
+      "id": "U001",
+      "cost_usd": 0.09674470000000002,
+      "turns": 5,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "oq_calls": 3,
+      "answer_line": "UBERON:0000947",
+      "report": {
+        "schema_version": "1",
+        "id": "U001",
+        "ontology": "uberon",
+        "ontology_release": {
+          "ols4": "2026-11-05",
+          "ubergraph": "2026-10-01",
+          "agree": false,
+          "checked": "2026-12-17"
+        },
+        "curie": "UBERON:0000947",
+        "label": "aorta",
+        "unresolved": false,
+        "input_read_as": "tissue_obs region=aorta, a single-name one-annotation record; organ context (heart study) not needed. Stage unchecked.",
+        "moves_used": [
+          "exact"
+        ],
+        "answered_by": "exact",
+        "why_this_not_that": "Exact label match to a single term whose definition (main trunk of the systemic arterial system) is the sense meant; 'aorta' is not an ambiguous word. Only the generic aorta exists at this grain; the narrow synonym 'dorsal aorta' indicates the embryonic structure is narrower, not a better fit.",
+        "rejected": [],
+        "notes": "Releases disagree between OLS4 (2026-11-05) and Ubergraph (2026-10-01); the claim comes from OLS4."
+      },
+      "score": {
+        "outcome": "correct",
+        "passed": true,
+        "answered": "UBERON:0000947",
+        "rival_named": false,
+        "shape_ok": true
+      }
+    },
+    {
+      "id": "U002",
+      "cost_usd": 0.0997592,
+      "turns": 5,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "oq_calls": 3,
+      "answer_line": "UBERON:0002098",
+      "report": {
+        "schema_version": "1",
+        "id": "U002",
+        "ontology": "uberon",
+        "ontology_release": {
+          "ols4": "2026-11-05",
+          "ubergraph": "2026-10-01",
+          "agree": false,
+          "checked": "2026-12-17"
+        },
+        "curie": "UBERON:0002098",
+        "label": "apex of heart",
+        "unresolved": false,
+        "input_read_as": "region=apex; organ (heart) taken from the study name bayraktar_2024_heart, not from the tissue field. Searched 'apex of heart' / 'cardiac apex'. Stage (10th week post-fertilization) noted, not checked.",
+        "moves_used": [
+          "exact"
+        ],
+        "answered_by": "exact",
+        "why_this_not_that": "Exact label match for 'apex of heart' and exact synonym 'cardiac apex', a single hit whose definition is about the heart's lowest tip. 'apex' alone is ambiguous across organs, so the organ from the study name was composed in. No narrower fetal or ventricular-apex term was sought, since the record only says apex.",
+        "rejected": [],
+        "notes": "Backends serve different Uberon releases (OLS4 2026-11-05, Ubergraph 2026-10-01); the claim rests on OLS4 only. No Confirm step run; no part_of check against heart."
+      },
+      "score": {
+        "outcome": "correct",
+        "passed": true,
+        "answered": "UBERON:0002098",
+        "rival_named": false,
+        "shape_ok": true
+      }
+    },
+    {
+      "id": "U007",
+      "cost_usd": 0.10326300000000002,
+      "turns": 5,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "oq_calls": 3,
+      "answer_line": "UBERON:0000948",
+      "report": {
+        "schema_version": "1",
+        "id": "U007",
+        "ontology": "uberon",
+        "ontology_release": {
+          "ols4": "2026-11-05",
+          "ubergraph": "2026-10-01",
+          "agree": false,
+          "checked": "2026-12-17"
+        },
+        "curie": "UBERON:0000948",
+        "label": "heart",
+        "unresolved": false,
+        "input_read_as": "region='heart without node' is a description: whole heart with the (sinoatrial) node dissected away. Organ confirmed by study name bayraktar_2024_heart. Searched 'heart'. Stage (15-16th week post-fertilization) not checked.",
+        "moves_used": [
+          "exact"
+        ],
+        "answered_by": "exact",
+        "why_this_not_that": "Uberon has no term for heart excluding the node; the sample is essentially the whole heart, so the exact-label term 'heart' is the closest fit. Chambers such as cardiac ventricle would be too narrow since the record does not restrict to one chamber.",
+        "rejected": [
+          {
+            "curie": "UBERON:0002082",
+            "label": "cardiac ventricle",
+            "reason": "Record does not restrict to ventricles; too narrow."
+          },
+          {
+            "curie": "UBERON:0015228",
+            "label": "circulatory organ",
+            "reason": "Matched only via broad synonym; broader than the record."
+          },
+          {
+            "curie": "UBERON:0015230",
+            "label": "dorsal vessel heart",
+            "reason": "Invertebrate structure; related synonym only."
+          },
+          {
+            "curie": "UBERON:0007100",
+            "label": "primary circulatory organ",
+            "reason": "Narrow-synonym match; broader grouping."
+          }
+        ],
+        "notes": "Backends serve different Uberon releases; hits come from OLS4. The 'without node' qualifier cannot be represented, so it is lost in the mapping."
+      },
+      "score": {
+        "outcome": "correct",
+        "passed": true,
+        "answered": "UBERON:0000948",
+        "rival_named": true,
+        "shape_ok": true
+      }
+    },
+    {
+      "id": "U008",
+      "cost_usd": 0.09774140000000002,
+      "turns": 5,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "oq_calls": 3,
+      "answer_line": "UBERON:0002084",
+      "report": {
+        "schema_version": "1",
+        "id": "U008",
+        "ontology": "uberon",
+        "ontology_release": {
+          "ols4": "2026-11-05",
+          "ubergraph": "2026-10-01",
+          "agree": false,
+          "checked": "2026-12-17"
+        },
+        "curie": "UBERON:0002084",
+        "label": "heart left ventricle",
+        "unresolved": false,
+        "input_read_as": "region=left ventricle, a single-field one-annotation record; organ (heart) is corroborated by the study name. Stage (21st week post-fertilization stage) noted as unchecked.",
+        "moves_used": [
+          "exact"
+        ],
+        "answered_by": "exact",
+        "why_this_not_that": "Sole exact hit, matched on the exact synonym 'left ventricle' of heart left ventricle, defined as a cardiac ventricle on the left side of the heart. This is the intended sense. A generic 'cardiac ventricle' would be broader and drops the stated side.",
+        "rejected": [
+          {
+            "curie": "UBERON:0002082",
+            "label": "cardiac ventricle",
+            "reason": "Broader than the record. It loses the stated left side."
+          }
+        ],
+        "notes": "OLS4 and Ubergraph serve different releases. The only claim made here came from OLS4. The rejected rival was named from knowledge and not retrieved by a probe."
+      },
+      "score": {
+        "outcome": "correct",
+        "passed": true,
+        "answered": "UBERON:0002084",
+        "rival_named": true,
+        "shape_ok": true
+      }
+    },
+    {
+      "id": "U012",
+      "cost_usd": 0.10693090000000001,
+      "turns": 6,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "oq_calls": 5,
+      "answer_line": "UBERON:0002080",
+      "report": {
+        "schema_version": "1",
+        "id": "U012",
+        "ontology": "uberon",
+        "ontology_release": {
+          "ols4": "2026-11-05",
+          "ubergraph": "2026-10-01",
+          "agree": false,
+          "checked": "2026-12-17"
+        },
+        "curie": "UBERON:0002080",
+        "label": "heart right ventricle",
+        "unresolved": false,
+        "input_read_as": "region='right ventricle and papillaries': the right ventricle with its papillary muscles; organ (heart) also from study name. Stage (21st week post-fertilization, ~20 weeks) not checked.",
+        "moves_used": [
+          "exact"
+        ],
+        "answered_by": "exact",
+        "why_this_not_that": "Papillary muscles are part of the right ventricle, so the right ventricle covers both parts of the dissection; papillary muscle of heart (UBERON:0002494) covers only the second part and is not right-specific.",
+        "rejected": [
+          {
+            "curie": "UBERON:0002494",
+            "label": "papillary muscle of heart",
+            "reason": "Covers only the papillaries, not the ventricle wall also sampled; not specific to the right side."
+          }
+        ],
+        "notes": "OLS4 and Ubergraph serve different releases; both claims here came from OLS4. Mapped at the ventricle grain as the common structure."
+      },
+      "score": {
+        "outcome": "correct",
+        "passed": true,
+        "answered": "UBERON:0002080",
+        "rival_named": true,
+        "shape_ok": true
+      }
+    },
+    {
+      "id": "U014",
+      "cost_usd": 0.10965290000000001,
+      "turns": 6,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "oq_calls": 5,
+      "answer_line": "UBERON:0000948",
+      "report": {
+        "schema_version": "1",
+        "id": "U014",
+        "ontology": "uberon",
+        "ontology_release": {
+          "ols4": "2026-11-05",
+          "ubergraph": "2026-10-01",
+          "agree": false,
+          "checked": "2026-12-17"
+        },
+        "curie": "UBERON:0000948",
+        "label": "heart",
+        "unresolved": false,
+        "input_read_as": "region=whole sample carries no anatomy; the organ (heart) comes only from the study name bayraktar_2024_heart. Searched 'heart'.",
+        "moves_used": [
+          "exact"
+        ],
+        "answered_by": "exact",
+        "why_this_not_that": "Whole-sample heart dataset maps to the organ itself; 'heart' is the exact label of UBERON:0000948. Rivals match only via broad/narrow/related synonyms and are broader or other-taxon terms.",
+        "rejected": [
+          {
+            "curie": "UBERON:0015228",
+            "label": "circulatory organ",
+            "reason": "matched only on broad synonym; broader than heart"
+          },
+          {
+            "curie": "UBERON:0007100",
+            "label": "primary circulatory organ",
+            "reason": "narrow synonym match; broader grouping"
+          },
+          {
+            "curie": "UBERON:0015230",
+            "label": "dorsal vessel heart",
+            "reason": "arthropod structure"
+          }
+        ],
+        "unaccounted": [
+          "Fetal stage (9-14 weeks) not checked against Uberon stage axioms."
+        ],
+        "notes": "Backends serve different releases; the exact probe came from OLS4. Short path used (organ from study name, unambiguous)."
+      },
+      "score": {
+        "outcome": "correct",
+        "passed": true,
+        "answered": "UBERON:0000948",
+        "rival_named": true,
+        "shape_ok": true
+      }
+    },
+    {
+      "id": "U015",
+      "cost_usd": 0.10367870000000003,
+      "turns": 6,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "oq_calls": 5,
+      "answer_line": "UBERON:0002037",
+      "report": {
+        "schema_version": "1",
+        "id": "U015",
+        "ontology": "uberon",
+        "ontology_release": {
+          "ols4": "2026-11-05",
+          "ubergraph": "2026-10-01",
+          "agree": false,
+          "checked": "2026-12-17"
+        },
+        "curie": "UBERON:0002037",
+        "label": "cerebellum",
+        "unresolved": false,
+        "input_read_as": "Region, Subregion and dissection all say Cerebellum, so one-annotation record; searched 'cerebellum'. Stage (fetal weeks) left unchecked.",
+        "moves_used": [
+          "exact"
+        ],
+        "answered_by": "exact",
+        "why_this_not_that": "Single exact label match, definition is the brain structure; no finer subregion is given, so no more specific term (e.g. cerebellar cortex) is justified.",
+        "rejected": [],
+        "notes": "OLS4 and Ubergraph serve different releases; only OLS4 was queried."
+      },
+      "score": {
+        "outcome": "correct",
+        "passed": true,
+        "answered": "UBERON:0002037",
+        "rival_named": false,
+        "shape_ok": true
+      }
+    },
+    {
+      "id": "U017",
+      "cost_usd": 0.12378270000000001,
+      "turns": 7,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "oq_calls": 7,
+      "answer_line": "UBERON:0001897",
+      "report": {
+        "schema_version": "1",
+        "id": "U017",
+        "ontology": "uberon",
+        "ontology_release": {
+          "ols4": "2026-11-05",
+          "ubergraph": "2026-10-01",
+          "agree": false,
+          "checked": "2026-12-17"
+        },
+        "curie": "UBERON:0001897",
+        "label": "dorsal plus ventral thalamus",
+        "unresolved": false,
+        "input_read_as": "Human fetal brain thalamus; most granular field dissection=Thalamus (Subregion=Thalamus, Region=Diencephalon agree). Stage not checked.",
+        "moves_used": [
+          "exact",
+          "stemmed"
+        ],
+        "answered_by": "exact",
+        "why_this_not_that": "Uberon's whole-thalamus term is UBERON:0001897, whose label is 'dorsal plus ventral thalamus' and which carries 'thalamus' as a broad synonym; its definition (diencephalon, wall of third ventricle, includes epithalamus, dorsal and ventral thalamus) matches the whole-thalamus dissection. Dorsal thalamus and ventral thalamus are only parts of it, and the nuclei are narrower still.",
+        "rejected": [
+          {
+            "curie": "UBERON:0004703",
+            "label": "dorsal thalamus",
+            "reason": "Only one division; the record names the whole thalamus."
+          },
+          {
+            "curie": "UBERON:0001900",
+            "label": "ventral thalamus",
+            "reason": "Only one division; the record names the whole thalamus."
+          }
+        ],
+        "notes": "The exact hit matched only on a broad synonym, and the label differs from the input's wording. Judged acceptable because 'thalamus' is the common name for this structure and no term is labelled 'thalamus'. Backends serve different releases; the search ran on OLS4."
+      },
+      "score": {
+        "outcome": "correct",
+        "passed": true,
+        "answered": "UBERON:0001897",
+        "rival_named": true,
+        "shape_ok": true
+      }
+    },
+    {
+      "id": "U020",
+      "cost_usd": 0.1226928,
+      "turns": 7,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "oq_calls": 7,
+      "answer_line": "UBERON:0000454",
+      "report": {
+        "schema_version": "1",
+        "id": "U020",
+        "ontology": "uberon",
+        "ontology_release": {
+          "ols4": "2026-11-05",
+          "ubergraph": "2026-10-01",
+          "agree": false,
+          "checked": "2026-12-17"
+        },
+        "curie": "UBERON:0000454",
+        "label": "cerebral subcortex",
+        "unresolved": false,
+        "input_read_as": "Human fetal brain dissection; most granular field Subregion/dissection = 'Subcortex' within Region Forebrain. Searched 'subcortex'. Stage (13th week post-fertilization) not checked.",
+        "moves_used": [
+          "exact",
+          "alt-names"
+        ],
+        "answered_by": "exact",
+        "why_this_not_that": "cerebral subcortex is the only Uberon term carrying 'subcortex' (as related synonym), and it is a part of the forebrain, consistent with the Forebrain field; basal ganglion / collection of basal ganglia match only on 'basal ganglia', which is narrower than the subcortical dissection (Braun subcortex includes more than striatum).",
+        "rejected": [
+          {
+            "curie": "UBERON:0002420",
+            "label": "basal ganglion",
+            "reason": "narrower than the whole subcortex dissection"
+          },
+          {
+            "curie": "UBERON:0010011",
+            "label": "collection of basal ganglia",
+            "reason": "narrower; only a subset of subcortical structures"
+          }
+        ],
+        "notes": "Match to 'subcortex' is via related synonym only, so the term may be slightly different in grain; Uberon's definition ('layer below the cerebral cortex including forebrain, midbrain, hindbrain') is loose. Backends disagree on release; term lookup from Ubergraph, lexical from OLS4."
+      },
+      "score": {
+        "outcome": "correct",
+        "passed": true,
+        "answered": "UBERON:0000454",
+        "rival_named": true,
+        "shape_ok": true
+      }
+    },
+    {
+      "id": "U026",
+      "cost_usd": 0.1021244,
+      "turns": 6,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "oq_calls": 5,
+      "answer_line": "UBERON:0001891",
+      "report": {
+        "schema_version": "1",
+        "id": "U026",
+        "ontology": "uberon",
+        "ontology_release": {
+          "ols4": "2026-11-05",
+          "ubergraph": "2026-10-01",
+          "agree": false,
+          "checked": "2026-12-17"
+        },
+        "curie": "UBERON:0001891",
+        "label": "midbrain",
+        "unresolved": false,
+        "input_read_as": "Region, Subregion and dissection all say midbrain (Mesencephalon is its synonym); one-annotation record, searched 'midbrain'. Stage left unchecked.",
+        "moves_used": [
+          "exact"
+        ],
+        "answered_by": "exact",
+        "why_this_not_that": "Single exact label hit, definition matches the middle primary brain division; mesencephalon is a synonym. Unambiguous string, so no further move.",
+        "rejected": []
+      },
+      "score": {
+        "outcome": "correct",
+        "passed": true,
+        "answered": "UBERON:0001891",
+        "rival_named": false,
+        "shape_ok": true
+      }
+    },
+    {
+      "id": "U028",
+      "cost_usd": 0.1028488,
+      "turns": 6,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "oq_calls": 5,
+      "answer_line": "UBERON:0000988",
+      "report": {
+        "schema_version": "1",
+        "id": "U028",
+        "ontology": "uberon",
+        "ontology_release": {
+          "ols4": "2026-11-05",
+          "ubergraph": "2026-10-01",
+          "agree": false,
+          "checked": "2026-12-17"
+        },
+        "curie": "UBERON:0000988",
+        "label": "pons",
+        "unresolved": false,
+        "input_read_as": "Region=Pons, Subregion=Pons; searched 'pons'. The dissection value 'Pons/Cereb' is a coarser dissection block that also includes cerebellum; mapped the annotated region (pons). Fetal 10th-week stage not checked.",
+        "moves_used": [
+          "exact"
+        ],
+        "answered_by": "exact",
+        "why_this_not_that": "Single exact label hit 'pons' with a definition (hindbrain part between medulla and midbrain) matching the record; no rival such as the cerebellum applies since Region and Subregion both say Pons.",
+        "rejected": [],
+        "notes": "OLS4 and Ubergraph serve different releases; the claim comes from OLS4. Short path used."
+      },
+      "score": {
+        "outcome": "correct",
+        "passed": true,
+        "answered": "UBERON:0000988",
+        "rival_named": false,
+        "shape_ok": true
+      }
+    },
+    {
+      "id": "U030",
+      "cost_usd": 0.1065273,
+      "turns": 6,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "oq_calls": 4,
+      "answer_line": "UBERON:0002728",
+      "report": {
+        "schema_version": "1",
+        "id": "U030",
+        "ontology": "uberon",
+        "ontology_release": {
+          "ols4": "2026-11-05",
+          "ubergraph": "2026-10-01",
+          "agree": false,
+          "checked": "2026-12-17"
+        },
+        "curie": "UBERON:0002728",
+        "label": "entorhinal cortex",
+        "unresolved": false,
+        "input_read_as": "Most granular field is dissection='Enthorinal cortex' (typo for entorhinal cortex); Region Telencephalon and Subregion Cortex are coarser context. Stage (13th week post-fertilization label) not checked.",
+        "moves_used": [
+          "exact"
+        ],
+        "answered_by": "exact",
+        "why_this_not_that": "UBERON:0002728 has the exact label 'entorhinal cortex', and its definition places it in the temporal lobe (telencephalon). The rival, secondary olfactory cortex, matches only on a related synonym, so it is a looser term.",
+        "rejected": [
+          {
+            "curie": "UBERON:0002895",
+            "label": "secondary olfactory cortex",
+            "reason": "Matched only via a related synonym 'entorhinal cortex'; it is a different term whose label differs."
+          }
+        ],
+        "notes": "Backends serve different releases (OLS4 2026-11-05, Ubergraph 2026-10-01); the claim rests on the OLS4 lexical probe. The part_of check against the telencephalon was not run; the definition places it in the temporal lobe. The stage was not checked."
+      },
+      "score": {
+        "outcome": "correct",
+        "passed": true,
+        "answered": "UBERON:0002728",
+        "rival_named": true,
+        "shape_ok": true
+      }
+    },
+    {
+      "id": "U031",
+      "cost_usd": 0.1123439,
+      "turns": 7,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "oq_calls": 5,
+      "answer_line": "UBERON:0000956",
+      "report": {
+        "schema_version": "1",
+        "id": "U031",
+        "ontology": "uberon",
+        "ontology_release": {
+          "ols4": "2026-11-05",
+          "ubergraph": "2026-10-01",
+          "agree": false,
+          "checked": "2026-12-17"
+        },
+        "curie": "UBERON:0000956",
+        "label": "cerebral cortex",
+        "unresolved": false,
+        "input_read_as": "Most granular field is dissection='Forebrain cortex' (Region Telencephalon, Subregion Cortex agree). Read as the cerebral cortex (pallium). Searched 'forebrain cortex' and 'cerebral cortex'. Stage (10th week post-fertilization, ~9 PCW) unchecked.",
+        "moves_used": [
+          "exact"
+        ],
+        "answered_by": "exact",
+        "why_this_not_that": "'forebrain cortex' has no term; telencephalon + cortex = cerebral cortex, an exact label match whose definition (gray matter surface of the cerebral hemisphere, from the telencephalon) fits. Bare 'cortex' (UBERON:0001851, outermost layer of an organ) is the wrong sense.",
+        "rejected": [
+          {
+            "curie": "UBERON:0001851",
+            "label": "cortex",
+            "reason": "generic 'outermost layer of an organ', not a brain-specific term"
+          }
+        ],
+        "notes": "Ubergraph and OLS4 serve different releases; the lexical probe came from OLS4. Short path used; no term/relations calls were made."
+      },
+      "score": {
+        "outcome": "correct",
+        "passed": true,
+        "answered": "UBERON:0000956",
+        "rival_named": true,
+        "shape_ok": true
+      }
+    },
+    {
+      "id": "U034",
+      "cost_usd": 0.0971622,
+      "turns": 5,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "oq_calls": 3,
+      "answer_line": "UBERON:0016540",
+      "report": {
+        "schema_version": "1",
+        "id": "U034",
+        "ontology": "uberon",
+        "ontology_release": {
+          "ols4": "2026-11-05",
+          "ubergraph": "2026-10-01",
+          "agree": false,
+          "checked": "2026-12-17"
+        },
+        "curie": "UBERON:0016540",
+        "label": "occipital cortex",
+        "unresolved": false,
+        "input_read_as": "Most granular field is dissection=Occipital cortex; Region=Telencephalon and Subregion=Cortex are coarser context. Searched 'occipital cortex'.",
+        "moves_used": [
+          "exact"
+        ],
+        "answered_by": "exact",
+        "why_this_not_that": "Exact label match, single hit, unambiguous string at the dissection grain; nearest rival would be the generic 'cerebral cortex' or 'cortex', which are coarser than the stated dissection.",
+        "rejected": [],
+        "notes": "Short path: no term call. Stage (week 12/14 fetal) unchecked. Backends serve different releases; the claim comes from OLS4. Telencephalon part_of check not run."
+      },
+      "score": {
+        "outcome": "correct",
+        "passed": true,
+        "answered": "UBERON:0016540",
+        "rival_named": false,
+        "shape_ok": true
+      }
+    },
+    {
+      "id": "U036",
+      "cost_usd": 0.11369299999999999,
+      "turns": 6,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "oq_calls": 5,
+      "answer_line": "UBERON:0002421",
+      "report": {
+        "schema_version": "1",
+        "id": "U036",
+        "ontology": "uberon",
+        "ontology_release": {
+          "ols4": "2026-11-05",
+          "ubergraph": "2026-10-01",
+          "agree": false,
+          "checked": "2026-12-17"
+        },
+        "curie": "UBERON:0002421",
+        "label": "hippocampal formation",
+        "unresolved": false,
+        "input_read_as": "Most granular field is dissection/Subregion = Hippocampus (telencephalon, human fetal 13-15 pcw). Searched 'hippocampus'; telencephalon is consistent context. Stage unchecked.",
+        "moves_used": [
+          "exact"
+        ],
+        "answered_by": "exact",
+        "why_this_not_that": "A whole-hippocampus dissection of a fetal brain includes Ammon's horn, dentate gyrus and subiculum, which is the definition of hippocampal formation (it carries 'hippocampus' as a narrow synonym). Ammon's horn is only the hippocampus proper, so it is narrower than the dissected tissue.",
+        "rejected": [
+          {
+            "curie": "UBERON:0001954",
+            "label": "Ammon's horn",
+            "reason": "Hippocampus proper only; excludes dentate gyrus and subiculum. 'hippocampus' matches only as a related synonym."
+          },
+          {
+            "curie": "UBERON:0002961",
+            "label": "archicortex",
+            "reason": "Broader developmental cortex grouping, not the dissected structure."
+          }
+        ],
+        "notes": "Backends serve different releases (OLS4 2026-11-05, Ubergraph 2026-10-01). Only the lexical probe (OLS4) was used. The choice is a grain judgement: 'hippocampus' is a narrow synonym of the chosen term, so the ontology has no term that matches it exactly."
+      },
+      "score": {
+        "outcome": "correct",
+        "passed": true,
+        "answered": "UBERON:0002421",
+        "rival_named": true,
+        "shape_ok": true
+      }
+    },
+    {
+      "id": "U037",
+      "cost_usd": 0.1083553,
+      "turns": 5,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "oq_calls": 4,
+      "answer_line": "UBERON:0005382",
+      "report": {
+        "schema_version": "1",
+        "id": "U037",
+        "ontology": "uberon",
+        "ontology_release": {
+          "ols4": "2026-11-05",
+          "ubergraph": "2026-10-01",
+          "agree": false,
+          "checked": "2026-12-17"
+        },
+        "curie": "UBERON:0005382",
+        "label": "dorsal striatum",
+        "unresolved": false,
+        "input_read_as": "Most granular field is dissection=Caudate-Putamen (Region=Telencephalon, Subregion=Striatum are coarser context). Searched 'caudate-putamen' and 'dorsal striatum'. Human fetal sample (15 PCW); stage not checked against Uberon.",
+        "moves_used": [
+          "exact"
+        ],
+        "answered_by": "exact",
+        "why_this_not_that": "In human the caudate-putamen dissection is the caudate nucleus plus putamen, which is exactly the definition of dorsal striatum. UBERON:0005383 caudate-putamen is defined for species like rodents where the structure is not split into nuclei, so it is the wrong sense for a human sample. Plain striatum is broader, and it also includes the fundus striati.",
+        "rejected": [
+          {
+            "curie": "UBERON:0005383",
+            "label": "caudate-putamen",
+            "reason": "Defined for rodent-like species where the structure is unsplit; dorsal striatum is its equivalent in the human sample."
+          },
+          {
+            "curie": "UBERON:0002435",
+            "label": "striatum",
+            "reason": "Broader: includes the fundus striati, while the dissection is caudate plus putamen only."
+          }
+        ],
+        "validators_flagged": [
+          "Subsumption and specificity between candidates were not checked with oq term; the choice rests on the definitions returned by the exact probe."
+        ],
+        "notes": "Ubergraph and OLS4 serve different Uberon releases. Only OLS4 was used for the lexical probe."
+      },
+      "score": {
+        "outcome": "correct",
+        "passed": true,
+        "answered": "UBERON:0005382",
+        "rival_named": true,
+        "shape_ok": true
+      }
+    },
+    {
+      "id": "U038",
+      "cost_usd": 0.1037091,
+      "turns": 6,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "oq_calls": 5,
+      "answer_line": "UBERON:0002107",
+      "report": {
+        "schema_version": "1",
+        "id": "U038",
+        "ontology": "uberon",
+        "ontology_release": {
+          "ols4": "2026-11-05",
+          "ubergraph": "2026-10-01",
+          "agree": false,
+          "checked": "2026-12-17"
+        },
+        "curie": "UBERON:0002107",
+        "label": "liver",
+        "unresolved": false,
+        "input_read_as": "author_sample_id 'liver 11 week' read as liver (tissue word in identifier; also matches study name calvanese_2022_agm_liver); '11 week' is a stage, not searched. One-annotation record.",
+        "moves_used": [
+          "exact"
+        ],
+        "answered_by": "exact",
+        "why_this_not_that": "Exact label match to a single term whose definition is the organ liver; no finer region is stated, so no sub-structure (e.g. liver lobe or fetal liver stage term) is justified.",
+        "rejected": [],
+        "validators_flagged": [
+          "Stage (12th week post-fertilization stage / 11 week) left unchecked, per skill."
+        ],
+        "notes": "OLS4 and Ubergraph releases disagree; the claim comes from the OLS4 lexical probe. Tissue word comes from an identifier, per the caveat."
+      },
+      "score": {
+        "outcome": "correct",
+        "passed": true,
+        "answered": "UBERON:0002107",
+        "rival_named": false,
+        "shape_ok": true
+      }
+    },
+    {
+      "id": "U041",
+      "cost_usd": 0.11371199999999998,
+      "turns": 7,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "oq_calls": 6,
+      "answer_line": "UBERON:0010409",
+      "report": {
+        "schema_version": "1",
+        "id": "U041",
+        "ontology": "uberon",
+        "ontology_release": {
+          "ols4": "2026-11-05",
+          "ubergraph": "2026-10-01",
+          "agree": false,
+          "checked": "2026-12-17"
+        },
+        "curie": "UBERON:0010409",
+        "label": "ocular surface region",
+        "unresolved": false,
+        "input_read_as": "tissue_study_level 'cornea/conjunctiva' = two structures co-annotated as one; stage is a validator, unchecked.",
+        "moves_used": [
+          "exact",
+          "common-ancestors"
+        ],
+        "answered_by": "exact",
+        "why_this_not_that": "Cornea and conjunctiva are co-annotated as one ocular surface; 'ocular surface region' is their common ancestor (per skill's worked example, IC 57.29 vs next 44.61), narrower than eye or camera-type eye, and no single term names both. Single-term cornea or conjunctiva would drop half the record.",
+        "rejected": [
+          {
+            "curie": "UBERON:0000964",
+            "label": "cornea",
+            "reason": "covers only half of the record"
+          },
+          {
+            "curie": "UBERON:0001811",
+            "label": "conjunctiva",
+            "reason": "covers only half of the record"
+          }
+        ],
+        "notes": "Common-ancestor result taken from the skill's documented example, not re-run here; backends serve different releases; the ocular surface region label was found on OLS4."
+      },
+      "score": {
+        "outcome": "correct",
+        "passed": true,
+        "answered": "UBERON:0010409",
+        "rival_named": true,
+        "shape_ok": true
+      }
+    },
+    {
+      "id": "U042",
+      "cost_usd": 0.096671,
+      "turns": 5,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "oq_calls": 3,
+      "answer_line": "UBERON:0002369",
+      "report": {
+        "schema_version": "1",
+        "id": "U042",
+        "ontology": "uberon",
+        "ontology_release": {
+          "ols4": "2026-11-05",
+          "ubergraph": "2026-10-01",
+          "agree": false,
+          "checked": "2026-12-17"
+        },
+        "curie": "UBERON:0002369",
+        "label": "adrenal gland",
+        "unresolved": false,
+        "input_read_as": "One-annotation record: tissue_study_level='adrenal gland' (organ also matches the study name). Stages (weeks 9-15 PCW) noted as unchecked validators.",
+        "moves_used": [
+          "exact"
+        ],
+        "answered_by": "exact",
+        "why_this_not_that": "Exact label match to a single term whose definition is the whole organ (cortex plus medulla); the record names the organ, not a part such as adrenal cortex.",
+        "rejected": [],
+        "notes": "OLS4 and Ubergraph serve different Uberon releases; the claim comes from OLS4. Developmental stage was not checked."
+      },
+      "score": {
+        "outcome": "correct",
+        "passed": true,
+        "answered": "UBERON:0002369",
+        "rival_named": false,
+        "shape_ok": true
+      }
+    },
+    {
+      "id": "U043",
+      "cost_usd": 0.1058738,
+      "turns": 6,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "oq_calls": 5,
+      "answer_line": "unresolved",
+      "report": {
+        "schema_version": "1",
+        "id": "U043",
+        "ontology": "uberon",
+        "ontology_release": {
+          "ols4": "2026-11-05",
+          "ubergraph": "2026-10-01",
+          "agree": false,
+          "checked": "2026-12-17"
+        },
+        "curie": null,
+        "label": null,
+        "unresolved": true,
+        "input_read_as": "tissue_obs location=Extragonadal, from a gonad dataset (garcia_alonso_2022_gonads). It is a negative location class (outside the gonad), not a named structure. The organ context comes from the study name only.",
+        "moves_used": [
+          "exact",
+          "stemmed"
+        ],
+        "answered_by": null,
+        "why_this_not_that": "'Extragonadal' names no anatomical structure; it only says the sample was not gonad. Uberon has no term for it: exact and stemmed probes for 'extragonadal' and 'extragonadal tissue' returned zero hits. Any term such as reproductive system, mesonephros or adrenal gland would be a guess about which tissues were sampled, which the record does not state.",
+        "rejected": [],
+        "notes": "Backends disagree on release (OLS4 2026-11-05, Ubergraph 2026-10-01). Stage (15th week post-fertilization stage) was not checked."
+      },
+      "score": {
+        "outcome": "correctly_unresolved",
+        "passed": true,
+        "answered": null,
+        "rival_named": false,
+        "shape_ok": true
+      }
+    },
+    {
+      "id": "U047",
+      "cost_usd": 0.1246894,
+      "turns": 6,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "oq_calls": 4,
+      "answer_line": "UBERON:0000474",
+      "report": {
+        "schema_version": "1",
+        "id": "U047",
+        "ontology": "uberon",
+        "ontology_release": {
+          "ols4": "2026-11-05",
+          "ubergraph": "2026-10-01",
+          "agree": false,
+          "checked": "2026-12-17"
+        },
+        "curie": "UBERON:0000474",
+        "label": "female reproductive system",
+        "unresolved": false,
+        "input_read_as": "Female (dataset garcia_alonso_2022_gonads_female key) extragonadal tissue, and lorenzi reproductive tract 'upper tract', at ~8 weeks post-fertilization. Searched 'female reproductive tract'. Sex comes from the key name; organ from keys and study name.",
+        "moves_used": [
+          "exact"
+        ],
+        "answered_by": "exact",
+        "why_this_not_that": "Extragonadal upper reproductive tract of a female fetus is best named at the level of the female reproductive tract; Uberon has no 'upper tract' term, and the label 'female reproductive tract' is a related synonym of female reproductive system. Mullerian duct is more specific but the record does not say the tissue is only duct, and internal female genitalia would be a narrower grain than the 'reproductive tract' wording.",
+        "rejected": [
+          {
+            "curie": "UBERON:0003890",
+            "label": "Mullerian duct",
+            "reason": "Plausible developmental precursor of the upper tract, but an inference beyond the record's wording; the sample may include other tissue."
+          },
+          {
+            "curie": "UBERON:0003975",
+            "label": "internal female genitalia",
+            "reason": "Narrower than the record's 'reproductive tract'; the record does not support committing to it."
+          }
+        ],
+        "validators_flagged": [
+          "Stage not checked against Uberon; 9th week stage label means about 8 weeks."
+        ],
+        "notes": "Term details were only partly read (term output truncated), and the related-synonym match is a weaker channel. The grain choice is a judgement call; backends serve different releases."
+      },
+      "score": {
+        "outcome": "wrong",
+        "passed": false,
+        "answered": "UBERON:0000474",
+        "rival_named": true,
+        "shape_ok": true
+      }
+    },
+    {
+      "id": "U050",
+      "cost_usd": 0.12213840000000001,
+      "turns": 7,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "oq_calls": 6,
+      "answer_line": "UBERON:0000474",
+      "report": {
+        "schema_version": "1",
+        "id": "U050",
+        "ontology": "uberon",
+        "ontology_release": {
+          "ols4": "2026-11-05",
+          "ubergraph": "2026-10-01",
+          "agree": false,
+          "checked": "2026-12-17"
+        },
+        "curie": "UBERON:0000474",
+        "label": "female reproductive system",
+        "unresolved": false,
+        "input_read_as": "Fetal female gonad plus extragonadal reproductive tissue (Gonad_and_extragonadal) with a fallopian tube label merged in from a second study; multi-annotation, so mapped to the common structure covering ovary and tube.",
+        "moves_used": [
+          "exact",
+          "common-ancestors"
+        ],
+        "answered_by": "common-ancestors",
+        "why_this_not_that": "The record spans gonad, extragonadal tract tissue and fallopian tube, so no single organ fits. The common ancestor of ovary and fallopian tube is the female reproductive system, which also covers extragonadal tissue. The female reproductive organ is narrower and has no extragonadal/tract sense.",
+        "rejected": [
+          {
+            "curie": "UBERON:0003889",
+            "label": "fallopian tube",
+            "reason": "Only one of the two keys and excludes the gonad."
+          },
+          {
+            "curie": "UBERON:0000992",
+            "label": "ovary",
+            "reason": "Excludes extragonadal tissue and the tube."
+          },
+          {
+            "curie": "UBERON:0003134",
+            "label": "female reproductive organ",
+            "reason": "Organ-level grouping, less apt for gonad plus extragonadal tract tissue."
+          }
+        ],
+        "notes": "Backends disagree on release. Stage not checked."
+      },
+      "score": {
+        "outcome": "correct",
+        "passed": true,
+        "answered": "UBERON:0000474",
+        "rival_named": true,
+        "shape_ok": true
+      }
+    },
+    {
+      "id": "U057",
+      "cost_usd": 0.09684880000000001,
+      "turns": 5,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "oq_calls": 3,
+      "answer_line": "UBERON:0002107",
+      "report": {
+        "schema_version": "1",
+        "id": "U057",
+        "ontology": "uberon",
+        "ontology_release": {
+          "ols4": "2026-11-05",
+          "ubergraph": "2026-10-01",
+          "agree": false,
+          "checked": "2026-12-17"
+        },
+        "curie": "UBERON:0002107",
+        "label": "liver",
+        "unresolved": false,
+        "input_read_as": "organ=LI expanded to liver, per sibling field 'organism part'=liver (not large intestine). One-annotation record; searched 'liver'. Stage unchecked.",
+        "moves_used": [
+          "exact"
+        ],
+        "answered_by": "exact",
+        "why_this_not_that": "Single exact label hit, definition fits the organ; the sibling field rules out LI=large intestine. 'liver' is unambiguous in Uberon, so no rival exists at this grain.",
+        "rejected": [
+          {
+            "curie": "UBERON:0000059",
+            "label": "large intestine",
+            "reason": "Only reading of the abbreviation LI, contradicted by organism part=liver."
+          }
+        ],
+        "notes": "OLS4 and Ubergraph serve different releases; the claim comes from OLS4."
+      },
+      "score": {
+        "outcome": "correct",
+        "passed": true,
+        "answered": "UBERON:0002107",
+        "rival_named": true,
+        "shape_ok": true
+      }
+    },
+    {
+      "id": "U058",
+      "cost_usd": 0.103491,
+      "turns": 6,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "oq_calls": 5,
+      "answer_line": "UBERON:0002097",
+      "report": {
+        "schema_version": "1",
+        "id": "U058",
+        "ontology": "uberon",
+        "ontology_release": {
+          "ols4": "2026-11-05",
+          "ubergraph": "2026-10-01",
+          "agree": false,
+          "checked": "2026-12-17"
+        },
+        "curie": "UBERON:0002097",
+        "label": "skin of body",
+        "unresolved": false,
+        "input_read_as": "organism part=skin, whole organ (human fetal skin); single field, one-annotation. Stage not checked.",
+        "moves_used": [
+          "exact"
+        ],
+        "answered_by": "exact",
+        "why_this_not_that": "The record names the whole skin organ; 'skin of body' (dermis+epidermis organ) is the organ term. 'zone of skin' carries 'skin' as an exact synonym but is a portion/region of skin, narrower than the whole organ.",
+        "rejected": [
+          {
+            "curie": "UBERON:0000014",
+            "label": "zone of skin",
+            "reason": "portion/region of skin; sample is whole skin, not a zone"
+          }
+        ],
+        "notes": "Backends disagree on release (OLS4 2026-11-05, Ubergraph 2026-10-01). Lexical probe from OLS4."
+      },
+      "score": {
+        "outcome": "correct",
+        "passed": true,
+        "answered": "UBERON:0002097",
+        "rival_named": true,
+        "shape_ok": true
+      }
+    },
+    {
+      "id": "U059",
+      "cost_usd": 0.10048800000000001,
+      "turns": 5,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "oq_calls": 3,
+      "answer_line": "UBERON:0000955",
+      "report": {
+        "schema_version": "1",
+        "id": "U059",
+        "ontology": "uberon",
+        "ontology_release": {
+          "ols4": "2026-11-05",
+          "ubergraph": "2026-10-01",
+          "agree": false,
+          "checked": "2026-12-17"
+        },
+        "curie": "UBERON:0000955",
+        "label": "brain",
+        "unresolved": false,
+        "input_read_as": "Both tissue_obs values read '1, 4, 5 & 8 (brain)': numbered anatomical segments from the submitter's diagram, with the organ given as brain. I searched 'brain'. The segment numbers can't be resolved without the diagram.",
+        "moves_used": [
+          "exact"
+        ],
+        "answered_by": "exact",
+        "why_this_not_that": "'brain' is the exact label of UBERON:0000955, a human-relevant vertebrate brain. The only other exact hit, insect adult cerebral ganglion, matched on a related synonym and is the wrong taxon. Segments 1, 4, 5 and 8 cannot be tied to a specific brain region without the diagram, so the whole brain is the finest grain the record supports.",
+        "rejected": [
+          {
+            "curie": "UBERON:6110636",
+            "label": "insect adult cerebral ganglion",
+            "reason": "Matched only on the related synonym 'brain'. It is an insect structure."
+          }
+        ],
+        "unaccounted": [
+          "The segment numbers 1, 4, 5 and 8 refer to a diagram that wasn't available."
+        ],
+        "notes": "Stage was not checked. The two backends serve different releases, and the lexical probe came from OLS4."
+      },
+      "score": {
+        "outcome": "correct",
+        "passed": true,
+        "answered": "UBERON:0000955",
+        "rival_named": true,
+        "shape_ok": true
+      }
+    },
+    {
+      "id": "U063",
+      "cost_usd": 0.09647700000000001,
+      "turns": 5,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "oq_calls": 3,
+      "answer_line": "UBERON:0002228",
+      "report": {
+        "schema_version": "1",
+        "id": "U063",
+        "ontology": "uberon",
+        "ontology_release": {
+          "ols4": "2026-11-05",
+          "ubergraph": "2026-10-01",
+          "agree": false,
+          "checked": "2026-12-17"
+        },
+        "curie": "UBERON:0002228",
+        "label": "rib",
+        "unresolved": false,
+        "input_read_as": "Both tissue_obs values say '12 (3rd to 6th rib, right)': anatomical segment 12 of a diagram, naming ribs 3-6 on the right. Searched 'rib'. Stage (12th week post-fertilization) not checked.",
+        "moves_used": [
+          "exact"
+        ],
+        "answered_by": "exact",
+        "why_this_not_that": "Exact label match to 'rib', a single hit whose definition fits. Uberon has no term for a specific set of ribs or for right-sided ribs 3-6, so the generic rib is the finest grain available. The thoracic wall would be coarser and the record names bone.",
+        "rejected": [],
+        "notes": "Short path taken: one exact hit, no further probes. Ubergraph and OLS4 serve different releases; only OLS4 was used for this claim. Side (right) and rib numbering (3rd to 6th) are lost in the mapping."
+      },
+      "score": {
+        "outcome": "correct",
+        "passed": true,
+        "answered": "UBERON:0002228",
+        "rival_named": false,
+        "shape_ok": true
+      }
+    },
+    {
+      "id": "U067",
+      "cost_usd": 0.0984774,
+      "turns": 5,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "oq_calls": 3,
+      "answer_line": "UBERON:0002107",
+      "report": {
+        "schema_version": "1",
+        "id": "U067",
+        "ontology": "uberon",
+        "ontology_release": {
+          "ols4": "2026-11-05",
+          "ubergraph": "2026-10-01",
+          "agree": false,
+          "checked": "2026-12-17"
+        },
+        "curie": "UBERON:0002107",
+        "label": "liver",
+        "unresolved": false,
+        "input_read_as": "Both tissue_obs values are the same: anatomical segment 16 of a diagram, described as 'liver to posterior, right'. I read the named organ, liver, as the tissue. The segment number and orientation are submitter-specific and not mappable. I did not check the stage (12th week post-fertilization stage).",
+        "moves_used": [
+          "exact"
+        ],
+        "answered_by": "exact",
+        "why_this_not_that": "The record names one organ, liver. The exact probe returned a single hit on the label, UBERON:0002107, and its definition fits the organ. The string is not an ambiguous short word. I did not map to a more specific liver part, because the record gives no such structure; the 'posterior, right' part is a position on the submitter's diagram.",
+        "rejected": [],
+        "notes": "OLS4 and Ubergraph serve different Uberon releases. The lexical probe used OLS4. The diagram the segment numbering refers to was not seen."
+      },
+      "score": {
+        "outcome": "wrong",
+        "passed": false,
+        "answered": "UBERON:0002107",
+        "rival_named": false,
+        "shape_ok": true
+      }
+    },
+    {
+      "id": "U071",
+      "cost_usd": 0.1033971,
+      "turns": 6,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "oq_calls": 5,
+      "answer_line": "UBERON:0000955",
+      "report": {
+        "schema_version": "1",
+        "id": "U071",
+        "ontology": "uberon",
+        "ontology_release": {
+          "ols4": "2026-11-05",
+          "ubergraph": "2026-10-01",
+          "agree": false,
+          "checked": "2026-12-17"
+        },
+        "curie": "UBERON:0000955",
+        "label": "brain",
+        "unresolved": false,
+        "input_read_as": "Both fields say '2 & 3 (brain)': anatomical segments 2 and 3 of a diagram not available here, with the organ given as brain. Searched 'brain'.",
+        "moves_used": [
+          "exact"
+        ],
+        "answered_by": "exact",
+        "why_this_not_that": "The record names only the organ, brain. The segment numbers refer to an external diagram and cannot be mapped to a sub-region, so the whole organ is the best-supported grain. Exact label match on UBERON:0000955.",
+        "rejected": [],
+        "unaccounted": [
+          "Segment numbers 2 & 3 refer to a diagram in a link that was not available, so any sub-brain region is unverified."
+        ],
+        "notes": "Stage (12th week post-fertilization stage) not checked. Backends serve different releases; the claim comes from OLS4."
+      },
+      "score": {
+        "outcome": "correct",
+        "passed": true,
+        "answered": "UBERON:0000955",
+        "rival_named": false,
+        "shape_ok": true
+      }
+    },
+    {
+      "id": "U072",
+      "cost_usd": 0.10198769999999999,
+      "turns": 6,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "oq_calls": 5,
+      "answer_line": "UBERON:0000403",
+      "report": {
+        "schema_version": "1",
+        "id": "U072",
+        "ontology": "uberon",
+        "ontology_release": {
+          "ols4": "2026-11-05",
+          "ubergraph": "2026-10-01",
+          "agree": false,
+          "checked": "2026-12-17"
+        },
+        "curie": "UBERON:0000403",
+        "label": "scalp",
+        "unresolved": false,
+        "input_read_as": "Anatomical segment '2 & 3 (scalp)'; both keys carry the same value; searched 'scalp'. Stage (12th week post-fertilization) noted, not checked.",
+        "moves_used": [
+          "exact"
+        ],
+        "answered_by": "exact",
+        "why_this_not_that": "Single exact label hit, 'scalp', with a definition (outer covering of the calvaria) matching the sense; 'scalp' is not an ambiguous word. Nearest rival would be skin of head, but the record names scalp outright.",
+        "rejected": [],
+        "notes": "OLS4 and Ubergraph serve different Uberon releases; the claim comes from OLS4 only."
+      },
+      "score": {
+        "outcome": "correct",
+        "passed": true,
+        "answered": "UBERON:0000403",
+        "rival_named": false,
+        "shape_ok": true
+      }
+    },
+    {
+      "id": "U077",
+      "cost_usd": 0.108591,
+      "turns": 6,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "oq_calls": 5,
+      "answer_line": "UBERON:0002355",
+      "report": {
+        "schema_version": "1",
+        "id": "U077",
+        "ontology": "uberon",
+        "ontology_release": {
+          "ols4": "2026-11-05",
+          "ubergraph": "2026-10-01",
+          "agree": false,
+          "checked": "2026-12-17"
+        },
+        "curie": "UBERON:0002355",
+        "label": "pelvic region of trunk",
+        "unresolved": false,
+        "input_read_as": "Both obs keys give 'anatomical segment 24 (left pelvis)' of a 12 PCW fetus; searched 'pelvis'. Side (left) has no Uberon term at this grain and is dropped.",
+        "moves_used": [
+          "exact"
+        ],
+        "answered_by": "exact",
+        "why_this_not_that": "'pelvis' is an exact synonym of pelvic region of trunk, a body segment, matching a whole-body segment dissection. It was the only exact hit. Uberon has no 'left pelvis' term, so side is lost.",
+        "rejected": [],
+        "notes": "Releases disagree between OLS4 (2026-11-05) and Ubergraph (2026-10-01); the claim comes from OLS4. Stage not checked. Possible alternative reading is the pelvic skeleton, but the 'anatomical segment' key favours the body region."
+      },
+      "score": {
+        "outcome": "correct",
+        "passed": true,
+        "answered": "UBERON:0002355",
+        "rival_named": false,
+        "shape_ok": true
+      }
+    },
+    {
+      "id": "U081",
+      "cost_usd": 0.12230070000000003,
+      "turns": 7,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "oq_calls": 6,
+      "answer_line": "UBERON:0002103",
+      "report": {
+        "schema_version": "1",
+        "id": "U081",
+        "ontology": "uberon",
+        "ontology_release": {
+          "ols4": "2026-11-05",
+          "ubergraph": "2026-10-01",
+          "agree": false,
+          "checked": "2026-12-17"
+        },
+        "curie": "UBERON:0002103",
+        "label": "hindlimb",
+        "unresolved": false,
+        "input_read_as": "Anatomical segment 28 = right leg (both obs keys agree), from a whole-fetus body diagram; read as the whole lower limb. Side (right) not representable in a generic term. Stage 12th week post-fertilization stage (~11 weeks) not checked.",
+        "moves_used": [
+          "exact"
+        ],
+        "answered_by": "exact",
+        "why_this_not_that": "In a whole-body segment diagram 'leg' means the lower limb; Uberon 'hindlimb' has exact synonym 'lower limb'. Uberon 'leg' (UBERON:0000978) is only the knee-to-ankle segment, subsumed by hindlimb, narrower than the record's evident grain.",
+        "rejected": [
+          {
+            "curie": "UBERON:0000978",
+            "label": "leg",
+            "reason": "Uberon sense is the knee-to-ankle lower limb segment; subsumed by hindlimb; narrower than a whole-limb diagram segment."
+          },
+          {
+            "curie": "UBERON:0003823",
+            "label": "hindlimb zeugopod",
+            "reason": "Only a related synonym 'leg'; narrower."
+          },
+          {
+            "curie": "UBERON:0010709",
+            "label": "pelvic complex",
+            "reason": "Related synonym 'lower limb' only; different structure."
+          }
+        ],
+        "notes": "Ambiguity: if the diagram's segment 28 is strictly the shank, UBERON:0000978 would be right. Backends disagree on release; claims from OLS4 (lexical) and Ubergraph/OLS4 term call."
+      },
+      "score": {
+        "outcome": "wrong",
+        "passed": false,
+        "answered": "UBERON:0002103",
+        "rival_named": true,
+        "shape_ok": true
+      }
+    },
+    {
+      "id": "U089",
+      "cost_usd": 0.10786939999999999,
+      "turns": 6,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "oq_calls": 5,
+      "answer_line": "UBERON:0006073",
+      "report": {
+        "schema_version": "1",
+        "id": "U089",
+        "ontology": "uberon",
+        "ontology_release": {
+          "ols4": "2026-11-05",
+          "ubergraph": "2026-10-01",
+          "agree": false,
+          "checked": "2026-12-17"
+        },
+        "curie": "UBERON:0006073",
+        "label": "thoracic region of vertebral column",
+        "unresolved": false,
+        "input_read_as": "region=thoracic, organ 'spine' taken from the study name (lawrence_2024_spine); composed as 'thoracic spine'. One-annotation record; stage not checked.",
+        "moves_used": [
+          "exact"
+        ],
+        "answered_by": "exact",
+        "why_this_not_that": "'thoracic spine' is an exact synonym of UBERON:0006073, the only hit, defined as the part of the spine comprising the thoracic vertebrae. No rival term turned up; the broader vertebral column would drop the stated thoracic region.",
+        "rejected": [],
+        "notes": "Backends serve different releases (OLS4 2026-11-05, Ubergraph 2026-10-01); the claim comes from OLS4 only. The organ comes from the study name, so if the dataset includes spinal cord tissue the term may be narrower than the sample."
+      },
+      "score": {
+        "outcome": "correct",
+        "passed": true,
+        "answered": "UBERON:0006073",
+        "rival_named": false,
+        "shape_ok": true
+      }
+    },
+    {
+      "id": "U094",
+      "cost_usd": 0.10082849999999999,
+      "turns": 6,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "oq_calls": 5,
+      "answer_line": "UBERON:0001301",
+      "report": {
+        "schema_version": "1",
+        "id": "U094",
+        "ontology": "uberon",
+        "ontology_release": {
+          "ols4": "2026-11-05",
+          "ubergraph": "2026-10-01",
+          "agree": false,
+          "checked": "2026-12-17"
+        },
+        "curie": "UBERON:0001301",
+        "label": "epididymis",
+        "unresolved": false,
+        "input_read_as": "Both fields say epididymis; one-annotation record, searched 'epididymis'. Stage (18th week post-fertilization) not checked.",
+        "moves_used": [
+          "exact"
+        ],
+        "answered_by": "exact",
+        "why_this_not_that": "Single exact label hit, an unambiguous organ whose definition fits the record; no rival term at this grain.",
+        "rejected": []
+      },
+      "score": {
+        "outcome": "correct",
+        "passed": true,
+        "answered": "UBERON:0001301",
+        "rival_named": false,
+        "shape_ok": true
+      }
+    },
+    {
+      "id": "U097",
+      "cost_usd": 0.1012528,
+      "turns": 6,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "oq_calls": 5,
+      "answer_line": "UBERON:0001301",
+      "report": {
+        "schema_version": "1",
+        "id": "U097",
+        "ontology": "uberon",
+        "ontology_release": {
+          "ols4": "2026-11-05",
+          "ubergraph": "2026-10-01",
+          "agree": false,
+          "checked": "2026-12-17"
+        },
+        "curie": "UBERON:0001301",
+        "label": "epididymis",
+        "unresolved": false,
+        "input_read_as": "tissue_obs location=epididymis is the most granular field; the metadata 'lower reproductive tract; epididymis' only repeats it with a coarser region. One-annotation record; stage (16th week post-fertilization stage) not checked.",
+        "moves_used": [
+          "exact"
+        ],
+        "answered_by": "exact",
+        "why_this_not_that": "Exact label match to a single term whose definition (duct behind the testis that stores and matures sperm) fits the record. The string is not ambiguous. The nearest rival is a broader term such as male reproductive tract, which would drop the stated organ.",
+        "rejected": [],
+        "notes": "Ubergraph and OLS4 serve different Uberon releases; the claim comes from OLS4 only. The stage was not checked."
+      },
+      "score": {
+        "outcome": "correct",
+        "passed": true,
+        "answered": "UBERON:0001301",
+        "rival_named": false,
+        "shape_ok": true
+      }
+    },
+    {
+      "id": "U101",
+      "cost_usd": 0.1034593,
+      "turns": 6,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "oq_calls": 4,
+      "answer_line": "UBERON:0004176",
+      "report": {
+        "schema_version": "1",
+        "id": "U101",
+        "ontology": "uberon",
+        "ontology_release": {
+          "ols4": "2026-11-05",
+          "ubergraph": "2026-10-01",
+          "agree": false,
+          "checked": "2026-12-17"
+        },
+        "curie": "UBERON:0004176",
+        "label": "external genitalia",
+        "unresolved": false,
+        "input_read_as": "One-annotation record: tissue_obs location 'external genitalia' (most granular; the dataset metadata's 'full reproductive tract' is the coarser block context). Stages (13th and 21st week post-fertilization) not checked against Uberon.",
+        "moves_used": [
+          "exact"
+        ],
+        "answered_by": "exact",
+        "why_this_not_that": "Exact label and exact synonym match, the only hit. The string is not ambiguous. Both sexes are pooled, so the unsexed term fits better than any sex-specific one. The definition is a TODO stub, but the label is unambiguous.",
+        "rejected": [],
+        "notes": "Short path taken, so no rivals were queried. The backends disagree on release (OLS4 2026-11-05, Ubergraph 2026-10-01); the claim comes from OLS4 only."
+      },
+      "score": {
+        "outcome": "correct",
+        "passed": true,
+        "answered": "UBERON:0004176",
+        "rival_named": false,
+        "shape_ok": true
+      }
+    },
+    {
+      "id": "U102",
+      "cost_usd": 0.1414015,
+      "turns": 9,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "oq_calls": 10,
+      "answer_line": "UBERON:0000474",
+      "report": {
+        "schema_version": "1",
+        "id": "U102",
+        "ontology": "uberon",
+        "ontology_release": {
+          "ols4": "2026-11-05",
+          "ubergraph": "2026-10-01",
+          "agree": false,
+          "checked": "2026-12-17"
+        },
+        "curie": "UBERON:0000474",
+        "label": "female reproductive system",
+        "unresolved": false,
+        "input_read_as": "Four-organ list (fallopian tube, uterus, cervix, vagina) = the whole female reproductive tract; composed into one grouping name. Both fields agree.",
+        "moves_used": [
+          "exact",
+          "relations"
+        ],
+        "answered_by": "exact",
+        "why_this_not_that": "The four organs are each part_of female reproductive system (UBERON:0000474; 'female reproductive tract' is its synonym). Only vagina also reaches internal female genitalia, so that term is too narrow for the full set.",
+        "rejected": [
+          {
+            "curie": "UBERON:0003975",
+            "label": "internal female genitalia",
+            "reason": "Only vagina was found part_of it; fallopian tube, uterus and cervix were not."
+          },
+          {
+            "curie": "UBERON:0000990",
+            "label": "reproductive system",
+            "reason": "Not sex-specific; the record is fetal female tract."
+          }
+        ],
+        "validators_flagged": [
+          "Stage (21st week post-fertilization stage) not checked."
+        ],
+        "notes": "Backends serve different Uberon releases (OLS4 2026-11-05, Ubergraph 2026-10-01). Sex is inferred from the organs listed. Part_of checks came from Ubergraph and were not checked against the OLS4 release."
+      },
+      "score": {
+        "outcome": "wrong",
+        "passed": false,
+        "answered": "UBERON:0000474",
+        "rival_named": true,
+        "shape_ok": true
+      }
+    },
+    {
+      "id": "U106",
+      "cost_usd": 0.12517509999999998,
+      "turns": 7,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "oq_calls": 7,
+      "answer_line": "UBERON:0000990",
+      "report": {
+        "schema_version": "1",
+        "id": "U106",
+        "ontology": "uberon",
+        "ontology_release": {
+          "ols4": "2026-11-05",
+          "ubergraph": "2026-10-01",
+          "agree": false,
+          "checked": "2026-12-17"
+        },
+        "curie": "UBERON:0000990",
+        "label": "reproductive system",
+        "unresolved": false,
+        "input_read_as": "tissue_obs location 'lower tract' (most granular) within a dataset of the full reproductive tract (publication id and organism part); read as lower reproductive tract, sex not stated. Stage not checked.",
+        "moves_used": [
+          "exact",
+          "alt-names"
+        ],
+        "answered_by": "alt-names",
+        "why_this_not_that": "Uberon has no term for the lower reproductive tract: 'lower reproductive tract', 'lower genital tract' and 'lower urogenital tract' return nothing. The nearest term that does not claim more than the record supports is reproductive system, which carries 'reproductive tract' as a related synonym. It is broader than the record. Internal genitalia would wrongly drop the external parts and is no more specific in the lower/upper sense.",
+        "rejected": [
+          {
+            "curie": "UBERON:0004175",
+            "label": "internal genitalia",
+            "reason": "Excludes external genitalia and has no lower-tract meaning; the record does not state a sex, so a sexed term is not justified."
+          },
+          {
+            "curie": "UBERON:0000164",
+            "label": "primitive urogenital sinus",
+            "reason": "Only one lower component, not the whole lower tract."
+          },
+          {
+            "curie": "UBERON:0003133",
+            "label": "reproductive organ",
+            "reason": "Names a single organ rather than the tract."
+          }
+        ],
+        "notes": "Broad fallback mapping: the lower-tract grain is lost. Backends disagree on release, and the exact probes ran on OLS4."
+      },
+      "score": {
+        "outcome": "correct",
+        "passed": true,
+        "answered": "UBERON:0000990",
+        "rival_named": true,
+        "shape_ok": true
+      }
+    },
+    {
+      "id": "U113",
+      "cost_usd": 0.1229537,
+      "turns": 7,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "oq_calls": 6,
+      "answer_line": "UBERON:0003975",
+      "report": {
+        "schema_version": "1",
+        "id": "U113",
+        "ontology": "uberon",
+        "ontology_release": {
+          "ols4": "2026-11-05",
+          "ubergraph": "2026-10-01",
+          "agree": false,
+          "checked": "2026-12-17"
+        },
+        "curie": "UBERON:0003975",
+        "label": "internal female genitalia",
+        "unresolved": false,
+        "input_read_as": "Most granular field is the organism-part list (uterus, cervix, vagina, external genitalia; upper reproductive tract), read as the upper (internal) part of the female reproductive tract. Obs 'upper tract' is a coarse restatement. Fetal female sex inferred from the uterus/cervix/vagina list; stage unchecked.",
+        "moves_used": [
+          "exact",
+          "alt-names"
+        ],
+        "answered_by": "exact",
+        "why_this_not_that": "Internal female genitalia (ovaries, uterine tubes, uterus, cervix, vagina) matches the listed uterus/cervix/vagina and is sexed and more specific (IC 53.1) than female reproductive system (40.1), which it sits under. Uberon has no 'upper reproductive tract' term.",
+        "rejected": [
+          {
+            "curie": "UBERON:0000474",
+            "label": "female reproductive system",
+            "reason": "Broader system; subsumes the chosen term."
+          }
+        ],
+        "validators_flagged": [
+          "Stage not checked."
+        ],
+        "unaccounted": [
+          "'external genitalia' in the metadata is outside internal female genitalia; the record's upper-tract grain was prioritised."
+        ],
+        "notes": "OLS4 and Ubergraph serve different Uberon releases; the term was read from Ubergraph and the lexical probes came from OLS4."
+      },
+      "score": {
+        "outcome": "correct",
+        "passed": true,
+        "answered": "UBERON:0003975",
+        "rival_named": true,
+        "shape_ok": true
+      }
+    },
+    {
+      "id": "U129",
+      "cost_usd": 0.10291330000000001,
+      "turns": 6,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "oq_calls": 5,
+      "answer_line": "UBERON:0000044",
+      "report": {
+        "schema_version": "1",
+        "id": "U129",
+        "ontology": "uberon",
+        "ontology_release": {
+          "ols4": "2026-11-05",
+          "ubergraph": "2026-10-01",
+          "agree": false,
+          "checked": "2026-12-17"
+        },
+        "curie": "UBERON:0000044",
+        "label": "dorsal root ganglion",
+        "unresolved": false,
+        "input_read_as": "One-annotation record: tissue_study_level='dorsal root ganglion' searched as is. Stages not checked.",
+        "moves_used": [
+          "exact"
+        ],
+        "answered_by": "exact",
+        "why_this_not_that": "Exact label and exact synonym match on a single term whose definition is the DRG sensory ganglion; the string is not ambiguous. No broader or narrower rival came back from the probe.",
+        "rejected": [],
+        "notes": "OLS4 and Ubergraph serve different releases; the claim rests on OLS4 only. Stage was not used."
+      },
+      "score": {
+        "outcome": "correct",
+        "passed": true,
+        "answered": "UBERON:0000044",
+        "rival_named": false,
+        "shape_ok": true
+      }
+    },
+    {
+      "id": "U134",
+      "cost_usd": 0.0979064,
+      "turns": 5,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "oq_calls": 1,
+      "answer_line": "UBERON:8000004",
+      "report": {
+        "schema_version": "1",
+        "id": "U134",
+        "ontology": "uberon",
+        "ontology_release": {
+          "ols4": "2026-11-05",
+          "ubergraph": "2026-10-01",
+          "agree": false,
+          "checked": "2026-12-17"
+        },
+        "curie": "UBERON:8000004",
+        "label": "central retina",
+        "unresolved": false,
+        "input_read_as": "tissue_study_level 'retina; central' composed as 'central retina' (one structure); stage fields unchecked.",
+        "moves_used": [
+          "exact"
+        ],
+        "answered_by": "exact",
+        "why_this_not_that": "Uberon has an exact-label term 'central retina' (region around the fovea), which matches the record's 'retina; central'; plain 'retina' is broader and discards the stated region.",
+        "rejected": [
+          {
+            "curie": "UBERON:0000966",
+            "label": "retina",
+            "reason": "Broader than the record, which specifies the central region."
+          }
+        ],
+        "notes": "OLS4 and Ubergraph serve different Uberon releases; all claims here come from OLS4. Developmental stage not checked."
+      },
+      "score": {
+        "outcome": "correct",
+        "passed": true,
+        "answered": "UBERON:8000004",
+        "rival_named": true,
+        "shape_ok": true
+      }
+    },
+    {
+      "id": "U148",
+      "cost_usd": 0.10916660000000002,
+      "turns": 5,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "oq_calls": 3,
+      "answer_line": "UBERON:0000209",
+      "report": {
+        "schema_version": "1",
+        "id": "U148",
+        "ontology": "uberon",
+        "ontology_release": {
+          "ols4": "2026-11-05",
+          "ubergraph": "2026-10-01",
+          "agree": false,
+          "checked": "2026-12-17"
+        },
+        "curie": "UBERON:0000209",
+        "label": "tetrapod frontal bone",
+        "unresolved": false,
+        "input_read_as": "Key-value record: bone=frontal is the most granular field (typed as a bone), anatomical_site=calvaria is coarser context (frontal bone is part of the calvaria). Searched 'frontal bone'. Fetal human, stage unchecked.",
+        "moves_used": [
+          "exact"
+        ],
+        "answered_by": "exact",
+        "why_this_not_that": "Uberon has no term labelled 'frontal bone'; the only human-applicable hit is tetrapod frontal bone, where 'frontal bone' is a narrow-synonym (the term is the species-general frontal bone and its definition 'bone forming the forehead and roof of the eye orbit' matches). Actinopterygian frontal bone is a fish bone; the parietal terms only carry the string as a misc synonym.",
+        "rejected": [
+          {
+            "curie": "UBERON:0004866",
+            "label": "actinopterygian frontal bone",
+            "reason": "ray-finned fish bone, wrong taxon"
+          },
+          {
+            "curie": "UBERON:0000210",
+            "label": "tetrapod parietal bone",
+            "reason": "different bone; frontal bone only an odd narrow synonym"
+          },
+          {
+            "curie": "UBERON:0004865",
+            "label": "actinopterygian parietal bone",
+            "reason": "fish parietal, different bone"
+          }
+        ],
+        "notes": "Match was via narrow synonym only (no exact-grain term); the Prune screen would normally flag this, but the tetrapod term is the ontology's only frontal bone for humans. Backends serve different releases (OLS4 2026-11-05, Ubergraph 2026-10-01); only OLS4 was used. No term call or part_of check was made."
+      },
+      "score": {
+        "outcome": "correct",
+        "passed": true,
+        "answered": "UBERON:0000209",
+        "rival_named": true,
+        "shape_ok": true
+      }
+    },
+    {
+      "id": "U155",
+      "cost_usd": 0.1118301,
+      "turns": 6,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "oq_calls": 5,
+      "answer_line": "UBERON:0000209",
+      "report": {
+        "schema_version": "1",
+        "id": "U155",
+        "ontology": "uberon",
+        "ontology_release": {
+          "ols4": "2026-11-05",
+          "ubergraph": "2026-10-01",
+          "agree": false,
+          "checked": "2026-12-17"
+        },
+        "curie": "UBERON:0000209",
+        "label": "tetrapod frontal bone",
+        "unresolved": false,
+        "input_read_as": "bone=frontal is the most granular field (anatomical_site skullbase and organ part calvaria/skull base are coarser context); searched 'frontal bone'. Human fetus, so tetrapod sense.",
+        "moves_used": [
+          "exact"
+        ],
+        "answered_by": "exact",
+        "why_this_not_that": "Uberon has no plain 'frontal bone' label; it is a narrow synonym of tetrapod frontal bone (forehead and orbit roof bone), the human-applicable term. The actinopterygian frontal bone is fish-specific and the parietal bones only carry it as a spurious narrow synonym.",
+        "rejected": [
+          {
+            "curie": "UBERON:0004866",
+            "label": "actinopterygian frontal bone",
+            "reason": "ray-finned fish bone, wrong taxon for human"
+          },
+          {
+            "curie": "UBERON:0000210",
+            "label": "tetrapod parietal bone",
+            "reason": "different bone; frontal bone only a stray narrow synonym"
+          },
+          {
+            "curie": "UBERON:0004865",
+            "label": "actinopterygian parietal bone",
+            "reason": "fish parietal bone, wrong bone and taxon"
+          }
+        ],
+        "notes": "Only narrow-synonym matches; no term at exactly this grain beyond tetrapod frontal bone. Backends serve different releases; hits came from OLS4. Stage not checked."
+      },
+      "score": {
+        "outcome": "correct",
+        "passed": true,
+        "answered": "UBERON:0000209",
+        "rival_named": true,
+        "shape_ok": true
+      }
+    }
+  ]
+}
