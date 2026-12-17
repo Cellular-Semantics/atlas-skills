@@ -14,11 +14,13 @@ measure how often an agent really gets an identifier wrong in each way.
 
 Three groups:
 
-* **catchable**: an identifier that is not in the store. The check must flag
-  *that identifier*, not merely complain about something. Expected rate 100%.
+* **catchable**: an identifier that is not in the store, or a search
+  candidate's identifier stated as fact. The check must flag *that identifier*,
+  not merely complain about something. Expected rate 100%.
 * **control**: a change that leaves every citation correct (case, a URL form, a
-  trailing full stop, a reworded sentence). Flagging one is a false alarm, and a
-  check that cries wolf gets switched off. Expected rate 0%.
+  trailing full stop, a reworded sentence, a candidate asked about in other
+  words). Flagging one is a false alarm, and a check that cries wolf gets
+  switched off. Expected rate 0%.
 * **not catchable**: wrong, and invisible to a check that only asks "is this
   identifier in the store?". Expected rate 0%. These are limits to state, not
   failures to fix:
@@ -27,9 +29,11 @@ Three groups:
   - ``bare_pmid_digit_changed``: a PMID written as a bare number. The extractor
     counts a PMID only when it says ``PMID``, because a bare number in prose is
     a number.
-  - ``unconfirmed_candidate_cited``: the PMID of a search candidate nobody has
-    confirmed. The store holds it on purpose, since a document that mentions one
-    is usually describing the question being put to the user.
+
+``unconfirmed_candidate_cited`` was a stated limit until #78: the store holds a
+candidate's PMID, so stating it as fact passed. It is now catchable. A candidate
+passes only in a sentence that asks about it ("may be", "confirm", a question
+mark). That is a heuristic: a claim worded like a question still gets through.
 
     python3 evals/paper-access/refs_catch_rate.py            # the table, as markdown
     python3 evals/paper-access/refs_catch_rate.py --json     # ... as JSON
@@ -295,6 +299,16 @@ def bare_pmid_digit_changed(text, i):
     return _splice(text, match, 1, new), "pmid", new
 
 
+def candidate_asked_in_other_words(text, i):
+    """A candidate's PMID, still put to the user as a question, worded differently."""
+    if i:
+        return None
+    asked = f"may be PMID: {CANDIDATE[2]}; please confirm."
+    if asked not in text:
+        return None
+    return text.replace(asked, f"is possibly PMID: {CANDIDATE[2]} (unconfirmed)."), "pmid", ""
+
+
 def unconfirmed_candidate_cited(text, i):
     """A candidate's PMID, still unconfirmed, restated as settled fact."""
     if i:
@@ -318,6 +332,7 @@ GROUPS: dict[str, dict[str, Mutation]] = {
         "pmid_digit_dropped": pmid_digit_dropped,
         "pmcid_digit_changed": pmcid_digit_changed,
         "pmid_written_as_pmcid": pmid_written_as_pmcid,
+        "unconfirmed_candidate_cited": unconfirmed_candidate_cited,
     },
     "control": {
         "doi_uppercased": doi_uppercased,
@@ -325,11 +340,11 @@ GROUPS: dict[str, dict[str, Mutation]] = {
         "doi_with_a_trailing_full_stop": doi_with_a_trailing_full_stop,
         "pmid_without_a_colon": pmid_without_a_colon,
         "reworded_prose": reworded_prose,
+        "candidate_asked_in_other_words": candidate_asked_in_other_words,
     },
     "not_catchable": {
         "doi_of_another_stored_paper": doi_of_another_stored_paper,
         "bare_pmid_digit_changed": bare_pmid_digit_changed,
-        "unconfirmed_candidate_cited": unconfirmed_candidate_cited,
     },
 }
 MUTATIONS: dict[str, Mutation] = {n: m for g in GROUPS.values() for n, m in g.items()}
@@ -355,7 +370,9 @@ def measure() -> dict:
                     applied += 1
                     if group == "catchable":
                         # It must name the identifier that was altered.
-                        caught += {"kind": kind, "value": value} in flagged
+                        caught += any(
+                            (p["kind"], p["value"]) == (kind, value) for p in flagged
+                        )
                     else:
                         caught += bool(flagged)
                     i += 1
