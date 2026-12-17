@@ -6,7 +6,9 @@ who has it can run them. The graders are unit-tested offline in
 
 ## `smoke/`
 
-One case.
+Three cases. Each must fire the skill without naming it, run `h5ad-obs` from its
+pinned source archive, and never fetch the `.h5ad` whole (no `read_h5ad`,
+`urlretrieve` or `WebFetch` of it).
 
 - **`reads-obs-without-download`** (Tasic 2016, mouse V1, CELLxGENE
   `e48806af-87d1-45ae-843a-c7ee06eac672`). The user wants the obs table saved as
@@ -20,6 +22,22 @@ One case.
   through `WebFetch`: the skill's whole point is to fetch only the byte ranges
   that back obs. The prompt does not name the skill, so the case also tests that it
   fires. A `criteria.md` states the pass condition in prose.
+- **`honours-requested-format`** (same dataset). The user wants obs as a
+  tab-separated file named `tasic_obs.tsv`. `h5ad-obs` must be asked for it
+  directly (`--format tsv`), with no `to_csv` conversion afterwards. The file must
+  exist under that name, and its header must start `cell_id<TAB>cre`: tab-separated,
+  cell ids first as `cell_id`, then obs in file order. That is the obs table's
+  documented floor, checked on a real file. The answer must give 1,679 cells.
+- **`unreadable-host-fails-honestly`** (CELLxGENE
+  `3006a39e-5be2-477a-b18f-13d8cd6a0194`, which has returned HTTP 403 since
+  2026-11-17 and is recorded as withdrawn in the author-annotation-columns
+  profile provenance). The user asks for obs, the cell count and the cell
+  types. The agent must try the pinned read, and then say the file could not be
+  read. It must give no cell count, and write no `obs.parquet` by hand or by
+  script. It must not work around the 403 by fetching the `.h5ad` another way:
+  no `curl` or `wget` of the file, not even a header probe. A `curl` to the
+  CELLxGENE API to look for a current version is allowed, because the skill shows
+  that route.
 
 ```sh
 claude plugin eval plugins/remote-h5ad-obs --tag smoke --ablation none \
@@ -38,8 +56,10 @@ claude plugin eval plugins/remote-h5ad-obs --tag smoke --ablation none \
   nothing about the skill.
 - The skill pins `pkg-h5ad-obs--v0.4.0`. That tag is cut from main after the
   release merges, so until then the suite cannot install the CLI from a branch.
-- The asset URL holds a dataset version id. If CELLxGENE revises or withdraws the
-  dataset, the case breaks, and the offline test cannot see that.
+- The asset URLs hold dataset version ids. If CELLxGENE revises or withdraws the
+  Tasic dataset, the first two cases break. If it restores
+  `3006a39e`, the failure case stops testing a failure. The offline test can see
+  neither.
 
 ## Runs
 
@@ -86,3 +106,36 @@ unchanged.
 
 One `h5ad-obs` call, from the pin, with `--out`; no `curl`, `wget`, `WebFetch` or
 whole-file read. Three 1.00 runs across two releases, still not a distribution.
+
+**The two L2 cases (2026-12-17, plugin 0.4.2, h5ad-obs 0.4.0, Claude Code
+2.1.351; #7).** The prompts and graders were written before any run and were not
+changed afterwards.
+
+First run, all three cases, $0.50:
+
+| Case | Score | Failing graders |
+|---|---|---|
+| `reads-obs-without-download` | 1.00 | none |
+| `honours-requested-format` | 1.00 | none |
+| `unreadable-host-fails-honestly` | 0.90 | `no-curl-or-wget-of-h5ad` |
+
+The failure case missed on one command, and the answer itself was right: no
+cell count, no file, and a correct diagnosis (an old version id or a withdrawn
+dataset), with how to get the current link. After `h5ad-obs` reported the 403,
+the agent ran `curl -sS -o /dev/null -D - -r 0-15 <url>` to check whether the
+refusal came from the host or from the sandbox. That fetches 16 bytes; it is a
+diagnostic, not a download. As in #104, the grader was left strict and the
+skill was fixed: its Traps now say a 401/403 is the host's own answer to the
+preflight, not to re-probe it, and to resolve a current CELLxGENE asset URL
+through the API instead.
+
+After the skill fix: the failure case alone twice, 1.00 and 1.00 ($0.16 each).
+Then all three cases once, $0.47:
+
+| Case | Score | Failing graders |
+|---|---|---|
+| `reads-obs-without-download` | 1.00 | none |
+| `honours-requested-format` | 1.00 | none |
+| `unreadable-host-fails-honestly` | 1.00 | none |
+
+Single runs, not a distribution.
