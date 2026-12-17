@@ -50,7 +50,9 @@ failure mode and used to be invisible.
 - `plugin_cases.py` — generates `plugins/onto-mapping/evals/` from the cases
   that ship. `--check` exits 1 if the files are out of date.
 - `test_plugin_cases.py` — runs the shipped graders offline against good and
-  bad replies, reports and Bash calls, and fails if the generated files drift.
+  bad replies, reports, Bash calls and traces (built in Claude Code's trace
+  format: one compact JSON line per message, tool output JSON-encoded inside),
+  and fails if the generated files drift.
 - `test_report_schema.py` — the report schema: well formed, strict where it
   says it is, and in step with the move vocabulary and SKILL.md.
 - `moves.py` — the move vocabulary, shared by the cases and the scorer.

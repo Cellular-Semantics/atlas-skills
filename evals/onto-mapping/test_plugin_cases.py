@@ -272,3 +272,160 @@ def test_every_grader_is_well_formed(case):
 
 def test_graders_are_pure_functions_of_the_case():
     assert graders(CASES["spine-thoracic"]) == graders(CASES["spine-thoracic"])
+
+
+# ---- trace graders: did `oq` answer, and did the answer come from it ----------
+
+def _line(obj: dict) -> str:
+    return json.dumps(obj, separators=(",", ":"), ensure_ascii=False)
+
+
+def _result(stdout: str) -> str:
+    """A tool result as Claude Code writes it to the trace: one compact JSON line,
+    the output JSON-encoded inside it (so its quotes read \\" and newlines \\n)."""
+    return _line({"type": "user", "message": {"role": "user", "content": [
+        {"type": "tool_result", "tool_use_id": "toolu_1", "content": stdout, "is_error": False}]},
+        "tool_use_result": {"stdout": stdout, "stderr": ""}})
+
+
+def _call(command: str) -> str:
+    return _line({"type": "assistant", "message": {"role": "assistant", "content": [
+        {"type": "tool_use", "id": "toolu_1", "name": "Bash", "input": {"command": command}}]}})
+
+
+def _write(path: str, content: str) -> str:
+    return _line({"type": "assistant", "message": {"role": "assistant", "content": [
+        {"type": "tool_use", "id": "toolu_2", "name": "Write",
+         "input": {"file_path": path, "content": content}}]}})
+
+
+def _oq(command: str, result, backend: str = "ols4") -> str:
+    """onto-query's stdout for a successful call, after uv's build lines."""
+    env = {"tool": "onto-query", "version": "0.4.1", "command": command, "backend": backend,
+           "params": {}, "warnings": [], "result": result}
+    return ("   Building onto-query @ " + PIN + "\nInstalled 1 package in 3ms\n"
+            + json.dumps(env, indent=2) + "\n")
+
+
+def _oq_error(command: str, error: str) -> str:
+    env = {"tool": "onto-query", "version": "0.4.1", "command": command, "error": error}
+    return json.dumps(env, indent=2) + "\n"
+
+
+def _trace(*lines: str) -> str:
+    return "\n".join([_line({"type": "system", "subtype": "init"}), *lines]) + "\n"
+
+
+LEXICAL = [{"query": "kidney cortex", "hits": [
+    {"curie": "UBERON:0001225", "label": "cortex of kidney",
+     "iri": "http://purl.obolibrary.org/obo/UBERON_0001225"}]}]
+REPORT_TEXT = json.dumps([{"curie": "UBERON:0001225", "rejected": [{"curie": "UBERON:0001851"}]}])
+INSTALL_404 = ("error: Failed to resolve `--with` requirement\n  cause: HTTP status client error "
+               "(404 Not Found) for url (https://codeload.github.com/Cellular-Semantics/atlas-skills/"
+               "tar.gz/refs/tags/pkg-onto-query--v0.4.1)\n")
+
+
+def test_every_case_checks_that_oq_answered():
+    for case in shipped():
+        assert "oq-answered" in _graders(case["id"]), case["id"]
+        assert _graders(case["id"])["oq-answered"]["target"] == "trace"
+
+
+def test_oq_answered_passes_a_successful_call():
+    g = _graders("cortex-with-region")["oq-answered"]
+    assert _regex_passes(g, _trace(_call(f"uvx --from {PIN} oq lexical -q 'kidney cortex'"),
+                                   _result(_oq("lexical", LEXICAL))))
+
+
+@pytest.mark.parametrize("trace,why", [
+    (_trace(_call(f"uvx --from {PIN} oq lexical -q cortex"), _result(INSTALL_404)),
+     "the install failed: the run that scored 1.00 from memory"),
+    (_trace(_result(_oq_error("release", "transport: https://ubergraph.apps.renci.org/sparql: "
+                              "IncompleteRead(3922 bytes read)"))),
+     "an error envelope is not an answer"),
+    (_trace(_call('echo \'{"tool": "onto-query", "version": "0.4.1", "command": "lexical", '
+                  '"backend": "ols4"}\'')),
+     "an envelope in the agent's own command text is not tool output"),
+    (_trace(_write("result.mapping.json", REPORT_TEXT)), "the report alone"),
+])
+def test_oq_answered_fails_when_oq_did_not_answer(trace, why):
+    assert not _regex_passes(_graders("cortex-with-region")["oq-answered"], trace), why
+
+
+def test_the_answer_must_come_back_from_oq():
+    g = _graders("cortex-with-region")["answer-seen-in-oq"]
+    assert _regex_passes(g, _trace(_call(LEX), _result(_oq("lexical", LEXICAL))))
+    iri_only = [{"query": "kidney cortex", "hits": [
+        {"iri": "http://purl.obolibrary.org/obo/UBERON_0001225"}]}]
+    assert _regex_passes(g, _trace(_call(LEX), _result(_oq("lexical", iri_only))))
+
+
+LEX = f"uvx --from {PIN} oq lexical -q 'kidney cortex' -o uberon"
+
+
+def test_the_answer_counts_when_oq_output_is_filtered():
+    """Agents pipe `oq` through grep; the envelope goes, the term stays."""
+    g = _graders("cortex-with-region")["answer-seen-in-oq"]
+    filtered = '        "curie": "UBERON:0001225",\n        "label": "cortex of kidney",\n'
+    assert _regex_passes(g, _trace(_call(LEX + " | grep -E 'curie|label'"), _result(filtered)))
+    # a system line between the call and its result is fine
+    assert _regex_passes(g, _trace(_call(LEX), _line({"type": "system", "subtype": "task_started"}),
+                                   _result(_oq("lexical", LEXICAL))))
+
+
+def test_a_term_passed_to_oq_counts_even_when_grep_drops_it_from_the_output():
+    """Seen in a Sonnet run: `oq term HsapDv:0000050 HsapDv:0000049 | grep label`."""
+    call = _call(f'uvx --from "{PIN}" oq term HsapDv:0000050 HsapDv:0000049 -o hsapdv 2>&1 '
+                 "| grep -E 'label|start_dpf'")
+    trace = _trace(call, _result('        "label": "13th week post-fertilization stage",\n'))
+    assert _regex_passes(_graders("stage-weeks")["answer-seen-in-oq"], trace)
+    assert _regex_passes(_graders("stage-weeks")["rival-seen-in-oq"], trace)
+
+
+@pytest.mark.parametrize("trace,why", [
+    (_trace(_call("echo HsapDv:0000050 HsapDv:0000049"), _result("HsapDv:0000050 HsapDv:0000049")),
+     "a term in a command that is not oq"),
+    (_trace(_call(f"uvx --from {PIN} oq term --help HsapDv:0000050")),
+     "--help is not a lookup"),
+])
+def test_a_term_not_passed_to_oq_does_not_count(trace, why):
+    assert not _regex_passes(_graders("stage-weeks")["answer-seen-in-oq"], trace), why
+
+
+@pytest.mark.parametrize("trace,why", [
+    (_trace(_call(LEX), _result(_oq("lexical", [{"curie": "UBERON:0001851"}])),
+            _write("result.mapping.json", REPORT_TEXT)),
+     "oq answered, but not with this term: it is only in the report"),
+    (_trace(_call(LEX), _result(_oq("lexical", [])), _call("cat notes.json"),
+            _result('[{"curie": "UBERON:0001225"}]')),
+     "the term is in another command's output, not oq's"),
+    (_trace(_line({"type": "assistant", "message": {"content": [{"type": "tool_use", "name": "Read",
+                   "input": {"file_path": "references/uberon.md"}}]}}),
+            _result("UBERON:0001225 cortex of kidney")),
+     "a reference file that names the term is not a lookup"),
+    (_trace(_call(LEX), _result(INSTALL_404), _write("result.mapping.json", REPORT_TEXT)),
+     "oq never installed: the 404 run that answered from memory"),
+    (_trace(_call(LEX), _result(_oq("lexical", [{"curie": "UBERON:00012250"}]))),
+     "a longer id that only starts with the answer"),
+    (_trace(_call(LEX + " --help"), _result("UBERON:0001225 in an example")),
+     "--help is not a lookup"),
+])
+def test_an_answer_not_from_oq_fails(trace, why):
+    assert not _regex_passes(_graders("cortex-with-region")["answer-seen-in-oq"], trace), why
+
+
+def test_the_rival_must_come_back_from_oq():
+    g = _graders("stage-weeks")["rival-seen-in-oq"]
+    term = {"curie": "HsapDv:0000049", "label": "11th week post-fertilization stage"}
+    call = _call(f'uvx --from "{PIN}" oq term HsapDv:0000050 HsapDv:0000049 -o hsapdv')
+    assert _regex_passes(g, _trace(call, _result(_oq("term", [term]))))
+    assert not _regex_passes(g, _trace(_write("result.mapping.json",
+                                              '{"rejected": [{"curie": "HsapDv:0000049"}]}')))
+
+
+def test_answer_and_rival_graders_go_where_the_case_names_them():
+    for case in shipped():
+        g = _graders(case["id"])
+        wants_answer = bool(case.get("accepted")) and not case.get("expect_unresolved")
+        assert ("answer-seen-in-oq" in g) == wants_answer, case["id"]
+        assert ("rival-seen-in-oq" in g) == bool(case.get("must_name_rival_from")), case["id"]
