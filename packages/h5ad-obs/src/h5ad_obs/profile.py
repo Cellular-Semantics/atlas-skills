@@ -32,7 +32,17 @@ from .reader import (
     _open,
     column_order,
     decode,
+    index_key,
 )
+
+#: The version of the profile's shape and content, in both renderings (JSON and
+#: text). Bump it whenever what a reader of the profile sees changes: a field
+#: added, removed or renamed, a change to sampling, cardinality, the constant or
+#: bounded tests, or the text layout. `tests/fixtures/profile_format_*` pin the
+#: current output, so such a change fails a test until this is bumped and the
+#: fixtures regenerated. Committed profiles elsewhere (the author-annotation
+#: benchmark) record the format they were captured in, so drift is detectable.
+PROFILE_FORMAT = 1
 
 #: How many values to look at when estimating cardinality. Bounds the bytes
 #: fetched per column; columns shorter than this are counted exactly.
@@ -273,8 +283,9 @@ def profile_remote(url: str, *, scan_n: int = DEFAULT_SCAN_N,
 
 
 def _n_rows(obs, names: list[str]) -> int:
-    if "_index" in obs:
-        return int(obs["_index"].shape[0])
+    key = index_key(obs)
+    if key:
+        return int(obs[key].shape[0])
     for n in names:
         node = obs[n]
         if isinstance(node, h5py.Group):
@@ -331,6 +342,7 @@ def profile_local(path: str | Path, **kwargs) -> dict:
 def _envelope(source: str, source_kind: str, n_rows: int, n_scanned: int,
               columns: list[dict]) -> dict:
     return {
+        "profile_format": PROFILE_FORMAT,
         "source": source,
         "source_kind": source_kind,
         "n_rows": n_rows,

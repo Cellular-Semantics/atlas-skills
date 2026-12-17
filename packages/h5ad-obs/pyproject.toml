@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "h5ad-obs"
-version = "0.3.2"
+version = "0.4.0"
 description = "Read the obs table out of a remote .h5ad over HTTP range requests, without downloading the matrix."
 readme = "README.md"
 requires-python = ">=3.11"
@@ -26,6 +26,9 @@ dependencies = [
   "h5py~=3.16.0",
   "numpy~=2.4.6",
   "pandas~=3.1.0",
+  # Checks every JSON output against its schema before printing; the same range
+  # dataset-retrieval and gene-identity use.
+  "jsonschema~=4.26.0",
 ]
 
 [project.optional-dependencies]

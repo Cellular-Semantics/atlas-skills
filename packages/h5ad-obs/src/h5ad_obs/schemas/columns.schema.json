@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Cellular-Semantics/atlas-skills/packages/h5ad-obs/columns.schema.json",
+  "title": "h5ad-obs column list",
+  "description": "What `h5ad-obs <url> --list-columns` prints on stdout.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["h5ad_url", "n_obs_columns", "obs_columns", "range_requests",
+               "bytes_fetched", "mb_fetched", "seconds", "file_bytes"],
+  "properties": {
+    "h5ad_url": {"type": "string", "minLength": 1},
+    "n_obs_columns": {"type": "integer", "minimum": 0},
+    "obs_columns": {
+      "type": "array",
+      "description": "Every obs column in file order, the index excluded.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "kind"],
+        "properties": {
+          "name": {"type": "string"},
+          "kind": {"type": "string", "description": "`categorical` for any column stored as an HDF5 group, otherwise the numpy dtype (e.g. `int64`, `|S12`, `object`)."}
+        }
+      }
+    },
+    "range_requests": {"type": "integer", "minimum": 0},
+    "bytes_fetched": {"type": "integer", "minimum": 0},
+    "mb_fetched": {"type": "number", "minimum": 0},
+    "seconds": {"type": "number", "minimum": 0},
+    "file_bytes": {"type": ["integer", "null"], "minimum": 0}
+  }
+}

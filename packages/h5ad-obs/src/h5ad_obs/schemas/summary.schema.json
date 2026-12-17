@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Cellular-Semantics/atlas-skills/packages/h5ad-obs/summary.schema.json",
+  "title": "h5ad-obs read summary",
+  "description": "What `h5ad-obs <url>` prints on stdout after writing the obs table to `out`. The table itself is passthrough and is not described here; see the README's 'The obs table' section for its floor.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["h5ad_url", "out", "format", "n_rows", "n_columns", "index", "columns",
+               "skipped_columns", "range_requests", "bytes_fetched", "mb_fetched",
+               "seconds", "file_bytes"],
+  "properties": {
+    "h5ad_url": {"type": "string", "minLength": 1},
+    "out": {"type": "string", "minLength": 1, "description": "Path the obs table was written to."},
+    "format": {"enum": ["parquet", "csv", "tsv"]},
+    "n_rows": {"type": "integer", "minimum": 0, "description": "Cells written: every row of obs, in file order."},
+    "n_columns": {"type": "integer", "minimum": 0, "description": "Columns written, not counting the index."},
+    "index": {
+      "enum": ["cell_id", null],
+      "description": "Name the cell ids are written under; null when the file's obs has no index."
+    },
+    "columns": {"type": "array", "items": {"type": "string"}, "description": "Columns written, in file order."},
+    "skipped_columns": {"type": "array", "items": {"type": "string"}, "description": "Requested columns in an encoding the reader does not recognise, so not written."},
+    "range_requests": {"type": "integer", "minimum": 0},
+    "bytes_fetched": {"type": "integer", "minimum": 0},
+    "mb_fetched": {"type": "number", "minimum": 0},
+    "seconds": {"type": "number", "minimum": 0},
+    "file_bytes": {"type": ["integer", "null"], "minimum": 0, "description": "From the preflight HEAD; null with --no-preflight or when the host sends no content-length."}
+  }
+}
