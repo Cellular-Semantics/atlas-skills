@@ -1,0 +1,305 @@
+{
+ "id": "6c779b98-f437-4cbf-9b81-a3e6be637419",
+ "host": "cellxgene-cdn",
+ "url": "https://datasets.cellxgene.cziscience.com/6c779b98-f437-4cbf-9b81-a3e6be637419.h5ad",
+ "head": {
+  "status": 200,
+  "bytes": 396417676,
+  "accept_ranges": "bytes",
+  "etag": "\"181f5f01f1c95e20422dfc26c751231f-48\"",
+  "last_modified": "Mon, 10 Jun 2024 02:20:50 GMT"
+ },
+ "file": {
+  "bytes": 396417676,
+  "sha256": "9b3b0bf74c9a6599909aa0e7494b71ef3ce572dcc4de8529494c4e4ad78f4059",
+  "download_seconds": 45.1
+ },
+ "encoding": {
+  "root": {
+   "encoding_type": "anndata",
+   "encoding_version": "0.1.0"
+  },
+  "obs": {
+   "encoding_type": "dataframe",
+   "encoding_version": "0.2.0",
+   "index_key": "cell",
+   "legacy_categories": false
+  },
+  "column_encodings": {
+   "array": 3,
+   "categorical": 39,
+   "string-array": 1
+  },
+  "unlisted_columns": []
+ },
+ "index_name": "cell",
+ "truth": {
+  "canon_version": 1,
+  "n_obs": 59506,
+  "columns": [
+   "cluster",
+   "n_features",
+   "mito_pct",
+   "Annotation",
+   "rank",
+   "donor_id",
+   "time_point",
+   "age",
+   "who_max",
+   "who_d0",
+   "who_d3",
+   "who_d7",
+   "who_d28",
+   "cardiacevent_72h",
+   "assay_ontology_term_id",
+   "cell_type_ontology_term_id",
+   "development_stage_ontology_term_id",
+   "disease_ontology_term_id",
+   "preexisting_heartdisease",
+   "preexisting_lungdisease",
+   "preexisting_kidneydisease",
+   "preexisting_diabetes",
+   "preexisting_hypertension",
+   "preexisting_immunocompromisedcondition",
+   "respiratory_symptoms",
+   "fever_symptoms",
+   "gastrointestinal_symptoms",
+   "self_reported_ethnicity_ontology_term_id",
+   "is_primary_data",
+   "organism_ontology_term_id",
+   "sex_ontology_term_id",
+   "tissue_ontology_term_id",
+   "suspension_type",
+   "tissue_type",
+   "cell_type",
+   "assay",
+   "disease",
+   "organism",
+   "sex",
+   "tissue",
+   "self_reported_ethnicity",
+   "development_stage",
+   "observation_joinid"
+  ],
+  "index_sha256": "86b4bbea294e624c0c3f45ac9b702ccbab48ec08744be732ea5319879c72b071",
+  "column_truth": {
+   "cluster": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "46a0482f700178c4db31d6cd86523eda955a69a07583e0901e7232dfc151ff74"
+   },
+   "n_features": {
+    "kind": "int",
+    "n_null": 0,
+    "sha256": "ea9eb8f7f511a23ffd84dac92452b98ba0119b6f434f221d346689f6fc6825f8"
+   },
+   "mito_pct": {
+    "kind": "float",
+    "n_null": 0,
+    "sha256": "0e060a41d0a7623dc76071c8827b2d70fe5858d0094a14247c2a8e1cc354cf44"
+   },
+   "Annotation": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "dc24882fe0c6ceaae842fef0bd0e6b5901a90460f1c49874ecf76771b00ec006"
+   },
+   "rank": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "ae90b5422287f996a76411f28ecc652670ff0a32df0f4c094eacd1f754d7fa06"
+   },
+   "donor_id": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "ab516bfbd6d810f360913dfb18111f1aad149d25a43862f0b4c1cb932ad7a983"
+   },
+   "time_point": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "9b6ae6b28f7f9ea4a6ed5e9b936709e0ccb4189bfd2b53410730a347e3768eaa"
+   },
+   "age": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "ec3122bb56964732295c2f930a38821b72d57c0afb3caa56dbc3d61ddddef5d4"
+   },
+   "who_max": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "3a3b077b52515cc1cd1ab9cdafd18aa83d215e1ca875fac99b29d07af00406ff"
+   },
+   "who_d0": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "afa35c9cd2c13807fb025f90c82cdab1700a168cb0c052063474b87a1b191c2a"
+   },
+   "who_d3": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "ed65def30c3e0f61d18a8c88a0515f52df41bd274a414bd6b057731efd3ce5b8"
+   },
+   "who_d7": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "56c4e02a33007e322d3dda9315dfb7bfcc71d1137e1cd3c0f374f56afe9497b4"
+   },
+   "who_d28": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "c5a04e337ad4446a89fa22c02bb10a83b6e9537c10546b5b0d36cc6aaf6b1f60"
+   },
+   "cardiacevent_72h": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "3f745964c95aad2c114f87f28688ec0d2806bad1cfa93bd501c637bc9862de1b"
+   },
+   "assay_ontology_term_id": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "033abf623f778869624be127b23d671418de15708197a4d4925f5e2077fde7e3"
+   },
+   "cell_type_ontology_term_id": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "8f2a9a65c001d3a6c946d3775c3b3642c442287289d937302624fb71709e4b8a"
+   },
+   "development_stage_ontology_term_id": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "41aad660be7633bbb2af364b9965c828d0ba6555b7ccd9fdeb45e54dc80e1eaa"
+   },
+   "disease_ontology_term_id": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "dc1c5b9cbc84b02f8d2e3e0711d084bf283a699bdf2fba8366dd1443a86446ad"
+   },
+   "preexisting_heartdisease": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "0bc149a53974da6d065243bd3d6e529640eaf11248262f4235447809f68277aa"
+   },
+   "preexisting_lungdisease": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "9fbdb7ea33cb96261588fe78a492bb9a46b44aced21709cc0140082f6d472279"
+   },
+   "preexisting_kidneydisease": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "d21f29d4ab7a6bcbf4f00164dc960014dc524790e9646fe646e311f72ac69d65"
+   },
+   "preexisting_diabetes": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "f6aa7569177ceac6b0e46a75d23e2ad6718c3b9e87bef30cbc97d36fc0c96d8a"
+   },
+   "preexisting_hypertension": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "2d43b22ceeccc630ffd0f40e2606c643fb0d3aeb63012dc9682de48c9c3cd7dc"
+   },
+   "preexisting_immunocompromisedcondition": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "ac717aadb0c7076e01e748441e4251734e3b91d781cc8de6403258d50b08cee4"
+   },
+   "respiratory_symptoms": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "e53eb8b7f728370030c95d6b45abe98a10123236201e2497681da27fe7adfceb"
+   },
+   "fever_symptoms": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "4d341fe1aed5a34e160709f90335029d353ae0702bcff985258f633be4573f72"
+   },
+   "gastrointestinal_symptoms": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "1a1616927df1408d655df1ef98d16db55bc810ec5e34eedc2f8cae10e6451880"
+   },
+   "self_reported_ethnicity_ontology_term_id": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "fb260aea0941ebd8109cf98ec7c2e79bf5c35799179aa432f21b014932091a1b"
+   },
+   "is_primary_data": {
+    "kind": "bool",
+    "n_null": 0,
+    "sha256": "5b33c267c433b4dd129f6ae0ff203ada0d1a09327830b3f741185539171cf22f"
+   },
+   "organism_ontology_term_id": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "9668fc4f14f28d7fd500430e0df18fc05f669a49666eb6556d938b7f6201092b"
+   },
+   "sex_ontology_term_id": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "fb260aea0941ebd8109cf98ec7c2e79bf5c35799179aa432f21b014932091a1b"
+   },
+   "tissue_ontology_term_id": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "67c0c0d32d0d606ae82b730df6962c3ad5ece36c150c50e24b1f8e0434e8ce30"
+   },
+   "suspension_type": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "959c10372f78182546a216dc278198481b22d09368eb41d00c2e7537b80a66c9"
+   },
+   "tissue_type": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "4e0b35446412dce21512e15b15f902333667d702b70c620ace22dcd544fed44b"
+   },
+   "cell_type": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "8012bd5ec2b7117e08421d061ace1b8e19273b96e1e1a537e7bd5d101fd1dbd6"
+   },
+   "assay": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "e2016d1039a896d3ee578e236ffced3029af031e06cffd5d6ec7064ad928c112"
+   },
+   "disease": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "120dd7ec8aa61edb6bee9336b908d614f698721e2ea6b60dafad32d7d7f4ac83"
+   },
+   "organism": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "9cff61a28334e5a222803ac608dcdf6838910ebb490d3e0f9456830f8e6aa771"
+   },
+   "sex": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "fb260aea0941ebd8109cf98ec7c2e79bf5c35799179aa432f21b014932091a1b"
+   },
+   "tissue": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "c8107100920868b0aabf00b4d3a14413d0693dffb90574d55d7fed2b5680a4b6"
+   },
+   "self_reported_ethnicity": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "fb260aea0941ebd8109cf98ec7c2e79bf5c35799179aa432f21b014932091a1b"
+   },
+   "development_stage": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "60d873c759617a25b9bce777fac7e14b8ea2345a77616b2f7eeaea2d95e412de"
+   },
+   "observation_joinid": {
+    "kind": "string",
+    "n_null": 0,
+    "sha256": "56e83cf70b57aef0209bc77ef20505f410cb11257c1ac9633d110946ee32ce6e"
+   }
+  }
+ },
+ "built": "2026-12-17",
+ "unlisted_truth": {}
+}

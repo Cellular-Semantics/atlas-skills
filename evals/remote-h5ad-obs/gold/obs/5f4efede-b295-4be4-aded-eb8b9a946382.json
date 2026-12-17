@@ -1,0 +1,323 @@
+{
+ "id": "5f4efede-b295-4be4-aded-eb8b9a946382",
+ "host": "cellxgene-cdn",
+ "url": "https://datasets.cellxgene.cziscience.com/5f4efede-b295-4be4-aded-eb8b9a946382.h5ad",
+ "head": {
+  "status": 200,
+  "bytes": 282515492,
+  "accept_ranges": "bytes",
+  "etag": "\"3a6b49ce748171aa79923a162a7040b3-34\"",
+  "last_modified": "Sat, 05 Oct 2024 19:55:27 GMT"
+ },
+ "file": {
+  "bytes": 282515492,
+  "sha256": "dadedcfc0f4af46654be5ba1fe7edeeafd4099eb6603c3da6f9e06de359ce5b7",
+  "download_seconds": 31.4
+ },
+ "encoding": {
+  "root": {
+   "encoding_type": "anndata",
+   "encoding_version": "0.1.0"
+  },
+  "obs": {
+   "encoding_type": "dataframe",
+   "encoding_version": "0.2.0",
+   "index_key": "cellId",
+   "legacy_categories": false
+  },
+  "column_encodings": {
+   "array": 5,
+   "categorical": 40,
+   "string-array": 1
+  },
+  "unlisted_columns": []
+ },
+ "index_name": "cellId",
+ "truth": {
+  "canon_version": 1,
+  "n_obs": 59572,
+  "columns": [
+   "Sample ID",
+   "Disease group",
+   "Comorbidity",
+   "Hospital day",
+   "WBC per microL",
+   "Neutrophil per microL (%)",
+   "Lymphocyte per microL (%)",
+   "Monocyte prt microL (%)",
+   "C-reactive protein (mg per dL)",
+   "Chest X-ray",
+   "Treatment",
+   "Respiratory rate (BPM)",
+   "O2 saturation",
+   "O2 supplement",
+   "Temperature",
+   "Systolic BP",
+   "Heart rate (BPM)",
+   "Consciousness",
+   "NEWS score",
+   "Severity",
+   "Celltype",
+   "Number of UMI",
+   "Number of Gene",
+   "Percentage of mitochondrial gene",
+   "Age",
+   "tissue_ontology_term_id",
+   "assay_ontology_term_id",
+   "disease_ontology_term_id",
+   "cell_type_ontology_term_id",
+   "self_reported_ethnicity_ontology_term_id",
+   "development_stage_ontology_term_id",
+   "sex_ontology_term_id",
+   "is_primary_data",
+   "organism_ontology_term_id",
+   "donor_id",
+   "suspension_type",
+   "tissue_type",
+   "cell_type",
+   "assay",
+   "disease",
+   "organism",
+   "sex",
+   "tissue",
+   "self_reported_ethnicity",
+   "development_stage",
+   "observation_joinid"
+  ],
+  "index_sha256": "9be36ef2ae2cd94408c52d03addb55ea7350ddaa395e3eacc77f545239e01379",
+  "column_truth": {
+   "Sample ID": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "ae6a265f3957c5a5bf0468eb7679753bda9806b12882fad54dff29dbc93525a3"
+   },
+   "Disease group": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "b10b1463091e969538457e8d24a29296c8d02b800088017d2389fc6d0f710443"
+   },
+   "Comorbidity": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "3fd43e877f42e44d059f5043352bbf93e6b263f4f0607dbe2d0859e8f866aab3"
+   },
+   "Hospital day": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "39db1a7691a3f0d079a72fb79317714ece433794eff2d56f50e84e295f233b8b"
+   },
+   "WBC per microL": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "72cc24929a85ff94e6e28fb062f36f4104500a9676310982b02ee0f9812dc49e"
+   },
+   "Neutrophil per microL (%)": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "adc8f536d3191795a832367d39ab4c9a762a180b041b3d09da1de367856a5a88"
+   },
+   "Lymphocyte per microL (%)": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "c652265c427434d48b957ed8ae918678bf436334531a0349b3124ba7cf687d21"
+   },
+   "Monocyte prt microL (%)": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "df0e23a124520a4ae7be544ffea8368106ffb6551a13f5c29202fab7225a1021"
+   },
+   "C-reactive protein (mg per dL)": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "c76f3e5f1ae684fa604fb2f994f6723c18e482ec635581b39cd74533c206987c"
+   },
+   "Chest X-ray": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "f98f5f73f33c525faa411d5d2a49626e81cce4e886e317c5843da245d0780139"
+   },
+   "Treatment": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "7151eb20eba5c9d741394e9c970857def72e2be0a4c4a292e56f9c418a59b7e5"
+   },
+   "Respiratory rate (BPM)": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "6d0998b985b18f000233e14c81d2e778cb853e91d8edfd5fb8a1f57a92685cda"
+   },
+   "O2 saturation": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "b3509ac03639fb3ca14729ca79d31fac1edfbb821803a252dd69482f83669005"
+   },
+   "O2 supplement": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "16376ef6b78c2f93af3ef6b8a5055b4664d21403de7bf55af62ead6de9a1eacb"
+   },
+   "Temperature": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "a6f8daa7716ef9a3e58d468ee492d60cc32bbf0f6dd98f9abe75082859d589e3"
+   },
+   "Systolic BP": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "c2b5035062e815bef6dd29f8ca918852aee9daef74b70d8c2935435680fe33a8"
+   },
+   "Heart rate (BPM)": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "ce48d8f94fde7cc1a6f27be7dc5128999e91c53d602f9879d9423419737b8011"
+   },
+   "Consciousness": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "300492d33ef5ef1da1c205c1cd64bdc36b51da39c34f93deb12c5a129ba158fd"
+   },
+   "NEWS score": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "b1e0a8b11badbb12e670ca8313a3500632d13d8512028e79ca7ddb070ae90c3d"
+   },
+   "Severity": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "8706e50154459fdc6298436f4d30a7d8963430887513a21c3cad7dfda339c438"
+   },
+   "Celltype": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "bbffe5526dfce31a3b96e1459b8db1b321cd22cd7597a54a6532510ac1d7825a"
+   },
+   "Number of UMI": {
+    "kind": "int",
+    "n_null": 0,
+    "sha256": "8e6b4040ffea5d2fe35bc3241f6d996a47d2f61a7a40719489027be96847c1b8"
+   },
+   "Number of Gene": {
+    "kind": "int",
+    "n_null": 0,
+    "sha256": "b247cfb9dd946868e0d5a760df7e09a5a9fd447c4265da6d08b03ee0d993c5af"
+   },
+   "Percentage of mitochondrial gene": {
+    "kind": "float",
+    "n_null": 0,
+    "sha256": "8b3986ac038ebd972812bb54210a2ba378183b4ba2594067df8bdf1d231baf3a"
+   },
+   "Age": {
+    "kind": "int",
+    "n_null": 0,
+    "sha256": "9d71040d7de3c56a93c7c36252dad975e1f80e34c2c845659f8f30a6d8283f4d"
+   },
+   "tissue_ontology_term_id": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "964879b70d3bc7e6b5bf33a15d49d4e88b79a7d4302f1d1f3604ec4e1b2b77a4"
+   },
+   "assay_ontology_term_id": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "94642d51f464aebdc31350c50e1b7c3f6c7743eb9e2d94e92584a53bac451522"
+   },
+   "disease_ontology_term_id": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "41d7301e7a4c4128c8847624d56e6c3081b337fbc26c3bc3b9b217cba7ee486c"
+   },
+   "cell_type_ontology_term_id": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "8020536d13424a071d611b67ed33f071544752a7f21f20e975c8363a22950ca5"
+   },
+   "self_reported_ethnicity_ontology_term_id": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "4427a8ae1c2fc09356b15fc164624cdf230957e96a4134391310ba8b52ca173b"
+   },
+   "development_stage_ontology_term_id": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "9a35436edf0734bfbbc5bd8cdcc50c25312b2bd964662405052cf337104c389c"
+   },
+   "sex_ontology_term_id": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "34f8c8534e8b07acee8e04a9d300706e1cd8efeab61ecbb0d8ccba5c2bd2f2ae"
+   },
+   "is_primary_data": {
+    "kind": "bool",
+    "n_null": 0,
+    "sha256": "cd5d404300fcb23bb9d7fe08c1a0e1179f492cd6e96fbbfd26db769602d7925a"
+   },
+   "organism_ontology_term_id": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "1a3d8bb8edbf2c7f87e3107c868e01d70ee250a5cb90832e1ca4f64f5c26f4dd"
+   },
+   "donor_id": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "3b769debe7ed32f688ebdb71615c571919f1e95d816b70e079054f27bae427da"
+   },
+   "suspension_type": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "1cd11b6d81957c8b71a964ab78361c03c984157f7ac3f9979074e4c7542af372"
+   },
+   "tissue_type": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "10c1bb740553d5e985da4d00a8ddaeaa3735492caec0a0397750ae64bb99359a"
+   },
+   "cell_type": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "b43910c3ac62d3ff0f6ba984cbaf1747d97d09ac6b8a57e20550a92fe9946ad3"
+   },
+   "assay": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "2a9a23a74dc23811c658bcd2ce57d78f7d2ab7380268b87dd0ce453cdd5644c8"
+   },
+   "disease": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "71018912b4e9c3d0f260326e205a0162d7558ae47d1f3883687fe33fc27bf9e0"
+   },
+   "organism": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "9e8a05e3855526f033c7bba4b52542967ae2614a9b97208cab0eb38ef0792283"
+   },
+   "sex": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "8c147912ba79b83b7a3496d81368ec44601e8b68d58d9dbafc2080bb05ab3f85"
+   },
+   "tissue": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "c3d7b48a85bb95e7900be4331903c5d95bdc60765fb61f3e818f6fbd4f536712"
+   },
+   "self_reported_ethnicity": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "4427a8ae1c2fc09356b15fc164624cdf230957e96a4134391310ba8b52ca173b"
+   },
+   "development_stage": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "9ee8a8e9c6e2d29b15e661c458ac8bc7752b5b6aaa4467b31a7f46fe1a8e25fc"
+   },
+   "observation_joinid": {
+    "kind": "string",
+    "n_null": 0,
+    "sha256": "e377752d9c35fbf88728d0eb3b66ca7c323aec4b397e8632cab71c0e1696e93d"
+   }
+  }
+ },
+ "built": "2026-12-17",
+ "unlisted_truth": {}
+}

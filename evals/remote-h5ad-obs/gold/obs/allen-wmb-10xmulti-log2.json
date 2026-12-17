@@ -1,0 +1,63 @@
+{
+ "id": "allen-wmb-10xmulti-log2",
+ "host": "s3",
+ "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/WMB-10XMulti/20230830/WMB-10XMulti-log2.h5ad",
+ "head": {
+  "status": 200,
+  "bytes": 89318511,
+  "accept_ranges": "bytes",
+  "etag": "\"1a0794d73de24d7b0abdcb717980d844-11\"",
+  "last_modified": "Tue, 22 Aug 2023 15:34:28 GMT"
+ },
+ "file": {
+  "bytes": 89318511,
+  "sha256": "6f8fd5957abd1f82b535ba38cd600aebf21c1b73828094fbca6965c7b2d85200",
+  "download_seconds": 51.2
+ },
+ "encoding": {
+  "root": {
+   "encoding_type": "anndata",
+   "encoding_version": "0.1.0"
+  },
+  "obs": {
+   "encoding_type": "dataframe",
+   "encoding_version": "0.2.0",
+   "index_key": "cell_label",
+   "legacy_categories": false
+  },
+  "column_encodings": {
+   "categorical": 3
+  },
+  "unlisted_columns": []
+ },
+ "index_name": "cell_label",
+ "truth": {
+  "canon_version": 1,
+  "n_obs": 1687,
+  "columns": [
+   "cell_barcode",
+   "library_label",
+   "anatomical_division_label"
+  ],
+  "index_sha256": "b67278aefa798bb5ecb6a3d0224c6a4cc2ddbfd5be41e6bfba9f69aa8b020c80",
+  "column_truth": {
+   "cell_barcode": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "33a2a45b9626bc2a1a07bd8302b85ca42ca1cd6e31f2e4081c739cf412e1e8b5"
+   },
+   "library_label": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "5f85735d3febc4aeb5f6d26a49228a39653c2d83b367fa032727aa0ab3349cd5"
+   },
+   "anatomical_division_label": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "ce981ecef7d66069be230c6bfe1e5655037c822ed3d7ac36fde1a198aecce660"
+   }
+  }
+ },
+ "built": "2026-12-17",
+ "unlisted_truth": {}
+}

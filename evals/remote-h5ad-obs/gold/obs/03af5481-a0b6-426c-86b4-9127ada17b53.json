@@ -1,0 +1,209 @@
+{
+ "id": "03af5481-a0b6-426c-86b4-9127ada17b53",
+ "host": "cellxgene-cdn",
+ "url": "https://datasets.cellxgene.cziscience.com/03af5481-a0b6-426c-86b4-9127ada17b53.h5ad",
+ "head": {
+  "status": 200,
+  "bytes": 41562151,
+  "accept_ranges": "bytes",
+  "etag": "\"34dca6611eda3d6232e4568ef7a74485-5\"",
+  "last_modified": "Tue, 19 Mar 2024 13:02:42 GMT"
+ },
+ "file": {
+  "bytes": 41562151,
+  "sha256": "89669c01026fadfd9ad308e59729524234d96207cc2ba5e9c0e601cf118415f2",
+  "download_seconds": 6.1
+ },
+ "encoding": {
+  "root": {
+   "encoding_type": "anndata",
+   "encoding_version": "0.1.0"
+  },
+  "obs": {
+   "encoding_type": "dataframe",
+   "encoding_version": "0.2.0",
+   "index_key": "_index",
+   "legacy_categories": false
+  },
+  "column_encodings": {
+   "array": 3,
+   "categorical": 23,
+   "string-array": 1
+  },
+  "unlisted_columns": []
+ },
+ "index_name": null,
+ "truth": {
+  "canon_version": 1,
+  "n_obs": 2576,
+  "columns": [
+   "nCount_RNA",
+   "nFeature_RNA",
+   "author_cell_type",
+   "author_cluster_label",
+   "hca_data_portal_cellsuspension_uuid",
+   "hca_data_portal_donor_uuid",
+   "donor_id",
+   "suspension_type",
+   "assay_ontology_term_id",
+   "cell_type_ontology_term_id",
+   "development_stage_ontology_term_id",
+   "disease_ontology_term_id",
+   "self_reported_ethnicity_ontology_term_id",
+   "is_primary_data",
+   "organism_ontology_term_id",
+   "sex_ontology_term_id",
+   "tissue_ontology_term_id",
+   "tissue_type",
+   "cell_type",
+   "assay",
+   "disease",
+   "organism",
+   "sex",
+   "tissue",
+   "self_reported_ethnicity",
+   "development_stage",
+   "observation_joinid"
+  ],
+  "index_sha256": "b0feedecc19f833f0459789df0fad4830bd6a745a56d53633bc8f467740bc688",
+  "column_truth": {
+   "nCount_RNA": {
+    "kind": "int",
+    "n_null": 0,
+    "sha256": "0fe9c5a28233dfef83509d7742569f363061c3489d70869ff930e40516f2800c"
+   },
+   "nFeature_RNA": {
+    "kind": "int",
+    "n_null": 0,
+    "sha256": "5cb0801c25fc94b7f0b6b3f9da7e726780f8ddb43049fd080477a09c933add2b"
+   },
+   "author_cell_type": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "e69e8dec00d766be48b9cfef343eeb34e7570940ff423d99fe282271e147973f"
+   },
+   "author_cluster_label": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "7f363ab36f9ab3c43729dee819525748cebe2d7d2511388cbbc107f3d5c20afb"
+   },
+   "hca_data_portal_cellsuspension_uuid": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "5e3ebf2539fe79589cd6ce6e8926e6dfd361f6124b5762210a5639418268eff4"
+   },
+   "hca_data_portal_donor_uuid": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "b8922368521821c1a03ce3a88a6a8b30912ae02dd4bc2522139c304036429e49"
+   },
+   "donor_id": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "746a54b05c99439c594bf3f4c17602314c8c7a44484346d1de89d1bc0edc3d58"
+   },
+   "suspension_type": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "c282e0a28f30ffc59c69642de3fc81ef51dc5e0aa2d4aa8457453b49529c603a"
+   },
+   "assay_ontology_term_id": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "b6d7e6037eb31e6f995e118ecdab51184480e93a4912ca69e01bc076da8c667c"
+   },
+   "cell_type_ontology_term_id": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "10f1b3db0d339eca4381d1b1b56f5dc6a52880ee474d555a0d6b19f9fd98b259"
+   },
+   "development_stage_ontology_term_id": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "504fecb03c7d7142919fff7a767bddcf71fc7e756918f3f335760077a7cda6aa"
+   },
+   "disease_ontology_term_id": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "8bfb547ae548e979a5884e25193cd6b89674fb4e0fce1104f60d818dbb8559a3"
+   },
+   "self_reported_ethnicity_ontology_term_id": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "9ffb6d8caf1266b4f02e6846308ef452785bc4bb5d2cc565d17bf68ae5988abb"
+   },
+   "is_primary_data": {
+    "kind": "bool",
+    "n_null": 0,
+    "sha256": "50ba3e7445da93daca81b6c3b8a3faea17020a814e4d0a147ac6a2a807b65d16"
+   },
+   "organism_ontology_term_id": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "e72794f9020b2ba2353ba2ac182163ab36695cf2776933680acd1ca0803fcba5"
+   },
+   "sex_ontology_term_id": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "19116c5700907252c06bba7a86fe66c29f02de39273237ec9b52afd20ff11bdc"
+   },
+   "tissue_ontology_term_id": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "09dc7759e8630d9183d2a876eda556555fae0f4db4226c6e2cbdb435e7fe97ab"
+   },
+   "tissue_type": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "8776908c6eb2e28cb2ec144abbcd07c3d805d540756a4e4e328e550384c267db"
+   },
+   "cell_type": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "962a438ed7de2fd33e8babdf44d3ad4e419518cc1d22c9c383b38d37adbddca6"
+   },
+   "assay": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "2c26c568c968d646ea7b89a3f587cb9671ce09081748beda48590b5748b2d751"
+   },
+   "disease": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "88d2fac74bb6e41088fa7cab4705222309888bbae45bed7e8c55cbf55abd1011"
+   },
+   "organism": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "adfe653eb9fdd941bcad07e1654214efec439d66205351f05859024a0a25ee81"
+   },
+   "sex": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "6f8ae40e638307bc17c9de2079672391f03de62fa33eef19a6e186d31b358c04"
+   },
+   "tissue": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "06f49d345e79186c209c175053fcd6768f12c2de3b835d7e7ee755be5a71f07a"
+   },
+   "self_reported_ethnicity": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "9ffb6d8caf1266b4f02e6846308ef452785bc4bb5d2cc565d17bf68ae5988abb"
+   },
+   "development_stage": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "d08baf583c9ca2ba676b57858341cfcad98541937b907d1eb26b2a75ea7a8219"
+   },
+   "observation_joinid": {
+    "kind": "string",
+    "n_null": 0,
+    "sha256": "f7770781457350fa854d429886661046cded112b24cf8fe5eba1a12a304ac764"
+   }
+  }
+ },
+ "built": "2026-12-17",
+ "unlisted_truth": {}
+}

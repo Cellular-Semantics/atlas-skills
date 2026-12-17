@@ -1,0 +1,10 @@
+{
+ "what": "True obs of each source in sources.json, read with anndata from a full download.",
+ "built_by": "build_gold.py; anndata 0.12.19, pandas 2.3.3, h5py 3.16.0",
+ "canon_version": 1,
+ "n_sources": 37,
+ "n_failed": 0,
+ "notes": [
+  "2026-12-17: `unlisted_columns` was added to the builder after the first build. cap-project-924 was rebuilt with it; for the other 36 records it was set to [] after a range-read scan of each file's obs keys against its column-order found none."
+ ]
+}

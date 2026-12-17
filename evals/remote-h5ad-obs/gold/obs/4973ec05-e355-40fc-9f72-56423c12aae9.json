@@ -1,0 +1,203 @@
+{
+ "id": "4973ec05-e355-40fc-9f72-56423c12aae9",
+ "host": "cellxgene-cdn",
+ "url": "https://datasets.cellxgene.cziscience.com/4973ec05-e355-40fc-9f72-56423c12aae9.h5ad",
+ "head": {
+  "status": 200,
+  "bytes": 145824742,
+  "accept_ranges": "bytes",
+  "etag": "\"6a38d1467024d0c9ec95deaa44e72398-18\"",
+  "last_modified": "Tue, 19 Mar 2024 15:57:33 GMT"
+ },
+ "file": {
+  "bytes": 145824742,
+  "sha256": "dfd0d8dff134e42250350d0bb93a5825c50ff5958c375d442ae68d5e547ef64c",
+  "download_seconds": 17.2
+ },
+ "encoding": {
+  "root": {
+   "encoding_type": "anndata",
+   "encoding_version": "0.1.0"
+  },
+  "obs": {
+   "encoding_type": "dataframe",
+   "encoding_version": "0.2.0",
+   "index_key": "_index",
+   "legacy_categories": false
+  },
+  "column_encodings": {
+   "array": 1,
+   "categorical": 24,
+   "string-array": 1
+  },
+  "unlisted_columns": []
+ },
+ "index_name": null,
+ "truth": {
+  "canon_version": 1,
+  "n_obs": 10696,
+  "columns": [
+   "HTAN Parent Data File ID",
+   "HTAN Specimen ID",
+   "Cell_Type",
+   "Tumor_Type",
+   "Sample_Classification",
+   "development_stage_ontology_term_id",
+   "donor_id",
+   "self_reported_ethnicity_ontology_term_id",
+   "sex_ontology_term_id",
+   "tissue_ontology_term_id",
+   "cell_type_ontology_term_id",
+   "disease_ontology_term_id",
+   "assay_ontology_term_id",
+   "is_primary_data",
+   "organism_ontology_term_id",
+   "suspension_type",
+   "tissue_type",
+   "cell_type",
+   "assay",
+   "disease",
+   "organism",
+   "sex",
+   "tissue",
+   "self_reported_ethnicity",
+   "development_stage",
+   "observation_joinid"
+  ],
+  "index_sha256": "f36f58bbd3934faada0a952fe0f4adb1d4a4917a29272efb82a1a1960c46b23a",
+  "column_truth": {
+   "HTAN Parent Data File ID": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "19a185c739e77ebad76ba83e8e1bfd98c7aa1e3a4ce9c58df770e46bfc8402c7"
+   },
+   "HTAN Specimen ID": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "ebf2e2dd6b7baa998272f88f0a6df1c9d0496148d541b35c0c53f62c016ceaa3"
+   },
+   "Cell_Type": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "db49175c4bdcf0c9079a605eb4bcd29fd7b4ccc31f069e2ec84a8935bd70eee0"
+   },
+   "Tumor_Type": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "2599fd90f27f80e42d92084291f3a39ccdb9e6d2ee9733180eb1e969d5097571"
+   },
+   "Sample_Classification": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "d89e58bc284573ab02558e5f2d3ea968b2f1fe702f34f17a14c28b46a3fc1702"
+   },
+   "development_stage_ontology_term_id": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "72fe8c567fe50f930785c4f47d7dfa94a7397d917483b36e9c3e3fdbd278ae49"
+   },
+   "donor_id": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "faf39987f6e03bdadf5ea10130e58d66dfee3fd9b1cb963045a9d661e7c09a77"
+   },
+   "self_reported_ethnicity_ontology_term_id": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "38b4f022abed5b581102670302c3f34313bff9bc2b63c18309f69709f4726495"
+   },
+   "sex_ontology_term_id": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "05091aaec435cb74252034ccaa9b9493c33249bbf32758ff1094af315a43eb54"
+   },
+   "tissue_ontology_term_id": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "48a7255c8ccb1338fe1598734d358e114d519ec0fcc8f85abadee94f6225b710"
+   },
+   "cell_type_ontology_term_id": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "99eabbdc1bb465d7b41ee7e9fe8b45df98b6bc938659c78b313d18925a245183"
+   },
+   "disease_ontology_term_id": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "0cf33224edbd1d606a590c6bb959c873e6f9b04dfb28a0f69a8f1427d2671785"
+   },
+   "assay_ontology_term_id": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "083f8570022d234d228a62360dd1e38c0557ce5785109c2266a1bf0b3f194aeb"
+   },
+   "is_primary_data": {
+    "kind": "bool",
+    "n_null": 0,
+    "sha256": "1bf812b547c583fce8876ccbc3e5043cefbc72ba83e082c2079461baab5c5f47"
+   },
+   "organism_ontology_term_id": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "632e291e63eb0404bba337303f81e255cbb4db78e8d1dc8bcae0f8447c31f479"
+   },
+   "suspension_type": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "f2ed9458ab70f1c1f0f15ea76546c9e8461224bff6c3bb9700a52706bd93acfb"
+   },
+   "tissue_type": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "5d40af4eecad0041e77cf5feb96b11cf5b2b50af9f3d268020e7c629f2757912"
+   },
+   "cell_type": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "5454b5f49924ece63d30fccbb7ee6e3064fec281702448bf584a0eae272f844e"
+   },
+   "assay": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "b4b73d03bf1950444447d1e1b320026ffbd6533fbaa3ba9705aedb0741a7bd45"
+   },
+   "disease": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "2a76fe1123c404497888f3646403255766103aa00ed952adc3fa15755962e553"
+   },
+   "organism": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "caf31882a454dd59b79c671f2e5e8b03005f9a32680879c0bfc9b9159f65f9c2"
+   },
+   "sex": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "76bf863e754b1dd9b32ad1fc39b4a1d64221e2711314bd8574e2d64cbdab758f"
+   },
+   "tissue": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "8ad6d8b5681f5c4d73b4de8600bbcd6d775ee0f50e05a996cb66b4b91b5d17b8"
+   },
+   "self_reported_ethnicity": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "c521a84309a65832adc748063db142c54c3c8d946f64500948ce675525c4796c"
+   },
+   "development_stage": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "1e02a6f24497330b051eaedf552e21903a4e0cd358d2835873f93be6e892f33f"
+   },
+   "observation_joinid": {
+    "kind": "string",
+    "n_null": 0,
+    "sha256": "9bed402979f9b9ed2a0ff5c1f2c3106a6ce6fb8332aaf9ea2d1009a66d6fc010"
+   }
+  }
+ },
+ "built": "2026-12-17",
+ "unlisted_truth": {}
+}

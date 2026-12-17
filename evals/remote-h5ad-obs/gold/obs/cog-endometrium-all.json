@@ -1,0 +1,119 @@
+{
+ "id": "cog-endometrium-all",
+ "host": "sanger-cog",
+ "url": "https://cellgeni.cog.sanger.ac.uk/vento/reproductivecellatlas/endometrium_all.h5ad",
+ "head": {
+  "status": 200,
+  "bytes": 4270546755,
+  "accept_ranges": "bytes",
+  "etag": "\"7549972ee655922c11814eb1abf40961-272\"",
+  "last_modified": "Tue, 22 Dec 2020 14:46:54 GMT"
+ },
+ "file": {
+  "bytes": 4270546755,
+  "sha256": "c916f48524c6d0d9dffe643bd48a393c07c558b8ccf69da242000965d2639c3f",
+  "download_seconds": 496.5
+ },
+ "encoding": {
+  "root": {
+   "encoding_type": null,
+   "encoding_version": null
+  },
+  "obs": {
+   "encoding_type": "dataframe",
+   "encoding_version": "0.1.0",
+   "index_key": "_index",
+   "legacy_categories": true
+  },
+  "column_encodings": {
+   "dataset:f": 2,
+   "dataset:i": 10,
+   "group:Binary Stage,BiopsyType,Broad cell type,Cell type,CellCycle Phase,DonorID,Location,SampleID,Stage": 1
+  },
+  "unlisted_columns": []
+ },
+ "index_name": null,
+ "truth": {
+  "canon_version": 1,
+  "n_obs": 100307,
+  "columns": [
+   "SampleID",
+   "log2p1_count",
+   "percent_mito",
+   "n_genes",
+   "DonorID",
+   "BiopsyType",
+   "Location",
+   "Binary Stage",
+   "Stage",
+   "Broad cell type",
+   "Cell type",
+   "CellCycle Phase"
+  ],
+  "index_sha256": "73ec86d461a725bc2c2f35c1f0ce8658dbcf71e2c7122ae3cd92fed83c73e066",
+  "column_truth": {
+   "SampleID": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "fd9519bd24b544c0135d5646308a5a93fbded490047b071b0fef2c492de9d929"
+   },
+   "log2p1_count": {
+    "kind": "float",
+    "n_null": 0,
+    "sha256": "68e01070551f103580567ca6df222da7c7e451511f30e684f69d8a5708e48c03"
+   },
+   "percent_mito": {
+    "kind": "float",
+    "n_null": 0,
+    "sha256": "a985df9e9f208a42c7578fdd6a617519e2853bf6fe6e780ae2ce069d37eb101f"
+   },
+   "n_genes": {
+    "kind": "int",
+    "n_null": 0,
+    "sha256": "8347bb0e97cd5ab346b733df42a5eab83ed7f007ed8e1972a47a8f043d1e2a2e"
+   },
+   "DonorID": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "37d1829a7676cb0f7c461b84e150a84c43946bbb3c555089539938d30bb57918"
+   },
+   "BiopsyType": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "037d89dd939bdd843cc0f2eb9f4ccfac6d8e93d56b57f68e275b1a047277d132"
+   },
+   "Location": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "1dde286a8c9cfe6deb9196cc0f3bbc562477349ad58a25fe63d5355acb5d98de"
+   },
+   "Binary Stage": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "e646116b329a911c78ded9801f0bcf55b916dee511e6b503a8a336ea6ef0081c"
+   },
+   "Stage": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "b1ffab3fa00afe87e089a4615653635ae88c3d16069a2a7b468ba6fd87ad18d9"
+   },
+   "Broad cell type": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "664a6fc67cec497e9d1cb225991768651d613d9d6d410eae5f2f0794eaa46462"
+   },
+   "Cell type": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "1f24bd87be0f65fa2ff50b67d825ff8b97308329ba37c6ddbcc517f975aa2b7e"
+   },
+   "CellCycle Phase": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "2b94035e1a6a908d1ceb7f48d26bafa11757dbd72966373c324d1c0d2d7c76ea"
+   }
+  }
+ },
+ "built": "2026-12-17",
+ "unlisted_truth": {}
+}

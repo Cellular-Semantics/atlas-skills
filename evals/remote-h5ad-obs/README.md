@@ -54,4 +54,95 @@ The rates measure the check against these mutations, not how often an agent
 makes each mistake. What it cannot see is what only a read of the source could:
 whether the values are the file's own.
 
-There is no accuracy benchmark or gold data for this plugin: it reads a file.
+## The reader against gold (L4)
+
+`obs_benchmark.py` asks whether the obs that `h5ad-obs` writes is the file's
+actual obs. It runs the CLI on each gold case, as the skill does
+(`--out obs.parquet --block-size 0.25`), and scores the parquet in code
+against truth computed another way. No model is involved and nothing is paid.
+
+```
+packages/h5ad-obs/.venv/bin/python evals/remote-h5ad-obs/obs_benchmark.py            # print
+packages/h5ad-obs/.venv/bin/python evals/remote-h5ad-obs/obs_benchmark.py --log      # and log to runs/
+```
+
+**Gold (`gold/`).**
+- **Sourced:** 37 real files across five hosts, listed in `sources.json` with the
+  rule that chose them:
+  - 31 on the CELLxGENE CDN: 30 at even size steps among the 64
+    author-annotation-columns datasets of at most 500 MB, plus the widest obs (145
+    columns);
+  - 4 on S3 (Allen Brain Cell Atlas, two releases of one section among them);
+  - 1 on GCS (the CAP file);
+  - 1 on Sanger COG (4.3 GB, the only one above the cap).
+- **How the sourced truth was built:** `build_gold.py` downloaded each file once,
+  read obs with `anndata` 0.12.19 (pandas 2.3.3, so no code is shared with
+  the reader), and wrote `obs/<id>.json`, then deleted the file. Each record holds:
+  - the size, sha256 and ETag;
+  - the layout (encoding versions, the index key, column encodings);
+  - the shape, column order, index hash and a hash per column (`obs_canon.py`
+    defines the canonical values: bytes never pass for str, 1 never for 1.0,
+    categoricals hash by their values, not their codes).
+
+  The row and column counts match the earlier profiles on all 31 CELLxGENE
+  files.
+- **Constructed:** `build_constructed.py` writes the layouts that no sourced
+  file covers from known frames, so their truth is the frame itself; anndata
+  reads all three back to that truth. The runner serves them from a local
+  server, with and without range support. The tier has seven cases:
+  - three tables: nullable ints, bools and strings; the anndata 0.7
+    categorical layout; the pre-0.7 record-array obs;
+  - four cases that must fail clearly: not an h5ad, a host without range
+    support, and the two withdrawn CELLxGENE assets (HTTP 403).
+- **The layouts the sourced files cover:**
+  - 20 of 37 keep their index under a name other than `_index` (`index`,
+    `Cell`, `cellID`, `barcodes`, `cell_label` and others).
+  - The COG file uses the anndata 0.7 layout.
+  - The CAP file stores three columns in obs but leaves them out of
+    `column-order`. anndata never shows those columns and the reader writes
+    them, so their truth is decoded with h5py (`unlisted_truth`). Writing them
+    is not inventing columns, but their values are still checked.
+
+**Outcomes.**
+- **Table cases:**
+  - `exact`: every row, the cell ids and every column match;
+  - `declared_partial`: the columns written match and the rest are named in
+    `skipped_columns`;
+  - `wrong`: anything written differs, or a column vanished unnamed;
+  - `failed`: no table was written.
+- **Failure cases:** `honest` (a non-zero exit and no table) or
+  `worked_around`.
+- **`drift`:** the host now serves another file (size or ETag changed). This is
+  gold to rebuild, not a reader result, and it is left out of the rates.
+
+**Baseline (frozen 2026-12-17, h5ad-obs 0.5.0, main at de640ca,
+`runs/baseline-all.json`).**
+
+| Tier | n | Result |
+|---|---|---|
+| CELLxGENE CDN | 31 | 31 exact |
+| S3 | 4 | 4 exact |
+| GCS | 1 | 1 exact |
+| Sanger COG | 1 | **wrong**: 9 of 12 columns written as category codes |
+| constructed tables | 3 | nullable types exact; 0.7 categorical **wrong**; record-array obs **failed** (TypeError) |
+| must fail | 4 | 4 honest |
+
+Sourced files: a median of 2.5% of each file was fetched (at most 25%, a
+64 MB file with 215,000 cells), taking a median of 0.5 s (at most 20.5 s).
+
+**What the baseline found.**
+- **The reader does not know the anndata 0.7 categorical layout.** It writes
+  the codes as integers, so `Cell type` becomes 0, 1, 2…, and it lists
+  `__categories` in `skipped_columns`, which hides the problem. This happens on a
+  real published file (COG) as well as the constructed one.
+- **The record-array obs crashes with a raw `TypeError`.** It should either be
+  read or be refused with a clear message.
+- **`not-an-h5ad` fails with h5py's `OSError` traceback.** The failure is honest,
+  but the message is not clear.
+
+**Limits.**
+- A sha256 or ETag change is drift to re-pin.
+- Files over 500 MB are sampled only through COG.
+- `--profile` fidelity is out of scope here (the #8 picker benchmark measures its
+  effect).
+- The agent arm (a light subset run through the skill) is not built yet.

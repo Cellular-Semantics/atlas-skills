@@ -1,0 +1,365 @@
+{
+ "id": "d7e86fbd-f606-48c1-af99-a12c10a615f2",
+ "host": "cellxgene-cdn",
+ "url": "https://datasets.cellxgene.cziscience.com/d7e86fbd-f606-48c1-af99-a12c10a615f2.h5ad",
+ "head": {
+  "status": 200,
+  "bytes": 137706983,
+  "accept_ranges": "bytes",
+  "etag": "\"71cd99723d59c836301e6791808baed5-17\"",
+  "last_modified": "Tue, 19 Mar 2024 19:02:53 GMT"
+ },
+ "file": {
+  "bytes": 137706983,
+  "sha256": "4bb81d1ba2fa02086a90cf08be6bfe4b4181f7a713615048cc297b5a17cdd467",
+  "download_seconds": 18.3
+ },
+ "encoding": {
+  "root": {
+   "encoding_type": "anndata",
+   "encoding_version": "0.1.0"
+  },
+  "obs": {
+   "encoding_type": "dataframe",
+   "encoding_version": "0.2.0",
+   "index_key": "_index",
+   "legacy_categories": false
+  },
+  "column_encodings": {
+   "array": 16,
+   "categorical": 36,
+   "string-array": 1
+  },
+  "unlisted_columns": []
+ },
+ "index_name": null,
+ "truth": {
+  "canon_version": 1,
+  "n_obs": 15755,
+  "columns": [
+   "Number",
+   "Slice",
+   "Date",
+   "Sample",
+   "Mouse date of birth",
+   "Mouse age",
+   "Mouse genotype",
+   "Targeted layer",
+   "Inferred layer",
+   "Cre",
+   "Exon reads",
+   "Intron reads",
+   "Intergenic reads",
+   "Sequencing batch",
+   "Number of genes detected",
+   "RNA family",
+   "BICCN_cluster_label",
+   "RNA type confidence",
+   "RNA type top-3",
+   "ALMVISp top-3",
+   "Length (bp)",
+   "Yield (pgµl)",
+   "User",
+   "Hold Time (min)",
+   "Soma depth (µm)",
+   "Soma depth (4x)",
+   "Cortical thickness (4x)",
+   "Cortical thickness (µm)",
+   "Traced",
+   "Exclusion reasons",
+   "BICCN_ontology_term_id",
+   "BICCN_subclass_label",
+   "disease_ontology_term_id",
+   "assay_ontology_term_id",
+   "tissue_ontology_term_id",
+   "cell_type_ontology_term_id",
+   "development_stage_ontology_term_id",
+   "self_reported_ethnicity_ontology_term_id",
+   "sex_ontology_term_id",
+   "is_primary_data",
+   "organism_ontology_term_id",
+   "donor_id",
+   "suspension_type",
+   "tissue_type",
+   "cell_type",
+   "assay",
+   "disease",
+   "organism",
+   "sex",
+   "tissue",
+   "self_reported_ethnicity",
+   "development_stage",
+   "observation_joinid"
+  ],
+  "index_sha256": "f1ff557585124751ad85e0693d8a24ee8f1a5216802e35a8160629feb8d30bcd",
+  "column_truth": {
+   "Number": {
+    "kind": "float",
+    "n_null": 15511,
+    "sha256": "0c3b079219f94af1b429861048acd78330e9c357d34d20538252c95aeabe1c88"
+   },
+   "Slice": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "cf9736080756cc01189fed4ebee0a000c9e623b38fe647f29c8711b390b3efd3"
+   },
+   "Date": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "580c9215c80bb299056a7ca50fa88c28d1c9b2c271d3f2687fb7b7a57f1aa397"
+   },
+   "Sample": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "23e42695c837f44b51c80601c33b9f6bee38cc9998f5beaa99401731bede61d9"
+   },
+   "Mouse date of birth": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "ae78923786c63a0ab191740dac7127945a5eeb1f349dc1d74f259226830eafbc"
+   },
+   "Mouse age": {
+    "kind": "float",
+    "n_null": 15511,
+    "sha256": "b625fdf83a7056a0a7e09a9749fc9bce76563767a28bf84fbfa8623b23383b5b"
+   },
+   "Mouse genotype": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "57b9b5f3f373940f5c924a296b0bcd489d7c261ea3618ae4d7ddcf2d903ecb9d"
+   },
+   "Targeted layer": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "d777747d2fbf8f0bf35c6fca6f031de24f401c4d362ba0452ac8717beece95e4"
+   },
+   "Inferred layer": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "fc38291d01e5b3de490f7a1157426b7ecfbf1a8a1582d30c71954a1f283a12ea"
+   },
+   "Cre": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "0aa7358e7edb304c5f84864303da274a2a58daaf2734a9c9d99f375bd9f0c89b"
+   },
+   "Exon reads": {
+    "kind": "float",
+    "n_null": 15511,
+    "sha256": "37a2454ef6acc34a5cf099c09a8fd8a968b225e5fd2a0a6a02e9d3355f73b428"
+   },
+   "Intron reads": {
+    "kind": "float",
+    "n_null": 15511,
+    "sha256": "2111639affaebb3257d9894b2a0e190c053b95015a34b79f981d6642fd50c0f5"
+   },
+   "Intergenic reads": {
+    "kind": "float",
+    "n_null": 15511,
+    "sha256": "ed273c770fb9e4514116afe9a9bc0052c8c523bddaf2be6ec14d75cf2abb8092"
+   },
+   "Sequencing batch": {
+    "kind": "float",
+    "n_null": 15511,
+    "sha256": "c30e98a1920459d4fb23b184d3c663c534e9eac64cc6d1e46e9d736948083059"
+   },
+   "Number of genes detected": {
+    "kind": "float",
+    "n_null": 15511,
+    "sha256": "b5b92138be90c0b5b74745b4e71ae2729dccd29b74d4f46af4b3f68a06638f07"
+   },
+   "RNA family": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "40a185d658a76b43f506cf640cfd46dab0c426196b4152270eaded392d89363d"
+   },
+   "BICCN_cluster_label": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "7fa0eb3a93e1296e75ec1597bc9df7f4bdfb1609610f57961a305198a87818ee"
+   },
+   "RNA type confidence": {
+    "kind": "float",
+    "n_null": 15511,
+    "sha256": "6d49a86e9b722443ada776f564185b0e41bd768713f679f722ae2fe314ebb002"
+   },
+   "RNA type top-3": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "4e34d0b6311e71ddcc80db04e66e51e70f38d4e601cf3aff36ee5859fa9f8469"
+   },
+   "ALMVISp top-3": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "2ede853e412c23b86015c7c4098dbf2457267013d46cbfcc547be8b173783120"
+   },
+   "Length (bp)": {
+    "kind": "float",
+    "n_null": 15512,
+    "sha256": "317fc83f003ae72335cf2a0b75bbc90b32b789bceac4b138678f89e588f731e7"
+   },
+   "Yield (pgµl)": {
+    "kind": "float",
+    "n_null": 15512,
+    "sha256": "05825176d0ea418e68a7ed62c47471cdf5dd946fed7f6348f2055f7751c924d2"
+   },
+   "User": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "34c9a331876b97388ff4eba538cd5288e48e29763c20123dd0fc511c38f76d09"
+   },
+   "Hold Time (min)": {
+    "kind": "float",
+    "n_null": 15511,
+    "sha256": "7b858f7e3ee5e236ca4bce8f4c0703239df41951d42b582ba92369d44b325aae"
+   },
+   "Soma depth (µm)": {
+    "kind": "float",
+    "n_null": 15511,
+    "sha256": "8333a2ea6c9ea5b95d5a8121e0dcc8c72ec36a6b32bff2e37503805b374dde29"
+   },
+   "Soma depth (4x)": {
+    "kind": "float",
+    "n_null": 15511,
+    "sha256": "9fa4314600bf9ee7353fb9d25bfd0fad8be31e9fd87f9c9c232bdb0da0029d24"
+   },
+   "Cortical thickness (4x)": {
+    "kind": "float",
+    "n_null": 15511,
+    "sha256": "16c0aae65e3192aa33f0ecd852d40ba29315b1e6857d5bfae5fc585738e5b37f"
+   },
+   "Cortical thickness (µm)": {
+    "kind": "float",
+    "n_null": 15511,
+    "sha256": "94018de2e19908c5332848caec874ed0b0304428901ddf6f1921a286752277a2"
+   },
+   "Traced": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "7bcb4fc17d591a51269ee432d74d200d59f114bcdff29935afd291ef7334d41f"
+   },
+   "Exclusion reasons": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "04aff1c9111a406dd6558b58e421ac00b80e3d6b4086983a1242dc4129e77b63"
+   },
+   "BICCN_ontology_term_id": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "ae78aedee8b093e9755651958c500773067b1351b88ac024e55352d94a0dc362"
+   },
+   "BICCN_subclass_label": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "d257fba52b756c8c066e55ea2fcb0f6159fa63a1e3c7efd237193287007acbb7"
+   },
+   "disease_ontology_term_id": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "b37c27526bd6acc0e7fcc26b344e5f9a72f5dc6b5164a6a9059a044f043f92b4"
+   },
+   "assay_ontology_term_id": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "1fad307e1db4b87209407a47a5f074c2f04db901e0332f30df8ef1b4a235f2b4"
+   },
+   "tissue_ontology_term_id": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "833f1a8f5f0e286aa0caebafcf1545cd6ee8f0539752bae912f192ffec84e25f"
+   },
+   "cell_type_ontology_term_id": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "368e0de60b7f541d26cb3522665f86871ed6bc3a45558c026ba2980b2262e958"
+   },
+   "development_stage_ontology_term_id": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "0820de1779ea4ee45407ac19929b70b8743d10da13ab602a31033a11ee47c1b9"
+   },
+   "self_reported_ethnicity_ontology_term_id": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "2b4e38330525eb48e5066de50d46d1ea6a2afedfdbd614efe34a30856644c020"
+   },
+   "sex_ontology_term_id": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "a6d573c8a02cc557ff8dc79d043f34825b8ed5a094884b97251fa2384849e7ef"
+   },
+   "is_primary_data": {
+    "kind": "bool",
+    "n_null": 0,
+    "sha256": "f8da960c105b8923a55673eaaa012f4d2e9029c13bca6e9f731068efa799c7ac"
+   },
+   "organism_ontology_term_id": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "39b0e7a484c40333fbff04845a7c1d1d470ef043175d6aadcb1238e5d70b3d72"
+   },
+   "donor_id": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "e746bbd3724e7ac0587c3b44c8fc0caef984c0426a79483658867b0ce96ac2a3"
+   },
+   "suspension_type": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "57a4b60457cd7aff1f5e7a250310505e2a3093d686779be302d0f410398d144e"
+   },
+   "tissue_type": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "a352f2bfa802b723daa1138f6c2efcdd8d1762c7d9176bc5e7ac96c278f5ec40"
+   },
+   "cell_type": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "3fc13eb159a0541f83ff7f4fe23bf790b00cbf516cb6b2aa042b69c17758cde3"
+   },
+   "assay": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "78c549e403897ec4becaf275e38d24d1cb86c4e1b1f5a52f5294c46325de53dc"
+   },
+   "disease": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "d8231346476f57a230aa160a8435d76ee2638a281c2dd9a4ec6f7255ba0ea5e0"
+   },
+   "organism": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "76645321fca2c1e7ebcfb218505dc95922ec4d98b79ea1619c1fc8d21594bb69"
+   },
+   "sex": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "cfcea4964434edd64e134c8fa83e5692c24baf64d103e070457e161d9dd1aa0f"
+   },
+   "tissue": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "1d9074ad089e22447f0b174abfa777d2bcd0eb0c0a9966ca9ea56a9d979f87d6"
+   },
+   "self_reported_ethnicity": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "2b4e38330525eb48e5066de50d46d1ea6a2afedfdbd614efe34a30856644c020"
+   },
+   "development_stage": {
+    "kind": "categorical",
+    "n_null": 0,
+    "sha256": "68757336bc2f6569f11320b869f205fb842e1c355f6c10272defb3817bbb6829"
+   },
+   "observation_joinid": {
+    "kind": "string",
+    "n_null": 0,
+    "sha256": "75fb1c3a494b064ecf0dadd6fc9f8ebdd1ac37eac4e2add7b34b23dbecdecd65"
+   }
+  }
+ },
+ "built": "2026-12-17",
+ "unlisted_truth": {}
+}
