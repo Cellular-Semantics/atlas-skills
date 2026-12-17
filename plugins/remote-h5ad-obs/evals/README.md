@@ -73,3 +73,16 @@ not know it. The prompt and graders are unchanged.
 
 Two single runs, not a distribution: a later 0.91 is possible if an agent reaches
 for `curl` anyway.
+
+**After L1 (2026-12-17, plugin 0.4.0, h5ad-obs 0.4.0 from its released tag, main
+at 20e3284, Claude Code 2.1.351, one run, $0.16, 43 s).** 0.4.0 adds schema checks
+on every JSON output, an `index` field in the read summary, `profile_format` in the
+profile and `jsonschema` as a dependency (#124). The prompt and graders are
+unchanged.
+
+| Case | Score | Failing graders |
+|---|---|---|
+| `reads-obs-without-download` | 1.00 | none |
+
+One `h5ad-obs` call, from the pin, with `--out`; no `curl`, `wget`, `WebFetch` or
+whole-file read. Three 1.00 runs across two releases, still not a distribution.
