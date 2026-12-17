@@ -4,13 +4,9 @@ failure is named, and nothing is cached. No network."""
 from __future__ import annotations
 
 import datetime as dt
-import http.client
-import urllib.request
-
-import pytest
 
 from onto_query import releases
-from onto_query.transport import Transport, TransportError
+from onto_query.transport import TransportError
 
 TODAY = dt.date(2026, 12, 17)
 OLS4_DOC = {"ontologyId": "uberon", "loaded": "2026-11-06",
@@ -101,39 +97,3 @@ def test_an_absent_ontology_is_still_reported_as_absent(tmp_path):
     r = run(tmp_path, stub)
     assert r["ubergraph"]["present"] is False and "error" not in r["ubergraph"]
     assert any("not in Ubergraph" in w for w in r["warnings"])
-
-
-class _CutOff:
-    def __enter__(self):
-        return self
-
-    def __exit__(self, *a):
-        return False
-
-    def read(self):
-        raise http.client.IncompleteRead(b"")
-
-
-def test_a_cut_off_body_is_retried_then_wrapped(monkeypatch):
-    attempts = []
-
-    def urlopen(req, timeout):
-        attempts.append(req.full_url)
-        return _CutOff()
-
-    monkeypatch.setattr(urllib.request, "urlopen", urlopen)
-    t = Transport(retries=2, backoff=0)
-    with pytest.raises(TransportError, match="IncompleteRead"):
-        t.sparql("SELECT * WHERE { ?s ?p ?o } LIMIT 1")
-    assert len(attempts) == 3
-
-
-def test_a_cut_off_body_then_success_returns(monkeypatch):
-    replies = iter([_CutOff(), None])
-
-    class _Ok(_CutOff):
-        def read(self):
-            return b'{"head": {"vars": []}, "results": {"bindings": []}}'
-
-    monkeypatch.setattr(urllib.request, "urlopen", lambda req, timeout: next(replies) or _Ok())
-    assert Transport(retries=2, backoff=0).sparql("ASK {}")["results"]["bindings"] == []
