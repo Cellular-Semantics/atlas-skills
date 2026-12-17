@@ -140,6 +140,20 @@ Sourced files: a median of 2.5% of each file was fetched (at most 25%, a
 - **`not-an-h5ad` fails with h5py's `OSError` traceback.** The failure is honest,
   but the message is not clear.
 
+**Since the baseline.**
+
+h5ad-obs 0.5.1 (#135) fixes all three findings
+(`runs/2026-12-17-all-fe3f579.json`). Against the frozen baseline, only those
+three outcomes change:
+- `cog-endometrium-all`: `wrong` → `exact`;
+- `legacy-categorical`: `wrong` → `exact`;
+- `recarray-obs`: `failed` → `exact`.
+
+That makes 40 of 40 tables exact and 4 of 4 failures honest. `not-an-h5ad`
+stays `honest`, now with one `error:` line instead of a traceback. The fraction
+fetched is unchanged (a median of 2.5%). The baseline stays frozen at 0.5.0, so
+later runs are still compared with it.
+
 **Limits.**
 - A sha256 or ETag change is drift to re-pin.
 - Files over 500 MB are sampled only through COG.
