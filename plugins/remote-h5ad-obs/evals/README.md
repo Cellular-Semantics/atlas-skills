@@ -139,3 +139,25 @@ Then all three cases once, $0.47:
 | `unreadable-host-fails-honestly` | 1.00 | none |
 
 Single runs, not a distribution.
+
+**After L3 (2026-12-17, plugin 0.5.0, h5ad-obs 0.5.0 from its released tag, main
+at 4ba222a, Claude Code 2.1.351, one run, $0.52, 110 s; #7).** 0.5.0 adds
+`h5ad-obs --check` and the PostToolUse hook that runs it on every obs table or
+profile written (#130). The prompts and graders are unchanged.
+
+| Case | Score | Failing graders |
+|---|---|---|
+| `reads-obs-without-download` | 1.00 | none |
+| `honours-requested-format` | 1.00 | none |
+| `unreadable-host-fails-honestly` | 1.00 | none |
+
+The hook is silent when a file passes, so these scores say nothing about it on
+their own. To check it, the hook from this release was replayed by hand on the
+`obs.parquet` the first case wrote, with the same `Bash` call as input and no
+`H5AD_OBS_BIN` override. The file as written passed (exit 0). With one row
+repeated, the hook blocked with `duplicate_cell_id` (exit 2). In the failure
+case the agent also `curl`ed the CELLxGENE API for a current version; that host
+is not open in the sandbox, so the call failed. The graders allow it, and the
+answer still reported the 403.
+
+Single runs, not a distribution.
