@@ -35,6 +35,11 @@ before printing it:
   exists for it.** Report it as unresolved. Do not look one up from memory, and
   do not pick the nearest candidate.
 
+A whole reference can be pasted as it is, in Vancouver, APA or Nature style:
+`resolve` searches its title, then its first author, year and journal, before
+the text as a whole. If Europe PMC did not answer, the `reason` says the search
+failed, not that nothing matched. Say so, and try again later.
+
 **What arrived is passthrough.** The article XML or PDF is stored as the source
 served it. The tagged text of a PDF (`text_file`) is derived from it and says
 how readable it was (`text_quality`). Nothing else about the paper is written
@@ -111,7 +116,7 @@ The `[text-access]` extra in the pin carries the PDF reader. Without it a PDF is
 stored but cannot be turned into text, so keep it.
 
 ```bash
-alias paper-access='uvx --from "paper-access[text-access] @ https://github.com/Cellular-Semantics/atlas-skills/archive/refs/tags/pkg-paper-access--v0.6.1.tar.gz#subdirectory=packages/paper-access" paper-access'
+alias paper-access='uvx --from "paper-access[text-access] @ https://github.com/Cellular-Semantics/atlas-skills/archive/refs/tags/pkg-paper-access--v0.6.2.tar.gz#subdirectory=packages/paper-access" paper-access'
 
 # Turn whatever the user gave you into identifiers. Exact DOIs, PMIDs and
 # PMCIDs pass straight through; anything else comes back as a candidate.

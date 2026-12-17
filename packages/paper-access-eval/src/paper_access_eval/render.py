@@ -35,6 +35,17 @@ def style_for(key: str) -> str:
     return STYLES[zlib.crc32(key.encode()) % len(STYLES)]
 
 
+def rendered_style(ref: dict, style: str) -> str:
+    """The style :func:`render` really produces: a style that needs a field the
+    entry lacks falls back to ``short``. Every chimera is short, whatever its
+    case says, because its volume and pages are dropped."""
+    if style == "journal" and ref.get("volume") and ref.get("pages"):
+        return "journal"
+    if style == "full" and ref.get("volume"):
+        return "full"
+    return "short"
+
+
 def render(ref: dict, style: str) -> str:
     """The citation string for one reference entry, in one style.
 
@@ -46,9 +57,10 @@ def render(ref: dict, style: str) -> str:
     title = clean_title(ref["title"])
     journal = ref.get("journal") or ""
     year = ref.get("year")
-    if style == "journal" and ref.get("volume") and ref.get("pages"):
+    style = rendered_style(ref, style)
+    if style == "journal":
         return f"{last} et al., {journal} {year};{ref['volume']}:{ref['pages']}"
-    if style == "full" and ref.get("volume"):
+    if style == "full":
         issue = f"({ref['issue']})" if ref.get("issue") else ""
         pages = f":{ref['pages']}" if ref.get("pages") else ""
         return f"{ref['authors'].strip()} {title}. {journal}. {year};{ref['volume']}{issue}{pages}."

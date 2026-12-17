@@ -21,7 +21,7 @@ from typing import Any
 import httpx
 
 from . import asta as asta_module
-from . import pdftext, sources, store
+from . import citation, pdftext, sources, store
 from .errors import PaperAccessError
 from .ids import DOI_RE, Identifier, looks_exact, normalise_doi, now, parse_id
 from .record import Attempt, Availability, LocalSource
@@ -52,7 +52,10 @@ def resolve(
 
     An exact identifier is taken as given and costs nothing. Anything else is
     searched, and comes back as candidates for a person to confirm — never as
-    an answer. Two papers by the same group in the same year on the same tissue
+    an answer. A pasted reference is searched by its parts (title, then first
+    author, year and journal) before it is searched whole, because Europe PMC
+    needs every term to match and a full reference's volume and pages match
+    nothing (:mod:`.citation`). The first search with any hit is the answer. Two papers by the same group in the same year on the same tissue
     is the normal case in this literature.
 
     Returns:
@@ -70,12 +73,35 @@ def resolve(
 
     owned = client is None
     active = client or httpx.Client(timeout=60, follow_redirects=True)
+    found: list[dict[str, Any]] = []
+    failures: list[str] = []
     try:
-        found = sources.search_candidates(text, active, limit=limit)
+        for query in citation.queries(text):
+            try:
+                found = sources.search_candidates(query, active, limit=limit)
+            except httpx.HTTPError as exc:
+                logger.info("candidate search failed for %r: %s", query, exc)
+                failures.append(
+                    f"HTTP {exc.response.status_code}"
+                    if isinstance(exc, httpx.HTTPStatusError)
+                    else type(exc).__name__
+                )
+                continue
+            if found:
+                break
     finally:
         if owned:
             active.close()
 
+    if not found and failures:
+        return {
+            "input": raw,
+            "status": "unresolved",
+            "reason": (
+                f"Europe PMC search failed ({failures[-1]}); this is not a 'no "
+                "match': try again later, or give a DOI, a PMID or a PMCID"
+            ),
+        }
     if not found:
         return {
             "input": raw,

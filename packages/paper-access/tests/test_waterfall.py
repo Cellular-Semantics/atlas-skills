@@ -378,6 +378,84 @@ def test_resolve_says_so_when_it_finds_nothing(net):
     assert waterfall.resolve("nonsense query")["status"] == "unresolved"
 
 
+# -- a pasted reference (#77) -------------------------------------------
+
+FULL_REFERENCE = (
+    "Yao Z, van Velthoven CTJ, Kunst M, et al. A high-resolution transcriptomic "
+    "atlas of cell types in the whole mouse brain. Nature. 2023;624(7991):317-332."
+)
+
+
+def _scripted_search(answers):
+    """A client whose Europe PMC search answers each query by the first matching
+    predicate, and records the queries it was sent."""
+    sent: list[str] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        query = request.url.params["query"]
+        sent.append(query)
+        for matches, response in answers:
+            if matches(query):
+                return response
+        return httpx.Response(200, json=EPMC_MISS)
+
+    return _REAL_CLIENT(transport=httpx.MockTransport(handler)), sent
+
+
+def test_resolve_searches_a_full_reference_by_its_title_not_whole():
+    client, sent = _scripted_search(
+        [(lambda q: q.startswith("TITLE:"), httpx.Response(200, json=EPMC_HIT))]
+    )
+    result = waterfall.resolve(FULL_REFERENCE, client=client)
+    assert result["status"] == "candidates"
+    assert result["candidates"][0]["doi"] == DOI
+    assert sent == [
+        'TITLE:"A high resolution transcriptomic atlas of cell types in the whole mouse brain"'
+        " AND PUB_YEAR:2023"
+    ]
+
+
+def test_resolve_falls_back_to_the_whole_text_when_the_parts_find_nothing():
+    client, sent = _scripted_search(
+        [(lambda q: q == FULL_REFERENCE, httpx.Response(200, json=EPMC_HIT))]
+    )
+    result = waterfall.resolve(FULL_REFERENCE, client=client)
+    assert result["status"] == "candidates"
+    assert [q[:6] for q in sent[:3]] == ["TITLE:", "TITLE:", "AUTH:\""]
+    assert sent[3:] == [FULL_REFERENCE]
+
+
+def test_resolve_does_not_call_an_outage_no_match():
+    client, sent = _scripted_search([(lambda q: True, httpx.Response(503, text="down"))])
+    result = waterfall.resolve(FULL_REFERENCE, client=client)
+    assert result["status"] == "unresolved"
+    assert "HTTP 503" in result["reason"]
+    assert "not a 'no match'" in result["reason"]
+    assert len(sent) == 4  # every search was tried before giving up
+
+
+def test_resolve_takes_a_later_search_that_answers_after_one_that_failed():
+    client, _ = _scripted_search(
+        [
+            (lambda q: q.startswith("TITLE:") and "PUB_YEAR" in q, httpx.Response(503)),
+            (lambda q: q.startswith("TITLE:"), httpx.Response(200, json=EPMC_HIT)),
+        ]
+    )
+    result = waterfall.resolve(FULL_REFERENCE, client=client)
+    assert result["status"] == "candidates"
+    assert "value" not in result
+
+
+def test_resolve_with_every_search_empty_and_none_failed_is_a_plain_no_match():
+    client, _ = _scripted_search([])
+    result = waterfall.resolve(FULL_REFERENCE, client=client)
+    assert result == {
+        "input": FULL_REFERENCE,
+        "status": "unresolved",
+        "reason": "no Europe PMC match; give a DOI, a PMID or a PMCID",
+    }
+
+
 # -- adopting a supplied file -------------------------------------------
 
 

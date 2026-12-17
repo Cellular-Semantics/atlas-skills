@@ -14,7 +14,8 @@ Reported:
 - recall: right identifiers over cases that have a gold;
 - F1 of the two;
 - the false-match rate: identifiers given over gold-null cases;
-- the same by stratum, and the lift over the lookup alone, where the lookup's
+- the same by stratum and by citation style (shorthand, author-journal-locator,
+  full reference), and the lift over the lookup alone, where the lookup's
   answer is its first candidate (what a caller who just takes the top hit gets).
 
 **Availability.** What was observed for a paper is ``{"route": ..., "pointed":
@@ -37,11 +38,24 @@ from __future__ import annotations
 from collections import defaultdict
 from typing import Any
 
+from .render import rendered_style
+
 BYTE_ROUTES = ("europepmc", "preprint_server", "unpaywall", "manual")
 JATS_ROUTES = ("europepmc", "preprint_server")
 
 
 # ── Resolution ──────────────────────────────────────────────────────────────
+
+
+def style_of(case: dict) -> str:
+    """How the case's citation is written: ``short``, ``journal`` or ``full``.
+
+    Reported apart because the lookup does so differently on each (#77): a full
+    reference pasted whole into Europe PMC matched nothing at all.
+    """
+    if "reference" not in case:
+        return case.get("style") or "unknown"
+    return rendered_style(case["reference"], case["style"])
 
 
 def baseline_answer(case: dict) -> dict | None:
@@ -102,13 +116,14 @@ def summarise_resolution(rows: list[dict], cases: dict[str, dict]) -> dict:
     """``rows`` are ``{"id", "answer"}``; unscored rows (errors, voids) are left out."""
     counts: dict[str, int] = defaultdict(int)
     by_stratum: dict[str, dict] = defaultdict(lambda: {"n": 0, "passed": 0})
+    by_style: dict[str, dict] = defaultdict(lambda: {"n": 0, "passed": 0})
     for row in rows:
         case = cases[row["id"]]
         passed, outcome = score_resolution(case, row["answer"])
         counts[outcome] += 1
-        stratum = by_stratum[case["stratum"]]
-        stratum["n"] += 1
-        stratum["passed"] += passed
+        for group in (by_stratum[case["stratum"]], by_style[style_of(case)]):
+            group["n"] += 1
+            group["passed"] += passed
     gold_n = counts["correct"] + counts["wrong"] + counts["missed"]
     null_n = counts["false_match"] + counts["correct_none"]
     given_n = counts["correct"] + counts["wrong"] + counts["false_match"]
@@ -120,6 +135,7 @@ def summarise_resolution(rows: list[dict], cases: dict[str, dict]) -> dict:
         **_prf(counts["correct"], given_n, gold_n),
         "false_match_rate": _r(counts["false_match"] / null_n) if null_n else None,
         "by_stratum": {k: v for k, v in sorted(by_stratum.items())},
+        "by_style": {k: v for k, v in sorted(by_style.items())},
     }
 
 

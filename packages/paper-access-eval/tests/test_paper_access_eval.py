@@ -40,8 +40,11 @@ def test_the_style_depends_only_on_the_case_id():
 
 # ── scoring: resolution ─────────────────────────────────────────────────────
 
-GOLD = {"gold": {"pmid": "123", "doi": "10.1/x"}, "stratum": "top1"}
-NULL = {"gold": None, "stratum": "null-candidates"}
+CITED = {"authors": "Doe J.", "title": "A title", "journal": "Cell", "year": 2020,
+       "volume": "1", "issue": None, "pages": "1-2"}
+GOLD = {"gold": {"pmid": "123", "doi": "10.1/x"}, "stratum": "top1",
+        "reference": CITED, "style": "short"}
+NULL = {"gold": None, "stratum": "null-candidates", "reference": CITED, "style": "short"}
 
 
 def test_right_identifier_by_pmid_or_by_doi():
@@ -83,6 +86,38 @@ def test_refusing_everything_gets_no_recall_and_no_false_match():
     cases = {"a": GOLD, "d": NULL}
     s = metrics.summarise_resolution([{"id": i, "answer": None} for i in cases], cases)
     assert s["recall"] == 0.0 and s["false_match_rate"] == 0.0 and s["precision"] is None
+
+
+def test_results_are_reported_by_the_style_the_citation_is_written_in():
+    full = {**GOLD, "style": "full"}
+    journal = {**GOLD, "style": "journal"}
+    cases = {"a": full, "b": full, "c": journal, "d": NULL}
+    rows = [
+        {"id": "a", "answer": {"pmid": "123"}},
+        {"id": "b", "answer": None},
+        {"id": "c", "answer": {"pmid": "123"}},
+        {"id": "d", "answer": None},
+    ]
+    s = metrics.summarise_resolution(rows, cases)
+    assert s["by_style"] == {
+        "full": {"n": 2, "passed": 1},
+        "journal": {"n": 1, "passed": 1},
+        "short": {"n": 1, "passed": 1},
+    }
+
+
+def test_a_style_without_the_fields_it_needs_is_reported_as_the_shorthand_it_became():
+    bare = {**CITED, "volume": None, "pages": None}
+    for style in render.STYLES:
+        assert render.rendered_style(bare, style) == "short"
+    assert render.rendered_style({**CITED, "pages": None}, "journal") == "short"
+    assert render.rendered_style({**CITED, "pages": None}, "full") == "full"
+
+
+def test_every_chimera_is_written_as_a_shorthand():
+    for c in data.cases("resolution").values():
+        if c["gold"] is None:
+            assert metrics.style_of(c) == "short"
 
 
 # ── scoring: availability ───────────────────────────────────────────────────
