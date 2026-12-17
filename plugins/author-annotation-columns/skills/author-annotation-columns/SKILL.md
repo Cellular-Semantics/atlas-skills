@@ -52,12 +52,12 @@ This is the whole shape of the skill, and the ordering matters.
 
 ```sh
 # 1. one remote read -- this is the expensive step, so do it once
-uvx --from "h5ad-obs[parquet] @ https://github.com/Cellular-Semantics/atlas-skills/archive/refs/tags/pkg-h5ad-obs--v0.3.2.tar.gz#subdirectory=packages/h5ad-obs" \
+uvx --from "h5ad-obs[parquet] @ https://github.com/Cellular-Semantics/atlas-skills/archive/refs/tags/pkg-h5ad-obs--v0.4.0.tar.gz#subdirectory=packages/h5ad-obs" \
     h5ad-obs <url> --out obs.parquet --block-size 0.25
 
 # 2. profile the file you just pulled -- free, no network. The full pinned
 #    command again: a bare `h5ad-obs` runs whatever is on PATH, if anything.
-uvx --from "h5ad-obs[parquet] @ https://github.com/Cellular-Semantics/atlas-skills/archive/refs/tags/pkg-h5ad-obs--v0.3.2.tar.gz#subdirectory=packages/h5ad-obs" \
+uvx --from "h5ad-obs[parquet] @ https://github.com/Cellular-Semantics/atlas-skills/archive/refs/tags/pkg-h5ad-obs--v0.4.0.tar.gz#subdirectory=packages/h5ad-obs" \
     h5ad-obs obs.parquet --profile text > profile.txt
 ```
 
@@ -81,8 +81,10 @@ an order of magnitude with CDN cache state. Bytes are stable.)
 `--profile` also accepts `.csv` and `.tsv`, and works on any obs table, not only
 one this tool wrote.
 
-Requires `h5ad-obs` **v0.3.0 or later** — earlier versions do not emit the
-measurement column, and both pickers read it.
+Requires `h5ad-obs` **v0.4.0 or later** (profile format 1; `h5ad-obs --version`
+prints it). Earlier versions do not emit the measurement column, which both
+pickers read, and 0.3.x listed the obs index as an ordinary column when the file
+named it anything but `_index`. The pickers were benchmarked on format 1.
 
 ## What a profile looks like
 

@@ -103,14 +103,14 @@ def _bash(command: str, description: str = "Read obs") -> str:
 
 
 PIN = ("h5ad-obs[parquet] @ https://github.com/Cellular-Semantics/atlas-skills/archive/"
-       "refs/tags/pkg-h5ad-obs--v0.3.2.tar.gz#subdirectory=packages/h5ad-obs")
+       "refs/tags/pkg-h5ad-obs--v0.4.0.tar.gz#subdirectory=packages/h5ad-obs")
 URL = "https://datasets.cellxgene.cziscience.com/x.h5ad"
 AS_WRITTEN = f'uvx --from "{PIN}" h5ad-obs {URL} --out obs.parquet --block-size 0.25'
 VIA_VARIABLE = f"P='{PIN}'; uvx --from \"$P\" h5ad-obs {URL} --out obs.parquet"
 GIT_PIN = AS_WRITTEN.replace(
     "https://github.com/Cellular-Semantics/atlas-skills/archive/refs/tags/"
-    "pkg-h5ad-obs--v0.3.2.tar.gz", "git+https://github.com/Cellular-Semantics/atlas-skills"
-    "@pkg-h5ad-obs--v0.3.2")
+    "pkg-h5ad-obs--v0.4.0.tar.gz", "git+https://github.com/Cellular-Semantics/atlas-skills"
+    "@pkg-h5ad-obs--v0.4.0")
 CURL = f"curl -sSL -o data.h5ad {URL}"
 
 
