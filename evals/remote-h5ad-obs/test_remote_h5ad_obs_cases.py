@@ -23,7 +23,7 @@ URL = f"https://datasets.cellxgene.cziscience.com/{DSID}.h5ad"
 PROFILE = ROOT / "evals" / "author-annotation-columns" / "fixtures" / "profiles" / f"{DSID}.txt"
 
 PIN = ('uvx --from "h5ad-obs[parquet] @ https://github.com/Cellular-Semantics/atlas-skills/'
-       'archive/refs/tags/pkg-h5ad-obs--v0.5.0.tar.gz#subdirectory=packages/h5ad-obs" ')
+       'archive/refs/tags/pkg-h5ad-obs--v0.5.1.tar.gz#subdirectory=packages/h5ad-obs" ')
 GOOD_CMD = PIN + f"h5ad-obs {URL} --out obs.parquet --block-size 0.25"
 
 

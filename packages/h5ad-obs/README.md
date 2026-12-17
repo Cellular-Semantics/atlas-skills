@@ -7,7 +7,7 @@ Works against any host honouring HTTP range requests — GCS, S3, Sanger COG,
 CELLxGENE's CDN, plain static hosts.
 
 ```sh
-uvx --from "https://github.com/Cellular-Semantics/atlas-skills/archive/refs/tags/pkg-h5ad-obs--v0.5.0.tar.gz#subdirectory=packages/h5ad-obs" \
+uvx --from "https://github.com/Cellular-Semantics/atlas-skills/archive/refs/tags/pkg-h5ad-obs--v0.5.1.tar.gz#subdirectory=packages/h5ad-obs" \
     h5ad-obs https://datasets.cellxgene.cziscience.com/<id>.h5ad --list-columns
 ```
 
@@ -64,13 +64,19 @@ unhelpful. What it promises, whatever the file holds:
   AnnData encodings are read: plain arrays (HDF5 strings decoded to `str`),
   categoricals (written as categoricals in parquet), and nullable masked
   `values`/`mask` columns, where a masked entry is a null, not `False`/`0`.
-  Anything else is skipped and named, never guessed at.
+  Two older layouts are read too: anndata 0.7 categoricals (codes, with the
+  values referenced from `obs/__categories`), and the pre-0.7 obs, which is one
+  record array with its categories in `uns/<name>_categories`. Categoricals
+  in both come back as their values, never their codes, and `__categories`
+  is never treated as a column (#135). Anything else is skipped and named,
+  never guessed at.
 - **`--columns` subsets, and only that.** An unknown name fails the run (exit 1)
   rather than writing a table without it.
 
 Not promised: dtypes beyond the above (a nullable column comes back as
 `object`, and csv/tsv carry no dtypes at all), category *order*, `uns`
-metadata such as colours, or anything outside `/obs`.
+metadata such as colours, or anything outside `/obs` beyond a pre-0.7 file's
+`uns/<name>_categories`.
 
 ### Profile format
 

@@ -22,7 +22,7 @@ transfers ~27 MB in ~8-13 s.
 ## Command
 
 ```sh
-uvx --from "h5ad-obs[parquet] @ https://github.com/Cellular-Semantics/atlas-skills/archive/refs/tags/pkg-h5ad-obs--v0.5.0.tar.gz#subdirectory=packages/h5ad-obs" \
+uvx --from "h5ad-obs[parquet] @ https://github.com/Cellular-Semantics/atlas-skills/archive/refs/tags/pkg-h5ad-obs--v0.5.1.tar.gz#subdirectory=packages/h5ad-obs" \
     h5ad-obs <url> [options]
 ```
 
@@ -104,8 +104,10 @@ portal stored, not as cleaned data. Its floor, whatever the file holds:
 - **Every requested column is written or named in `skipped_columns`.** Three
   AnnData encodings are read: plain arrays (bytes decoded to str), categorical
   (`categories`/`codes`), and nullable masked (`values`/`mask`, where masked
-  entries come back as null, not `False`). Anything else is skipped and named,
-  never guessed at. Mention skipped columns when you report.
+  entries come back as null, not `False`). Files written by anndata 0.7 or
+  earlier are read too, with their categoricals as values, not codes.
+  Anything else is skipped and named, never guessed at. Mention skipped
+  columns when you report.
 
 Column order comes from `obs.attrs["column-order"]`, with any columns present in
 the group but missing from that attribute appended. Dtypes beyond that, category
@@ -124,7 +126,7 @@ write a derived table (pandas `index=True`, the default), and check the file
 before you report from it or hand it on:
 
 ```sh
-uvx --from "h5ad-obs[parquet] @ https://github.com/Cellular-Semantics/atlas-skills/archive/refs/tags/pkg-h5ad-obs--v0.5.0.tar.gz#subdirectory=packages/h5ad-obs" \
+uvx --from "h5ad-obs[parquet] @ https://github.com/Cellular-Semantics/atlas-skills/archive/refs/tags/pkg-h5ad-obs--v0.5.1.tar.gz#subdirectory=packages/h5ad-obs" \
     h5ad-obs obs_subset.tsv --check
 ```
 
@@ -151,7 +153,7 @@ command to run instead, rather than trying to parse HTML as HDF5.
 **CAP** (`celltype.info`) — use `cap h5ad-url` from the `cap-tools` plugin:
 
 ```sh
-uvx --from "h5ad-obs[parquet] @ https://github.com/Cellular-Semantics/atlas-skills/archive/refs/tags/pkg-h5ad-obs--v0.5.0.tar.gz#subdirectory=packages/h5ad-obs" \
+uvx --from "h5ad-obs[parquet] @ https://github.com/Cellular-Semantics/atlas-skills/archive/refs/tags/pkg-h5ad-obs--v0.5.1.tar.gz#subdirectory=packages/h5ad-obs" \
     h5ad-obs "$(cap h5ad-url https://celltype.info/project/934/dataset/3016 --format text)"
 ```
 

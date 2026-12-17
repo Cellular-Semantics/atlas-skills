@@ -16,5 +16,5 @@ of those rows is what a project pinned to that tag actually runs.
 | `gene-identity` | 0.3.4 (main) | `gene-identity` | `pkg-gene-identity--v0.3.1` |
 | `onto-mapping` | 0.7.0 (main) | `onto-query` | `pkg-onto-query--v0.5.0` |
 | `paper-access` | 0.6.6 (main) | `paper-access` | `pkg-paper-access--v0.6.3` |
-| `remote-h5ad-obs` | 0.5.1 (main) | `h5ad-obs` | `pkg-h5ad-obs--v0.5.0` |
+| `remote-h5ad-obs` | 0.5.2 (main) | `h5ad-obs` | `pkg-h5ad-obs--v0.5.1` |
 | `spatial-cell-positions` | 0.4.0 (main) | `cell-positions` | `pkg-cell-positions--v0.4.0` |
