@@ -55,6 +55,62 @@ def test_provenance_records_what_captured_the_profiles():
         assert path.stat().st_size == entry["bytes"], f"{dsid} changed since capture"
 
 
+def test_provenance_records_the_profile_format():
+    """The format, not the package version, says whether a fixture is stale:
+    null means captured before h5ad-obs versioned it (0.3.x)."""
+    import json as _json
+
+    import benchmark
+
+    prov = _json.loads(benchmark.PROVENANCE.read_text())
+    assert "profile_format" in prov
+    assert prov["profile_format"] is None or isinstance(prov["profile_format"], int)
+
+
+@pytest.mark.parametrize(("line", "fmt"), [
+    ("h5ad-obs 0.4.0 (profile format 1)", 1),
+    ("h5ad-obs 1.2.0 (profile format 12)", 12),
+    ("h5ad-obs 0.3.2", None),
+])
+def test_profile_format_is_read_from_the_version_line(line, fmt):
+    import benchmark
+
+    assert benchmark.profile_format(line) == fmt
+
+
+def _check(monkeypatch, capsys, tmp_path, recorded: dict, installed: str) -> str:
+    import benchmark
+
+    prov = tmp_path / "PROVENANCE.json"
+    prov.write_text(json.dumps(recorded))
+    monkeypatch.setattr(benchmark, "PROVENANCE", prov)
+    monkeypatch.setattr(benchmark, "_run", lambda cmd, **kw: subprocess.CompletedProcess(
+        cmd, 0, stdout=installed + "\n", stderr=""))
+    benchmark.check_profile_provenance()
+    return capsys.readouterr().out
+
+
+def test_a_new_package_release_at_the_same_format_is_not_stale(monkeypatch, capsys, tmp_path):
+    out = _check(monkeypatch, capsys, tmp_path,
+                 {"captured_by": "h5ad-obs 0.4.0 (profile format 1)", "profile_format": 1},
+                 "h5ad-obs 0.4.3 (profile format 1)")
+    assert out == ""
+
+
+def test_unversioned_profiles_are_stale_against_a_versioned_reader(monkeypatch, capsys, tmp_path):
+    out = _check(monkeypatch, capsys, tmp_path,
+                 {"captured_by": "h5ad-obs 0.3.0", "profile_format": None},
+                 "h5ad-obs 0.4.0 (profile format 1)")
+    assert "unversioned" in out and "format 1" in out and "--force-profiles" in out
+
+
+def test_a_format_change_is_stale(monkeypatch, capsys, tmp_path):
+    out = _check(monkeypatch, capsys, tmp_path,
+                 {"captured_by": "h5ad-obs 0.4.0 (profile format 1)", "profile_format": 1},
+                 "h5ad-obs 0.5.0 (profile format 2)")
+    assert "format 1" in out and "format 2" in out
+
+
 def test_profiles_carry_no_picking_instructions():
     """The rules live in the picker agent. A fixture that smuggled guidance in
     would make the benchmark score the prompt, not the agent."""

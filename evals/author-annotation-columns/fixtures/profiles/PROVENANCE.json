@@ -2,10 +2,11 @@
   "what": "Text obs column profiles for the benchmark test set, captured once and committed so re-scoring the picker needs no network. Regenerate with `python3 evals/benchmark.py --all --profiles-only --force-profiles`.",
   "captured": "2026-11-18",
   "captured_by": "h5ad-obs 0.3.0",
+  "profile_format": null,
   "commit": "e49dde3",
   "n_datasets": 185,
   "total_bytes": 1449369,
-  "note": "The profile FORMAT is coupled to the h5ad-obs version above. If that changes what the picker sees -- new fields, different sampling, changed constant detection -- these must be regenerated and the benchmark re-scored. benchmark.py warns when the installed version differs.",
+  "note": "profile_format is the h5ad-obs profile format these were captured in (null: before it was versioned, 0.3.x). If the installed h5ad-obs prints another format, what the picker would see has changed: regenerate these and re-score. benchmark.py warns when the formats differ. Known difference from format 1: 0.3.x lists the obs index as an ordinary column when the file names it other than `_index` (about 81 of these profiles).",
   "missing": {
     "3006a39e-5be2-477a-b18f-13d8cd6a0194": "HTTP 403 Forbidden from the CELLxGENE CDN at capture (2026-11-17); the asset is withdrawn or access-restricted, not malformed.",
     "b1b7e4e0-d31d-47f5-ad35-1181fe2647d7": "HTTP 403 Forbidden from the CELLxGENE CDN; the asset is withdrawn or access-restricted, not malformed."
