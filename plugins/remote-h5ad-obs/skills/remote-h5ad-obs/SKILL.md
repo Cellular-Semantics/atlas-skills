@@ -153,7 +153,14 @@ so resolve it rather than storing it if you need the current version.
   carry that setting with it.
 - **An explicit certifi SSL context is required.** aiohttp does not read the macOS
   keychain, so GCS/S3 otherwise fail with `CERTIFICATE_VERIFY_FAILED`.
-- 401/403 means the store needs credentials. This does not handle auth; report it.
+- **401/403 is the host's answer: report it, don't re-probe it.** The error
+  quotes the status the host itself sent to the preflight `HEAD`, so a `curl` of
+  the file adds nothing. It means the store wants credentials, or the file is
+  gone or restricted; this tool does not handle auth. Tell the user the file
+  could not be read and why, and give no counts or contents. On the CELLxGENE
+  CDN, a 403 on an asset URL usually means that dataset *version* was superseded
+  or withdrawn: resolve the current asset URL through the API (see "This takes a
+  file URL" above) and read that, or ask the user for the dataset page.
 
 ## Verified against
 
