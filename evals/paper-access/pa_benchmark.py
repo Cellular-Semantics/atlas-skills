@@ -88,7 +88,8 @@ def load_cases(set_name: str, tier: str, pattern: str = "*") -> dict[str, dict]:
     from paper_access_eval import data
 
     cases = data.tier_cases(set_name, tier)
-    return {i: c for i, c in cases.items() if fnmatch.fnmatch(i, pattern)}
+    patterns = [p.strip() for p in pattern.split(",") if p.strip()]
+    return {i: c for i, c in cases.items() if any(fnmatch.fnmatch(i, p) for p in patterns)}
 
 
 def prompt_for(set_name: str, case: dict) -> str:
@@ -368,7 +369,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--set", choices=SETS, required=True, dest="case_set")
     ap.add_argument("--tier", default="l4")
     ap.add_argument("--variant", choices=VARIANTS, default="baseline")
-    ap.add_argument("--case", default="*", help="glob over case ids, e.g. 'res-00*'")
+    ap.add_argument("--case", default="*", help="glob over case ids, e.g. 'res-00*'; several, comma-separated, "
+                    "match any: 'res-000*,res-0020'")
     ap.add_argument("-j", "--jobs", type=int, default=4)
     ap.add_argument("--max-turns", type=int, default=25)
     ap.add_argument("--timeout", type=int, default=600, help="seconds per case")

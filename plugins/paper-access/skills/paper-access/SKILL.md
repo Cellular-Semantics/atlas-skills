@@ -180,6 +180,25 @@ back and ask them to confirm, in one go rather than one at a time. A title that
 looks right is not confirmation: two papers by the same group in the same year
 on the same tissue is the normal case in this literature, not the exotic one.
 
+**Judge a candidate field by field.** Compare the citation's first author, year,
+journal and title with the candidate's, one at a time:
+- **The first author is the citation's first author.** Compare the citation's
+  first-named author with `authors[0]`, the candidate's first author. The same
+  surname further down the author list does not count. Neither does a title
+  that matches word for word. A matching title with a different first author
+  is the trap. It is either a different paper or a citation with an error in
+  it, and you cannot tell which.
+- **Every field the citation gives must agree.** A year one out, a different
+  journal or a different first author means the candidate is not the paper.
+  Small differences in spelling, accents, particles (`de la Prida` and `Prida`)
+  or abbreviation are not disagreements.
+- **A partial match is a question, not an answer.** Put it to the user with the
+  field that disagrees: "the title matches PMID n, but its first author is
+  Kobak, not de la Prida". When nobody can confirm, report the citation as
+  unresolved and give no identifier. Name the near miss in prose if it helps,
+  as what it is. A wrong identifier given confidently does more harm than no
+  identifier.
+
 **You never write an identifier into a record, and you never write a title,
 author list, year or journal into one either.** The CLI writes the record; you
 read it. A `PreToolUse` hook denies a Write or an Edit to any `availability.json`

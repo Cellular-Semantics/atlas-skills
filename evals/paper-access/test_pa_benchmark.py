@@ -175,3 +175,11 @@ def test_a_pdf_with_text_and_a_parsed_jats_are_text_on_disk(tmp_path):
     other.mkdir()
     put_record(other, {"pmid": "111"}, "europepmc", local_source={"kind": "jats"})
     assert benchmark.observe_store(other, CASE)["text_on_disk"] is True
+
+
+def test_case_globs_can_be_listed_with_commas():
+    """A sample that no single glob describes can still be one logged run."""
+    one = benchmark.load_cases("resolution", "l4", "res-0001")
+    listed = benchmark.load_cases("resolution", "l4", "res-0001, res-0020,res-99*")
+    assert list(one) == ["res-0001"]
+    assert sorted(listed) == ["res-0001", "res-0020"]
