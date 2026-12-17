@@ -1,0 +1,28 @@
+{
+  "description": "Checks every map-to-ontology report written in the session: a .mapping.json, or any .json whose content is a report, written with Write, Edit or MultiEdit or by a Bash command (after a Bash command it also checks every report changed in the last 15 minutes under the working directory, three levels down, which catches a name the shell builds or a script writes). The report must match its schema, every CURIE (the answer and each rejected rival) must be a term of the report's ontology in OLS4, the answer current and in that ontology's own namespace, and every label the term's own label. A bad report is flagged straight after the write. At Stop, a report this session left failing is checked again and, if it still fails, sends the model back once to fix it, so a flag cannot simply be ignored. It does not stop the write itself; a report written outside the working directory by a script, or in a hidden directory, is covered only by the `oq check` step in the skill.",
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/check_mappings.py\"",
+            "timeout": 130
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/check_mappings.py\"",
+            "timeout": 130
+          }
+        ]
+      }
+    ]
+  }
+}

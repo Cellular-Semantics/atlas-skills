@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -1175,3 +1176,296 @@ def test_hidden_directories_are_not_scanned(tmp_path):
     retrieval_file(work / ".venv", RETRIEVAL, name="GSE999999.retrieval.json")
     assert run_fake(tmp_path, bash_at(work, "ls")).returncode == 0
     assert checked(tmp_path) == []
+
+
+# -- onto-mapping: the mapping report check (issue #11, L3) -------------------
+
+MAP_HOOKS = HOOKS.parent.parent / "onto-mapping" / "hooks"
+CHECK_MAPS = MAP_HOOKS / "check_mappings.py"
+#: The real `oq`, where onto-query is installed (CI's shared env). Only used on
+#: reports that fail before any lookup, so no network is touched.
+OQ = Path(sys.executable).parent / "oq"
+needs_oq = pytest.mark.skipif(not OQ.exists(), reason="onto-query is not installed here")
+
+MAPPING = {
+    "schema_version": "1", "id": "r1", "ontology": "uberon",
+    "ontology_release": {"ols4": "2026-11-05", "ubergraph": "2026-10-01",
+                         "agree": False, "checked": "2026-12-17"},
+    "curie": "UBERON:0001225", "label": "cortex of kidney", "unresolved": False,
+    "input_read_as": "cortex, under the kidney", "moves_used": ["region"],
+    "answered_by": "region", "why_this_not_that": "renal, not cerebral",
+    "rejected": [{"curie": "UBERON:0000956", "reason": "brain"}],
+}
+
+
+def mapping_file(tmp_path: Path, recs, name="result.mapping.json") -> Path:
+    path = tmp_path / name
+    path.write_text(recs if isinstance(recs, str) else json.dumps(recs))
+    return path
+
+
+def fake_oq(tmp_path: Path, code: int, stderr: str = "", verdict: bool = False) -> Path:
+    """A stand-in for ``oq``: logs the path it is given, then exits ``code``.
+    ``verdict`` prints ``oq check``'s own header for that path first."""
+    script = tmp_path / "fake-oq"
+    header = ("printf '%s: 1 problem(s)\\n  [0] (r1).label wrong\\n' \"$2\" >&2\n"
+              if verdict else "")
+    script.write_text("#!/bin/sh\n"
+                      f"echo \"$2\" >> {tmp_path / 'checked.log'}\n"
+                      "echo '{\"tool\": \"onto-query\"}'\n"
+                      f"{header}"
+                      f"printf '%s' {json.dumps(stderr)} >&2\n"
+                      f"exit {code}\n")
+    script.chmod(0o755)
+    return script
+
+
+def run_maps(tmp_path: Path, payload, code=2, stderr="", verdict=True, oq=None):
+    oq = oq or fake_oq(tmp_path, code, stderr, verdict)
+    return run(CHECK_MAPS, payload, env={
+        "OQ_BIN": str(oq), "ONTO_MAPPING_CACHE": str(tmp_path / "state")})
+
+
+def maps_checked(tmp_path: Path) -> list[str]:
+    log = tmp_path / "checked.log"
+    return log.read_text().split() if log.exists() else []
+
+
+def test_a_mapping_verdict_is_sent_back_with_what_to_do(tmp_path):
+    path = mapping_file(tmp_path, [MAPPING])
+    result = run_maps(tmp_path, write_of(str(path)))
+    assert result.returncode == 2
+    assert "(r1).label wrong" in result.stderr
+    assert "from one `oq term` result" in result.stderr
+    assert maps_checked(tmp_path) == [str(path.resolve())]
+
+
+def test_a_passing_mapping_is_silent(tmp_path):
+    path = mapping_file(tmp_path, [MAPPING])
+    result = run_maps(tmp_path, write_of(str(path)), code=0, verdict=False)
+    assert result.returncode == 0 and result.stderr == "" and result.stdout == ""
+
+
+def test_a_pass_with_unchecked_lookups_reaches_the_model(tmp_path):
+    path = mapping_file(tmp_path, [MAPPING])
+    result = run_maps(tmp_path, write_of(str(path)), code=0, verdict=False,
+                      stderr="UNCHECKED UBERON:0001225 in uberon: OLS4 unreachable\n")
+    assert result.returncode == 0
+    ctx = json.loads(result.stdout)["hookSpecificOutput"]["additionalContext"]
+    assert "UNCHECKED UBERON:0001225" in ctx
+
+
+@pytest.mark.parametrize("stderr", [
+    "usage: oq [-h] ...\noq: error: argument command: invalid choice: 'check'",
+    "error: Failed to download distribution",
+])
+def test_a_mapping_exit_2_that_is_not_the_checkers_verdict_fails_open(tmp_path, stderr):
+    path = mapping_file(tmp_path, [MAPPING])
+    result = run_maps(tmp_path, write_of(str(path)), stderr=stderr, verdict=False)
+    assert result.returncode == 0
+    assert "unchecked" in result.stderr and "additionalContext" in result.stdout
+    assert "Do not report a mapping" not in result.stderr
+
+
+def test_a_mapping_checker_that_cannot_run_says_so(tmp_path):
+    path = mapping_file(tmp_path, [MAPPING])
+    result = run_maps(tmp_path, write_of(str(path)), oq=tmp_path / "no-such-oq")
+    assert result.returncode == 0 and "oq check could not run" in result.stderr
+
+
+def test_a_mapping_that_is_not_json_is_sent_back_without_running_oq(tmp_path):
+    path = mapping_file(tmp_path, '[{"id": "r1",')
+    result = run_maps(tmp_path, write_of(str(path)))
+    assert result.returncode == 2 and "not valid JSON" in result.stderr
+    assert maps_checked(tmp_path) == []
+
+
+def test_a_report_under_another_json_name_is_checked(tmp_path):
+    """Models do not always use the skill's name: content decides."""
+    for name in ("result.json", "mappings.json", "uberon.json"):
+        path = mapping_file(tmp_path, [MAPPING], name=name)
+        assert run_maps(tmp_path, write_of(str(path))).returncode == 2
+    assert len(maps_checked(tmp_path)) == 3
+
+
+def test_a_single_report_object_under_another_name_is_checked(tmp_path):
+    path = mapping_file(tmp_path, MAPPING, name="answer.json")
+    assert run_maps(tmp_path, write_of(str(path))).returncode == 2
+
+
+@pytest.mark.parametrize("name,body", [
+    ("notes.json", {"a": 1}),
+    ("picks.json", {"schema_version": "1", "picks": []}),   # one shared key is not enough
+    ("broken.json", "[{"),                                  # not JSON, not named as a report
+    ("mapping.json.bak", [MAPPING]),
+    ("notes.md", [MAPPING]),
+])
+def test_a_file_that_is_not_a_report_is_left_alone(tmp_path, name, body):
+    path = mapping_file(tmp_path, body, name=name)
+    result = run_maps(tmp_path, write_of(str(path)))
+    assert result.returncode == 0 and result.stderr == ""
+    assert maps_checked(tmp_path) == []
+
+
+@pytest.mark.parametrize("rel", ["a/r.json", "a/b/r.mapping.json", "a/b/c/r.json"])
+def test_a_report_a_script_writes_below_the_cwd_is_found(tmp_path, rel):
+    path = tmp_path / rel
+    path.parent.mkdir(parents=True)
+    path.write_text(json.dumps([MAPPING]))
+    payload = {"tool_name": "Bash", "cwd": str(tmp_path),
+               "tool_input": {"command": "python3 make_report.py"}}
+    assert run_maps(tmp_path, payload).returncode == 2
+    assert maps_checked(tmp_path) == [str(path.resolve())]
+
+
+def test_the_scan_reads_a_non_report_json_only_once(tmp_path):
+    other = mapping_file(tmp_path, {"a": 1}, name="data.json")
+    ls = {"tool_name": "Bash", "cwd": str(tmp_path), "tool_input": {"command": "ls"}}
+    assert run_maps(tmp_path, ls).returncode == 0
+    state = json.loads((tmp_path / "state" / "hook-checked.json").read_text())
+    assert str(other.resolve()) in state
+
+
+def test_a_relative_mapping_path_resolves_against_the_hook_cwd(tmp_path):
+    mapping_file(tmp_path, [MAPPING])
+    payload = {**write_of("result.mapping.json"), "cwd": str(tmp_path)}
+    assert run_maps(tmp_path, payload).returncode == 2
+
+
+def test_a_bash_heredoc_of_a_mapping_is_checked(tmp_path):
+    path = mapping_file(tmp_path, [MAPPING])
+    payload = {"tool_name": "Bash", "cwd": str(tmp_path), "tool_input": {
+        "command": f"cat > {path.name} <<'EOF'\n[]\nEOF"}}
+    assert run_maps(tmp_path, payload).returncode == 2
+
+
+def test_a_shell_built_mapping_name_is_found_by_the_scan(tmp_path):
+    mapping_file(tmp_path, [MAPPING], name="r1.mapping.json")
+    payload = {"tool_name": "Bash", "cwd": str(tmp_path), "tool_input": {
+        "command": 'ID=r1\nOUT="${ID}.mapping.json"\ncat > "$OUT" <<EOF\n[]\nEOF'}}
+    result = run_maps(tmp_path, payload)
+    assert result.returncode == 2
+    assert maps_checked(tmp_path) == [str((tmp_path / "r1.mapping.json").resolve())]
+
+
+def test_an_unchanged_mapping_is_not_rechecked_after_later_commands(tmp_path):
+    mapping_file(tmp_path, [MAPPING])
+    ls = {"tool_name": "Bash", "cwd": str(tmp_path), "tool_input": {"command": "ls"}}
+    assert run_maps(tmp_path, ls).returncode == 2
+    assert run_maps(tmp_path, ls).returncode == 0
+    assert len(maps_checked(tmp_path)) == 1
+
+
+def test_a_bash_command_naming_no_mapping_is_ignored(tmp_path):
+    payload = {"tool_input": {"command": "ls -la && echo mapping.json"}}
+    result = run(CHECK_MAPS, payload, env={
+        "OQ_BIN": "/nonexistent", "ONTO_MAPPING_CACHE": str(tmp_path / "state")})
+    assert result.returncode == 0 and result.stderr == "" and result.stdout == ""
+
+
+@pytest.mark.parametrize(
+    "payload",
+    ["", "not json at all", "[]", "{}", '{"tool_input": {}}', '{"tool_input": null}',
+     '{"tool_input": {"file_path": 3}}'],
+)
+def test_malformed_input_does_not_block_a_mapping_write(payload):
+    assert run(CHECK_MAPS, payload).returncode == 0
+
+
+def test_the_mapping_manifest_runs_after_the_write():
+    manifest = json.loads((MAP_HOOKS / "hooks.json").read_text())
+    (entry,) = manifest["hooks"]["PostToolUse"]
+    assert set(manifest["hooks"]) == {"PostToolUse", "Stop"}
+    assert {"Write", "Edit", "MultiEdit", "Bash"} <= set(entry["matcher"].split("|"))
+    (hook,) = entry["hooks"]
+    assert hook["command"].endswith('/hooks/check_mappings.py"')
+    assert "${CLAUDE_PLUGIN_ROOT}" in hook["command"]
+    assert CHECK_MAPS.is_file()
+
+
+def test_the_hook_pins_the_same_onto_query_as_the_skill():
+    skill = (MAP_HOOKS.parent / "skills" / "map-to-ontology" / "SKILL.md").read_text()
+    hook = CHECK_MAPS.read_text()
+    tag = re.search(r"pkg-onto-query--v[\d.]+", hook).group(0)
+    assert tag in skill
+
+
+@needs_oq
+def test_the_real_checker_flags_a_misshapen_report_without_a_lookup(tmp_path):
+    path = mapping_file(tmp_path, [{**MAPPING, "curie": None}])
+    result = run_maps(tmp_path, write_of(str(path)), oq=OQ)
+    assert result.returncode == 2
+    assert "(r1).curie: must not be null when unresolved is false" in result.stderr
+
+
+# -- the Stop backstop: a flag can be ignored, a failing report cannot be left
+
+def stop_payload(session="s1", active=False):
+    return {"hook_event_name": "Stop", "session_id": session, "stop_hook_active": active}
+
+
+def write_in(path: Path, session="s1") -> dict:
+    return {**write_of(str(path)), "session_id": session}
+
+
+def test_a_report_left_failing_blocks_the_stop_with_its_problems(tmp_path):
+    path = mapping_file(tmp_path, [MAPPING])
+    assert run_maps(tmp_path, write_in(path)).returncode == 2
+    result = run_maps(tmp_path, stop_payload())
+    assert result.returncode == 2
+    assert "still fails `oq check`" in result.stderr and "(r1).label wrong" in result.stderr
+    assert maps_checked(tmp_path) == [str(path.resolve())] * 2
+
+
+def test_a_report_fixed_since_lets_the_stop_through(tmp_path):
+    path = mapping_file(tmp_path, [MAPPING])
+    run_maps(tmp_path, write_in(path))
+    path.write_text(json.dumps([{**MAPPING, "label": "cortex of kidney "}]))
+    result = run_maps(tmp_path, stop_payload(), code=0, verdict=False)
+    assert result.returncode == 0
+    assert run_maps(tmp_path, stop_payload()).returncode == 0   # and it is forgotten
+
+
+def test_a_report_passing_on_a_later_write_is_forgotten(tmp_path):
+    path = mapping_file(tmp_path, [MAPPING])
+    run_maps(tmp_path, write_in(path))
+    run_maps(tmp_path, write_in(path), code=0, verdict=False)
+    assert run_maps(tmp_path, stop_payload()).returncode == 0
+
+
+def test_the_stop_never_blocks_twice_in_a_row(tmp_path):
+    path = mapping_file(tmp_path, [MAPPING])
+    run_maps(tmp_path, write_in(path))
+    assert run_maps(tmp_path, stop_payload(active=True)).returncode == 0
+
+
+def test_another_sessions_failing_report_does_not_block(tmp_path):
+    path = mapping_file(tmp_path, [MAPPING])
+    run_maps(tmp_path, write_in(path, session="other"))
+    assert run_maps(tmp_path, stop_payload(session="s1")).returncode == 0
+
+
+def test_a_deleted_failing_report_does_not_block(tmp_path):
+    path = mapping_file(tmp_path, [MAPPING])
+    run_maps(tmp_path, write_in(path))
+    path.unlink()
+    assert run_maps(tmp_path, stop_payload()).returncode == 0
+
+
+def test_a_checker_that_cannot_run_at_stop_does_not_block(tmp_path):
+    path = mapping_file(tmp_path, [MAPPING])
+    run_maps(tmp_path, write_in(path))
+    result = run_maps(tmp_path, stop_payload(), oq=tmp_path / "no-such-oq")
+    assert result.returncode == 0 and "could not run" in result.stderr
+
+
+def test_a_stop_with_nothing_written_is_silent(tmp_path):
+    result = run_maps(tmp_path, stop_payload())
+    assert result.returncode == 0 and result.stderr == "" and maps_checked(tmp_path) == []
+
+
+def test_the_mapping_manifest_wires_the_stop_backstop():
+    manifest = json.loads((MAP_HOOKS / "hooks.json").read_text())
+    (entry,) = manifest["hooks"]["Stop"]
+    (hook,) = entry["hooks"]
+    assert hook["command"].endswith('/hooks/check_mappings.py"')

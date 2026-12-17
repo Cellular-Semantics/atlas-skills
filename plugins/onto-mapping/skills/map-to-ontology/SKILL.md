@@ -16,12 +16,12 @@ the number in the input to the number in the label is wrong every time.
 ## The tool
 
 ```
-uvx --from "${OQ_FROM:-https://github.com/Cellular-Semantics/atlas-skills/archive/refs/tags/pkg-onto-query--v0.4.1.tar.gz#subdirectory=packages/onto-query}" oq <command>
+uvx --from "${OQ_FROM:-https://github.com/Cellular-Semantics/atlas-skills/archive/refs/tags/pkg-onto-query--v0.5.0.tar.gz#subdirectory=packages/onto-query}" oq <command>
 ```
 
 Keep the quotes; an unquoted command in a variable does not word-split under
 zsh. If `$OQ_BIN` is set, run `"$OQ_BIN" <command>` instead and say so, because
-that is a local build rather than the pin. **Needs onto-query ≥ 0.4.1.**
+that is a local build rather than the pin. **Needs onto-query ≥ 0.5.0.**
 
 Every command prints `{tool, version, command, backend, params, warnings,
 result}`. **Read `warnings` every time** — they carry the things that cost you a
@@ -537,6 +537,27 @@ every field below is required unless marked optional:
 
 No other fields, and no score or confidence: the evidence is the
 why-this-not-that line, the moves and the rejections.
+
+**Write the report to a file whose name ends in `.mapping.json`** (for example
+`result.mapping.json`), then run
+
+```
+$OQ check <file>.mapping.json
+```
+
+It checks the shape against the schema, then every CURIE you name, the answer
+and each rival, against OLS4: that it is a term of the report's `ontology`, that
+the answer is current and defined by that ontology under its own prefix (a CL
+term imported into Uberon is not an Uberon mapping), and that each label is the
+term's own label, not a synonym or the input's wording. A hook runs the same
+check after every write of a report, whatever its name, and again when you
+finish: a report left failing sends you back. Exit 2 lists the problems by record and
+field: fix each one from a lookup's own output, taking the CURIE and its label
+together from one `oq term` result, and do not report a mapping that fails.
+`UNCHECKED` means OLS4 could not be asked; say so rather than calling it checked.
+
+It cannot tell a real term with its own label that is the wrong sense for the
+record. That is still your judgement, which is what the rest of this file is for.
 
 **The rejections are the audit trail.** A mapping without them cannot be
 debugged six months later, which is the state this skill exists to escape.
