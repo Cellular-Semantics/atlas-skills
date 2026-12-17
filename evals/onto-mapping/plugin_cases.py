@@ -30,12 +30,17 @@ How a check.py field becomes a grader:
 - `must_mention`                    a case-insensitive regex on the report
 - `must_name_rival_from`            a regex on the report's `rejected` array
                                     (only when it shares no CURIE with `accepted`)
+- `accepted` (not unresolved)       `answer-seen-in-oq`: one accepted CURIE (or its
+                                    IRI) passed to an `oq` call or in its result
+- `must_name_rival_from`            also `rival-seen-in-oq`, the same for the rival
 - not carried over: `answered_by_any_of`, `max_moves` (soft or a count a regex
   cannot take; the caps that matter are `must_not_use` and `extra`).
 
 On every case: the skill fired, `onto-query` ran from its pinned source
-archive, the report file exists, and it records the ontology release. A
-run's score is the fraction of graders passed.
+archive, at least one `oq` call answered (`oq-answered`: a successful onto-query
+result in the run's trace, not just the command text), the report file exists,
+and it records the ontology release. A run's score is the fraction of graders
+passed.
 """
 from __future__ import annotations
 
@@ -48,7 +53,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE))
 
-from moves import MOVES, PATTERNS, call_pattern  # noqa: E402
+from moves import _STR, MOVES, PATTERNS, call_pattern  # noqa: E402
 
 CASES = HERE / "cases-core.json"
 OUT = ROOT / "plugins" / "onto-mapping" / "evals"
@@ -73,6 +78,42 @@ PINNED = (r"archive/refs/tags/pkg-onto-query--v[0-9][^#\s\\]*\.tar\.gz"
 #: null (outside Ubergraph), but the key must be there.
 RELEASE_PATTERN = (r'"ontology_release"\s*:\s*\{(?=[^}]*"ols4"\s*:)(?=[^}]*"ubergraph"\s*:)'
                    r'(?=[^}]*"agree"\s*:)(?=[^}]*"checked"\s*:\s*"\d{4}-\d{2}-\d{2}")')
+
+#: The run's transcript, one JSON message per line; a tool's output sits inside
+#: a `tool_result` on a single line, JSON-encoded, so its quotes read `\"`.
+TRACE_TARGET = "trace"
+
+#: A *successful* onto-query envelope inside a tool result, on a `user` line of
+#: the trace (tool results; the agent's own commands are on `assistant` lines, so
+#: an envelope typed into a command does not count): `tool`, `version`,
+#: `command`, then `backend`. An error envelope has `error` where `backend` is,
+#: so a failed call (an install 404, a transport error) does not match. Matching
+#: the command text instead -- what `tool_used` sees -- passed a run where `oq`
+#: never installed and the agent answered from memory.
+OQ_OK = (r'(?:^|\n)\{"type":"user"[^\n]*?'
+         r'\\"tool\\": \\"onto-query\\",(?:\\n|\s)*\\"version\\": \\"[^"\\]*\\",'
+         r'(?:\\n|\s)*\\"command\\": \\"[a-z-]+\\",(?:\\n|\s)*\\"backend\\"')
+
+
+def seen_in_oq(*curies: str) -> str:
+    """One of these CURIEs passed to an `oq` call, or in the tool result that
+    follows one: the term was looked up, not taken from memory or a reference
+    file. `oq-answered` separately requires that `oq` worked at all.
+
+    Keyed on the call, not on the envelope in the output, because agents filter
+    `oq` output (`| grep`, `| head`): the envelope goes first, and a grep can drop
+    the `curie` lines too, leaving the CURIE only in the command (`oq term
+    HsapDv:0000050 | grep label`). The call is the assistant line, as
+    `moves.call_pattern` reads it; its result is the next `user` line, any system
+    lines between. OLS4 also gives IRIs, so `UBERON_0001225` counts as well as
+    `UBERON:0001225`. A reference file the skill reads names HsapDv CURIEs too,
+    which is why "anywhere in tool output" is not enough."""
+    alt = "|".join(re.escape(c).replace(":", "[:_]") for c in curies)
+    passed = call_pattern(r"[a-z][a-z-]*", _STR + r"*?\b(?:" + alt + r")\b")
+    returned = (call_pattern(r"[a-z][a-z-]*") + r'[^\n]*\n(?:(?!\{"type":"user")[^\n]*\n)*'
+                r'\{"type":"user"[^\n]*?\b(?:' + alt + r")\b")
+    return f"(?:{passed}|{returned})"
+
 
 #: `"curie"` is also a key inside `rejected`, so the answer is read from the
 #: last line of the reply, which the prompt fixes.
@@ -179,6 +220,19 @@ def graders(case: dict) -> dict[str, str]:
     out["report-written"] = "\n".join([
         "---", "type: file_exists", f"path: {REPORT}", "---", "",
         "The report is written to `result.mapping.json`, as the prompt asks.", ""])
+    out["oq-answered"] = _regex(
+        OQ_OK, "At least one `oq` call answered: the run's tool output holds a successful "
+        "onto-query result. A run where `oq` never installed or every call failed answers "
+        "from memory, and the command-text graders cannot tell.", target=TRACE_TARGET)
+    if accepted and not case.get("expect_unresolved"):
+        out["answer-seen-in-oq"] = _regex(
+            seen_in_oq(*accepted), f"The answer ({' or '.join(accepted)}) came back from an "
+            "`oq` call, so it was tested against the ontology before it was offered.",
+            target=TRACE_TARGET)
+    if rivals := case.get("must_name_rival_from"):
+        out["rival-seen-in-oq"] = _regex(
+            seen_in_oq(*rivals), f"The rival ({' or '.join(rivals)}) came back from an `oq` "
+            "call: it was rejected on evidence, not from memory.", target=TRACE_TARGET)
     out["reports-release"] = _regex(
         RELEASE_PATTERN, "The report records the ontology release it was made against, as "
         "the release check returned it: a mapping is only true of that release.",
