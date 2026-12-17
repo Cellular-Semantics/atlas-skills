@@ -68,6 +68,12 @@ cases scored 1.0 both times. `smoke-constant-columns` and
 from the archive pin, and no trace has a `curl` call. Those two runs predate the
 toolchain graders, so their scores are on the old scale: 0.88 and 0.80.
 
+**On h5ad-obs 0.4.0 (2026-12-17, 0.6.6, one run, $2.15, Claude Code 2.1.351;
+#123):** the first run with the pin on `pkg-h5ad-obs--v0.4.0`, profile format 1.
+Six of eight cases scored 1.00. `smoke-constant-columns` (0.90) and
+`smoke-breast-stroma-levels` (0.83) missed as above. Every toolchain grader
+passed: `h5ad-obs` installed from the new pin and no case ran `curl`.
+
 ## `behaviour/`: does it apply the picking rules under pressure?
 
 Nine hand-written cases, one trap each, each a real CELLxGENE dataset chosen

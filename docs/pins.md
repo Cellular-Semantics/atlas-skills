@@ -10,8 +10,8 @@ of those rows is what a project pinned to that tag actually runs.
 | Plugin | Plugin version | Package | Package tag |
 |---|---|---|---|
 | `atlas-tools` | 0.5.0 (main) | — | — |
-| `author-annotation-columns` | 0.6.5 (main) | `h5ad-obs` | `pkg-h5ad-obs--v0.3.2` |
-| `author-annotation-columns` | 0.6.5 (main) | `obs-column-eval` | `pkg-obs-column-eval--v0.5.0` |
+| `author-annotation-columns` | 0.6.6 (main) | `h5ad-obs` | `pkg-h5ad-obs--v0.4.0` |
+| `author-annotation-columns` | 0.6.6 (main) | `obs-column-eval` | `pkg-obs-column-eval--v0.5.0` |
 | `dataset-retrieval` | 0.3.0 (main) | `dataset-retrieval` | `pkg-dataset-retrieval--v0.3.0` |
 | `gene-identity` | 0.3.4 (main) | `gene-identity` | `pkg-gene-identity--v0.3.1` |
 | `onto-mapping` | 0.7.0 (main) | `onto-query` | `pkg-onto-query--v0.5.0` |

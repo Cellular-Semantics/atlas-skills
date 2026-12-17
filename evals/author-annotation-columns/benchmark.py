@@ -106,21 +106,40 @@ def _run(cmd: list[str], **kw) -> subprocess.CompletedProcess:
     return subprocess.run(cmd, capture_output=True, text=True, **kw)
 
 
+def profile_format(version_line: str) -> int | None:
+    """The profile format from `h5ad-obs --version`; None before it was versioned (0.3.x)."""
+    m = re.search(r"\(profile format (\d+)\)", version_line)
+    return int(m.group(1)) if m else None
+
+
 def check_profile_provenance() -> None:
-    """Warn when the installed reader no longer matches the committed profiles.
+    """Warn when the installed reader no longer prints what the committed profiles hold.
 
     The profile format is what the picker sees. If it changes -- new fields,
-    different sampling, changed constant detection -- a score against stale
-    fixtures measures the old inputs while claiming to measure the new ones.
+    different sampling, changed constant detection, a column added or dropped --
+    a score against stale fixtures measures the old inputs while claiming to
+    measure the new ones. h5ad-obs versions that format (`profile_format`, from
+    0.4.0); a package release that leaves it alone needs no regeneration.
     """
     if not PROVENANCE.exists():
         return
-    recorded = json.loads(PROVENANCE.read_text()).get("captured_by", "")
+    prov = json.loads(PROVENANCE.read_text())
     out = _run([*H5AD_OBS, "--version"])
     installed = out.stdout.strip() or out.stderr.strip()
-    if installed and recorded and installed != recorded:
-        print(f"  ! profiles were captured by {recorded}, but {installed} is installed.")
-        print("    If the profile format changed, regenerate before trusting a score:")
+    if not installed:
+        return
+    recorded_fmt, installed_fmt = prov.get("profile_format"), profile_format(installed)
+    if recorded_fmt is None and installed_fmt is None:
+        # Both predate the format: the package version is all there is to compare.
+        stale = installed != prov.get("captured_by", installed)
+    else:
+        stale = recorded_fmt != installed_fmt
+    if stale:
+        def fmt(f):
+            return "unversioned" if f is None else f"format {f}"
+        print(f"  ! profiles are {fmt(recorded_fmt)} ({prov.get('captured_by')}), but "
+              f"{installed} prints {fmt(installed_fmt)}.")
+        print("    Regenerate before trusting a score:")
         print("      python3 evals/author-annotation-columns/benchmark.py --all --profiles-only --force-profiles")
 
 
@@ -226,6 +245,12 @@ def profile(dsid: str, entry: dict, *, force: bool) -> pathlib.Path | None:
     return path
 
 
+NOTE = ("profile_format is the h5ad-obs profile format these were captured in (null: "
+        "before it was versioned, 0.3.x). If the installed h5ad-obs prints another "
+        "format, what the picker would see has changed: regenerate these and re-score. "
+        "benchmark.py warns when the formats differ.")
+
+
 def write_provenance(profiles: dict, unreadable: list[str]) -> None:
     """Record what produced the committed profiles, right after producing them.
 
@@ -275,14 +300,11 @@ def write_provenance(profiles: dict, unreadable: list[str]) -> None:
                         "--all --profiles-only --force-profiles`."),
         "captured": today,
         "captured_by": captured_by,
+        "profile_format": profile_format(captured_by),
         "commit": commit,
         "n_datasets": len(entries),
         "total_bytes": total,
-        "note": old.get("note", "The profile FORMAT is coupled to the h5ad-obs "
-                        "version above. If that changes what the picker sees -- new "
-                        "fields, different sampling, changed constant detection -- "
-                        "these must be regenerated and the benchmark re-scored. "
-                        "benchmark.py warns when the installed version differs."),
+        "note": NOTE,
         "missing": {d: old_missing.get(d, "profile failed at capture time; reason "
                                           "not recorded -- rerun and replace this.")
                     for d in sorted(unreadable)},
