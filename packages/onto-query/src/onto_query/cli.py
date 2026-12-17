@@ -377,6 +377,18 @@ def _build_parser() -> argparse.ArgumentParser:
         help="restrict to terms defined by this ontology",
     )
 
+    chk = _sub(
+        sub,
+        "check",
+        help.CHECK,
+        help.CHECK_EPILOG,
+        help="check a map-to-ontology report: shape, then every term it names",
+    )
+    chk.add_argument("file", metavar="FILE", nargs="+", type=Path,
+                     help="report files, e.g. result.mapping.json")
+    chk.add_argument("--workers", type=int, default=4, metavar="N",
+                     help="OLS4 lookups in flight at once")
+
     rel_v = _sub(
         sub,
         "release",
@@ -742,8 +754,44 @@ def _run(args: argparse.Namespace) -> dict:
     raise AssertionError(f"unhandled command {args.command!r}")
 
 
+def _check(args: argparse.Namespace) -> int:
+    """``oq check``: the envelope on stdout; on stderr, ``UNCHECKED`` lines and,
+    for a file with problems, a ``<path>: N problem(s)`` header then one
+    indented line each. Exit 2 when any file has problems. The header is what
+    tells a verdict from an argument error, which also exits 2."""
+    from . import check
+
+    lookup = check.OLS4Lookup(Transport(timeout=args.timeout))
+    files, warnings, failed = [], [], False
+    for path in args.file:
+        try:
+            data = check.load(path)
+        except (OSError, ValueError) as exc:
+            problems, unchecked, n = [str(exc)], [], None
+        else:
+            problems, unchecked = check.check(data, lookup, workers=args.workers)
+            n = len(data) if isinstance(data, list) else None
+        for line in unchecked:
+            print(f"UNCHECKED {line}", file=sys.stderr)
+        if problems:
+            failed = True
+            print(f"{path}: {len(problems)} problem(s)", file=sys.stderr)
+            for line in problems:
+                print(f"  {line}", file=sys.stderr)
+        warnings += [f"{path}: unchecked: {u}" for u in unchecked]
+        files.append({"path": str(path), "records": n, "problems": problems,
+                      "unchecked": unchecked,
+                      "verdict": "problems" if problems else
+                      ("not fully checked" if unchecked else "checked")})
+    _emit(_envelope("check", "ols4", {"files": [str(p) for p in args.file]},
+                    {"files": files}, warnings))
+    return 2 if failed else 0
+
+
 def main(argv: list[str] | None = None) -> int:
     args = _build_parser().parse_args(argv)
+    if args.command == "check":
+        return _check(args)
     try:
         _emit(_run(args))
     except (SeedLimitExceeded, ValueError) as exc:

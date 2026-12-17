@@ -4,10 +4,10 @@ build-backend = "hatchling.build"
 
 [project]
 name = "onto-query"
-version = "0.4.1"
+version = "0.5.0"
 description = "Evidence-returning query primitives over OLS4 and Ubergraph. No scoring, no selection."
 requires-python = ">=3.11"
-dependencies = []
+dependencies = ["jsonschema~=4.26.0"]
 license = { text = "MIT" }
 authors = [{ name = "Cellular Semantics" }]
 

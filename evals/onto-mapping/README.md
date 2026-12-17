@@ -55,6 +55,9 @@ failure mode and used to be invisible.
   and fails if the generated files drift.
 - `test_report_schema.py` — the report schema: well formed, strict where it
   says it is, and in step with the move vocabulary and SKILL.md.
+- `mapping_catch_rate.py` — how much of what can go wrong in a report
+  `oq check` (and so the plugin's hook) catches; pinned by
+  `test_mapping_catch_rate.py`. See "The report check's catch rate" below.
 - `moves.py` — the move vocabulary, shared by the cases and the scorer.
 - `test_check.py` — tests for the scorer. It decides whether a run passed, so a
   bug in it either passes a bad run or fails a good one, and neither announces
@@ -115,6 +118,32 @@ and `alt-names`, which leave no trace and are read from `moves_used` in the
 report; `must_mention` is a case-insensitive regex on the report. A
 `must_mention` is a soft note in `check.py` but counts toward the score in
 `claude plugin eval`. `answered_by_any_of` and `max_moves` are not carried over.
+
+## The report check's catch rate
+
+```sh
+packages/onto-query/.venv/bin/python evals/onto-mapping/mapping_catch_rate.py
+```
+
+Offline and free; `test_mapping_catch_rate.py` pins it (it needs onto-query
+installed, so CI runs it in the shared env). The plugin's hook runs `oq check`
+on every `*.mapping.json` written; this measures that check. A clean report of
+six records (Uberon and HsapDv, resolved and unresolved, rivals with and without
+labels) is checked against a fixed world (what OLS4 says about each CURIE), then
+each mutation class is applied to every record it fits:
+
+| Group | Classes | Result |
+|---|---|---|
+| catchable | made-up CURIE; a CURIE one digit off with the label kept; another term's label; a synonym as the label; the input's wording as the label; a term imported into the ontology (CL in Uberon); a term of another ontology; an obsolete term; an unknown ontology; a rival made up, mislabelled, or the answer itself; and shape: resolved without a CURIE, unresolved with one, a CURIE as an IRI, a confidence field, an unknown move, no release | **18/18 classes at 100%** |
+| control | unmutated, a label in another case or with extra spaces, a reworded judgement line, rivals without labels, an imported or obsolete rival | 0% flagged |
+| not catchable | a real, current term of the right ontology with its own label that is the wrong sense or grain (cerebral cortex for kidney, the 8th week for the 9th), or far too general (`anatomical entity`) | 0%, as stated |
+
+Each lookup class is also checked to be caught by its own problem and only
+that one, so no catch is another check doing its job (a CURIE swapped onto the
+rival's term drops that rival first, or "rival is the answer" would catch it).
+
+What the check cannot do is the skill's judgement: the not-catchable row is the
+same failure the smoke cases and the batch harness measure.
 
 ## Two layers, both required
 

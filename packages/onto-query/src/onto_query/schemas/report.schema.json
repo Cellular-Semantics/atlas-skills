@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Cellular-Semantics/atlas-skills/plugins/onto-mapping/report.schema.json",
+  "title": "map-to-ontology report",
+  "description": "What the map-to-ontology skill reports: a JSON list with one object per record mapped. There is no score or confidence field on purpose: the tools return evidence, and the evidence is the why-this-not-that line, the moves and the rejected rivals.",
+  "type": "array",
+  "items": { "$ref": "#/$defs/report" },
+  "$defs": {
+    "move": {
+      "description": "A move named exactly as in SKILL.md. Keep in step with evals/onto-mapping/moves.py.",
+      "enum": ["convert", "exact", "stemmed", "alt-names", "region", "common-ancestors", "relations", "outside-ubergraph"]
+    },
+    "curie": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_.-]*:[^\\s:]+$"
+    },
+    "version": {
+      "description": "A release as `oq release` gives it, usually a date such as 2026-11-05. Not a version IRI: no slashes, colons or spaces.",
+      "type": "string",
+      "pattern": "^[^\\s/:]+$"
+    },
+    "release": {
+      "description": "The release each backend served, as `oq release -o <ontology>` returned it: `result.ols4.version`, `result.ubergraph.version`, `result.agree` and `result.checked`.",
+      "type": "object",
+      "required": ["ols4", "ubergraph", "agree", "checked"],
+      "additionalProperties": false,
+      "properties": {
+        "ols4": { "anyOf": [{ "$ref": "#/$defs/version" }, { "type": "null" }], "description": "null when OLS4 does not hold the ontology, gives no version, or the check failed" },
+        "ubergraph": { "anyOf": [{ "$ref": "#/$defs/version" }, { "type": "null" }], "description": "null when the ontology is outside Ubergraph or the check failed" },
+        "agree": { "type": ["boolean", "null"], "description": "false: the backends serve different releases; null: one of them lacks the ontology, or the check failed" },
+        "checked": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "description": "the date the release was checked" }
+      }
+    },
+    "report": {
+      "type": "object",
+      "required": [
+        "schema_version", "id", "ontology", "ontology_release", "curie", "label", "unresolved",
+        "input_read_as", "moves_used", "answered_by", "why_this_not_that", "rejected"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": { "const": "1" },
+        "id": { "type": "string", "minLength": 1, "description": "the record's id, as given; otherwise one you assign" },
+        "ontology": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$", "description": "the ontology as passed to `oq -o`, e.g. uberon, hsapdv, cl" },
+        "ontology_release": { "$ref": "#/$defs/release" },
+        "curie": { "anyOf": [{ "$ref": "#/$defs/curie" }, { "type": "null" }] },
+        "label": { "type": ["string", "null"], "description": "the term's label as the ontology gives it" },
+        "unresolved": { "type": "boolean" },
+        "input_read_as": { "type": "string", "minLength": 1, "description": "what you took the input to be and which field you searched: which field you judged most granular, what you expanded an abbreviation to, whether the organ came from a study name" },
+        "moves_used": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/move" } },
+        "answered_by": { "anyOf": [{ "$ref": "#/$defs/move" }, { "type": "null" }] },
+        "why_this_not_that": { "type": "string", "pattern": "\\S", "description": "why this term and not its nearest rival; for an unresolved record, why no term fits" },
+        "rejected": {
+          "type": "array",
+          "description": "the runners-up, each with a reason: the audit trail",
+          "items": {
+            "type": "object",
+            "required": ["curie", "reason"],
+            "additionalProperties": false,
+            "properties": {
+              "curie": { "$ref": "#/$defs/curie" },
+              "label": { "type": "string" },
+              "reason": { "type": "string", "pattern": "\\S" }
+            }
+          }
+        },
+        "validators_flagged": { "type": "array", "items": { "type": "string" }, "description": "validators that flagged rather than rejected: what each said and what you did" },
+        "unaccounted": { "type": "array", "items": { "type": "string" }, "description": "anything in the input or the evidence you could not account for" },
+        "unavailable": { "type": "array", "items": { "type": "string" }, "description": "moves unavailable because the ontology is outside Ubergraph, and why" },
+        "notes": { "type": "string" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "unresolved": { "const": true } } },
+          "then": { "properties": { "curie": { "type": "null" }, "label": { "type": "null" }, "answered_by": { "type": "null" } } },
+          "else": { "properties": { "curie": { "$ref": "#/$defs/curie" }, "label": { "type": "string", "minLength": 1 }, "answered_by": { "$ref": "#/$defs/move" } } }
+        }
+      ]
+    }
+  }
+}

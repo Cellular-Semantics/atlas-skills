@@ -32,7 +32,7 @@ OLS4_BASE = "https://www.ebi.ac.uk/ols4/api"
 OLS4_SEARCH = f"{OLS4_BASE}/search"
 UBERGRAPH_SPARQL = "https://ubergraph.apps.renci.org/sparql"
 
-USER_AGENT = "onto-query/0.4.1"
+USER_AGENT = "onto-query/0.5.0"
 
 
 class TransportError(RuntimeError):
@@ -131,6 +131,8 @@ class Transport:
                 return self._once(method, url, headers, body)
             except RETRYABLE as exc:
                 last = exc
+                if isinstance(exc, HTTPStatusError) and exc.status == 404:
+                    break  # an answer, not a fault: asking again changes nothing
                 if attempt < self.retries:
                     time.sleep(self.backoff * (attempt + 1))
         raise TransportError(f"{url}: {last}") from last
@@ -151,6 +153,24 @@ class Transport:
         url = f"{OLS4_BASE}/ontologies/{urllib.parse.quote(ontology)}"
         self.calls.append({"backend": "ols4", "ontology": ontology})
         return self._get_json(url)
+
+    def ols4_term(self, ontology: str, curie: str) -> dict | None:
+        """v1 term record for one CURIE in one ontology: label, synonyms,
+        ``is_obsolete``, ``term_replaced_by``, ``is_defining_ontology``. None
+        when the ontology has no such term (OLS4 answers 404, or 200 with no terms)."""
+        qs = urllib.parse.urlencode({"obo_id": curie})
+        url = f"{OLS4_BASE}/ontologies/{urllib.parse.quote(ontology)}/terms?{qs}"
+        self.calls.append({"backend": "ols4", "ontology": ontology, "obo_id": curie})
+        try:
+            doc = self._get_json(url)
+        except TransportError as exc:
+            # 404 here is OLS4's "no such term"; a missing ontology also 404s,
+            # so callers ask ols4_ontology first to tell the two apart.
+            if isinstance(exc.__cause__, HTTPStatusError) and exc.__cause__.status == 404:
+                return None
+            raise
+        terms = (doc.get("_embedded") or {}).get("terms") or []
+        return terms[0] if terms else None
 
     def ols4_v2_class(self, ontology: str, iri: str) -> dict:
         """v2 entity record. Carries `linkedEntities`, which is where OLS4

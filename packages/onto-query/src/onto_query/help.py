@@ -403,6 +403,45 @@ notes
 """
 
 
+CHECK = """\
+Check a map-to-ontology report before anything is said from it: its shape
+against the report schema, then every CURIE it names against OLS4.
+"""
+
+CHECK_EPILOG = """\
+examples
+  oq check result.mapping.json
+  oq check batch-1.mapping.json batch-2.mapping.json
+
+what it checks
+  shape       the report schema the skill ships (report.schema.json); a
+              report of the wrong shape stops here
+  exists      the answer and every rejected rival is a term of the
+              report's `ontology` in OLS4
+  current     the answer is not obsolete (and names its replacement if any)
+  namespace   the answer is defined by the report's ontology, under its
+              preferred prefix: a CL term imported into Uberon is not an
+              Uberon mapping
+  label       each label given is that term's own label, case and spacing
+              aside; a synonym, the input's wording or another term's
+              label is flagged
+
+  It cannot tell a real term with its own label that is the wrong sense for
+  the record; that is judgement, and stays with the caller.
+
+output
+  stdout      the usual envelope; result.files[] has path, records,
+              problems, unchecked and verdict for each file
+  stderr      `UNCHECKED ...` for a lookup that could not run, then, for a
+              file with problems, `<path>: N problem(s)` and one indented
+              line per problem
+
+exit codes
+  0   every file passes (possibly with unchecked lookups: read stderr)
+  2   a file has problems; stderr carries the header above
+"""
+
+
 RELEASE = """\
 Which release of an ontology OLS4 and Ubergraph are each serving, and whether
 they agree. Run this before trusting an answer assembled from both.

@@ -19,7 +19,7 @@ from plugin_cases import OUT, answer_pattern, graders, moves_pattern, render, sh
 
 CASES = {c["id"]: c for c in shipped()}
 PIN = ("https://github.com/Cellular-Semantics/atlas-skills/archive/refs/tags/"
-       "pkg-onto-query--v0.4.1.tar.gz#subdirectory=packages/onto-query")
+       "pkg-onto-query--v0.5.0.tar.gz#subdirectory=packages/onto-query")
 
 
 def _bash(cmd: str, description: str = "run it") -> str:
