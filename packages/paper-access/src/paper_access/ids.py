@@ -176,23 +176,33 @@ def looks_exact(raw: str) -> bool:
     return True
 
 
-def find_ids(text: str) -> dict[str, set[str]]:
-    """Every identifier mentioned in a block of text, by kind.
+def find_id_spans(text: str) -> list[tuple[str, str, int, int]]:
+    """Every identifier mentioned in a block of text, with where it is.
 
-    Used to check a written document's citations against a store. Deliberately
-    greedy on DOIs and conservative on the numeric kinds: a bare number in prose
-    is a number, so a PMID only counts when it announces itself.
+    ``(kind, normalised value, start, end)`` per mention, in the order they
+    appear. Deliberately greedy on DOIs and conservative on the numeric kinds:
+    a bare number in prose is a number, so a PMID only counts when it announces
+    itself.
     """
-    found: dict[str, set[str]] = {"doi": set(), "pmid": set(), "pmcid": set()}
+    spans: list[tuple[str, str, int, int]] = []
     for match in DOI_RE.finditer(text):
         try:
-            found["doi"].add(normalise_doi(match.group(0)))
+            spans.append(("doi", normalise_doi(match.group(0)), match.start(), match.end()))
         except PaperAccessError:
             continue
     for match in re.finditer(r"\bPMC\d+\b", text, re.IGNORECASE):
-        found["pmcid"].add(normalise_pmcid(match.group(0)))
+        spans.append(("pmcid", normalise_pmcid(match.group(0)), match.start(), match.end()))
     for match in re.finditer(r"\bPMID[:\s]\s*(\d{1,8})\b", text, re.IGNORECASE):
-        found["pmid"].add(normalise_pmid(match.group(1)))
+        spans.append(("pmid", normalise_pmid(match.group(1)), match.start(), match.end()))
+    return sorted(spans, key=lambda s: s[2])
+
+
+def find_ids(text: str) -> dict[str, set[str]]:
+    """Every identifier mentioned in a block of text, by kind (see
+    :func:`find_id_spans`)."""
+    found: dict[str, set[str]] = {"doi": set(), "pmid": set(), "pmcid": set()}
+    for kind, value, _, _ in find_id_spans(text):
+        found[kind].add(value)
     return found
 
 

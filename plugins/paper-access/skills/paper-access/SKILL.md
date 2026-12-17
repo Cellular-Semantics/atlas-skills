@@ -116,7 +116,7 @@ The `[text-access]` extra in the pin carries the PDF reader. Without it a PDF is
 stored but cannot be turned into text, so keep it.
 
 ```bash
-alias paper-access='uvx --from "paper-access[text-access] @ https://github.com/Cellular-Semantics/atlas-skills/archive/refs/tags/pkg-paper-access--v0.6.2.tar.gz#subdirectory=packages/paper-access" paper-access'
+alias paper-access='uvx --from "paper-access[text-access] @ https://github.com/Cellular-Semantics/atlas-skills/archive/refs/tags/pkg-paper-access--v0.6.3.tar.gz#subdirectory=packages/paper-access" paper-access'
 
 # Turn whatever the user gave you into identifiers. Exact DOIs, PMIDs and
 # PMCIDs pass straight through; anything else comes back as a candidate.
@@ -204,14 +204,19 @@ set, a hook runs it for you.
 flags every DOI, PMID or PMCID that is not in the store: a digit out, a DOI
 truncated or extended, a PMID given a `PMC` prefix, a real DOI for a paper you
 never fetched. It does not flag a correct identifier in another form (case, a
-doi.org link, a trailing full stop). It cannot see three things, so check them
-yourself:
+doi.org link, a trailing full stop).
+
+It also flags a **candidate stated as fact**: an identifier the store holds only
+as a search candidate nobody has confirmed. A sentence that asks about it passes
+("Gopee 2024 may be PMID: n; please confirm"). Put the candidate to the user,
+and once they confirm it, fetch the paper by that identifier: that records it as
+confirmed. Do not reword a claim as a question to get it past the check.
+
+It cannot see two things, so check them yourself:
 - **The wrong paper.** A real DOI that is in the store but belongs to a
   different paper than the claim. The store holds it, so it passes.
 - **A bare PMID.** A PMID counts only when written `PMID: n` or `PMID n`. A
   bare number in a reference list is read as a number.
-- **A candidate.** The identifiers of a candidate that nobody has confirmed are
-  in the store, so a document that states one as fact passes. Confirm it first.
 
 The hook does nothing when `PAPER_ACCESS_STORE` is not set.
 

@@ -4,7 +4,8 @@
 A DOI or a PMID quoted in a report is an assertion about which paper a claim
 came from, and a recalled one is wrong in a way no reader can detect. This
 checks every identifier in a document against the records in a store, and
-rejects the write if any of them is not there.
+rejects the write if any of them is not there, or is there only as a search
+candidate nobody confirmed and is stated as fact.
 
 Self-scoping: it does nothing unless ``PAPER_ACCESS_STORE`` names a store. That
 keeps it off every unrelated markdown file in the session, and makes it obvious
@@ -17,7 +18,8 @@ PostToolUse on Write and Edit.
 
 Exit codes:
     0 — nothing to check, or every identifier accounted for
-    2 — an identifier is not in the store; Claude sees stderr
+    2 — an identifier is not in the store, or is an unconfirmed candidate
+        stated as fact; Claude sees stderr
 """
 
 from __future__ import annotations
@@ -29,7 +31,7 @@ import sys
 from pathlib import Path
 
 # One literal, not two concatenated: the release tooling finds pins by pattern.
-PACKAGE = "https://github.com/Cellular-Semantics/atlas-skills/archive/refs/tags/pkg-paper-access--v0.6.2.tar.gz#subdirectory=packages/paper-access"
+PACKAGE = "https://github.com/Cellular-Semantics/atlas-skills/archive/refs/tags/pkg-paper-access--v0.6.3.tar.gz#subdirectory=packages/paper-access"
 
 CHECKED_SUFFIXES = {".md", ".markdown", ".txt", ".json", ".yaml", ".yml"}
 

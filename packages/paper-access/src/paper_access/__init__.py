@@ -17,6 +17,6 @@ from __future__ import annotations
 
 from .errors import PaperAccessError
 
-__version__ = "0.6.2"
+__version__ = "0.6.3"
 
 __all__ = ["PaperAccessError", "__version__"]

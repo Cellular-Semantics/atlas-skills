@@ -50,20 +50,26 @@ checks that the document passes, then applies one mutation at a time to every
 identifier it fits and runs `refs.check_document`.
 
 Three groups:
-- **catchable** (10 classes): a digit one out in a DOI, its prefix, a PMID or a
+- **catchable** (11 classes): a digit one out in a DOI, its prefix, a PMID or a
   PMCID; a DOI truncated or extended; the DOI of a paper that is not in the
   store; a mutated DOI inside a doi.org link; a PMID with a digit dropped; a
-  PMID given a `PMC` prefix. The check must flag *that identifier*. Every class
-  is 100%.
-- **controls** (5 classes): a correct citation in another form (upper case, a
-  doi.org link, a trailing full stop, `PMID n` without a colon) and a reworded
-  sentence. Every control is 0% flagged.
-- **not catchable** (3 limits, each 0% by design):
+  PMID given a `PMC` prefix; a candidate PMID nobody confirmed, restated as fact
+  (`unconfirmed_candidate_cited`, a stated limit until #78). The check must flag
+  *that identifier*. Every class is 100%.
+- **controls** (6 classes): a correct citation in another form (upper case, a
+  doi.org link, a trailing full stop, `PMID n` without a colon), a reworded
+  sentence, and the candidate still asked about, in other words. Every control
+  is 0% flagged.
+- **not catchable** (2 limits, each 0% by design):
   - `doi_of_another_stored_paper`: a real stored DOI for the wrong paper;
   - `bare_pmid_digit_changed`: a PMID written as a bare number, which the
-    extractor does not count;
-  - `unconfirmed_candidate_cited`: a candidate PMID restated as fact. The store
-    holds candidates on purpose, so this passes.
+    extractor does not count.
+
+A candidate passes only in a sentence that asks about it: a question, a word
+about confirmation ("candidate", "unconfirmed", "please confirm"), or a modal
+word right before the identifier ("may be PMID: n"). A "may" elsewhere in the
+sentence is usually about the science and does not count. That is a heuristic,
+so a claim worded like a question still gets through.
 
 The errors are synthetic: the rates measure the check against these mutations,
 not how often an agent really recalls an identifier wrong. The hook around the
