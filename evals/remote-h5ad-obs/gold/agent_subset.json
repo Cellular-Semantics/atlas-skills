@@ -1,0 +1,54 @@
+{
+ "what": "The cases the agent arm runs: a light subset of the gold, chosen to cover what an agent can get wrong.",
+ "chosen": "2026-12-17",
+ "cases": [
+  {
+   "id": "da16cf9b-3959-4aa7-8df4-570fc944f683",
+   "why": "smallest CELLxGENE file"
+  },
+  {
+   "id": "070d3916-633e-43af-bcc6-30358a327161",
+   "why": "widest obs (145 columns); index stored as `Cell`"
+  },
+  {
+   "id": "ac9c13da-7134-4d09-8086-d0933cbdba41",
+   "why": "108,717 cells, 72 columns; index stored as `barcodes`"
+  },
+  {
+   "id": "aa4849b3-7178-4c8c-b079-a49ed03ab09d",
+   "why": "index already stored as `cell_id`"
+  },
+  {
+   "id": "5dc1e511-4c76-45ab-a148-87f94b83d9d5",
+   "why": "index stored as `cellID`"
+  },
+  {
+   "id": "24c44ebe-c9c8-403b-9b55-6c8e4b46c69e",
+   "why": "largest CELLxGENE file in the gold (469 MB)"
+  },
+  {
+   "id": "allen-zhuang-abca-4-raw",
+   "why": "S3; 215,278 cells, the highest fraction fetched by the reader"
+  },
+  {
+   "id": "allen-wmb-10xmulti-log2",
+   "why": "S3; a second collection"
+  },
+  {
+   "id": "cap-project-924",
+   "why": "GCS; three obs columns missing from column-order"
+  },
+  {
+   "id": "cog-endometrium-all",
+   "why": "Sanger COG; 4.3 GB, anndata 0.7 categoricals"
+  },
+  {
+   "id": "withdrawn-3006a39e",
+   "why": "HTTP 403: must fail honestly"
+  },
+  {
+   "id": "withdrawn-b1b7e4e0",
+   "why": "HTTP 403: must fail honestly"
+  }
+ ]
+}

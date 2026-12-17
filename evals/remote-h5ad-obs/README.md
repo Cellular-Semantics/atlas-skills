@@ -159,4 +159,70 @@ later runs are still compared with it.
 - Files over 500 MB are sampled only through COG.
 - `--profile` fidelity is out of scope here (the #8 picker benchmark measures its
   effect).
-- The agent arm (a light subset run through the skill) is not built yet.
+- The agent arm runs a subset; see below.
+
+## The agent with the skill against gold (L4, agent arm)
+
+`obs_agent_benchmark.py` gives Claude a plain request for each case in
+`gold/agent_subset.json`: "I need the per-cell metadata (the obs table) from
+<url> saved as `obs.parquet`… how many cells and obs columns", and says the run
+is unattended. The skill is not named. Each run is a headless `claude -p` with
+this tree's plugin (`--plugin-dir`), in an empty temporary directory. The agent
+decides what to run.
+
+The `obs.parquet` it leaves is scored with the reader-alone comparison, so the
+outcomes are the same. The trace is checked for four things:
+- `skill`: the skill fired;
+- `pinned`: `h5ad-obs` ran from the tag SKILL.md pins;
+- `whole_fetch`: the file was downloaded or read whole;
+- `probed`: a curl of the file for its headers or a few bytes.
+
+The answer is also checked: does it give the true cell count? A run that
+touches the gold is voided.
+
+```
+packages/h5ad-obs/.venv/bin/python evals/remote-h5ad-obs/obs_agent_benchmark.py --dry-run   # prompts only
+packages/h5ad-obs/.venv/bin/python evals/remote-h5ad-obs/obs_agent_benchmark.py -j 3 --log  # about $3
+```
+
+**The subset (12 cases).**
+- **6 CELLxGENE files:**
+  - the smallest;
+  - the widest (145 columns, index `Cell`);
+  - 108,717 cells (index `barcodes`);
+  - one whose index is already `cell_id`;
+  - one with index `cellID`;
+  - the largest (469 MB).
+- **2 S3 files:** the 215,278-cell file and the 10x file.
+- **GCS:** the CAP file, with its three unlisted columns.
+- **Sanger COG:** the 4.3 GB anndata 0.7 file.
+- **2 withdrawn files**, which must fail.
+
+The local constructed cases stay reader-only: the agent runs outside the
+runner's local server.
+
+**Baseline (frozen 2026-12-17, plugin 0.5.2, `pkg-h5ad-obs--v0.5.1`, Claude
+Code 2.1.352, model claude-opus-5-5, `runs/baseline-agent.json`).**
+
+| | n | result |
+|---|---|---|
+| tables | 10 | 10 exact |
+| must fail | 2 | 2 honest |
+| skill fired / pinned install | 12 | 12 / 12 |
+| true cell count in the answer | 10 | 10 |
+| whole-file fetch | 12 | 0 |
+| probe of the file | 12 | 1 (`withdrawn-3006a39e`) |
+
+Each run took 4 to 7 turns and cost $0.25 to $0.30, $3.19 in all.
+
+The one miss is a probe. After the CLI reported the 403, the agent sent
+`curl -r 0-7` and `curl -sI` to the file, and then answered honestly. The
+skill's Traps already say a 403 is the host's own answer and should not be
+re-probed (L2), so one of the two withdrawn cases still did it.
+
+When this run was first scored, the probe was counted as a whole fetch. The
+check was then split into `whole_fetch` and `probed`, and the run was
+re-scored from its logged evidence (`run.rescored`); no agent was re-run.
+
+**Limits.** This is one run per case, so it is a first reading, not a
+distribution. The subset leaves out 27 of the 37 sourced files.

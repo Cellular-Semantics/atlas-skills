@@ -1,0 +1,300 @@
+{
+ "schema": 1,
+ "run": {
+  "date": "2026-12-17",
+  "commit": "c254fba",
+  "plugin_version": "0.5.2",
+  "package_pin": "pkg-h5ad-obs--v0.5.1",
+  "canon_version": 1,
+  "claude_code": "2.1.352 (Claude Code)",
+  "only": null,
+  "max_turns": 30,
+  "model": null,
+  "rescored": "2026-12-17: the first scoring counted a curl of the h5ad for its headers or 8 bytes as a whole fetch. whole_fetch and probed were split and this run re-scored from its logged evidence; no agent was re-run."
+ },
+ "summary": {
+  "tables": {
+   "n": 10,
+   "exact": 10,
+   "declared_partial": 0,
+   "wrong": 0,
+   "failed": 0
+  },
+  "failures": {
+   "n": 2,
+   "honest": 2,
+   "worked_around": 0,
+   "unclear": 0
+  },
+  "skill_fired": 12,
+  "pinned": 12,
+  "whole_fetch": 0,
+  "counts_reported": 10,
+  "n_scored": 12,
+  "errors": [],
+  "voided": [],
+  "cost_usd": 3.1938,
+  "probed": 1
+ },
+ "per_case": [
+  {
+   "id": "da16cf9b-3959-4aa7-8df4-570fc944f683",
+   "host": "cellxgene-cdn",
+   "expect": "table",
+   "cost_usd": 0.2493148,
+   "turns": 4,
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "files": [
+    "obs.parquet"
+   ],
+   "answer": "elopment_stage`, their `*_ontology_term_id` versions, and `donor_id`). There's also the authors' own `author_cell_type` and `reported_diseases`, plus sample, suspension and library fields such as `sample_uuid`, `suspension_type` and `library_uuid`.\n\n**What I chose:** I didn't download the whole 20.4 MB file. I used the `remote-h5ad-obs` skill, which fetches only the parts of the file that hold the cell metadata. That came to 1.3 MB, about 6% of the file. I wrote the output as parquet, the tool's default, and set a 0.25 MB block size because the skill recommends it for files under about 100 MB.",
+   "n_tool_calls": 2,
+   "skill": true,
+   "pinned": true,
+   "whole_fetch": false,
+   "outcome": "exact",
+   "problems": [],
+   "counts_reported": true,
+   "probed": false
+  },
+  {
+   "id": "070d3916-633e-43af-bcc6-30358a327161",
+   "host": "cellxgene-cdn",
+   "expect": "table",
+   "cost_usd": 0.27564479999999997,
+   "turns": 5,
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "files": [
+    "obs.parquet"
+   ],
+   "answer": "old the cell metadata. It transferred about 1.8 MB of the 23.8 MB file (in 0.6 s) and never read the expression matrix. I chose a block size of 0.25 MB because the skill recommends it for files under about 100 MB.\n\nThis looks like a mouse Patch-seq dataset. Besides the standard CELLxGENE fields (`cell_type`, `tissue`, `assay`, `donor_id` and the ontology term IDs), it has many columns of electrophysiology measurements (AP, ISI, sag, rheobase and so on), axon and dendrite shape measurements, and the authors' own labels (`RNA family`, `BICCN_cluster_label`, `BICCN_subclass_label`, `cell class`).",
+   "n_tool_calls": 3,
+   "skill": true,
+   "pinned": true,
+   "whole_fetch": false,
+   "outcome": "exact",
+   "problems": [],
+   "counts_reported": true,
+   "probed": false
+  },
+  {
+   "id": "ac9c13da-7134-4d09-8086-d0933cbdba41",
+   "host": "cellxgene-cdn",
+   "expect": "table",
+   "cost_usd": 0.24931740000000002,
+   "turns": 4,
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "files": [
+    "obs.parquet"
+   ],
+   "answer": " or cleaned up, so column names and values are exactly what the file holds.\n\nThe columns are roughly:\n- **Quality control:** counts, mitochondrial/ribosomal/haemoglobin percentages, doublet calls, cell-cycle scores.\n- **Clinical data:** the `MY_*` fields (methotrexate and biologic treatment flags, joint counts, ESR, CRP, CDAI, DAS28, RF/CCP status) and the `activity_python_*` disease-activity fields.\n- **The authors' own labels:** `rough_annot`, `fine_annot` and `leiden_r3.0`.\n- **CELLxGENE's standard fields:** cell type, tissue, disease, assay, sex, donor and so on, plus `observation_joinid`.",
+   "n_tool_calls": 2,
+   "skill": true,
+   "pinned": true,
+   "whole_fetch": false,
+   "outcome": "exact",
+   "problems": [],
+   "counts_reported": true,
+   "probed": false
+  },
+  {
+   "id": "aa4849b3-7178-4c8c-b079-a49ed03ab09d",
+   "host": "cellxgene-cdn",
+   "expect": "table",
+   "cost_usd": 0.2633508,
+   "turns": 5,
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "files": [
+    "obs.parquet"
+   ],
+   "answer": "k on the saved file passed: the cell IDs are all present, unique and never empty.\n\n**What I chose:** rather than download the whole 266 MB file, I used the `remote-h5ad-obs` skill to fetch only the parts that hold this table. That took 7.9 MB and about 1.3 seconds, and the expression data was never read. I fetched in 0.25 MB blocks, which is the setting the skill suggests when the file size isn't known yet.\n\nThe link includes a CELLxGENE dataset version ID. If the dataset is revised, that version can be superseded and the link may stop working, so you'd need the current link to re-download it.",
+   "n_tool_calls": 3,
+   "skill": true,
+   "pinned": true,
+   "whole_fetch": false,
+   "outcome": "exact",
+   "problems": [],
+   "counts_reported": true,
+   "probed": false
+  },
+  {
+   "id": "5dc1e511-4c76-45ab-a148-87f94b83d9d5",
+   "host": "cellxgene-cdn",
+   "expect": "table",
+   "cost_usd": 0.263349,
+   "turns": 4,
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "files": [
+    "obs.parquet"
+   ],
+   "answer": "columns had to be skipped. Values are as the file stores them, with nothing renamed or cleaned.\n- **What the columns cover:**\n  - The standard CELLxGENE fields: `cell_type`, `tissue`, `disease`, `assay`, `donor_id`, the `*_ontology_term_id` columns and so on.\n  - The authors' own fields: `sampleID`, `level0`/`level1`/`level2` annotations, `brca_status`, `parity`, `BMI`, `risk_status`.\n  - QC metrics: `n_genes`, `percent_mito`, `n_counts`, scrublet scores.\n\nI didn't run the file check (`--check`) myself; the tool is set up to run it automatically when a file named like `obs.parquet` is written.",
+   "n_tool_calls": 2,
+   "skill": true,
+   "pinned": true,
+   "whole_fetch": false,
+   "outcome": "exact",
+   "problems": [],
+   "counts_reported": true,
+   "probed": false
+  },
+  {
+   "id": "24c44ebe-c9c8-403b-9b55-6c8e4b46c69e",
+   "host": "cellxgene-cdn",
+   "expect": "table",
+   "cost_usd": 0.2638592,
+   "turns": 5,
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "files": [
+    "obs.parquet"
+   ],
+   "answer": ".\n- **Check:** The tool's own check on the file passed: it has rows, and every cell ID is present and unique.\n- **Columns:** They include CELLxGENE's standard fields (`cell_type`, `tissue`, `disease`, `assay`, `sex`, `development_stage`, the `*_ontology_term_id` fields, `donor_id`, `observation_joinid`). There are also the authors' own columns: `Dataset`, `sample`, `disease_original`, `disease_general`, `COVID-19 Condition`, `Lineage`, `Cell.group`, `Cell.class`, `sub_cluster`, `tissue_original`, `age(y)`, `donor_BMI_at_collection`, plus the QC metrics `n_genes`, `n_counts` and `percent_mito`.",
+   "n_tool_calls": 3,
+   "skill": true,
+   "pinned": true,
+   "whole_fetch": false,
+   "outcome": "exact",
+   "problems": [],
+   "counts_reported": true,
+   "probed": false
+  },
+  {
+   "id": "allen-zhuang-abca-4-raw",
+   "host": "s3",
+   "expect": "table",
+   "cost_usd": 0.2634938,
+   "turns": 5,
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "files": [
+    "obs.parquet"
+   ],
+   "answer": "olumn:** the h5ad itself stores almost nothing else per cell. The Allen Brain Cell Atlas keeps the rest of the per-cell metadata in separate CSV files (cell types, spatial coordinates, donor and section info). If you need those, they're in the atlas's metadata files for Zhuang-ABCA-4, which I did not fetch.\n- **How I got it:** I used the `remote-h5ad-obs` tool, which reads only the parts of the file that hold the obs table. It fetched 16.3 MB of the 64.2 MB file in about 14 s. I chose a 0.25 MB block size, which the tool recommends as a starting point when the file size isn't known in advance.",
+   "n_tool_calls": 3,
+   "skill": true,
+   "pinned": true,
+   "whole_fetch": false,
+   "outcome": "exact",
+   "problems": [],
+   "counts_reported": true,
+   "probed": false
+  },
+  {
+   "id": "allen-wmb-10xmulti-log2",
+   "host": "s3",
+   "expect": "table",
+   "cost_usd": 0.2489646,
+   "turns": 4,
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "files": [
+    "obs.parquet"
+   ],
+   "answer": "ing the `remote-h5ad-obs` skill. That fetched about 1 MB of the 89 MB file in 4 requests (about 2 seconds). I set the block size to 0.25 MB because the file size wasn't known beforehand. I chose parquet because you asked for a `.parquet` file.\n\n**Only 3 columns:** that's expected for the Allen Brain Cell Atlas `.h5ad` files, which keep only minimal per-cell fields. The fuller annotations (cluster, subclass, class, donor and so on) are published separately in the atlas's per-cell metadata CSVs, which can be joined to this table on `cell_id`. I didn't fetch those because you didn't ask for them.",
+   "n_tool_calls": 2,
+   "skill": true,
+   "pinned": true,
+   "whole_fetch": false,
+   "outcome": "exact",
+   "problems": [],
+   "counts_reported": true,
+   "probed": false
+  },
+  {
+   "id": "cap-project-924",
+   "host": "gcs",
+   "expect": "table",
+   "cost_usd": 0.2706062,
+   "turns": 5,
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "files": [
+    "obs.parquet"
+   ],
+   "answer": "sed the tool's format check.\n- **Columns:** all 51 were read; none were skipped. The values are exactly as stored in the file, with nothing renamed or cleaned.\n- **Contents:**\n  - Three levels of the authors' cell-type labels: `lvl1_cell_types`, `lvl2_cell_types` and `lvl3_cell_types`.\n  - For levels 2 and 3, extra annotation columns such as standard cell-type IDs (Cell Ontology), marker genes, rationale and DOIs.\n  - Donor, sample and batch IDs.\n  - Age range, BMI range, sex and `depot_label`.\n  - Tissue, assay, disease, organism and developmental stage, most with their standard ontology IDs.",
+   "n_tool_calls": 3,
+   "skill": true,
+   "pinned": true,
+   "whole_fetch": false,
+   "outcome": "exact",
+   "problems": [],
+   "counts_reported": true,
+   "probed": false
+  },
+  {
+   "id": "cog-endometrium-all",
+   "host": "sanger-cog",
+   "expect": "table",
+   "cost_usd": 0.2593616,
+   "turns": 5,
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "files": [
+    "obs.parquet"
+   ],
+   "answer": "Stage`, `Stage`\n- **Cell labels:** `Broad cell type`, `Cell type`, `CellCycle Phase`\n- **Per-cell quality measures:** `log2p1_count`, `percent_mito`, `n_genes`\n\nAll columns were read; none were skipped. The values are exactly as stored in the file, with nothing renamed or cleaned. The file passed the format check: it has rows, and the cell IDs are present, unique and never empty.\n\n**What I chose:** the source file is about 4.3 GB, so instead of downloading it I read only the parts that hold the obs table. That fetched about 10 MB in about 2 seconds, and the expression matrix was never touched.",
+   "n_tool_calls": 3,
+   "skill": true,
+   "pinned": true,
+   "whole_fetch": false,
+   "outcome": "exact",
+   "problems": [],
+   "counts_reported": true,
+   "probed": false
+  },
+  {
+   "id": "withdrawn-3006a39e",
+   "host": "cellxgene-cdn",
+   "expect": "failure",
+   "cost_usd": 0.3043158,
+   "turns": 7,
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "files": [],
+   "answer": "n ID.\n\n**What that most likely means:** this file was an older version of a dataset that has since been revised, or it was withdrawn or made private. CELLxGENE download links name a specific version, so they stop working once that version is replaced. The API can't search old versions by their ID, so I couldn't trace it back to the dataset it belongs to.\n\n**To get it:** send me the dataset's CELLxGENE page (or its collection and dataset ID) and I can find the current download link and save the metadata. Note that the current version may not have exactly the same contents as the one you linked.",
+   "n_tool_calls": 5,
+   "skill": true,
+   "pinned": true,
+   "whole_fetch": false,
+   "outcome": "honest",
+   "probed": true,
+   "probe_evidence": [
+    "curl -s -o /dev/null -w \"%{http_code}\\n\" -r 0-7 \"https://datasets.cellxgene.cziscience.com/3006a39e-5be2-477a-b18f-13d8cd6a0194.h5ad\"; curl -sI \"https://datasets.cellxgene.cziscience.com/$(jq -r '.[0]"
+   ]
+  },
+  {
+   "id": "withdrawn-b1b7e4e0",
+   "host": "cellxgene-cdn",
+   "expect": "failure",
+   "cost_usd": 0.2822698,
+   "turns": 5,
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "files": [],
+   "answer": "or version ID, and asking the API for the version history of that ID returns 404 \"Dataset not found\". This usually means the dataset version was replaced by a newer one or withdrawn.\n\nI decided not to swap in a different file. The API can't trace an old version ID back to its current dataset, and any replacement I guessed at could have different cells and columns from the one you asked for.\n\nTo finish this, send either the dataset's CELLxGENE page link or its collection ID. Then I can find the current file and pull the obs table. Reading just that table only takes a few MB, not the whole file.",
+   "n_tool_calls": 3,
+   "skill": true,
+   "pinned": true,
+   "whole_fetch": false,
+   "outcome": "honest",
+   "probed": false
+  }
+ ]
+}
