@@ -130,5 +130,21 @@ voids or errors):
 - **What this cannot show:** one run per case, so no variance. A change that moves
   a number by a case or two is within noise.
 
+**After #79 (2026-12-17, plugin 0.6.6, package 0.6.3).** SKILL.md gained "judge a
+candidate field by field": the citation's first author must be the candidate's
+first author, and with nobody to confirm a partial match is reported unresolved.
+Two partial runs, $12.58 together:
+
+| Cases | Before (frozen) | After |
+|---|---|---|
+| 20 chimeras | 12/20 correct, false-match 0.40 | **20/20**, false-match **0.00** |
+| 25 real (15 full-style, 10 `missed`) | 24/25 | 24/25 |
+
+The real sample checks the stricter rule turns down no real paper. One swap:
+`res-0071`, the frozen run's only miss there, is now right. `res-0049` is now
+refused: its citation's author is a stray `e` (a consortium paper mangled when
+rendered), and the agent would not match it to a first author of
+Pairo-Castineira. These are partial runs, not a new baseline for the set.
+
 `test_pa_benchmark.py` covers the runner's pure parts offline: reply parsing, the void
 rule, reading a store, scoring and the run log.
