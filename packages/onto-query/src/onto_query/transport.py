@@ -10,6 +10,7 @@ Kept deliberately small and dependency-free. Two things it exists to enforce:
 
 from __future__ import annotations
 
+import http.client
 import json
 import time
 import urllib.error
@@ -43,7 +44,11 @@ class Transport:
             try:
                 with urllib.request.urlopen(req, timeout=self.timeout) as r:
                     return r.read()
-            except (urllib.error.URLError, TimeoutError, OSError) as exc:
+            # http.client.HTTPException covers a body cut off mid-stream
+            # (IncompleteRead), which is neither a URLError nor an OSError and
+            # used to escape the retry and the TransportError wrapping as a raw
+            # traceback. Seen on Ubergraph's chunked SPARQL responses.
+            except (urllib.error.URLError, TimeoutError, OSError, http.client.HTTPException) as exc:
                 last = exc
                 if attempt < self.retries:
                     time.sleep(self.backoff * (attempt + 1))

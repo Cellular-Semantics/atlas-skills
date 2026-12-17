@@ -22,7 +22,7 @@ import re
 from collections.abc import Mapping
 from pathlib import Path
 
-from .transport import Transport
+from .transport import Transport, TransportError
 from .ubergraph import Ubergraph
 
 # Most OBO releases are dated, and the date is in the version IRI even when the
@@ -137,6 +137,14 @@ SELECT ?info ?viri WHERE {{
     }
 
 
+def _failed(backend: str, exc: Exception) -> dict:
+    """A backend that could not be asked. ``present`` is None, not False: the
+    ontology may well be there, so this must not read as "not in <backend>"."""
+    out = {"version": None, "version_iri": None, "present": None, "error": str(exc)}
+    out.update({"loaded": None} if backend == "ols4" else {"graph": None})
+    return out
+
+
 def check(
     transport: Transport,
     ontology: str,
@@ -166,8 +174,15 @@ def check(
         result["from_cache"] = True
         result["cache_age_days"] = age
     else:
-        ols4 = ols4_release(transport, ontology)
-        ug = ubergraph_release(Ubergraph(transport), ontology)
+        # Each backend on its own: one failing must not cost the other's answer.
+        try:
+            ols4 = ols4_release(transport, ontology)
+        except TransportError as exc:
+            ols4 = _failed("ols4", exc)
+        try:
+            ug = ubergraph_release(Ubergraph(transport), ontology)
+        except TransportError as exc:
+            ug = _failed("ubergraph", exc)
         result = {
             "ontology": ontology,
             "checked": today.isoformat(),
@@ -184,17 +199,26 @@ def check(
             "from_cache": False,
             "cache_age_days": 0,
         }
-        transient = ("from_cache", "cache_age_days")
-        cache[ontology] = {k: v for k, v in result.items() if k not in transient}
-        if w := write_cache(path, cache):
-            warnings.append(w)
+        # A check a backend failed is not cached: it would be served for a day
+        # as if it were an answer.
+        if not (ols4.get("error") or ug.get("error")):
+            transient = ("from_cache", "cache_age_days")
+            cache[ontology] = {k: v for k, v in result.items() if k not in transient}
+            if w := write_cache(path, cache):
+                warnings.append(w)
 
     ols4, ug = result["ols4"], result["ubergraph"]
     result["cache"] = str(path)
 
-    if not ols4["present"]:
+    for name, b in (("OLS4", ols4), ("Ubergraph", ug)):
+        if b.get("error"):
+            warnings.append(
+                f"{name} could not be reached, so its release is unknown (null), "
+                f"not absent: {b['error']}"
+            )
+    if ols4["present"] is False:
         warnings.append(f"{ontology} is not in OLS4; its version could not be read")
-    if not ug["present"]:
+    if ug["present"] is False:
         warnings.append(
             f"{ontology} is not in Ubergraph; reasoning is unavailable for it "
             "and only the OLS4 version is reported"
@@ -226,7 +250,8 @@ def check(
         moved = {
             b: (previous[b]["version"], result[b]["version"])
             for b in ("ols4", "ubergraph")
-            if previous.get(b, {}).get("version") != result[b]["version"]
+            if not result[b].get("error")
+            and previous.get(b, {}).get("version") != result[b]["version"]
         }
         result["previous"] = {"checked": previous.get("checked"), "changed": moved or None}
         if moved:

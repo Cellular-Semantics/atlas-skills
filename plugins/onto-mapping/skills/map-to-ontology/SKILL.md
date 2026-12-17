@@ -16,12 +16,12 @@ the number in the input to the number in the label is wrong every time.
 ## The tool
 
 ```
-uvx --from "${OQ_FROM:-https://github.com/Cellular-Semantics/atlas-skills/archive/refs/tags/pkg-onto-query--v0.4.0.tar.gz#subdirectory=packages/onto-query}" oq <command>
+uvx --from "${OQ_FROM:-https://github.com/Cellular-Semantics/atlas-skills/archive/refs/tags/pkg-onto-query--v0.4.1.tar.gz#subdirectory=packages/onto-query}" oq <command>
 ```
 
 Keep the quotes; an unquoted command in a variable does not word-split under
 zsh. If `$OQ_BIN` is set, run `"$OQ_BIN" <command>` instead and say so, because
-that is a local build rather than the pin. **Needs onto-query ≥ 0.3.0.**
+that is a local build rather than the pin. **Needs onto-query ≥ 0.4.1.**
 
 Every command prints `{tool, version, command, backend, params, warnings,
 result}`. **Read `warnings` every time** — they carry the things that cost you a
@@ -61,12 +61,14 @@ Keep `ols4.version`, `ubergraph.version`, `agree` and `checked`: every report
 carries them as `ontology_release`, because a mapping is only true of the
 release it was made against.
 
-If the check itself fails (a backend times out or returns a broken response),
-run it once more. If it fails again, carry on, and in every report write
-`ontology_release` with `ols4`, `ubergraph` and `agree` set to `null` and
-`checked` set to today's date, then put the error in `notes`. Do not get the
-versions some other way, such as with curl: a version the check did not return
-cannot be compared with the other backend's.
+A backend that could not be reached comes back with `version: null`, `present:
+null` and an `error`, and a warning saying so; the other backend's version still
+stands. Record the `null`, and put the error in `notes`: unknown is not the same
+as absent. If the command fails outright, run it once more; if it fails again,
+carry on with `ols4`, `ubergraph` and `agree` all `null` and `checked` set to
+today's date, and put the error in `notes`. Do not get a version some other way,
+such as with curl: a version the check did not return cannot be compared with
+the other backend's.
 
 Then work each record independently and completely before starting the next —
 do not batch the lexical probes of different records together, because the
