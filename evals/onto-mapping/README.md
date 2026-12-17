@@ -58,9 +58,9 @@ failure mode and used to be invisible.
 - `mapping_catch_rate.py` — how much of what can go wrong in a report
   `oq check` (and so the plugin's hook) catches; pinned by
   `test_mapping_catch_rate.py`. See "The report check's catch rate" below.
-- `benchmark.py` — the L4 benchmark: one headless run per gold record, scored
+- `om_benchmark.py` — the L4 benchmark: one headless run per gold record, scored
   on the term, logged to `runs/`. See "The benchmark (L4)" below;
-  `test_benchmark.py` tests it offline.
+  `test_om_benchmark.py` tests it offline.
 - `gold/uberon-hdca.json` — the 42 curator-agreed Uberon answers, built from
   `docs/hdca-fetal-tissue/` by `gold/build_uberon_hdca.py`.
 - `moves.py` — the move vocabulary, shared by the cases and the scorer.
@@ -153,9 +153,9 @@ same failure the smoke cases and the batch harness measure.
 ## The benchmark (L4)
 
 ```sh
-python3 evals/onto-mapping/benchmark.py --model sonnet -j 6      # all 42, about $4-6
-python3 evals/onto-mapping/benchmark.py --model sonnet --case 'U01*'
-python3 evals/onto-mapping/benchmark.py --dry-run                 # the prompts
+python3 evals/onto-mapping/om_benchmark.py --model sonnet -j 6      # all 42, about $4-6
+python3 evals/onto-mapping/om_benchmark.py --model sonnet --case 'U01*'
+python3 evals/onto-mapping/om_benchmark.py --dry-run                 # the prompts
 ```
 
 L2 asks whether the skill follows its method on hand-picked traps; this asks
@@ -183,7 +183,7 @@ The reasoning is not scored.
 **Run log.** `runs/`, one file per run, never overwritten; `runs/README.md` is
 generated. The first full run of a set, tier and model is its frozen baseline,
 and a later full run prints the cases whose outcome changed.
-`test_benchmark.py` re-scores the baseline from its own reports against
+`test_om_benchmark.py` re-scores the baseline from its own reports against
 today's gold and scoring and pins the result, as gene-identity does for gic.
 The gold's sources are pinned by sha256 in `gold/PROVENANCE.json`.
 

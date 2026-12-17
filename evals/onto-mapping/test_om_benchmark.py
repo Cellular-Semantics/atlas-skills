@@ -12,7 +12,7 @@ import pytest
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE))
 
-import benchmark as bm  # noqa: E402
+import om_benchmark as bm  # noqa: E402
 
 GOLD = json.loads((HERE / "gold" / "uberon-hdca.json").read_text())
 CORPUS = HERE.parents[1] / "docs" / "hdca-fetal-tissue"
