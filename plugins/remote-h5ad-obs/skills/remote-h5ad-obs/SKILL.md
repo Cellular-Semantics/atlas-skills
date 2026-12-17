@@ -22,14 +22,15 @@ transfers ~27 MB in ~8-13 s.
 ## Command
 
 ```sh
-uvx --from "h5ad-obs[parquet] @ https://github.com/Cellular-Semantics/atlas-skills/archive/refs/tags/pkg-h5ad-obs--v0.3.2.tar.gz#subdirectory=packages/h5ad-obs" \
+uvx --from "h5ad-obs[parquet] @ https://github.com/Cellular-Semantics/atlas-skills/archive/refs/tags/pkg-h5ad-obs--v0.4.0.tar.gz#subdirectory=packages/h5ad-obs" \
     h5ad-obs <url> [options]
 ```
 
 Needs `uv` and, on first run, network access to GitHub. Expect the first
 invocation to take a minute while uv builds h5py, pandas and aiohttp; cached
-thereafter. Expects `h5ad-obs` v0.3.0 or later (`h5ad-obs --version`): 0.2.0
-added `--profile`, and 0.3.0 the measurement column it reports.
+thereafter. Expects `h5ad-obs` v0.4.0 or later (`h5ad-obs --version`): 0.4.0
+declares the output shapes, versions the profile, and keeps the cell ids of a
+file whose obs index is not named `_index`.
 
 **Options:**
 
@@ -45,9 +46,12 @@ added `--profile`, and 0.3.0 the measurement column it reports.
   already on disk, which costs nothing. The `author-annotation-columns` skill is
   built on it, and installs separately.
 
-stdout is a JSON summary — row and column counts, skipped columns, and byte
-accounting (`range_requests`, `mb_fetched`, `file_bytes`). The obs table itself
-goes to the output file, because it is usually large.
+stdout is a JSON summary — row and column counts, the index name, skipped
+columns, and byte accounting (`range_requests`, `mb_fetched`, `file_bytes`). The
+obs table itself goes to the output file, because it is usually large. Every JSON
+output has a schema (`h5ad-obs --schema summary|columns|profile`) and is checked
+against it before printing; exit 3 means the package broke its own schema, a bug
+to report, not a property of the file.
 
 ## Tune `--block-size` to the file
 
@@ -89,12 +93,27 @@ transfer.
 
 ## What you get back
 
+The obs table is **passthrough**: the file's own columns, names and values, with
+nothing renamed, normalised or mapped. Report it as what the authors or the
+portal stored, not as cleaned data. Its floor, whatever the file holds:
+
+- **One row per cell, in file order**; `n_rows` in the summary is the count.
+- **The cell ids, as `cell_id`** (parquet: the index; csv/tsv: the first column),
+  whatever the file named its index. The summary's `index` is `null` only when
+  obs has no index; then say so, because rows cannot be joined back to cells.
+- **Every requested column is written or named in `skipped_columns`.** Three
+  AnnData encodings are read: plain arrays (bytes decoded to str), categorical
+  (`categories`/`codes`), and nullable masked (`values`/`mask`, where masked
+  entries come back as null, not `False`). Anything else is skipped and named,
+  never guessed at. Mention skipped columns when you report.
+
 Column order comes from `obs.attrs["column-order"]`, with any columns present in
-the group but missing from that attribute appended. Three AnnData encodings are
-handled: plain arrays (bytes decoded to str), categorical (`categories`/`codes`),
-and nullable masked (`values`/`mask`, where masked entries come back as null, not
-`False`). An unrecognised encoding is skipped and named in `skipped_columns`
-rather than aborting the run.
+the group but missing from that attribute appended. Dtypes beyond that, category
+order and anything outside `/obs` are not promised.
+
+`--profile json` is versioned: its `profile_format` (and `h5ad-obs --version`)
+changes whenever what the profile shows changes, so a profile saved earlier can
+be checked for staleness.
 
 ## This takes a file URL, not a portal page
 
@@ -105,7 +124,7 @@ command to run instead, rather than trying to parse HTML as HDF5.
 **CAP** (`celltype.info`) — use `cap h5ad-url` from the `cap-tools` plugin:
 
 ```sh
-uvx --from "h5ad-obs[parquet] @ https://github.com/Cellular-Semantics/atlas-skills/archive/refs/tags/pkg-h5ad-obs--v0.3.2.tar.gz#subdirectory=packages/h5ad-obs" \
+uvx --from "h5ad-obs[parquet] @ https://github.com/Cellular-Semantics/atlas-skills/archive/refs/tags/pkg-h5ad-obs--v0.4.0.tar.gz#subdirectory=packages/h5ad-obs" \
     h5ad-obs "$(cap h5ad-url https://celltype.info/project/934/dataset/3016 --format text)"
 ```
 

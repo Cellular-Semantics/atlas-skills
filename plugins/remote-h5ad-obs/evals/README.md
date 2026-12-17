@@ -36,8 +36,8 @@ claude plugin eval plugins/remote-h5ad-obs --tag smoke --ablation none \
   eval sandbox's network to those hosts, which `uvx` (GitHub, PyPI) and `h5ad-obs`
   (the CELLxGENE CDN) need. Without them the CLI never installs and a run says
   nothing about the skill.
-- The skill pins `pkg-h5ad-obs--v0.3.2`, which already exists, so the suite can run
-  from a branch before a release.
+- The skill pins `pkg-h5ad-obs--v0.4.0`. That tag is cut from main after the
+  release merges, so until then the suite cannot install the CLI from a branch.
 - The asset URL holds a dataset version id. If CELLxGENE revises or withdraws the
   dataset, the case breaks, and the offline test cannot see that.
 

@@ -2,6 +2,7 @@
 
 stdout carries a JSON summary (row/column counts, byte accounting, output path);
 obs itself goes to a file, because it is usually large. stderr carries progress.
+Every JSON document printed is checked against its schema first (`--schema`).
 """
 from __future__ import annotations
 
@@ -11,8 +12,17 @@ import sys
 import urllib.parse
 
 from . import __version__
-from .profile import DEFAULT_SAMPLE_N, DEFAULT_SCAN_N, as_text, profile_local, profile_remote
-from .reader import ObsReadError, check_range_support, list_columns, read_obs
+from .profile import (
+    DEFAULT_SAMPLE_N,
+    DEFAULT_SCAN_N,
+    PROFILE_FORMAT,
+    as_text,
+    profile_local,
+    profile_remote,
+)
+from .reader import INDEX_NAME, ObsReadError, check_range_support, list_columns, read_obs
+from .schema import NAMES as SCHEMA_NAMES
+from .schema import OutputSchemaError, check_output, schema
 
 
 def _log(msg: str) -> None:
@@ -57,8 +67,13 @@ def build_parser() -> argparse.ArgumentParser:
         prog="h5ad-obs",
         description="Read obs from a remote h5ad via HTTP range reads, without "
                     "downloading the expression matrix.")
-    ap.add_argument("--version", action="version", version=f"h5ad-obs {__version__}")
-    ap.add_argument("target",
+    ap.add_argument("--version", action="version",
+                    version=f"h5ad-obs {__version__} (profile format {PROFILE_FORMAT})")
+    ap.add_argument("--schema", choices=SCHEMA_NAMES,
+                    help="Print the JSON Schema for one of the outputs and exit: "
+                         "summary (a read), columns (--list-columns) or profile "
+                         "(--profile json)")
+    ap.add_argument("target", nargs="?",
                     help="URL of a remote .h5ad, on a host honouring range requests. "
                          "With --profile this may instead be a local obs table "
                          "(.parquet/.csv/.tsv) previously written by this tool")
@@ -89,6 +104,12 @@ def build_parser() -> argparse.ArgumentParser:
     return ap
 
 
+def _emit(obj: dict, name: str) -> None:
+    """Print one JSON output, after checking it against its schema."""
+    json.dump(check_output(obj, name), sys.stdout, indent=2)
+    sys.stdout.write("\n")
+
+
 def _is_url(target: str) -> bool:
     return urllib.parse.urlparse(target).scheme in ("http", "https", "s3", "gs")
 
@@ -110,13 +131,19 @@ def run_profile(args) -> int:
         return 0
     if stats is not None:
         prof = {**prof, **stats.as_dict()}
-    json.dump(prof, sys.stdout, indent=2, default=str)
-    sys.stdout.write("\n")
+    _emit(prof, "profile")
     return 0
 
 
 def main(argv: list[str] | None = None) -> int:
-    args = build_parser().parse_args(argv)
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    if args.schema:
+        json.dump(schema(args.schema), sys.stdout, indent=2)
+        sys.stdout.write("\n")
+        return 0
+    if not args.target:
+        parser.error("the following arguments are required: target")
     try:
         if args.profile:
             return run_profile(args)
@@ -136,9 +163,8 @@ def main(argv: list[str] | None = None) -> int:
         if args.list_columns:
             cols, stats = list_columns(url, block_size_mb=args.block_size)
             stats.total_bytes = total
-            json.dump({"h5ad_url": url, "n_obs_columns": len(cols), "obs_columns": cols,
-                       **stats.as_dict()}, sys.stdout, indent=2)
-            sys.stdout.write("\n")
+            _emit({"h5ad_url": url, "n_obs_columns": len(cols), "obs_columns": cols,
+                   **stats.as_dict()}, "columns")
             return 0
 
         df, skipped, stats = read_obs(url, columns=args.columns,
@@ -151,15 +177,18 @@ def main(argv: list[str] | None = None) -> int:
         else:
             df.to_csv(out, sep="\t" if args.format == "tsv" else ",")
 
-        json.dump({"h5ad_url": url, "out": out, "format": args.format,
-                   "n_rows": int(df.shape[0]), "n_columns": int(df.shape[1]),
-                   "columns": list(df.columns), "skipped_columns": skipped,
-                   **stats.as_dict()}, sys.stdout, indent=2, default=str)
-        sys.stdout.write("\n")
+        _emit({"h5ad_url": url, "out": out, "format": args.format,
+               "n_rows": int(df.shape[0]), "n_columns": int(df.shape[1]),
+               "index": INDEX_NAME if df.index.name == INDEX_NAME else None,
+               "columns": list(df.columns), "skipped_columns": skipped,
+               **stats.as_dict()}, "summary")
         return 0
     except ObsReadError as e:
         print(f"error: {e}", file=sys.stderr)
         return 1
+    except OutputSchemaError as e:
+        print(str(e), file=sys.stderr)
+        return 3
     except KeyboardInterrupt:  # pragma: no cover
         return 130
 

@@ -23,7 +23,7 @@ URL = f"https://datasets.cellxgene.cziscience.com/{DSID}.h5ad"
 PROFILE = ROOT / "evals" / "author-annotation-columns" / "fixtures" / "profiles" / f"{DSID}.txt"
 
 PIN = ('uvx --from "h5ad-obs[parquet] @ https://github.com/Cellular-Semantics/atlas-skills/'
-       'archive/refs/tags/pkg-h5ad-obs--v0.3.2.tar.gz#subdirectory=packages/h5ad-obs" ')
+       'archive/refs/tags/pkg-h5ad-obs--v0.4.0.tar.gz#subdirectory=packages/h5ad-obs" ')
 GOOD_CMD = PIN + f"h5ad-obs {URL} --out obs.parquet --block-size 0.25"
 
 
@@ -205,7 +205,7 @@ def test_reading_the_whole_file_fails():
 def test_an_unpinned_install_fails():
     g = graders(CASE)["h5ad-obs-pinned"]
     assert tool_passes(g, [bash(GOOD_CMD)])
-    assert tool_passes(g, [bash(GOOD_CMD.replace("v0.3.2", "v0.4.0"))])  # any version
+    assert tool_passes(g, [bash(GOOD_CMD.replace("v0.4.0", "v0.9.9"))])  # any version
     assert not tool_passes(g, [bash(f"uvx h5ad-obs {URL} --out obs.parquet")])
     assert not tool_passes(g, [bash(GOOD_CMD.replace("h5ad-obs", "paper-access"))])
 

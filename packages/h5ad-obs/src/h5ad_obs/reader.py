@@ -20,6 +20,11 @@ import pandas as pd
 CTX = ssl.create_default_context(cafile=certifi.where())
 
 
+#: The name the obs index is written under, whatever the file called it. Part of
+#: the dump's floor: every written table carries the cell ids under this name.
+INDEX_NAME = "cell_id"
+
+
 class ObsReadError(Exception):
     """The file could not be read, or is not shaped like an h5ad."""
 
@@ -106,12 +111,27 @@ def read_column(node):
     return decode(node[:])
 
 
+def index_key(obs) -> str | None:
+    """The dataset holding obs's index, or None when there is none.
+
+    AnnData names it in ``obs.attrs["_index"]``. That is ``"_index"`` by default,
+    and in every CELLxGENE file seen, but a writer may use another name
+    (``barcodes``, ``cell_id``); assuming ``_index`` would then read the cell ids
+    as an ordinary column and drop the index.
+    """
+    key = obs.attrs.get("_index", "_index")
+    if isinstance(key, bytes):
+        key = key.decode()
+    return key if key in obs else None
+
+
 def column_order(obs) -> list[str]:
+    skip = index_key(obs)
     order = [c if isinstance(c, str) else c.decode()
              for c in obs.attrs.get("column-order", [])]
-    names = order or [k for k in obs.keys() if k != "_index"]
+    names = [c for c in order if c != skip] or [k for k in obs.keys() if k != skip]
     for extra in obs.keys():  # column-order can lag the actual contents
-        if extra != "_index" and extra not in names:
+        if extra != skip and extra not in names:
             names.append(extra)
     return names
 
@@ -169,7 +189,8 @@ def read_obs(url: str, *, columns: list[str] | None = None, block_size_mb: float
                     raise ObsReadError(f"Unknown obs column(s): {', '.join(unknown)}. "
                                        "Use --list-columns.")
                 names = columns
-            index = decode(obs["_index"][:]) if "_index" in obs else None
+            key = index_key(obs)
+            index = decode(obs[key][:]) if key else None
             cols, skipped = {}, []
             for name in names:
                 value = read_column(obs[name])
@@ -183,5 +204,5 @@ def read_obs(url: str, *, columns: list[str] | None = None, block_size_mb: float
 
     df = pd.DataFrame(cols)
     if index is not None:
-        df.index = pd.Index(index, name="cell_id")
+        df.index = pd.Index(index, name=INDEX_NAME)
     return df, skipped, stats

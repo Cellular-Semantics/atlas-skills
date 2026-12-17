@@ -7,12 +7,67 @@ Works against any host honouring HTTP range requests — GCS, S3, Sanger COG,
 CELLxGENE's CDN, plain static hosts.
 
 ```sh
-uvx --from "https://github.com/Cellular-Semantics/atlas-skills/archive/refs/tags/pkg-h5ad-obs--v0.3.2.tar.gz#subdirectory=packages/h5ad-obs" \
+uvx --from "https://github.com/Cellular-Semantics/atlas-skills/archive/refs/tags/pkg-h5ad-obs--v0.4.0.tar.gz#subdirectory=packages/h5ad-obs" \
     h5ad-obs https://datasets.cellxgene.cziscience.com/<id>.h5ad --list-columns
 ```
 
 stdout is a JSON summary including byte accounting; the obs table itself goes to
 `--out` (parquet by default) because it is usually large.
+
+## Outputs
+
+| Output | Where | Shape |
+|---|---|---|
+| read summary | stdout of `h5ad-obs <url>` | [`summary.schema.json`](src/h5ad_obs/schemas/summary.schema.json) |
+| column list | stdout of `--list-columns` | [`columns.schema.json`](src/h5ad_obs/schemas/columns.schema.json) |
+| profile | stdout of `--profile json` | [`profile.schema.json`](src/h5ad_obs/schemas/profile.schema.json), format 1 |
+| profile, as a table | stdout of `--profile text` | the same data; layout fixed by format 1 |
+| obs table | the `--out` file | passthrough, with the floor below |
+
+Every JSON document is checked against its schema before it is printed. A
+mismatch is a bug in this package: nothing goes to stdout, the error goes to
+stderr, and the exit code is 3 (1 is a read failure, 2 a usage error).
+`h5ad-obs --schema summary|columns|profile` prints a schema.
+
+### The obs table: passthrough, with a floor
+
+The table is the file's own obs. Columns keep their names, their order
+(`obs.attrs["column-order"]`, then any column missing from it) and their values.
+Nothing is renamed, normalised, mapped to an ontology or dropped for being
+unhelpful. What it promises, whatever the file holds:
+
+- **One row per cell, in file order.** `n_rows` in the summary is the row count
+  written, and equals the length of obs in the file.
+- **The cell ids survive, as `cell_id`.** The index is written under that name
+  (parquet: the index; csv/tsv: the first column), whatever the file called it.
+  AnnData names the index dataset in `obs.attrs["_index"]`, usually `_index`; it
+  is honoured under any name. The summary's `index` is `cell_id`, or `null` when
+  obs has no index at all, in which case rows are numbered from 0.
+- **Every column requested is written or named in `skipped_columns`.** Three
+  AnnData encodings are read: plain arrays (HDF5 strings decoded to `str`),
+  categoricals (written as categoricals in parquet), and nullable masked
+  `values`/`mask` columns, where a masked entry is a null, not `False`/`0`.
+  Anything else is skipped and named, never guessed at.
+- **`--columns` subsets, and only that.** An unknown name fails the run (exit 1)
+  rather than writing a table without it.
+
+Not promised: dtypes beyond the above (a nullable column comes back as
+`object`, and csv/tsv carry no dtypes at all), category *order*, `uns`
+metadata such as colours, or anything outside `/obs`.
+
+### Profile format
+
+The profile, in both renderings, is versioned as a whole by `profile_format`
+(in the JSON; `h5ad-obs --version` prints it too, e.g. `h5ad-obs 0.4.0 (profile
+format 1)`). It is bumped whenever what a reader of the profile sees changes: a
+field, the sampling, the cardinality, constant or bounded tests, or the text
+layout. `tests/test_profile_format.py` pins the current output of both
+renderings, so such a change fails until the format is bumped. A package release
+that leaves the format alone does not invalidate a profile captured earlier.
+
+Profiles from 0.3.x carry no format. They differ from format 1 in one way: a
+file whose obs index is not named `_index` had its index listed as an ordinary
+column.
 
 ## Profiling
 

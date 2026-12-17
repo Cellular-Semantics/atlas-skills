@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Cellular-Semantics/atlas-skills/packages/h5ad-obs/profile.schema.json",
+  "title": "h5ad-obs column profile, format 1",
+  "description": "What `h5ad-obs <target> --profile json` prints on stdout. `--profile text` renders the same data as a table and carries no version line; its layout is part of the format too. A change to either bumps `profile_format`.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["profile_format", "source", "source_kind", "n_rows", "n_scanned", "n_columns", "columns"],
+  "properties": {
+    "profile_format": {"const": 1},
+    "source": {"type": "string", "description": "The URL or path profiled."},
+    "source_kind": {"enum": ["remote-h5ad", "local-table"]},
+    "n_rows": {"type": "integer", "minimum": 0},
+    "n_scanned": {"type": "integer", "minimum": 0, "description": "Rows sampled per column, spread across the table: min(n_rows, --scan-rows)."},
+    "n_columns": {"type": "integer", "minimum": 0},
+    "columns": {"type": "array", "items": {"$ref": "#/$defs/column"}},
+    "range_requests": {"type": "integer", "minimum": 0},
+    "bytes_fetched": {"type": "integer", "minimum": 0},
+    "mb_fetched": {"type": "number", "minimum": 0},
+    "seconds": {"type": "number", "minimum": 0},
+    "file_bytes": {"type": ["integer", "null"], "minimum": 0}
+  },
+  "allOf": [
+    {
+      "description": "Byte accounting is present for a remote profile, absent for a local one.",
+      "if": {"properties": {"source_kind": {"const": "remote-h5ad"}}},
+      "then": {"required": ["range_requests", "bytes_fetched", "mb_fetched", "seconds", "file_bytes"]},
+      "else": {
+        "not": {"anyOf": [{"required": ["range_requests"]}, {"required": ["bytes_fetched"]},
+                          {"required": ["mb_fetched"]}, {"required": ["seconds"]},
+                          {"required": ["file_bytes"]}]}
+      }
+    }
+  ],
+  "$defs": {
+    "scalar": {"type": ["string", "number", "boolean", "null"]},
+    "column": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "kind", "dtype", "n_categories", "n_unique", "n_unique_estimated",
+                   "n_null", "constant", "bounded", "numeric", "sample"],
+      "properties": {
+        "name": {"type": "string"},
+        "kind": {"enum": ["categorical", "nullable", "string", "array", "unknown"],
+                 "description": "Storage encoding. `unknown` is an encoding the reader does not recognise; every other field is then null or empty."},
+        "dtype": {"type": ["string", "null"], "description": "For a categorical, the dtype of its codes (remote) or categories (local)."},
+        "n_categories": {"type": ["integer", "null"], "minimum": 0, "description": "Declared categories; null unless kind is categorical."},
+        "n_unique": {"type": ["integer", "null"], "minimum": 0},
+        "n_unique_estimated": {"type": ["boolean", "null"], "description": "True when n_unique counts only the scanned rows."},
+        "n_null": {"type": ["integer", "null"], "minimum": 0, "description": "Known only when every row was scanned; otherwise null."},
+        "constant": {"type": ["boolean", "null"], "description": "True only when cardinality is exact and at most 1."},
+        "bounded": {"type": ["boolean", "null"], "description": "Distinct values do not grow with the cell count: n_unique <= max(50, 0.1 x population)."},
+        "numeric": {
+          "description": "Null unless at least half the distinct values parse as finite numbers.",
+          "oneOf": [
+            {"type": "null"},
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["fraction", "min", "max", "median"],
+              "properties": {
+                "fraction": {"type": "number", "minimum": 0.5, "maximum": 1},
+                "min": {"type": "number"},
+                "max": {"type": "number"},
+                "median": {"type": "number"}
+              }
+            }
+          ]
+        },
+        "sample": {"type": "array", "items": {"$ref": "#/$defs/scalar"},
+                   "description": "Values spread across the table, not its head; at most --sample-n."}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"kind": {"const": "categorical"}}},
+          "then": {"properties": {"n_categories": {"type": "integer"}}},
+          "else": {"properties": {"n_categories": {"type": "null"}}}
+        }
+      ]
+    }
+  }
+}
