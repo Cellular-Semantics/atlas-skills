@@ -33,6 +33,11 @@ from .reader import (
     column_order,
     decode,
     index_key,
+    is_recarray,
+    legacy_categories,
+    obs_node,
+    open_h5,
+    read_recarray,
 )
 
 #: The version of the profile's shape and content, in both renderings (JSON and
@@ -254,6 +259,14 @@ def _profile_h5_column(obs, name: str, idx: np.ndarray, n_rows: int,
         return {"name": name, "kind": "unknown", "dtype": None, "n_categories": None,
                 "n_unique": None, "n_unique_estimated": None, "n_null": None,
                 "constant": None, "bounded": None, "numeric": None, "sample": []}
+    cats = legacy_categories(node)
+    if cats is not None:  # the anndata 0.7 layout: codes here, values by reference
+        codes = node[idx]
+        scanned = [cats[c] if 0 <= c < len(cats) else None for c in codes]
+        return _summarise(name, "categorical", str(node.dtype), scanned,
+                          n_rows=n_rows, n_scanned=len(idx), sample_n=sample_n,
+                          n_categories=len(cats),
+                          categories=_values_to_python(cats[:MAX_VOCAB]))
     scanned = list(decode(node[idx]))
     kind = "string" if node.dtype.kind in ("S", "O", "U") else "array"
     return _summarise(name, kind, str(node.dtype), scanned,
@@ -268,10 +281,15 @@ def profile_remote(url: str, *, scan_n: int = DEFAULT_SCAN_N,
     _ACTIVE[0] = stats
     t0 = time.time()
     try:
-        with h5py.File((opener or _open)(url, block_size_mb), "r") as h5:
-            if "obs" not in h5:
-                raise ObsReadError("No /obs group in this file -- is it really an h5ad?")
-            obs = h5["obs"]
+        with open_h5((opener or _open)(url, block_size_mb)) as h5:
+            obs = obs_node(h5)
+            if is_recarray(obs):
+                # The pre-0.7 layout is one compound dataset: there is no column to
+                # read on its own, so the whole table is read and profiled in memory.
+                prof = profile_frame(read_recarray(h5), source=url, scan_n=scan_n,
+                                     sample_n=sample_n)
+                prof["source_kind"] = "remote-h5ad"
+                return prof, stats
             names = column_order(obs)
             n_rows = _n_rows(obs, names)
             idx = _spread(n_rows, scan_n)

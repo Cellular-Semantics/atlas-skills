@@ -96,8 +96,92 @@ def decode(arr):
     return arr
 
 
+#: The group the anndata 0.7 layout keeps categorical values in. Not a column.
+LEGACY_CATEGORIES = "__categories"
+
+#: Field names the pre-0.7 record-array obs keeps the cell ids under.
+RECARRAY_INDEX = ("index", "_index")
+
+
+def legacy_categories(node) -> list | None:
+    """The categories of an anndata 0.7 categorical, or None if `node` is not one.
+
+    In that layout the column is a plain dataset of codes, and its
+    ``categories`` attribute is an object reference to
+    ``obs/__categories/<name>``. Read as a plain array it gives the codes, so
+    a cell type becomes 0, 1, 2 (#135).
+    """
+    ref = node.attrs.get("categories")
+    if isinstance(ref, h5py.Reference) and ref:
+        return list(decode(node.file[ref][:]))
+    return None
+
+
+def open_h5(fileobj):
+    """h5py.File, with a file that is not HDF5 reported as an ObsReadError."""
+    try:
+        return h5py.File(fileobj, "r")
+    except OSError as e:
+        raise ObsReadError(
+            f"Could not open the file as HDF5, so it is not a readable h5ad ({e}). "
+            "Check that the URL serves the file itself, not a page about it.") from e
+
+
+def obs_node(h5):
+    if "obs" not in h5:
+        raise ObsReadError("No /obs group in this file -- is it really an h5ad?")
+    return h5["obs"]
+
+
+def is_recarray(obs) -> bool:
+    """The pre-0.7 layout: obs is one compound dataset, not a group."""
+    return isinstance(obs, h5py.Dataset)
+
+
+def _recarray_categories(h5, name: str) -> list | None:
+    uns = h5.get("uns")
+    node = uns.get(f"{name}_categories") if isinstance(uns, h5py.Group) else None
+    return list(decode(node[:])) if isinstance(node, h5py.Dataset) else None
+
+
+def recarray_columns(obs) -> tuple[str | None, list[str]]:
+    names = list(obs.dtype.names or ())
+    if not names:
+        raise ObsReadError("obs is a dataset with no fields: not an obs layout this "
+                           "reader knows.")
+    key = next((n for n in RECARRAY_INDEX if n in names), None)
+    return key, [n for n in names if n != key]
+
+
+def read_recarray(h5, columns: list[str] | None = None) -> pd.DataFrame:
+    """Read a pre-0.7 record-array obs. Categoricals keep their codes in the
+    record and their values in ``uns/<name>_categories``."""
+    obs = h5["obs"]
+    key, names = recarray_columns(obs)
+    if columns:
+        _check_known(columns, names)
+        names = columns
+    data = obs[:]  # one compound dataset: every field comes in the same read
+    cols = {}
+    for name in names:
+        cats = _recarray_categories(h5, name)
+        cols[name] = (pd.Categorical.from_codes(data[name], categories=cats)
+                      if cats is not None else decode(data[name]))
+    df = pd.DataFrame(cols)
+    if key:
+        df.index = pd.Index(decode(data[key]), name=INDEX_NAME)
+    return df
+
+
+def _check_known(columns: list[str], names: list[str]) -> None:
+    unknown = [c for c in columns if c not in names]
+    if unknown:
+        raise ObsReadError(f"Unknown obs column(s): {', '.join(unknown)}. "
+                           "Use --list-columns.")
+
+
 def read_column(node):
-    """Handle the three AnnData obs column encodings. None means unrecognised."""
+    """Handle the AnnData obs column encodings. None means unrecognised."""
     if isinstance(node, h5py.Group):
         keys = set(node.keys())
         if {"categories", "codes"} <= keys:
@@ -108,6 +192,9 @@ def read_column(node):
             values[node["mask"][:]] = None
             return values
         return None
+    cats = legacy_categories(node)
+    if cats is not None:
+        return pd.Categorical.from_codes(node[:], categories=cats)
     return decode(node[:])
 
 
@@ -126,12 +213,12 @@ def index_key(obs) -> str | None:
 
 
 def column_order(obs) -> list[str]:
-    skip = index_key(obs)
+    skip = {index_key(obs), LEGACY_CATEGORIES}
     order = [c if isinstance(c, str) else c.decode()
              for c in obs.attrs.get("column-order", [])]
-    names = [c for c in order if c != skip] or [k for k in obs.keys() if k != skip]
+    names = [c for c in order if c not in skip] or [k for k in obs.keys() if k not in skip]
     for extra in obs.keys():  # column-order can lag the actual contents
-        if extra != skip and extra not in names:
+        if extra not in skip and extra not in names:
             names.append(extra)
     return names
 
@@ -144,6 +231,12 @@ def _open(url: str, block_size_mb: float):
                    cache_type="blockcache", cache_options={"maxblocks": 4096})
 
 
+def _kind(node) -> str:
+    if isinstance(node, h5py.Group) or legacy_categories(node) is not None:
+        return "categorical"
+    return str(node.dtype)
+
+
 def list_columns(url: str, *, block_size_mb: float = 2.0,
                  opener=None) -> tuple[list[dict], ReadStats]:
     """The obs columns and their storage kind. Still reads HDF5 metadata, which is
@@ -152,13 +245,15 @@ def list_columns(url: str, *, block_size_mb: float = 2.0,
     _ACTIVE[0] = stats
     t0 = time.time()
     try:
-        with h5py.File((opener or _open)(url, block_size_mb), "r") as h5:
-            if "obs" not in h5:
-                raise ObsReadError("No /obs group in this file -- is it really an h5ad?")
-            obs = h5["obs"]
-            out = [{"name": n,
-                    "kind": "categorical" if isinstance(obs[n], h5py.Group) else str(obs[n].dtype)}
-                   for n in column_order(obs)]
+        with open_h5((opener or _open)(url, block_size_mb)) as h5:
+            obs = obs_node(h5)
+            if is_recarray(obs):
+                _, names = recarray_columns(obs)
+                out = [{"name": n,
+                        "kind": "categorical" if _recarray_categories(h5, n) is not None
+                        else str(obs.dtype[n])} for n in names]
+            else:
+                out = [{"name": n, "kind": _kind(obs[n])} for n in column_order(obs)]
     finally:
         stats.seconds = time.time() - t0
         _ACTIVE[0] = None
@@ -178,16 +273,13 @@ def read_obs(url: str, *, columns: list[str] | None = None, block_size_mb: float
     _ACTIVE[0] = stats
     t0 = time.time()
     try:
-        with h5py.File((opener or _open)(url, block_size_mb), "r") as h5:
-            if "obs" not in h5:
-                raise ObsReadError("No /obs group in this file -- is it really an h5ad?")
-            obs = h5["obs"]
+        with open_h5((opener or _open)(url, block_size_mb)) as h5:
+            obs = obs_node(h5)
+            if is_recarray(obs):
+                return read_recarray(h5, columns), [], stats
             names = column_order(obs)
             if columns:
-                unknown = [c for c in columns if c not in names]
-                if unknown:
-                    raise ObsReadError(f"Unknown obs column(s): {', '.join(unknown)}. "
-                                       "Use --list-columns.")
+                _check_known(columns, names)
                 names = columns
             key = index_key(obs)
             index = decode(obs[key][:]) if key else None

@@ -38,7 +38,7 @@ def bash_in(cwd: Path, command: str) -> dict:
 GOOD = "cell_id\tcell_type\nc1\tT\nc2\tB\n"
 NO_IDS = "cell_type\tdonor\nT\td1\nB\td2\n"
 PIN = ('uvx --from "h5ad-obs[parquet] @ https://github.com/Cellular-Semantics/atlas-skills/'
-       'archive/refs/tags/pkg-h5ad-obs--v0.5.0.tar.gz#subdirectory=packages/h5ad-obs" ')
+       'archive/refs/tags/pkg-h5ad-obs--v0.5.1.tar.gz#subdirectory=packages/h5ad-obs" ')
 
 
 # --- verdicts ----------------------------------------------------------------------
