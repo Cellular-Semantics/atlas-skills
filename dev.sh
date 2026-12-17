@@ -29,6 +29,9 @@ for pkg in h5ad-obs obs-column-eval paper-access paper-access-eval gene-identity
 done
 
 packages/h5ad-obs/.venv/bin/python -m pytest packages/h5ad-obs "$@"
+# The obs output check: its catch rate against mutated tables and profiles, and
+# its hook end to end. Both need h5ad-obs, which only its own venv has.
+packages/h5ad-obs/.venv/bin/python -m pytest evals/remote-h5ad-obs tests/test_obs_hooks.py "$@"
 packages/paper-access/.venv/bin/python -m pytest packages/paper-access "$@"
 packages/obs-column-eval/.venv/bin/python -m pytest packages/obs-column-eval "$@"
 packages/gene-identity/.venv/bin/python -m pytest packages/gene-identity "$@"

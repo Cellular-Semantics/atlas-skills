@@ -1,0 +1,17 @@
+{
+  "description": "Checks every obs table and profile the remote-h5ad-obs skill produces: the output of an h5ad-obs read (--out, or the default obs.<format>), a profile redirected from h5ad-obs --profile, and any .parquet/.csv/.tsv with `obs` in its name or .json profile that a Write, Edit, MultiEdit or Bash command writes or names. An obs table must keep the cell ids as `cell_id`, unique and never null, with rows, in the separator its suffix promises; a profile must match its schema and add up. A bad file is flagged straight after the write, so it is fixed before the user is told anything. It does not stop the write itself, and a file whose name the shell builds is covered only by the skill's own `h5ad-obs --check` step.",
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/check_obs_output.py\"",
+            "timeout": 130
+          }
+        ]
+      }
+    ]
+  }
+}

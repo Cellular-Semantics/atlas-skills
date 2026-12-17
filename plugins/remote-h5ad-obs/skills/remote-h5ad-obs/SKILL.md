@@ -22,15 +22,15 @@ transfers ~27 MB in ~8-13 s.
 ## Command
 
 ```sh
-uvx --from "h5ad-obs[parquet] @ https://github.com/Cellular-Semantics/atlas-skills/archive/refs/tags/pkg-h5ad-obs--v0.4.0.tar.gz#subdirectory=packages/h5ad-obs" \
+uvx --from "h5ad-obs[parquet] @ https://github.com/Cellular-Semantics/atlas-skills/archive/refs/tags/pkg-h5ad-obs--v0.5.0.tar.gz#subdirectory=packages/h5ad-obs" \
     h5ad-obs <url> [options]
 ```
 
 Needs `uv` and, on first run, network access to GitHub. Expect the first
 invocation to take a minute while uv builds h5py, pandas and aiohttp; cached
-thereafter. Expects `h5ad-obs` v0.4.0 or later (`h5ad-obs --version`): 0.4.0
-declares the output shapes, versions the profile, and keeps the cell ids of a
-file whose obs index is not named `_index`.
+thereafter. Expects `h5ad-obs` v0.5.0 or later (`h5ad-obs --version`): 0.4.0
+declared the output shapes, versioned the profile, and kept the cell ids of a
+file whose obs index is not named `_index`; 0.5.0 added `--check`.
 
 **Options:**
 
@@ -115,6 +115,33 @@ order and anything outside `/obs` are not promised.
 changes whenever what the profile shows changes, so a profile saved earlier can
 be checked for staleness.
 
+## Check what you write from it
+
+The floor holds for the table `h5ad-obs` writes. It is easy to lose afterwards:
+a subset saved with `to_csv(index=False)` drops the cell ids, `reset_index()`
+renames them `index`, a concatenation repeats them. Keep the index when you
+write a derived table (pandas `index=True`, the default), and check the file
+before you report from it or hand it on:
+
+```sh
+uvx --from "h5ad-obs[parquet] @ https://github.com/Cellular-Semantics/atlas-skills/archive/refs/tags/pkg-h5ad-obs--v0.5.0.tar.gz#subdirectory=packages/h5ad-obs" \
+    h5ad-obs obs_subset.tsv --check
+```
+
+An obs table (`.parquet`, `.csv`, `.tsv`) passes when it has rows, the cell ids
+are there as `cell_id` (the index or a column), unique and never null, and a
+`.tsv` is tab-separated and a `.csv` comma-separated. A profile (`.json`)
+passes when it matches its schema and adds up. Exit 0 passes; exit 1 prints a
+JSON verdict with a code per problem. It cannot tell whether the values are the
+file's own: a relabelled column or a dropped row still passes.
+
+The plugin's hook runs the same check after every write it can see: an
+`h5ad-obs` read's output, a profile redirected to a file, and any table with
+`obs` as a word in its name (`obs.parquet`, `tasic_obs.tsv`, `obs_subset.csv`)
+or `.json` profile that a tool writes or a command names. If it flags a file,
+fix the file; do not report from it. A name the shell builds (`"$OUT"`) is not
+seen, so check that one yourself.
+
 ## This takes a file URL, not a portal page
 
 Resolving a portal's dataset page to its underlying h5ad is a per-portal job and
@@ -124,7 +151,7 @@ command to run instead, rather than trying to parse HTML as HDF5.
 **CAP** (`celltype.info`) — use `cap h5ad-url` from the `cap-tools` plugin:
 
 ```sh
-uvx --from "h5ad-obs[parquet] @ https://github.com/Cellular-Semantics/atlas-skills/archive/refs/tags/pkg-h5ad-obs--v0.4.0.tar.gz#subdirectory=packages/h5ad-obs" \
+uvx --from "h5ad-obs[parquet] @ https://github.com/Cellular-Semantics/atlas-skills/archive/refs/tags/pkg-h5ad-obs--v0.5.0.tar.gz#subdirectory=packages/h5ad-obs" \
     h5ad-obs "$(cap h5ad-url https://celltype.info/project/934/dataset/3016 --format text)"
 ```
 
