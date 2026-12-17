@@ -156,7 +156,9 @@ def prompt(case: dict) -> str:
         "agree, checked}`, the release each backend served), `curie` (or null), "
         "`label`, `unresolved` (true or false), `input_read_as`, `moves_used` and "
         f"`answered_by` (named from: {moves}), `why_this_not_that`, `rejected` (a list "
-        "of `{curie, reason}`) and `notes`. End your reply with one last line, "
+        "of `{curie, reason}`), `notes`, and, if any, `unavailable`, "
+        "`validators_flagged` and `unaccounted` (each a list of strings). End your "
+        "reply with one last line, "
         "`ANSWER: <CURIE>`, or `ANSWER: unresolved` if no term fits.",
         "",
     ])
