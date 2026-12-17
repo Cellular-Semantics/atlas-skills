@@ -199,30 +199,33 @@ def idconv(kind: str, value: str, client: httpx.Client) -> dict[str, str]:
 
 
 def search_candidates(
-    text: str, client: httpx.Client, *, limit: int = 5
+    query: str, client: httpx.Client, *, limit: int = 5
 ) -> list[dict[str, Any]]:
-    """Papers that might be what a free-text query names.
+    """Papers that might be what one Europe PMC query names.
 
     Europe PMC's relevance search, returned as candidates with enough metadata
     for a person to tell two same-year papers by the same group apart. Nothing
     here decides anything: the caller has to get a human to choose.
+
+    Raises:
+        httpx.HTTPError: the search did not answer. That is not the same as
+            answering with nothing, and the caller has to be able to say which.
     """
+    response = client.get(
+        f"{EUROPEPMC_BASE}/search",
+        params={
+            "query": query,
+            "format": "json",
+            "pageSize": limit,
+            "resultType": "core",
+        },
+        timeout=45,
+    )
+    response.raise_for_status()
     try:
-        response = client.get(
-            f"{EUROPEPMC_BASE}/search",
-            params={
-                "query": text,
-                "format": "json",
-                "pageSize": limit,
-                "resultType": "core",
-            },
-            timeout=45,
-        )
-        response.raise_for_status()
         results = (response.json().get("resultList") or {}).get("result") or []
-    except Exception as exc:
-        logger.info("candidate search failed for %r: %s", text, exc)
-        return []
+    except ValueError as exc:
+        raise httpx.DecodingError(f"Europe PMC search answered with no JSON: {exc}") from exc
 
     out: list[dict[str, Any]] = []
     for result in results:
