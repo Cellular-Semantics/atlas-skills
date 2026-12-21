@@ -48,15 +48,20 @@ CCF_REACH_UM = 40.0
 CCF_LABEL_MIN_PX = 40
 
 
-def ccf_boundaries(xy: np.ndarray, names: np.ndarray, lo: np.ndarray, hi: np.ndarray, main: str | None) -> dict:
-    """Boundaries between registered CCF structures in section coordinates, with label positions."""
+def parcel_grid(xy: np.ndarray, names: np.ndarray, lo: np.ndarray, hi: np.ndarray):
+    """(structure names, pixel centres x, pixel centres y, code per pixel with -1 off the tissue)."""
     acr, codes = np.unique(names, return_inverse=True)
     gx = np.arange(lo[0], hi[0], CCF_GRID_UM) + CCF_GRID_UM / 2
     gy = np.arange(lo[1], hi[1], CCF_GRID_UM) + CCF_GRID_UM / 2
     px = np.stack(np.meshgrid(gx, gy, indexing="ij"), axis=-1).reshape(-1, 2)
     d, nn = cKDTree(xy).query(px, k=min(CCF_K, len(xy)))
     lab = mode(codes[nn], axis=1, keepdims=False).mode
-    lab = np.where(d[:, 0] <= CCF_REACH_UM, lab, -1).reshape(len(gx), len(gy))
+    return acr, gx, gy, np.where(d[:, 0] <= CCF_REACH_UM, lab, -1).reshape(len(gx), len(gy))
+
+
+def ccf_boundaries(xy: np.ndarray, names: np.ndarray, lo: np.ndarray, hi: np.ndarray, main: str | None) -> dict:
+    """Boundaries between registered CCF structures in section coordinates, with label positions."""
+    acr, gx, gy, lab = parcel_grid(xy, names, lo, hi)
     main_code = int(np.flatnonzero(acr == main)[0]) if main is not None and main in acr else -2
     edges = []
     for (a, b), (ox, oy) in (((lab[:-1, :], lab[1:, :]), (CCF_GRID_UM / 2, 0.0)),

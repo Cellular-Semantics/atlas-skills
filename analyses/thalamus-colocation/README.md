@@ -11,6 +11,10 @@ MERFISH brains (Yao 2023, Zhuang ABCA-1), built with `cell-positions` 0.3.0.
 | 4. Discrete or Broad | Is a type's pattern a domain with a sharp edge, or broad? | `r4_discrete.py`, `r4_views.py` |
 | 5. Shifted Domains | Is a discrete domain that sits partly outside its nucleus offset by registration, or does it really cross the boundary? | `r5_shift.py`, `r5_validate.py` |
 
+[`domain-calling/domain-calling.md`](domain-calling/domain-calling.md) is a
+short technical report on report 4's method: how a domain is called, the
+libraries used and why, results, and its limits.
+
 ## Running
 
 Needs the converted datasets (`datasets/README.md`) and, for report 2, the

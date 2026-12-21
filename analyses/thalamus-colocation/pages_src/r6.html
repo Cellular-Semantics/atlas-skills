@@ -1,0 +1,336 @@
+<title>Nested or Overlapping</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>/*CSS*/
+:root {
+  --c0: #2a78d6; --c1: #eb6834; --c2: #1baf7a; --c3: #eda100; --c4: #e87ba4; --c5: #008300; --c6: #6250d6; --c7: #e34948;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --c0: #3987e5; --c1: #d95926; --c2: #199e70; --c3: #c98500; --c4: #d55181; --c5: #008300; --c6: #9085e9; --c7: #e66767; }
+}
+:root[data-theme="dark"] { --c0: #3987e5; --c1: #d95926; --c2: #199e70; --c3: #c98500; --c4: #d55181; --c5: #008300; --c6: #9085e9; --c7: #e66767; }
+#map { width: 100%; height: auto; display: block; border-radius: 4px; background: var(--surface); cursor: crosshair; }
+.stepper { display: inline-flex; align-items: center; gap: 6px; }
+.stepper button { font: 500 13px/1 var(--f-body); border: 1px solid var(--rule); background: var(--surface); color: var(--ink); border-radius: 6px; padding: 7px 10px; cursor: pointer; }
+.stepper button:focus-visible, tr.pick:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.chip { display: inline-flex; gap: 8px; align-items: center; font-size: 12.5px; border: 1px solid var(--accent); border-radius: 99px; padding: 4px 6px 4px 10px; color: var(--ink); }
+.chip button { border: 0; background: none; color: var(--ink-2); cursor: pointer; font-size: 14px; line-height: 1; padding: 0 4px; }
+tr.pick { cursor: pointer; }
+tr.pick:hover td { background: color-mix(in srgb, var(--accent) 8%, transparent); }
+tr.pick.on td { background: color-mix(in srgb, var(--accent) 16%, transparent); }
+.rel { font: 600 11px/1 var(--f-mono); padding: 4px 7px; border-radius: 99px; border: 1px solid var(--rule); white-space: nowrap; color: var(--ink-2); }
+.rel.partial { background: var(--div-neg); color: #fff; border-color: transparent; }
+.rel.nested { border-color: var(--s1); color: var(--ink); }
+.rel.same { border-color: var(--s3); color: var(--ink); }
+.legend i { display: inline-block; width: 18px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.tip { position: fixed; z-index: 10; max-width: 340px; background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 8px 10px; font-size: 12.5px; box-shadow: 0 4px 16px rgb(0 0 0 / 0.12); pointer-events: none; }
+details summary { cursor: pointer; font-weight: 600; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+</style>
+<main>
+  <header class="top">
+    <div class="eyebrow">Thalamus co-location · report 6</div>
+    <h1>Nested or Overlapping</h1>
+    <p class="lede">If the discrete thalamic domains mark nuclei and the zones inside them, any two should either be apart, meet along an edge, or sit one inside the other. A partial overlap does not fit boundaries that are the boundaries of nuclei. Yao 2023, in each section's own coordinates. The analysis does not use the CCF; its thalamic nuclei can be shown on the maps for comparison.</p>
+  </header>
+
+  <section>
+    <div class="stats" id="stats"></div>
+    <p class="prose note" id="lede"></p>
+  </section>
+
+  <section>
+    <h2>Section maps</h2>
+    <div class="controls">
+      <span class="stepper"><button id="prev" aria-label="Previous section">◀</button><select id="sec" aria-label="Section"></select><button id="next" aria-label="Next section">▶</button></span>
+      <span class="seg" id="mode" role="group" aria-label="Which domains">
+        <button data-m="top" aria-pressed="true">Top level</button><button data-m="within">Clusters inside supertypes</button><button data-m="all">Both</button><button data-m="coarse">Disjoint: coarse</button><button data-m="fine">Disjoint: fine</button>
+      </span>
+      <span class="seg" id="show" role="group" aria-label="Draw">
+        <button data-s="cells" aria-pressed="true">Cells</button><button data-s="domains">Domains</button>
+      </span>
+      <span class="seg"><button id="ccf" aria-pressed="true">CCF nuclei</button></span>
+      <span id="pairchip"></span>
+    </div>
+    <div class="legend" id="legend"></div>
+    <div class="figure"><canvas id="map" width="1068" height="700" role="img" aria-label="Domains in the chosen section"></canvas>
+      <div class="cap" id="cap"></div></div>
+    <div class="figure" id="dj" hidden></div>
+    <p class="note"><b>CCF nuclei</b> (on by default) are the thalamic nuclei as the cells' registered labels place them, in the section's own coordinates: each 20 µm pixel takes the commonest structure among its 15 nearest registered cells, and every structure outside the thalamus counts as one, so only the nuclei's boundaries and the thalamus's outline are drawn (dark lines, labels in large capitals). Every separate piece of a nucleus is labelled, so a bilateral nucleus is labelled on both sides, at the point furthest inside the piece; pieces under about 0.002 mm² are registration slivers and are not. Nucleus labels take precedence: a unit's label is dropped where it would cover one. They inherit registration error, about 100 µm, so a domain edge that runs parallel to a nucleus boundary a little way off it may still follow it.</p>
+    <p class="note"><b>Disjoint sets</b> are sets of units no two of which overlap beyond the 100 µm edge band in any section (any nested, same or partial observation counts as a conflict). They are picked greedily from all units, largest total domain area first (<i>coarse</i>, which tends to take whole supertypes) or smallest first (<i>fine</i>, which tends to take the zones inside them). Coverage is the share of the area covered by any discrete domain that the set covers. Units left out because they partly overlap a chosen one mark where a parcellation is ambiguous; those left out only for nesting are the other level of the same structure. Greedy picks are easy to read but not guaranteed to cover the most.</p>
+    <p class="note"><i>Cells</i> draws every cell of the units as a dot in its unit's colour: in <i>Top level</i> by its supertype, or its own cluster where the supertype is not one domain; in <i>Clusters inside supertypes</i> by its cluster; in <i>Both</i> by its cluster where that is a unit, else by the top level. Cells of clusters left out are grey unless their supertype is a unit. <i>Domains</i> draws the domains instead. Each unit keeps its colour in every section; units whose domains come within 30 µm of each other anywhere get different colours where eight allow, so neighbours can be told apart. Labels are the accession and the first name token, dropped where they would overlap; hover for full names. Coordinates are the section's own (µm), with the domains drawn on a 20 µm grid.</p>
+  </section>
+
+  <section>
+    <h2>Pairs that meet beyond an edge</h2>
+    <div class="controls">
+      <span class="seg" id="rf" role="group" aria-label="Relation">
+        <button data-r="partial" aria-pressed="true">Partial</button><button data-r="nested">Nested</button><button data-r="same">Same</button><button data-r="all">All</button>
+      </span>
+      <span class="seg" id="tf" role="group" aria-label="Taxonomy">
+        <button data-t="all" aria-pressed="true">Any</button><button data-t="siblings">Sibling clusters</button><button data-t="parent_child">Parent and child</button><button data-t="other">Other</button>
+      </span>
+    </div>
+    <div class="figure scroll" style="max-height:560px;overflow-y:auto"><table id="pairs"></table></div>
+    <p class="note">A pair's relation is the commonest over the sections where both have a domain and they meet beyond a shared edge; <i>agree</i> is the share of those sections that give it, <i>partial</i> the share that give a partial overlap. The last two columns are the same pair's relation with domains drawn at 0.35 and 0.7 of the type's typical share instead of 0.5 (– where the pair does not meet beyond an edge there). Click a row to see the pair.</p>
+  </section>
+
+  <section>
+    <h2>Units and what was left out</h2>
+    <div class="grid2">
+      <div class="figure"><details open><summary id="u-sum"></summary><div class="scroll" style="max-height:380px;overflow-y:auto"><table id="units"></table></div></details></div>
+      <div class="figure"><details><summary id="n-sum"></summary><div class="scroll" style="max-height:380px;overflow-y:auto"><table id="noted"></table></div></details></div>
+    </div>
+  </section>
+
+  <section class="prose note">
+    <h2>How it is measured</h2>
+    <p><b>Domains</b> are report 4's: the type's share of all cells as a smooth surface (10 µm grid, 50 µm smoothing), and the domain where that share is at least half its typical share at the type's own cells, keeping patches that hold enough of its cells.</p>
+    <p><b>Units</b> are chosen top-down from the neuronal clusters in the thalamic census, so no level is fixed in advance. A supertype is a unit when it is discrete and single: in at least 80% of its sections (by cells), no side has more than one domain patch. A patch's side is left, right, or across the midline (counting on both), from its cells' registered left–right position. Its discrete, single clusters are a second tier inside it. Under a supertype that is not, each cluster is judged the same way. Discrete clusters with several patches on a side are left out for now, and listed.</p>
+    <p><b>Relations</b> are judged per section between two units' patches. Two domains that meet overlap in a band about the smoothing's width, so an overlap counts only where it is thicker than 100 µm (twice the 50 µm smoothing); thickness is twice the deepest point inside it. <i>Abut</i>: no overlap beyond that band. <i>Nested</i>: the smaller's part outside the larger is no thicker than the band. <i>Same</i>: each one's part outside the other is no thicker. <i>Partial</i>: anything else.</p>
+    <p><b>What a partial overlap can mean.</b> Two clusters that divide a nucleus along a gradient, rather than at a sharp boundary, overlap where each fades into the other; report 2 found such gradients in several nuclei. So a partial overlap here says the pair's edges are not both nucleus edges, not that either domain is wrong. Pairs seen in only one or two sections are weakly judged.</p>
+    <p>Generated by <code>analyses/thalamus-colocation/r6_nesting.py</code> and <code>r6_views.py</code>.</p>
+  </section>
+</main>
+<div class="tip" id="tip" hidden></div>
+<script>const DATA = /*DATA*/;</script>
+<script>
+(() => {
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const tip = document.getElementById("tip");
+function showTip(e, html) { tip.innerHTML = html; tip.hidden = false; const r = tip.getBoundingClientRect();
+  let x = e.clientX + 14, y = e.clientY + 14; if (x + r.width > innerWidth - 8) x = e.clientX - r.width - 14; if (y + r.height > innerHeight - 8) y = e.clientY - r.height - 14;
+  tip.style.left = x + "px"; tip.style.top = y + "px"; }
+const hideTip = () => { tip.hidden = true; };
+
+const N = DATA.nesting, V = DATA.views;
+const units = N.units, byType = Object.fromEntries(units.map((u, i) => [u.type, i]));
+const short = u => u.label.split(" ").slice(0, 2).join(" ");
+const F0 = String(N.domain_fracs[0]);
+const relKind = r => r === "a_in_b" || r === "b_in_a" ? "nested" : r;
+const relText = r => ({a_in_b: "nested", b_in_a: "nested", partial: "partial", same: "same", abut: "abut"}[r] || r);
+const pairKey = p => p.a + "|" + p.b;
+const other = {};
+N.domain_fracs.slice(1).forEach(f => { other[f] = {}; N.pairs[String(f)].forEach(p => { other[f][p.a + "|" + p.b] = p; other[f][p.b + "|" + p.a] = p; }); });
+const pairs = N.pairs[F0];
+
+let ccfOn = true;
+let mode = "top", show = "cells", relF = "partial", taxF = "all", picked = null, si = 0;
+const LEGEND = {
+  cells: `<span><i style="background:var(--c0);border-radius:50%;width:9px;height:9px"></i>a unit's cells, one colour per unit</span><span><i style="background:var(--dim)"></i>other cells</span>`,
+  domains: `<span><i style="background:color-mix(in srgb, var(--c0) 35%, transparent);border:2px solid var(--c0)"></i>a domain (filled, solid edge)</span><span><i style="border:2px dotted var(--c1)"></i>a cluster inside its supertype (dotted edge)</span><span><i style="background:var(--dim)"></i>all cells</span>`,
+  ccf: `<span><i style="height:3px;background:var(--ink);opacity:0.7"></i>CCF thalamic nucleus boundary (registered labels)</span>`};
+// Disjoint sets: units in conflict when any section shows them overlapping beyond the edge band.
+const AREA = new Array(units.length).fill(0);
+V.views.forEach(v => v.domains.forEach(d => d.runs.forEach(([, , n]) => { AREA[d.u] += n; })));
+const conf = units.map(() => new Map());
+pairs.forEach(p => { const ks = Object.keys(p.counts).filter(k => k !== "abut" && p.counts[k] > 0); if (!ks.length) return;
+  const r = ks.includes("partial") ? "partial" : ks.includes("same") ? "same" : "nested", a = byType[p.a], b = byType[p.b];
+  conf[a].set(b, r); conf[b].set(a, r); });
+function greedy(sign) {
+  const order = units.map((_, i) => i).filter(i => AREA[i] > 0).sort((a, b) => sign * (AREA[b] - AREA[a]) || a - b);
+  const chosen = new Set();
+  order.forEach(u => { if (![...chosen].some(c => conf[u].has(c))) chosen.add(u); });
+  let all = 0, cov = 0;
+  V.views.forEach(v => { const any = new Set(), got = new Set();
+    v.domains.forEach(d => d.runs.forEach(([i, j, n]) => { for (let k = 0; k < n; k++) { const key = i * 100000 + j + k; any.add(key); if (chosen.has(d.u)) got.add(key); } }));
+    all += any.size; cov += got.size; });
+  const ambiguous = units.map((_, i) => i).filter(i => !chosen.has(i) && AREA[i] > 0)
+    .map(i => ({u: i, with: [...conf[i]].filter(([c, r]) => chosen.has(c) && r === "partial").map(([c]) => c)})).filter(x => x.with.length);
+  return {chosen, coverage: all ? cov / all : 0, ambiguous};
+}
+const SETS = {coarse: greedy(1), fine: greedy(-1)};
+function djPanel() {
+  const el = document.getElementById("dj"), s = SETS[mode];
+  if (!s || picked) { el.hidden = true; return; }
+  el.hidden = false;
+  const lv = [...s.chosen].reduce((c, u) => { const k = units[u].level === "supertype" ? "supertypes" : "clusters"; c[k] = (c[k] || 0) + 1; return c; }, {});
+  el.innerHTML = `<h3>${mode === "coarse" ? "Coarse" : "Fine"} disjoint set: ${s.chosen.size} units (${lv.supertypes || 0} supertypes, ${lv.clusters || 0} clusters), covering ${(100 * s.coverage).toFixed(0)}% of the area any discrete domain covers</h3>
+    <p class="note">${s.ambiguous.length} units are left out because they partly overlap a chosen one:</p>
+    <div class="scroll" style="max-height:260px;overflow-y:auto"><table><thead><tr><th>Left out</th><th>Partly overlaps</th></tr></thead><tbody>${
+      s.ambiguous.sort((a, b) => AREA[b.u] - AREA[a.u]).map(x => `<tr><td>${esc(units[x.u].label)}</td><td>${x.with.map(c => esc(units[c].label)).join("; ")}</td></tr>`).join("")}</tbody></table></div>`;
+}
+// The unit a cell is coloured by in the current view, or -1.
+function cellUnit(c) {
+  const [, , top, inn] = c;
+  if (picked) return picked.includes(inn) ? inn : picked.includes(top) ? top : -1;
+  if (SETS[mode]) return SETS[mode].chosen.has(inn) ? inn : SETS[mode].chosen.has(top) ? top : -1;
+  if (mode === "top") return top;
+  if (mode === "within") return inn;
+  return inn >= 0 ? inn : top;
+}
+V.views.forEach(v => v.domains.forEach(d => { d.rows = new Map(); d.runs.forEach(([i, j, n]) => { if (!d.rows.has(i)) d.rows.set(i, []); d.rows.get(i).push([j, n]); }); }));
+
+function stats() {
+  const k = n => pairs.filter(p => relKind(p.relation) === n).length;
+  const tiers = {top: 0, within: 0}; units.forEach(u => tiers[u.tier]++);
+  const tiles = [[units.length, `units: ${units.filter(u => u.level === "supertype").length} supertypes, ${units.filter(u => u.level === "cluster" && u.tier === "top").length} clusters on their own, ${tiers.within} clusters inside supertypes`],
+    [pairs.length, "pairs that meet beyond a shared edge"], [k("nested"), "nested"], [k("same"), "the same domain"], [k("partial"), "partial overlap"], [k("abut"), "only touch at edges in most sections"]];
+  document.getElementById("stats").innerHTML = tiles.map(([b, s]) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`).join("");
+  const part = pairs.filter(p => p.relation === "partial");
+  const sib = part.filter(p => p.taxonomy === "siblings").length, pc = part.filter(p => p.taxonomy === "parent_child").length;
+  const stable = part.filter(p => N.domain_fracs.slice(1).every(f => (other[f][pairKey(p)] || {}).relation === "partial")).length;
+  const few = part.filter(p => p.n_obs <= 2).length;
+  const top = pairs.filter(p => units[byType[p.a]].tier === "top" && units[byType[p.b]].tier === "top");
+  const topPart = top.filter(p => p.relation === "partial").length;
+  document.getElementById("lede").textContent = `Of the ${pairs.length} pairs whose domains meet beyond a shared edge, ${k("nested") + k("same")} are nested or the same and ${part.length} overlap partially. Of the partial ones, ${sib} are sibling clusters inside one supertype and ${pc} a cluster against its own supertype; ${few} are judged from one or two sections; ${stable} stay partial with the domain edge drawn at both 0.35 and 0.7. Between top-level units only (supertypes, and clusters whose supertype is not one domain), ${topPart} of ${top.length} pairs that meet are partial.`;
+}
+
+function fillSections() {
+  const sel = document.getElementById("sec");
+  sel.innerHTML = V.views.map((v, i) => `<option value="${i}">${v.ap_um == null ? v.section : "AP " + (v.ap_um / 1000).toFixed(2) + " mm"} · ${v.domains.length} patches</option>`).join("");
+  sel.onchange = () => { si = +sel.value; draw(); };
+  document.getElementById("prev").onclick = () => { si = Math.max(0, si - 1); sel.value = si; draw(); };
+  document.getElementById("next").onclick = () => { si = Math.min(V.views.length - 1, si + 1); sel.value = si; draw(); };
+  document.querySelectorAll("#mode button").forEach(b => b.onclick = () => { mode = b.dataset.m; document.querySelectorAll("#mode button").forEach(x => x.setAttribute("aria-pressed", x === b)); draw(); });
+  document.getElementById("ccf").onclick = e => { ccfOn = !ccfOn; e.currentTarget.setAttribute("aria-pressed", ccfOn); draw(); };
+  document.querySelectorAll("#show button").forEach(b => b.onclick = () => { show = b.dataset.s; document.querySelectorAll("#show button").forEach(x => x.setAttribute("aria-pressed", x === b)); draw(); });
+}
+
+function shown(d) {
+  const u = units[d.u];
+  if (picked) return picked.includes(d.u);
+  if (SETS[mode]) return SETS[mode].chosen.has(d.u);
+  if (mode === "top") return u.tier === "top";
+  if (mode === "within") return u.tier === "within";
+  return true;
+}
+
+let geom = null;
+function draw() {
+  const v = V.views[si], cv = document.getElementById("map");
+  const W = cv.parentElement.clientWidth - 32, wx = v.hi[0] - v.lo[0], wy = v.hi[1] - v.lo[1];
+  const H = Math.min(760, Math.max(320, W * wy / wx));
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  cv.width = W * dpr; cv.height = H * dpr; cv.style.height = H + "px";
+  const ctx = cv.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const sc = Math.min(W / wx, H / wy), ox = (W - wx * sc) / 2, oy = (H - wy * sc) / 2;
+  const X = x => ox + x * sc, Y = y => oy + y * sc, g = v.grid_um;
+  geom = {sc, ox, oy, g, v};
+  ctx.fillStyle = css("--surface"); ctx.fillRect(0, 0, W, H);
+  document.getElementById("legend").innerHTML = LEGEND[show] + (ccfOn ? LEGEND.ccf : "");
+  djPanel();
+  const col = d => css("--c" + V.colour[d.u]);
+  const vis = v.domains.filter(shown);
+  if (show === "cells") {
+    ctx.fillStyle = css("--dim"); v.cells.forEach(([x, y]) => ctx.fillRect(X(x) - 0.6, Y(y) - 0.6, 1.2, 1.2));
+    const byU = new Map();
+    v.unit_cells.forEach(c => { const u = cellUnit(c); if (!byU.has(u)) byU.set(u, []); byU.get(u).push(c); });
+    ctx.fillStyle = css("--dim"); (byU.get(-1) || []).forEach(([x, y]) => ctx.fillRect(X(x) - 0.6, Y(y) - 0.6, 1.2, 1.2));
+    const r = Math.max(1.3, Math.min(2.4, 6 * sc));
+    byU.forEach((cs, u) => { if (u < 0) return; ctx.fillStyle = css("--c" + V.colour[u]);
+      cs.forEach(([x, y]) => { ctx.beginPath(); ctx.arc(X(x), Y(y), r, 0, 7); ctx.fill(); }); });
+  } else {
+  ctx.fillStyle = css("--dim"); v.cells.forEach(([x, y]) => ctx.fillRect(X(x) - 0.6, Y(y) - 0.6, 1.2, 1.2));
+  v.unit_cells.forEach(([x, y]) => ctx.fillRect(X(x) - 0.6, Y(y) - 0.6, 1.2, 1.2));
+  // The parent supertype's outline, faint, behind its clusters when looking inside supertypes.
+  if (!picked && mode === "within") {
+    const parents = new Set(vis.map(d => units[d.u].parent));
+    v.domains.filter(d => parents.has(units[d.u].type)).forEach(d => { ctx.fillStyle = css("--ink-2"); ctx.globalAlpha = 0.5;
+      d.edge.forEach(([i, j]) => ctx.fillRect(X(i * g), Y(j * g), g * sc, g * sc)); ctx.globalAlpha = 1; });
+  }
+  const dotted = d => units[d.u].tier === "within" && mode === "all" && !picked;
+  vis.forEach(d => { if (dotted(d)) return; ctx.fillStyle = col(d); ctx.globalAlpha = picked ? 0.3 : 0.26;
+    d.runs.forEach(([i, j, n]) => ctx.fillRect(X(i * g), Y(j * g), g * sc + 0.3, n * g * sc + 0.3)); ctx.globalAlpha = 1; });
+  vis.forEach(d => { ctx.fillStyle = col(d); const e = Math.max(1.2, g * sc);
+    d.edge.forEach(([i, j]) => { if (dotted(d) && (i + j) % 2) return; ctx.fillRect(X(i * g), Y(j * g), e, e); }); });
+  }
+  if (ccfOn) { const cg = v.ccf.grid_um * sc, e = Math.max(1.8, cg * 0.55); ctx.fillStyle = css("--ink"); ctx.globalAlpha = 0.75;
+    v.ccf.edges.forEach(([x, y]) => ctx.fillRect(X(x) - e / 2, Y(y) - e / 2, e, e)); ctx.globalAlpha = 1; }
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  const placed = [], seen = new Set();
+  // Every CCF nucleus piece gets a label at its innermost point, drawn first so a unit's label never
+  // hides one: condensed capitals in ink with a halo, smaller in pieces too thin for the full size.
+  if (ccfOn) { ctx.letterSpacing = "0.06em"; ctx.lineJoin = "round";
+    v.ccf.labels.forEach(([name, lx, ly, r]) => {
+      const size = Math.max(9, Math.min(14, 1.6 * r * sc));
+      ctx.font = `600 ${size}px ` + css("--f-display");
+      const t = name.toUpperCase(), x = X(lx), y = Y(ly), w = ctx.measureText(t).width + 4, h = size + 2, bx = x - w / 2, by = y - h / 2;
+      placed.push([bx, by, w, h]);
+      ctx.lineWidth = 4; ctx.strokeStyle = css("--surface"); ctx.strokeText(t, x, y);
+      ctx.fillStyle = css("--ink"); ctx.fillText(t, x, y); });
+    ctx.letterSpacing = "0px"; }
+  ctx.font = "600 10.5px " + css("--f-body");
+  vis.slice().sort((a, b) => b.runs.length - a.runs.length).forEach(d => {
+    const key = d.u + d.side; if (seen.has(key)) return; seen.add(key);
+    const name = short(units[d.u]), [i, j] = d.label_at, x = X((i + 0.5) * g), y = Y((j + 0.5) * g);
+    const w = ctx.measureText(name).width + 8, h = 15, bx = x - w / 2, by = y - h / 2;
+    if (bx < 0 || by < 0 || bx + w > W || by + h > H) return;
+    if (placed.some(p => bx < p[0] + p[2] && p[0] < bx + w && by < p[1] + p[3] && p[1] < by + h)) return;
+    placed.push([bx, by, w, h]);
+    ctx.fillStyle = css("--surface"); ctx.globalAlpha = 0.85; ctx.fillRect(bx, by, w, h); ctx.globalAlpha = 1;
+    ctx.fillStyle = col(d); ctx.fillRect(bx, by + h - 2, w, 2);
+    ctx.fillStyle = css("--ink"); ctx.fillText(name, x, y); });
+  ctx.textAlign = "start"; ctx.textBaseline = "alphabetic";
+  const bar = 500 * sc; ctx.fillStyle = css("--ink-2"); ctx.fillRect(W - 10 - bar, H - 10, bar, 2); ctx.font = "10px " + css("--f-body"); ctx.fillText("500 µm", W - 10 - bar, H - 14);
+  const n = new Set(vis.map(d => d.u)).size;
+  document.getElementById("cap").textContent = `Section ${v.section}${v.ap_um == null ? "" : ", AP " + (v.ap_um / 1000).toFixed(2) + " mm (median of its registered cells)"}: ${n} units shown.` +
+    (picked ? ` The selected pair is ${(pairs.find(p => byType[p.a] === picked[0] && byType[p.b] === picked[1]) || {}).relation ? relText(pairs.find(p => byType[p.a] === picked[0] && byType[p.b] === picked[1]).relation) : ""} over its sections; here: ${relHere(v)}.` : "");
+}
+
+function relHere(v) {
+  const key = units[picked[0]].type + "|" + units[picked[1]].type;
+  const hit = (V.pair_sections[key] || []).find(([s]) => s === v.section);
+  return hit ? relText(hit[1]) : "they only touch, or one is absent";
+}
+
+document.getElementById("map").addEventListener("mousemove", e => {
+  if (!geom) return; const {sc, ox, oy, g, v} = geom, r = e.target.getBoundingClientRect();
+  const x = (e.clientX - r.left - ox) / sc, y = (e.clientY - r.top - oy) / sc, i = Math.floor(x / g), j = Math.floor(y / g);
+  const here = v.domains.filter(shown).filter(d => (d.rows.get(i) || []).some(([j0, n]) => j >= j0 && j < j0 + n));
+  if (!here.length) return hideTip();
+  showTip(e, here.map(d => { const u = units[d.u]; return `<div><b style="border-bottom:2px solid ${css("--c" + V.colour[d.u])}">${esc(u.label)}</b><br><span style="color:var(--ink-2)">${u.level}${u.tier === "within" ? ", inside " + esc(units[byType[u.parent]] ? units[byType[u.parent]].label : u.parent) : ""} · ${d.side === "M" ? "across the midline" : d.side === "unknown" ? "side unknown" : d.side === "L" ? "left" : "right"}</span></div>`; }).join(""));
+});
+document.getElementById("map").addEventListener("mouseleave", hideTip);
+
+function pick(p) {
+  picked = p ? [byType[p.a], byType[p.b]] : null;
+  const chip = document.getElementById("pairchip");
+  if (p) {
+    const secs = V.pair_sections[pairKey(p)] || [], want = secs.find(([, r]) => r === p.relation) || secs[0];
+    if (want) { const k = V.views.findIndex(v => v.section === want[0]); if (k >= 0) { si = k; document.getElementById("sec").value = k; } }
+    chip.innerHTML = `<span class="chip">${esc(short(units[picked[0]]))} · ${esc(short(units[picked[1]]))}<button aria-label="Clear pair">×</button></span>`;
+    chip.querySelector("button").onclick = () => pick(null);
+  } else chip.innerHTML = "";
+  document.querySelectorAll("tr.pick").forEach(tr => tr.classList.toggle("on", !!p && tr.dataset.k === pairKey(p)));
+  draw();
+  if (p) document.getElementById("map").scrollIntoView({behavior: "smooth", block: "center"});
+}
+
+function table() {
+  const rows = pairs.filter(p => (relF === "all" || relKind(p.relation) === relF) && (taxF === "all" || p.taxonomy === taxF))
+    .sort((a, b) => b.partial_share - a.partial_share || b.n_obs - a.n_obs);
+  const o = (p, f) => { const q = other[f][pairKey(p)]; return q ? `<span class="rel ${relKind(q.relation)}">${relText(q.relation)}</span>` : "–"; };
+  const lvl = u => u.level === "supertype" ? "S" : u.tier === "within" ? "C·in" : "C";
+  document.getElementById("pairs").innerHTML = `<thead><tr><th>Inner or first</th><th>Outer or second</th><th>Taxonomy</th><th>Relation</th><th class="num">Sections</th><th class="num">Agree</th><th class="num">Partial</th><th>at 0.35</th><th>at 0.7</th></tr></thead><tbody>` +
+    rows.map(p => { const a = units[byType[p.a]], b = units[byType[p.b]];
+      return `<tr class="pick" tabindex="0" data-k="${esc(pairKey(p))}"><td>${esc(a.label)} <span class="mono" style="color:var(--muted)">${lvl(a)}</span></td><td>${esc(b.label)} <span class="mono" style="color:var(--muted)">${lvl(b)}</span></td><td>${p.taxonomy.replace("_", " ")}</td><td><span class="rel ${relKind(p.relation)}">${relText(p.relation)}</span></td><td class="num">${p.n_obs}</td><td class="num">${p.agreement.toFixed(2)}</td><td class="num">${p.partial_share.toFixed(2)}</td><td>${o(p, N.domain_fracs[1])}</td><td>${o(p, N.domain_fracs[2])}</td></tr>`; }).join("") + "</tbody>";
+  document.querySelectorAll("tr.pick").forEach(tr => { const p = pairs.find(q => pairKey(q) === tr.dataset.k);
+    tr.onclick = () => pick(p); tr.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(p); } }; });
+}
+document.querySelectorAll("#rf button").forEach(b => b.onclick = () => { relF = b.dataset.r; document.querySelectorAll("#rf button").forEach(x => x.setAttribute("aria-pressed", x === b)); table(); });
+document.querySelectorAll("#tf button").forEach(b => b.onclick = () => { taxF = b.dataset.t; document.querySelectorAll("#tf button").forEach(x => x.setAttribute("aria-pressed", x === b)); table(); });
+
+function lists() {
+  document.getElementById("u-sum").textContent = `${units.length} units`;
+  document.getElementById("units").innerHTML = `<thead><tr><th>Unit</th><th>Level</th><th class="num">Single</th><th>Main</th></tr></thead><tbody>` +
+    units.map(u => `<tr><td><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--c${V.colour[byType[u.type]]});margin-right:6px"></span>${esc(u.label)}</td><td>${u.level}${u.tier === "within" ? " (inside)" : ""}</td><td class="num">${u.single_share.toFixed(2)}</td><td>${esc(u.main_structure || "")}</td></tr>`).join("") + "</tbody>";
+  const why = n => n.level === "supertype" ? (n.kind === "discrete" ? "supertype, several patches: its clusters judged" : `supertype, ${n.kind}: its clusters judged`) : n.why === "multi_domain" ? "cluster, several patches on a side" : `cluster, ${n.why}`;
+  const noted = N.noted.slice().sort((a, b) => why(a).localeCompare(why(b)));
+  document.getElementById("n-sum").textContent = `${noted.filter(n => n.level === "cluster").length} clusters left out, ${noted.filter(n => n.level === "supertype").length} supertypes not used as units`;
+  document.getElementById("noted").innerHTML = `<thead><tr><th>Type</th><th>Why</th><th class="num">Single</th></tr></thead><tbody>` +
+    noted.map(n => `<tr><td>${esc(n.label)}</td><td>${why(n)}</td><td class="num">${n.single_share.toFixed(2)}</td></tr>`).join("") + "</tbody>";
+}
+
+stats(); fillSections(); table(); lists();
+// #coarse or #fine in the link opens that disjoint set.
+const h = location.hash.slice(1);
+if (SETS[h]) { mode = h; document.querySelectorAll("#mode button").forEach(x => x.setAttribute("aria-pressed", x.dataset.m === h)); }
+const busiest = V.views.reduce((b, v, i) => v.domains.length > V.views[b].domains.length ? i : b, 0);
+si = busiest; document.getElementById("sec").value = si; draw();
+addEventListener("resize", () => draw());
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => draw());
+})();
+</script>

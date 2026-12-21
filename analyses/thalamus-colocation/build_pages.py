@@ -57,10 +57,14 @@ def r4():
     return {"discrete": d, "views": load("r4_views.json")}
 
 
+def r6():
+    return {"nesting": load("r6_nesting.json"), "views": load("r6_views.json")}
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     css = (SRC / "base.css").read_text()
-    for name, fn in (("r1", r1), ("r2", r2), ("r3", r3), ("r4", r4)):
+    for name, fn in (("r1", r1), ("r2", r2), ("r3", r3), ("r4", r4), ("r6", r6)):
         src = SRC / f"{name}.html"
         if not src.exists():
             continue
