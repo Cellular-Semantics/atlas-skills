@@ -1,0 +1,54 @@
+start_dpf	end_dpf	start_pcw	end_pcw	id	label	group_1_id	group_1_label	group_2_id	group_2_label
+0.0	2.5	0.00	0.36	HsapDv:0000003	Carnegie stage 01			HsapDv:0000002	embryonic stage
+2.5	4.5	0.36	0.64	HsapDv:0000005	Carnegie stage 02			HsapDv:0000002	embryonic stage
+4.5	5.5	0.64	0.79	HsapDv:0000007	Carnegie stage 03	HsapDv:0000006	blastula stage	HsapDv:0000002	embryonic stage
+5.5	7.0	0.79	1.00	HsapDv:0000008	Carnegie stage 04	HsapDv:0000006	blastula stage	HsapDv:0000002	embryonic stage
+7.0	13.0	1.00	1.86	HsapDv:0000009	Carnegie stage 05	HsapDv:0000006	blastula stage	HsapDv:0000002	embryonic stage
+13.0	15.0	1.86	2.14	HsapDv:0000011	Carnegie stage 06	HsapDv:0000010	gastrula stage	HsapDv:0000002	embryonic stage
+15.0	17.0	2.14	2.43	HsapDv:0000013	Carnegie stage 07	HsapDv:0000012	neurula stage	HsapDv:0000002	embryonic stage
+17.0	19.0	2.43	2.71	HsapDv:0000014	Carnegie stage 08	HsapDv:0000012	neurula stage	HsapDv:0000002	embryonic stage
+19.0	22.0	2.71	3.14	HsapDv:0000016	Carnegie stage 09	HsapDv:0000015	organogenesis stage	HsapDv:0000002	embryonic stage
+22.0	23.0	3.14	3.29	HsapDv:0000017	Carnegie stage 10	HsapDv:0000015	organogenesis stage	HsapDv:0000002	embryonic stage
+23.0	26.0	3.29	3.71	HsapDv:0000018	Carnegie stage 11	HsapDv:0000015	organogenesis stage	HsapDv:0000002	embryonic stage
+26.0	28.0	3.71	4.00	HsapDv:0000019	Carnegie stage 12	HsapDv:0000015	organogenesis stage	HsapDv:0000002	embryonic stage
+28.0	31.0	4.00	4.43	HsapDv:0000020	Carnegie stage 13	HsapDv:0000015	organogenesis stage	HsapDv:0000002	embryonic stage
+31.0	35.0	4.43	5.00	HsapDv:0000021	Carnegie stage 14	HsapDv:0000015	organogenesis stage	HsapDv:0000002	embryonic stage
+35.0	37.0	5.00	5.29	HsapDv:0000022	Carnegie stage 15	HsapDv:0000015	organogenesis stage	HsapDv:0000002	embryonic stage
+37.0	42.0	5.29	6.00	HsapDv:0000023	Carnegie stage 16	HsapDv:0000015	organogenesis stage	HsapDv:0000002	embryonic stage
+42.0	44.0	6.00	6.29	HsapDv:0000024	Carnegie stage 17	HsapDv:0000015	organogenesis stage	HsapDv:0000002	embryonic stage
+44.0	48.0	6.29	6.86	HsapDv:0000025	Carnegie stage 18	HsapDv:0000015	organogenesis stage	HsapDv:0000002	embryonic stage
+48.0	51.0	6.86	7.29	HsapDv:0000026	Carnegie stage 19	HsapDv:0000015	organogenesis stage	HsapDv:0000002	embryonic stage
+51.0	53.0	7.29	7.57	HsapDv:0000027	Carnegie stage 20	HsapDv:0000015	organogenesis stage	HsapDv:0000002	embryonic stage
+53.0	54.0	7.57	7.71	HsapDv:0000028	Carnegie stage 21	HsapDv:0000015	organogenesis stage	HsapDv:0000002	embryonic stage
+54.0	56.0	7.71	8.00	HsapDv:0000029	Carnegie stage 22	HsapDv:0000015	organogenesis stage	HsapDv:0000002	embryonic stage
+56.0	60.0	8.00	8.57	HsapDv:0000030	Carnegie stage 23	HsapDv:0000015	organogenesis stage	HsapDv:0000002	embryonic stage
+56.0	63.0	8.00	9.00	HsapDv:0000046	9th week post-fertilization stage	HsapDv:0000197	third LMP month stage	HsapDv:0000037	fetal stage
+63.0	70.0	9.00	10.00	HsapDv:0000047	10th week post-fertilization stage	HsapDv:0000197	third LMP month stage	HsapDv:0000037	fetal stage
+70.0	77.0	10.00	11.00	HsapDv:0000048	11th week post-fertilization stage	HsapDv:0000197	third LMP month stage	HsapDv:0000037	fetal stage
+77.0	84.0	11.00	12.00	HsapDv:0000049	12th week post-fertilization stage	HsapDv:0000198	fourth LMP month stage	HsapDv:0000037	fetal stage
+84.0	91.0	12.00	13.00	HsapDv:0000050	13th week post-fertilization stage	HsapDv:0000198	fourth LMP month stage	HsapDv:0000037	fetal stage
+91.0	98.0	13.00	14.00	HsapDv:0000051	14th week post-fertilization stage	HsapDv:0000198	fourth LMP month stage	HsapDv:0000037	fetal stage
+98.0	105.0	14.00	15.00	HsapDv:0000052	15th week post-fertilization stage	HsapDv:0000198	fourth LMP month stage	HsapDv:0000037	fetal stage
+105.0	112.0	15.00	16.00	HsapDv:0000053	16th week post-fertilization stage	HsapDv:0000199	fifth LMP month stage	HsapDv:0000037	fetal stage
+112.0	119.0	16.00	17.00	HsapDv:0000054	17th week post-fertilization stage	HsapDv:0000199	fifth LMP month stage	HsapDv:0000037	fetal stage
+119.0	126.0	17.00	18.00	HsapDv:0000055	18th week post-fertilization stage	HsapDv:0000199	fifth LMP month stage	HsapDv:0000037	fetal stage
+126.0	133.0	18.00	19.00	HsapDv:0000056	19th week post-fertilization stage	HsapDv:0000199	fifth LMP month stage	HsapDv:0000037	fetal stage
+133.0	140.0	19.00	20.00	HsapDv:0000057	20th week post-fertilization stage	HsapDv:0000200	sixth LMP month stage	HsapDv:0000037	fetal stage
+140.0	147.0	20.00	21.00	HsapDv:0000058	21st week post-fertilization stage	HsapDv:0000200	sixth LMP month stage	HsapDv:0000037	fetal stage
+147.0	154.0	21.00	22.00	HsapDv:0000059	22nd week post-fertilization stage	HsapDv:0000200	sixth LMP month stage	HsapDv:0000037	fetal stage
+154.0	161.0	22.00	23.00	HsapDv:0000060	23rd week post-fertilization stage	HsapDv:0000200	sixth LMP month stage	HsapDv:0000037	fetal stage
+161.0	168.0	23.00	24.00	HsapDv:0000061	24th week post-fertilization stage	HsapDv:0000200	sixth LMP month stage	HsapDv:0000037	fetal stage
+168.0	175.0	24.00	25.00	HsapDv:0000062	25th week post-fertilization stage	HsapDv:0000201	seventh LMP month stage	HsapDv:0000037	fetal stage
+175.0	182.0	25.00	26.00	HsapDv:0000063	26th week post-fertilization stage	HsapDv:0000201	seventh LMP month stage	HsapDv:0000037	fetal stage
+182.0	189.0	26.00	27.00	HsapDv:0000064	27th week post-fertilization stage	HsapDv:0000201	seventh LMP month stage	HsapDv:0000037	fetal stage
+189.0	196.0	27.00	28.00	HsapDv:0000065	28th week post-fertilization stage	HsapDv:0000201	seventh LMP month stage	HsapDv:0000037	fetal stage
+196.0	203.0	28.00	29.00	HsapDv:0000066	29th week post-fertilization stage	HsapDv:0000202	eighth LMP month stage	HsapDv:0000037	fetal stage
+203.0	210.0	29.00	30.00	HsapDv:0000067	30th week post-fertilization stage	HsapDv:0000202	eighth LMP month stage	HsapDv:0000037	fetal stage
+210.0	217.0	30.00	31.00	HsapDv:0000068	31st week post-fertilization stage	HsapDv:0000202	eighth LMP month stage	HsapDv:0000037	fetal stage
+217.0	224.0	31.00	32.00	HsapDv:0000069	32nd week post-fertilization stage	HsapDv:0000202	eighth LMP month stage	HsapDv:0000037	fetal stage
+224.0	231.0	32.00	33.00	HsapDv:0000070	33rd week post-fertilization stage	HsapDv:0000202	eighth LMP month stage	HsapDv:0000037	fetal stage
+231.0	238.0	33.00	34.00	HsapDv:0000071	34th week post-fertilization stage	HsapDv:0000203	ninth LMP month stage	HsapDv:0000037	fetal stage
+238.0	245.0	34.00	35.00	HsapDv:0000072	35th week post-fertilization stage	HsapDv:0000203	ninth LMP month stage	HsapDv:0000037	fetal stage
+245.0	252.0	35.00	36.00	HsapDv:0000073	36th week post-fertilization stage	HsapDv:0000203	ninth LMP month stage	HsapDv:0000037	fetal stage
+252.0	259.0	36.00	37.00	HsapDv:0000074	37th week post-fertilization stage	HsapDv:0000203	ninth LMP month stage	HsapDv:0000037	fetal stage
+259.0	266.0	37.00	38.00	HsapDv:0000075	38th week post-fertilization and over stage	HsapDv:0000203	ninth LMP month stage	HsapDv:0000037	fetal stage
