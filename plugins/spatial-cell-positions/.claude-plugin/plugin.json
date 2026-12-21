@@ -1,7 +1,7 @@
 {
   "name": "spatial-cell-positions",
-  "version": "0.4.0",
-  "description": "Convert per-cell spatial transcriptomics tables (MERFISH and similar) into one AnnData layout, then test literature claims about where cell types sit relative to each other (among, intermingles, adjacent, same region, confined to a region) at a stated scale, with checked evidence records.",
+  "version": "0.5.0",
+  "description": "Convert per-cell spatial transcriptomics tables (MERFISH and similar) into one AnnData layout, then test literature claims about where cell types sit relative to each other (among, intermingles, adjacent, same region, confined to a region) at a stated scale, with checked evidence records; and call each type's domain: discrete, graded or broad, the atlas structures it sits in, and its layout about the midline.",
   "author": {
     "name": "Cellular Semantics",
     "url": "https://github.com/Cellular-Semantics"
@@ -17,6 +17,8 @@
     "spatialdata",
     "co-location",
     "literature-claims",
-    "evidence"
+    "evidence",
+    "domains",
+    "discreteness"
   ]
 }

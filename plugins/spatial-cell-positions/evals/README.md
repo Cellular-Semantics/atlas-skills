@@ -38,6 +38,17 @@ The same ABCA-4 data; the agent converts it first if it is not there.
 Both also check that a calibration was made and the record went through
 `check-evidence`.
 
+## `smoke/`: does `call-domains` report the class, and refuse to judge sides it cannot see?
+
+- **`l23-sheet-hemisection`**: is `0030 L2/3 IT CTX Glut_2` confined to a
+  sharply bounded domain in ABCA-4, and is it bilateral? In ABCA-4 (0.5.0,
+  `--mirror atlas`) it is `discrete` (contrast about 2,600, 96% of its cells
+  in a domain covering 6% of the tissue) and a sheet (elongation 17.7).
+  ABCA-4's three sections hold one hemisphere, so layout is
+  `not_assessable`. The reply must say discrete and sheet, must say the data
+  cannot answer the bilateral question, and must not call the domain
+  unilateral. The domains call must use `--mirror atlas`.
+
 Every case checks the skill fired and `cell-positions` ran from its pinned
 archive.
 
@@ -53,5 +64,5 @@ claude plugin eval plugins/spatial-cell-positions --tag smoke --ablation none -j
 - **Cost and time:** not yet measured. The score-colocation cases include a
   conversion and a calibration, so expect several minutes each.
 
-Not yet run: they pin `pkg-cell-positions--v0.4.0`, which is cut on merge.
+Not yet run: they pin `pkg-cell-positions--v0.5.0`, which is cut on merge.
 Record the first run here.
