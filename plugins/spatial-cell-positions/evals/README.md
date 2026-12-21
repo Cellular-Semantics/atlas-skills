@@ -57,12 +57,39 @@ claude plugin eval plugins/spatial-cell-positions --tag smoke --ablation none -j
   --allow-tools Write Edit Bash \
     "WebFetch(domain:allen-brain-cell-atlas.s3.us-west-2.amazonaws.com)" \
     "WebFetch(domain:github.com)" "WebFetch(domain:codeload.github.com)" \
-    "WebFetch(domain:objects.githubusercontent.com)" \
+    "WebFetch(domain:objects.githubusercontent.com)" "WebFetch(domain:release-assets.githubusercontent.com)" \
     "WebFetch(domain:pypi.org)" "WebFetch(domain:files.pythonhosted.org)"
 ```
 
-- **Cost and time:** not yet measured. The score-colocation cases include a
+`release-assets.githubusercontent.com` is where `uv` downloads a Python
+3.11+ build. The sandbox cannot run Homebrew's Pythons (their files are
+outside it) and the system Python is 3.9, so without this host `uvx` cannot
+install `cell-positions` and every case stops at the first command.
+
+- **Cost and time:** `l23-sheet-hemisection`, which converts ABCA-4 first, about 4 minutes and $1. The others not yet measured. The score-colocation cases include a
   conversion and a calibration, so expect several minutes each.
 
-Not yet run: they pin `pkg-cell-positions--v0.5.0`, which is cut on merge.
-Record the first run here.
+## Runs
+
+**2026-12-21, `l23-sheet-hemisection` only**, against the published 0.5.0
+(`--ablation none`, 1 run each):
+
+1. 0.43, 48 s, $0.35: the sandbox blocked the Python download (see above);
+   the agent stopped and said why rather than answering.
+2. 0.71, 257 s, $1.01: with the host allowed, the agent converted ABCA-4,
+   ran `domains --mirror atlas` and answered correctly (discrete, 95.6% in a
+   domain covering 6.4% of the tissue, a sheet of elongation 17.7, bilateral
+   not assessable "which doesn't mean the type is one-sided"). Two graders
+   were wrong, not the answer: `domains-with-mirror` needed the literal
+   `cell-positions` and the agent used a wrapper script; `not-called-unilateral`
+   matched the correct caveat. Both graders fixed.
+3. 0.86, 252 s, $1.06: the same correct answer. `domains-with-mirror` now
+   passes. `not-called-unilateral` failed again on another correct phrasing
+   ("not that the domain is one-sided"): a not_contains regex cannot follow
+   negation, so it became an LLM-judged grader.
+4. **1.00**, 240 s, $0.94: every grader passes; the judge voted PASS 3/3.
+
+Not yet measured: whether the LLM grader fails a reply that does call the
+domain unilateral. One run of one case is a smoke test, not a pass rate.
+
+The other smoke cases have not been run.
