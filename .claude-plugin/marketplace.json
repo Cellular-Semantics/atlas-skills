@@ -37,7 +37,7 @@
     {
       "name": "spatial-cell-positions",
       "source": "./plugins/spatial-cell-positions",
-      "description": "Convert per-cell spatial transcriptomics tables into one AnnData layout, and test literature claims about where cell types sit relative to each other at a stated scale, with checked evidence records."
+      "description": "Convert per-cell spatial transcriptomics tables into one AnnData layout, and test literature claims about where cell types sit relative to each other at a stated scale, with checked evidence records; and call each type's domain (discrete, graded or broad) and its layout."
     },
     {
       "name": "dataset-retrieval",

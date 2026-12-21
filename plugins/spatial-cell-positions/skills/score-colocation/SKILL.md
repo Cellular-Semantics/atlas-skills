@@ -1,6 +1,6 @@
 ---
 name: score-colocation
-description: Test a literature claim about where two atlas cell types sit relative to each other ("X is found among Y", "X intermingles with Y", "X is adjacent to Y", "X and Y occupy the same region") or whether a type is confined to a brain region, against spatial transcriptomics data (MERFISH, e.g. Allen Brain Cell Atlas Yao 2023 or Zhuang ABCA-1..4) converted by convert-cell-positions. Picks the test the claim needs, checks the data can resolve it at the claim's scale, runs it, and writes a checked evidence record with the scale and caveats. Not for converting data (convert-cell-positions), layers or laminar position, or expression.
+description: Test a literature claim about where two atlas cell types sit relative to each other ("X is found among Y", "X intermingles with Y", "X is adjacent to Y", "X and Y occupy the same region") or whether a type is confined to a brain region, against spatial transcriptomics data (MERFISH, e.g. Allen Brain Cell Atlas Yao 2023 or Zhuang ABCA-1..4) converted by convert-cell-positions. Picks the test the claim needs, checks the data can resolve it at the claim's scale, runs it, and writes a checked evidence record with the scale and caveats. Not for converting data (convert-cell-positions), whether one type forms a sharp-edged domain (call-domains), layers or laminar position, or expression.
 ---
 
 # Skill: spatial co-location evidence for literature claims
@@ -46,7 +46,7 @@ plugin's hook runs the check after each write.
 ## Command
 
 ```sh
-uvx --from "cell-positions @ https://github.com/Cellular-Semantics/atlas-skills/archive/refs/tags/pkg-cell-positions--v0.4.0.tar.gz#subdirectory=packages/cell-positions" \
+uvx --from "cell-positions @ https://github.com/Cellular-Semantics/atlas-skills/archive/refs/tags/pkg-cell-positions--v0.5.0.tar.gz#subdirectory=packages/cell-positions" \
     cell-positions <subcommand> ...
 ```
 

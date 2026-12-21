@@ -21,7 +21,7 @@
         "type": "object",
         "required": ["command", "estimate_gb", "status"],
         "properties": {
-          "command": { "enum": ["calibrate", "score", "region-profile", "census", "neighbour-matrix", "controls"] },
+          "command": { "enum": ["calibrate", "score", "region-profile", "census", "neighbour-matrix", "controls", "domains"] },
           "estimate_gb": { "type": "number", "description": "Estimated peak resident memory, GB, headroom included." },
           "status": { "enum": ["ok", "tight", "too_large"], "description": "ok: within available memory (or available unknown and within the limit). tight: more than is available now but within the limit: close other programs or expect swapping. too_large: more than limit_gb: the run would swap heavily or be killed." }
         }
