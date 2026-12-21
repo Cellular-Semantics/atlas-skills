@@ -18,6 +18,11 @@ Co-location (score-colocation):
     cell-positions score DATA.h5ad --calibration CAL.json --pair A B [--pair ...] [--layer 1 2] -o S.json
     cell-positions region-profile DATA.h5ad --level L --type T [--region R] | --all-types  -o R.json
     cell-positions controls DATA.h5ad --calibration CAL.json [--layer2] -o C.json
+
+Domains (call-domains):
+
+    cell-positions domains DATA.h5ad --level L --type T ... | --all-types [--region R]
+                           [--mirror none|atlas] [--n-null N] -o D.json
     cell-positions compare-controls C1.json C2.json
     cell-positions check-evidence FILE.colocation-evidence.json
     cell-positions relations                             the claim -> test table
@@ -396,6 +401,34 @@ def cmd_neighbour_matrix(a) -> int:
                                "categories": dict(Counter(c for row in doc["category"] for c in row))})
 
 
+@_colocation
+def cmd_domains(a) -> int:
+    from collections import Counter
+
+    import numpy as np
+
+    from cell_positions import scoring
+
+    ds = scoring.load_dataset(Path(a.h5ad), _data_root(a.data_root), a.level)
+    if a.all_types:
+        if a.region:
+            census = scoring.run_census(ds, scoring.profile_for(ds, a.level), a.region)
+            types = sorted({r["type"] for r in census["rows"]})
+        else:
+            types = sorted(str(t) for t in np.unique(ds.types.astype(str)))
+    elif a.type:
+        types = list(dict.fromkeys(scoring.resolve_types(ds, a.type)))
+    else:
+        return _fail("give --type T ..., or --all-types (with optional --region R)")
+    overrides = {k: v for k, v in (("n_null", a.n_null), ("seed", a.seed)) if v is not None}
+    doc = scoring.run_domains(ds, types, mirror=a.mirror, overrides=overrides, progress=_progress)
+    rows = doc["rows"]
+    return _write(doc, a.out, {"n_rows": len(rows), "scale": doc["scale"],
+                               "kinds": dict(Counter(r["kind"] for r in rows)),
+                               "layouts": dict(Counter(r["layout"].get("layout") for r in rows
+                                                       if r.get("layout", {}).get("status") == "assessed"))})
+
+
 def cmd_resources(a) -> int:
     from cell_positions import resources
 
@@ -568,6 +601,19 @@ def build_parser() -> argparse.ArgumentParser:
     nm.add_argument("--calibration", help="take the profile from this calibration")
     nm.add_argument("-o", "--out")
     nm.set_defaults(func=cmd_neighbour_matrix)
+
+    dm = with_root(sub.add_parser("domains", help="discrete, graded or broad: each type's domain, its edge and its layout"))
+    dm.add_argument("h5ad")
+    dm.add_argument("--level", required=True, help="taxonomy level, e.g. cluster")
+    dm.add_argument("--type", nargs="+", help="types by accession or name")
+    dm.add_argument("--all-types", action="store_true", help="every type in the dataset, or with --region every type its census lists")
+    dm.add_argument("--region", help="with --all-types: the types a CCF region's census lists (needs CCF)")
+    dm.add_argument("--mirror", choices=("none", "atlas"), default="none",
+                    help="atlas: judge layout about the CCF midline, in sections holding both hemispheres (default none)")
+    dm.add_argument("--n-null", type=int, help="random draws per type for the null (default 5; 0 turns it off)")
+    dm.add_argument("--seed", type=int)
+    dm.add_argument("-o", "--out")
+    dm.set_defaults(func=cmd_domains)
 
     rs = sub.add_parser("resources", help="estimated peak memory of each command on this dataset, against the memory this process may use")
     rs.add_argument("h5ad")

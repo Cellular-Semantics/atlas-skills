@@ -41,6 +41,8 @@ FITS = {
     "census": (0.25, 0.65),
     "neighbour-matrix": (0.3, 0.65),
     "controls": (0.8, 1.0),
+    # The section images, not the number of types, set the peak (nine Yao clusters: 2.57 GB).
+    "domains": (0.4, 0.6),
 }
 #: neighbour-matrix: GB per (number of types)², from memory_wide.py on Yao (3,000
 #: types: 5.7 GB over the cell line, 630 bytes per type²), rounded up.

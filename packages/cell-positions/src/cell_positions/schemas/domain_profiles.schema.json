@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Cellular-Semantics/atlas-skills/packages/cell-positions/domain_profiles.schema.json",
+  "title": "cell-positions domain profiles",
+  "description": "For each cell type, whether its share of all cells forms a domain with a sharp edge (discrete), a raised area that fades out (graded) or is spread out (broad), measured in each section's own coordinates so that atlas registration error does not blur the edge. Where the dataset has an atlas, the structures the domain sits in; where a mirror plane is declared, the domain's layout about the midline. Written by `cell-positions domains`. A class describes the spatial pattern of the cell type in this dataset; it says nothing about which atlas structure the type belongs to (that is the region profile's job) and nothing about whether the registration is right.",
+  "type": "object",
+  "required": ["kind", "tool_version", "dataset_id", "data_sha256", "level", "profile", "profile_id", "scale", "layers", "rows"],
+  "properties": {
+    "kind": { "const": "cell-positions domain profiles" },
+    "tool_version": { "type": "string", "description": "cell-positions version that wrote the file." },
+    "dataset_id": { "type": "string", "description": "The converted dataset's id, from its manifest." },
+    "data_sha256": { "type": "string", "description": "spec_sha256 from the dataset manifest: ties the file to one conversion." },
+    "level": { "type": "string", "description": "Taxonomy level of the types (cluster, supertype ...)." },
+    "profile": {
+      "type": "object",
+      "description": "Every parameter of the call. Length parameters ending _x are multiples of spacing_um; `scale` gives them in µm. The classification thresholds (discrete_*, broad_*) were set by eye on 14 examples in Yao 2023, not calibrated.",
+      "required": ["dataset_id", "data_sha256", "level", "spacing_um", "mirror"],
+      "properties": {
+        "spacing_um": { "type": "number", "exclusiveMinimum": 0, "description": "Median distance from a cell to its nearest neighbour in the same section, measured on this dataset." },
+        "mirror": { "enum": ["none", "atlas"], "description": "none: no layout is judged. atlas: left, right and midline come from the cells' CCF medio-lateral coordinate." }
+      }
+    },
+    "profile_id": { "type": "string", "pattern": "^[0-9a-f]{12}$", "description": "First 12 hex characters of the SHA-256 of the profile's canonical JSON. Two files with the same profile_id were made with the same parameters on the same data. Unrelated to the co-location profile_id." },
+    "scale": {
+      "type": "object",
+      "description": "The length parameters resolved to µm for this dataset.",
+      "required": ["spacing_um", "grid_um", "sigma_um", "far_um", "edges_um"],
+      "properties": {
+        "spacing_um": { "type": "number", "description": "As profile.spacing_um, rounded." },
+        "grid_um": { "type": "number", "description": "Pixel size of the share surface." },
+        "sigma_um": { "type": "number", "description": "Gaussian smoothing width. Lobes closer than a few widths merge into one patch." },
+        "far_um": { "type": "number", "description": "Cells at least this far outside the domain are 'beyond' it, for the contrast." },
+        "edges_um": { "type": "array", "items": { "type": "number" }, "description": "Distance-bin edges from the domain edge, negative inside. edge_profile arrays have one more entry at each end: before the first edge and after the last." }
+      }
+    },
+    "layers": {
+      "type": "object",
+      "description": "Which optional layers ran.",
+      "required": ["atlas", "symmetry"],
+      "properties": {
+        "atlas": { "type": "boolean", "description": "True when each cell's registered structure was available, so rows carry an `atlas` block." },
+        "symmetry": {
+          "type": "object",
+          "required": ["mirror", "n_sections", "n_sections_both_sides"],
+          "properties": {
+            "mirror": { "enum": ["none", "atlas"] },
+            "n_sections": { "type": "integer", "description": "Sections in the dataset." },
+            "n_sections_both_sides": { "type": ["integer", "null"], "description": "Sections holding both hemispheres (each side at least profile.both_min of the section's CCF cells). Only these are judged for layout. Null when no layout was requested or there are no CCF coordinates." }
+          }
+        }
+      }
+    },
+    "rows": {
+      "type": "array",
+      "description": "One row per type asked for.",
+      "items": {
+        "type": "object",
+        "required": ["type", "label", "n_cells", "kind"],
+        "properties": {
+          "type": { "type": "string", "description": "Taxonomy accession of the type." },
+          "label": { "type": "string", "description": "The taxonomy's name for the accession." },
+          "n_cells": { "type": "integer", "description": "Cells of the type in the dataset." },
+          "kind": { "enum": ["discrete", "graded", "broad", "not_assessable"], "description": "discrete: most of the type's cells sit in a small part of the tissue whose edge its share drops steeply across. graded: a raised area without that edge. broad: spread out, or no more concentrated than random cells. not_assessable: too few cells per section (see reason)." },
+          "reason": { "type": "string", "description": "Why the type is not_assessable." },
+          "n_sections": { "type": "integer", "description": "Sections with at least profile.min_section_cells of the type's cells; only these are used." },
+          "min_patch_cells": { "type": "integer", "description": "Patches with fewer of the type's cells were dropped from the domain." },
+          "share_at_cells": { "type": "number", "description": "Median smoothed share at the type's own cells; the domain is where the share is at least profile.domain_frac of this." },
+          "frac_in_domain": { "type": "number", "minimum": 0, "maximum": 1, "description": "Share of the type's cells (in the sections used) inside its domain. Registration-free." },
+          "domain_tissue_frac": { "type": "number", "minimum": 0, "maximum": 1, "description": "Domain area over tissue area, in the sections used. Small for a nucleus, large for a type spread over the section." },
+          "domain_mm2_per_section": { "type": "number", "description": "Mean domain area per section used, mm²." },
+          "inside_share": { "type": "number", "description": "The type's share of all cells inside its domain." },
+          "far_share": { "type": "number", "description": "The type's share of all cells at least scale.far_um outside its domain." },
+          "contrast": { "type": ["number", "null"], "description": "inside_share / far_share. Null when no cell of the type lies beyond far_um (see contrast_unbounded). Registration-free." },
+          "contrast_unbounded": { "type": "boolean", "description": "True when no cell of the type lies beyond far_um: the contrast has no upper bound." },
+          "drop_um": { "type": ["number", "null"], "description": "Distance outside the domain at which the share first falls below profile.drop_fraction of inside_share; null if it never does within the bins." },
+          "thickness_um": { "type": "number", "description": "Twice the largest distance from any domain pixel to the domain edge, over sections: the thickest patch's thickness." },
+          "patches_per_section": { "type": "number", "description": "Mean number of kept patches per section used." },
+          "elongation": { "type": ["number", "null"], "description": "Median over sections of the largest patch's area over that of a disc as thick as it is. About 1 for a round nucleus, large for a sheet such as a cortical layer." },
+          "edge_profile": {
+            "type": "object",
+            "description": "The type's share of all cells by distance from the domain edge, pooled over sections; bins as scale.edges_um with an underflow and an overflow bin.",
+            "required": ["share", "n_type", "n_all"],
+            "properties": {
+              "share": { "type": "array", "items": { "type": ["number", "null"] }, "description": "n_type / n_all per bin; null where n_all is 0." },
+              "n_type": { "type": "array", "items": { "type": "integer" } },
+              "n_all": { "type": "array", "items": { "type": "integer" } }
+            }
+          },
+          "null": {
+            "type": ["object", "null"],
+            "description": "The same measures for random cells, as many per section as the type has there. A type whose contrast is not above contrast_max is broad. Random cells rarely form a patch big enough to keep, so contrast_max is often 0: the null separates a pattern from scatter, not discrete from graded. Null when profile.n_null is 0.",
+            "required": ["n", "contrast_max", "contrast_median", "frac_in_domain_max", "domain_tissue_frac_median"],
+            "properties": {
+              "n": { "type": "integer", "description": "Random draws that could be measured." },
+              "contrast_max": { "type": ["number", "null"], "description": "Largest contrast over the draws; null if a draw's contrast was unbounded." },
+              "contrast_median": { "type": "number" },
+              "frac_in_domain_max": { "type": "number" },
+              "domain_tissue_frac_median": { "type": "number" }
+            }
+          },
+          "atlas": {
+            "type": ["object", "null"],
+            "description": "Where the domain sits in the atlas, from each cell's registered structure at profile.region_level. Depends on registration: a well-defined domain offset by registration error has low purity. Null when the dataset has no atlas labels or none of the type's cells is assigned.",
+            "required": ["main_structure", "purity", "coverage", "patches"],
+            "properties": {
+              "main_structure": { "type": "string", "description": "Acronym of the structure holding most of the type's assigned cells." },
+              "purity": { "type": ["number", "null"], "description": "Share of all cells inside the domain that are registered to main_structure." },
+              "coverage": { "type": ["number", "null"], "description": "Share of main_structure's cells (all types, in the sections used) that lie inside the domain." },
+              "patches": {
+                "type": "array",
+                "description": "Patches grouped by their own main structure (and side, when layout was judged), largest first. A type with domains in unrelated places shows one entry per place.",
+                "items": {
+                  "type": "object",
+                  "required": ["structure", "side", "n_patches", "n_cells", "purity"],
+                  "properties": {
+                    "structure": { "type": "string", "description": "Acronym of the structure holding most of the patch's cells (all types)." },
+                    "side": { "enum": ["L", "R", "M", null], "description": "As in layout; null when the section was not judged." },
+                    "n_patches": { "type": "integer", "description": "Patches, over sections." },
+                    "n_cells": { "type": "integer", "description": "The type's cells in those patches." },
+                    "purity": { "type": "number", "description": "Share of all cells in those patches registered to the structure." }
+                  }
+                }
+              }
+            }
+          },
+          "layout": {
+            "type": "object",
+            "description": "The domain's arrangement about the midline. Judged only with profile.mirror 'atlas', only for types that are not broad, and only in sections holding both hemispheres.",
+            "required": ["status"],
+            "properties": {
+              "status": { "enum": ["assessed", "not_requested", "not_assessable"], "description": "not_assessable is not 'one-sided': it means the data cannot say (hemisection, no CCF, broad type)." },
+              "reason": { "type": "string" },
+              "layout": { "enum": ["midline", "bilateral_pair", "unilateral", "multi_patch", "mixed"], "description": "The arrangement in at least profile.layout_agree of the judged sections: midline (one patch across the midline), bilateral_pair (one patch each side), unilateral (one patch, one side), multi_patch (anything with more patches). mixed: no arrangement holds in enough sections; see section_layouts." },
+              "n_sections_judged": { "type": "integer" },
+              "n_sections_with_domain": { "type": "integer" },
+              "section_layouts": { "type": "object", "description": "Judged sections per arrangement.", "additionalProperties": { "type": "integer" } },
+              "pair_midline_distance_um": { "type": "number", "description": "Median distance of paired patches' mean CCF position from the midline, in sections arranged as pairs. Reported, not judged: a midline nucleus split by a ventricle or by registration gives a small value, a pair of separate nuclei a larger one, and no fixed cut-off separates them." },
+              "left_right_ratio": { "type": ["number", "null"], "description": "For a bilateral_pair: the type's cells in left patches over right, in pair sections." },
+              "mirror_offset_um": { "type": "number", "description": "For a bilateral_pair: median medio-lateral difference between the left patch and the right patch's mirror image. Large values flag a 'pair' that is not one nucleus seen twice." }
+            }
+          }
+        }
+      }
+    }
+  }
+}

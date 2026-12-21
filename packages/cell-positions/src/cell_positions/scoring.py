@@ -186,6 +186,37 @@ def run_census(ds: dsmod.Dataset, prof: Profile, region: str) -> dict:
     return doc
 
 
+def run_domains(ds: dsmod.Dataset, types: list[str], mirror: str = "none", overrides: dict | None = None,
+                progress=None) -> dict:
+    """Domain calls for ``types``. The atlas layer runs when the cells carry a
+    parcellation and the CCF term tables are on disk; the symmetry layer when
+    ``mirror`` is "atlas" (it then needs CCF coordinates)."""
+    from cell_positions import domains
+
+    spacing = domains.cell_spacing(ds.native_um, ds.section)
+    prof = domains.DomainProfile(ds.dataset_id, ds.data_sha256, ds.level, spacing, mirror=mirror).with_overrides(
+        **(overrides or {}))
+    structure = None
+    if ds.parcellation_index is not None:
+        try:
+            structure = _terms(ds).names_at(ds.parcellation_index, prof.region_level)
+        except dsmod.DatasetError:
+            structure = None
+    has_ccf = ds.ccf_um is not None and bool(ds.has_ccf.any())
+    ml = np.where(ds.has_ccf, ds.ccf_um[:, 2], np.nan) if has_ccf else None
+    meas = domains.Measurer(domains.Cells(ds.native_um, ds.section, structure, ml), prof)
+    labels = ds.types.astype(str)
+    rows = domains.call_domains(meas, {t: labels == t for t in types}, {t: ds.name(t) for t in types}, progress)
+    n_both = sum(1 for v in meas.both_sides.values() if v)
+    doc = _doc("cell-positions domain profiles", prof, ds, scale=prof.scale(),
+               layers={"atlas": structure is not None,
+                       "symmetry": {"mirror": prof.mirror, "n_sections": len(meas.sections),
+                                    "n_sections_both_sides": n_both if prof.mirror == "atlas" and has_ccf else None}},
+               rows=rows)
+    _check("domain_profiles", doc)
+    return doc
+
+
 def run_neighbour_matrix(ds: dsmod.Dataset, prof: Profile, types: list[str], progress=None) -> dict:
     doc = _doc("cell-positions neighbour matrix", prof, ds, **neighbour_matrix(ds, prof, types, progress))
     _check("neighbour_matrix", doc)

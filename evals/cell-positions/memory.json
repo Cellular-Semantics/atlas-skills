@@ -1,6 +1,6 @@
 {
  "machine": "Darwin arm64",
- "python": "3.11.14",
+ "python": "3.14.3",
  "rows": [
   {
    "dataset": "zhuang-abca-4",
@@ -193,6 +193,38 @@
    "peak_gb": 4.35,
    "seconds": 63.2,
    "exit": 0
+  },
+  {
+   "dataset": "zhuang-abca-4",
+   "n_cells": 162578,
+   "command": "domains",
+   "peak_gb": 0.327,
+   "seconds": 1.7,
+   "exit": 0
+  },
+  {
+   "dataset": "zhuang-abca-2",
+   "n_cells": 1227408,
+   "command": "domains",
+   "peak_gb": 1.051,
+   "seconds": 6.4,
+   "exit": 0
+  },
+  {
+   "dataset": "zhuang-abca-1",
+   "n_cells": 2846908,
+   "command": "domains",
+   "peak_gb": 2.037,
+   "seconds": 14.6,
+   "exit": 0
+  },
+  {
+   "dataset": "yao2023-wmb-merfish",
+   "n_cells": 3739961,
+   "command": "domains",
+   "peak_gb": 2.334,
+   "seconds": 17.8,
+   "exit": 0
   }
  ],
  "fits": {
@@ -212,6 +244,12 @@
    "intercept_gb": 0.74,
    "gb_per_million_cells": 0.966,
    "max_residual_gb": 0.062,
+   "n_points": 4
+  },
+  "domains": {
+   "intercept_gb": 0.299,
+   "gb_per_million_cells": 0.571,
+   "max_residual_gb": 0.113,
    "n_points": 4
   },
   "neighbour-matrix": {
