@@ -1,0 +1,317 @@
+id	label	rule	evidence	start_asserted	start_inferred	proposed_floor	defect_site	verdict	blast_radius
+UBERON_0003064	intermediate mesoderm	G	axiom	blastula stage	blastula stage	gastrula stage	own_axiom	wrong	54
+UBERON_0003081	lateral plate mesoderm	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	27
+UBERON_0005721	pronephric mesoderm	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	27
+UBERON_0002346	neuroectoderm	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	20
+UBERON_0006904	head mesenchyme from mesoderm	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	10
+UBERON_0005728	extraembryonic mesoderm	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	7
+UBERON_0003890	Mullerian duct	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	6
+UBERON_0003887	intraembryonic coelom	G	axiom	blastula stage	blastula stage	gastrula stage	own_axiom	wrong	6
+UBERON_0005497	non-neural ectoderm	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	4
+UBERON_0006268	notochordal process	G	axiom	blastula stage	blastula stage	gastrula stage	own_axiom	wrong	4
+UBERON_0005667	connecting stalk mesoderm	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	3
+UBERON_0006267	notochordal plate	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	3
+UBERON_0011921	connecting stalk blood islands	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	2
+UBERON_6005541	insect cardiogenic mesoderm	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	2
+UBERON_0008425	mammary ridge	G	axiom	blastula stage	blastula stage	gastrula stage	own_axiom	wrong	2
+UBERON_2007013	preplacodal ectoderm	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	2
+UBERON_0003061	blood island	G	axiom	blastula stage	blastula stage	gastrula stage	own_axiom	wrong	1
+UBERON_0007806	connecting stalk	G	axiom	blastula stage	blastula stage	gastrula stage	own_axiom	wrong	1
+UBERON_0007128	glomeral mesenchyme	G	axiom	blastula stage	blastula stage	gastrula stage	own_axiom	wrong	1
+UBERON_6000132	insect mesodermal crest of segment T3	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	1
+UBERON_6000128	insect trunk mesoderm	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	1
+UBERON_0013247	male paramesonephric duct	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	1
+UBERON_0003316	mesenchyme of yolk sac	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	1
+UBERON_2001201	ventral lateral mesoderm	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	1
+UBERON_0003262	amniotic mesoderm	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_2001470	anterior lateral line	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_0004044	anterior visceral endoderm	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_0003068	axial mesoderm	G	axiom	blastula stage	blastula stage	gastrula stage	own_axiom	wrong	0
+UBERON_0036146	cardiopharyngeal field	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_0003374	chorionic ectoderm	G	axiom	blastula stage	blastula stage	gastrula stage	own_axiom	wrong	0
+UBERON_0003265	chorionic mesenchyme	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_0004878	distal visceral endoderm	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_0003095	dorsal lateral line	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_2007060	dorsolateral field	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_0010371	ecto-epithelium	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_0003373	ectoderm of footplate	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_0004121	ectoderm-derived structure	G	axiom	blastula stage	blastula stage	gastrula stage	own_axiom	wrong	0
+UBERON_0005911	endo-epithelium	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_0004119	endoderm-derived structure	G	axiom	blastula stage	blastula stage	gastrula stage	own_axiom	wrong	0
+UBERON_0003915	endothelial tube	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_0001986	endothelium	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_2007061	epibranchial field	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_0004366	extraembryonic ectoderm	G	axiom	blastula stage	blastula stage	gastrula stage	own_axiom	wrong	0
+UBERON_0010333	extraembryonic membrane mesenchyme	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_0003889	fallopian tube	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_0034875	future pituitary gland	G	axiom	blastula stage	blastula stage	gastrula stage	own_axiom	wrong	0
+UBERON_0004854	gastrointestinal system mesentery	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_0004782	gastrointestinal system serosa	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_0004226	gastrointestinal system smooth muscle	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_0009664	gut mesentery	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_0003094	infraorbital lateral line	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_6025991	insect anterior ectoderm derivative	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_6007046	insect dorsal ectoderm derivative	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_6000131	insect mesodermal crest	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_6005036	insect tracheal pit	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_6026000	insect trunk mesoderm derivative	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_6025993	insect ventral ectoderm derivative	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_6026002	insect visceral mesoderm derivative	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_0005494	intermediate mesenchyme	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_0010202	lateral line	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_0009206	lateral nasal process surface ectoderm	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_0007616	layer of synovial tissue	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_0001303	left fallopian tube	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_2000259	mandibular lateral line	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_0005233	medial-nasal process ectoderm	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_0002095	mesentery	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_0012275	meso-epithelium	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_0004120	mesoderm-derived structure	G	axiom	blastula stage	blastula stage	gastrula stage	own_axiom	wrong	0
+UBERON_0001136	mesothelium	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_0003390	mesothelium of pleural cavity	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_0001342	mesovarium	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_0003096	middle lateral line	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_0000078	mixed ectoderm/mesoderm/endoderm-derived structure	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_0000077	mixed endoderm/mesoderm-derived structure	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_0002385	muscle tissue	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_2007059	neurogenic field	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_0003093	occipital lateral line	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_2007062	olfactory field	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_2000424	opercular lateral line	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_0005234	optic eminence ectoderm	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_2000464	otic lateral line	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_0004245	oviduct smooth muscle	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_0007140	parietal mesothelium	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_0009499	parietal of mesothelium of pericardio-peritoneal canal	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_0007185	pericardio-peritoneal canal mesothelium	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_0005669	peritoneal cavity mesothelium	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_0010232	placodal ectoderm	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_0006334	posterior lateral line	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_0009910	posterior lateral plate mesoderm	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_0035148	presumptive axochord	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_0001302	right fallopian tube	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_0012499	serosa of fallopian tube	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_8930085	serosa of fallopian tube ampulla	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_8930087	serosa of fallopian tube intramural segment	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_8930088	serosa of fallopian tube isthmus	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_0007181	serosa of infundibulum of uterine tube	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_0001297	serosa of uterus	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_0000042	serous membrane	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_0001135	smooth muscle tissue	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_0015717	smooth muscle tissue layer of ejaculatory duct	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_0002036	striated muscle tissue	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_0003090	supraorbital lateral line	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_0036069	tracheoesophageal fold	G	axiom	blastula stage	blastula stage	gastrula stage	own_axiom	wrong	0
+UBERON_0036070	tracheoesophageal septum	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_0002331	umbilical cord	G	axiom	blastula stage	blastula stage	gastrula stage	own_axiom	wrong	0
+UBERON_0012615	umbilical smooth muscle	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_0018369	upper lateral line	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_0018370	ventral lateral line	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_2000083	ventral mesoderm	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_0004877	visceral endoderm	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_0007141	visceral mesothelium	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_8600004	visceral muscle tissue	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_8600008	visceral obliquely striated muscle tissue	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_8600005	visceral smooth muscle tissue	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_8600006	visceral striated muscle tissue	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_8600007	visceral transversely striated muscle tissue	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_0011919	yolk sac blood island	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_0003257	yolk sac endoderm	G	axiom		blastula stage	gastrula stage	inherited_gap	wrong	0
+UBERON_0010963	trunk and cervical myotome group	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	27
+UBERON_0003089	sclerotome	N	axiom	gastrula stage	gastrula stage	neurula stage	own_axiom	wrong	10
+UBERON_0004290	dermomyotome	N	axiom	gastrula stage	gastrula stage	neurula stage	own_axiom	wrong	6
+UBERON_0004016	dermatome	N	axiom	gastrula stage	gastrula stage	neurula stage	own_axiom	wrong	2
+UBERON_0005594	head somite	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	2
+UBERON_0003082	myotome	N	axiom	gastrula stage	gastrula stage	neurula stage	own_axiom	wrong	2
+UBERON_0005598	trunk somite	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	1
+UBERON_0010084	future diaphragm	N	axiom	gastrula stage	gastrula stage	neurula stage	own_axiom	wrong	0
+UBERON_2000924	myotome somite 1	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2001013	myotome somite 10	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2000801	myotome somite 11	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2000926	myotome somite 12	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2001014	myotome somite 13	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2000044	myotome somite 14	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2000802	myotome somite 15	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2000927	myotome somite 16	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2001015	myotome somite 17	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2000803	myotome somite 18	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2000928	myotome somite 19	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2001016	myotome somite 2	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2000804	myotome somite 20	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2000929	myotome somite 21	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2001017	myotome somite 22	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2000805	myotome somite 23	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2000930	myotome somite 24	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2001018	myotome somite 25	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2000807	myotome somite 26	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2000931	myotome somite 27	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2001019	myotome somite 28	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2000808	myotome somite 29	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2000932	myotome somite 3	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2001020	myotome somite 30	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2000809	myotome somite 4	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2000933	myotome somite 5	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2001021	myotome somite 6	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2000810	myotome somite 7	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2000934	myotome somite 8	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2001022	myotome somite 9	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2000952	sclerotome somite 1	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2001036	sclerotome somite 10	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2000829	sclerotome somite 11	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2000953	sclerotome somite 12	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2001037	sclerotome somite 13	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2000830	sclerotome somite 14	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2000954	sclerotome somite 15	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2001038	sclerotome somite 16	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2000831	sclerotome somite 17	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2000955	sclerotome somite 18	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2001039	sclerotome somite 19	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2000832	sclerotome somite 2	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2000956	sclerotome somite 20	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2001041	sclerotome somite 21	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2000833	sclerotome somite 22	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2000958	sclerotome somite 23	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2001042	sclerotome somite 24	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2000834	sclerotome somite 25	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2000959	sclerotome somite 26	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2001043	sclerotome somite 27	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2000835	sclerotome somite 28	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2000960	sclerotome somite 29	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2001044	sclerotome somite 3	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2000836	sclerotome somite 30	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2000961	sclerotome somite 4	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2001045	sclerotome somite 5	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2000837	sclerotome somite 6	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2000962	sclerotome somite 7	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2001046	sclerotome somite 8	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2000839	sclerotome somite 9	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2000072	somite 1	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2000974	somite 10	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2000725	somite 11	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2000851	somite 12	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2000975	somite 13	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2000726	somite 14	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2000852	somite 15	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2000976	somite 16	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2000727	somite 17	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2000853	somite 18	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2000977	somite 19	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2000728	somite 2	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2000156	somite 20	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2000854	somite 21	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2000978	somite 22	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2000730	somite 23	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2000855	somite 24	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2000980	somite 25	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2000074	somite 26	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2000731	somite 27	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2000856	somite 28	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2000981	somite 29	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2000732	somite 3	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2000157	somite 30	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2000857	somite 4	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2000073	somite 5	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2000982	somite 6	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2000733	somite 7	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2000858	somite 8	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_2000983	somite 9	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_0009621	tail somite	N	axiom		gastrula stage	neurula stage	inherited_gap	wrong	0
+UBERON_0003372	pectoral appendage bud ectoderm	O	name	blastula stage	blastula stage	organogenesis stage	own_axiom	wrong	12
+UBERON_0003894	liver primordium	O	name		gastrula stage	organogenesis stage	inherited_gap	wrong	10
+UBERON_0003050	olfactory placode	O	name		blastula stage	organogenesis stage	inherited_gap	wrong	6
+UBERON_0003371	pelvic appendage bud ectoderm	O	name	blastula stage	blastula stage	organogenesis stage	own_axiom	wrong	6
+UBERON_0008947	respiratory primordium	O	name	gastrula stage	gastrula stage	organogenesis stage	own_axiom	wrong	6
+UBERON_0004912	biliary bud	O	name		gastrula stage	organogenesis stage	inherited_gap	wrong	4
+UBERON_0009128	lateral line placode	O	name		blastula stage	organogenesis stage	inherited_gap	wrong	4
+UBERON_0004347	limb bud	O	name		blastula stage	organogenesis stage	inherited_gap	wrong	4
+UBERON_0009122	adenohypophyseal placode	O	name		blastula stage	organogenesis stage	inherited_gap	wrong	3
+UBERON_0005417	forelimb bud	O	name		blastula stage	organogenesis stage	inherited_gap	wrong	3
+UBERON_0005418	hindlimb bud	O	name		blastula stage	organogenesis stage	inherited_gap	wrong	3
+UBERON_6005538	insect clypeo-labral primordium	O	name		blastula stage	organogenesis stage	inherited_gap	wrong	3
+UBERON_0005597	lung primordium	O	name	gastrula stage	gastrula stage	organogenesis stage	own_axiom	wrong	3
+UBERON_0003413	pectoral appendage bud mesenchyme	O	name		blastula stage	organogenesis stage	inherited_gap	wrong	3
+UBERON_0003412	pelvic appendage bud mesenchyme	O	name		blastula stage	organogenesis stage	inherited_gap	wrong	3
+UBERON_2001156	posterior lateral line placode	O	name		blastula stage	organogenesis stage	inherited_gap	wrong	3
+UBERON_2001316	anterior lateral line placode	O	name		blastula stage	organogenesis stage	inherited_gap	wrong	2
+UBERON_6005526	insect dorsal epidermis primordium	O	name		blastula stage	organogenesis stage	inherited_gap	wrong	2
+UBERON_6001655	insect dorsal mesothoracic disc primordium	O	name		blastula stage	organogenesis stage	inherited_gap	wrong	2
+UBERON_6005427	insect ectoderm anlage	O	name	zygote stage	zygote stage	organogenesis stage	own_axiom	vacuous	2
+UBERON_6001663	insect female genital disc primordium	O	name		blastula stage	organogenesis stage	inherited_gap	wrong	2
+UBERON_6001661	insect genital disc primordium	O	name		blastula stage	organogenesis stage	inherited_gap	wrong	2
+UBERON_6001650	insect labial disc primordium	O	name		blastula stage	organogenesis stage	inherited_gap	wrong	2
+UBERON_6001662	insect male genital disc primordium	O	name		blastula stage	organogenesis stage	inherited_gap	wrong	2
+UBERON_6000104	insect mesoderm anlage	O	name	zygote stage	zygote stage	organogenesis stage	own_axiom	vacuous	2
+UBERON_6001059	insect visual primordium	O	name		blastula stage	organogenesis stage	inherited_gap	wrong	2
+UBERON_0005333	mammary bud	O	name		blastula stage	organogenesis stage	inherited_gap	wrong	2
+UBERON_0010375	pancreas dorsal primordium	O	name	gastrula stage	gastrula stage	organogenesis stage	own_axiom	wrong	2
+UBERON_2005117	anterior lateral line primordium	O	name		blastula stage	organogenesis stage	inherited_gap	wrong	1
+UBERON_0014709	carapace primordium	O	name		embryo stage	organogenesis stage	inherited_gap	vacuous	1
+UBERON_0010962	extensor pre-muscle mass	O	name	gastrula stage	gastrula stage	organogenesis stage	own_axiom	wrong	1
+UBERON_2005316	fin fold pectoral fin bud	O	name	blastula stage	blastula stage	organogenesis stage	own_axiom	wrong	1
+UBERON_0010977	flexor pre-muscle mass	O	name	gastrula stage	gastrula stage	organogenesis stage	own_axiom	wrong	1
+UBERON_0006244	hip joint primordium	O	name	blastula stage	blastula stage	organogenesis stage	own_axiom	wrong	1
+UBERON_6005830	insect Bolwig organ primordium	O	name		blastula stage	organogenesis stage	inherited_gap	wrong	1
+UBERON_6017021	insect abdominal histoblast anlage	O	name		blastula stage	organogenesis stage	inherited_gap	wrong	1
+UBERON_6001656	insect dorsal metathoracic disc primordium	O	name		blastula stage	organogenesis stage	inherited_gap	wrong	1
+UBERON_6001653	insect dorsal thoracic disc primordium	O	name		blastula stage	organogenesis stage	inherited_gap	wrong	1
+UBERON_6001652	insect eye-antennal disc primordium	O	name		blastula stage	organogenesis stage	inherited_gap	wrong	1
+UBERON_6005467	insect lymph gland primordium	O	name	blastula stage	blastula stage	organogenesis stage	own_axiom	wrong	1
+UBERON_6005533	insect ventral epidermis primordium	O	name		blastula stage	organogenesis stage	inherited_gap	wrong	1
+UBERON_6001658	insect ventral prothoracic disc primordium	O	name		blastula stage	organogenesis stage	inherited_gap	wrong	1
+UBERON_6001657	insect ventral thoracic disc primordium	O	name		blastula stage	organogenesis stage	inherited_gap	wrong	1
+UBERON_0005095	kidney rudiment	O	name	zygote stage	zygote stage	organogenesis stage	own_axiom	vacuous	1
+UBERON_0008836	liver bud	O	name		gastrula stage	organogenesis stage	inherited_gap	wrong	1
+UBERON_0000118	lung bud	O	name	gastrula stage	gastrula stage	organogenesis stage	own_axiom	wrong	1
+UBERON_0002531	paired fin bud	O	name		blastula stage	organogenesis stage	inherited_gap	wrong	1
+UBERON_0004357	paired limb/fin bud	O	name	blastula stage	blastula stage	organogenesis stage	own_axiom	wrong	1
+UBERON_0010376	pancreas ventral primordium	O	name	gastrula stage	gastrula stage	organogenesis stage	own_axiom	wrong	1
+UBERON_0005419	pectoral appendage bud	O	name		blastula stage	organogenesis stage	inherited_gap	wrong	1
+UBERON_0005420	pelvic appendage bud	O	name		blastula stage	organogenesis stage	inherited_gap	wrong	1
+UBERON_2001157	posterior lateral line primordium	O	name		blastula stage	organogenesis stage	inherited_gap	wrong	1
+UBERON_0035597	profundal placode	O	name		blastula stage	organogenesis stage	inherited_gap	wrong	1
+UBERON_0006292	shoulder joint primordium	O	name		zygote stage	organogenesis stage	inherited_gap	vacuous	1
+UBERON_0006293	spleen primordium	O	name	blastula stage	blastula stage	organogenesis stage	own_axiom	wrong	1
+UBERON_0006297	sublingual gland primordium	O	name		embryo stage	organogenesis stage	inherited_gap	vacuous	1
+UBERON_0010993	subscapularis pre-muscle mass	O	name	gastrula stage	gastrula stage	organogenesis stage	own_axiom	wrong	1
+UBERON_0006859	swim bladder bud	O	name	gastrula stage	gastrula stage	organogenesis stage	own_axiom	wrong	1
+UBERON_0010989	transverospinalis pre-muscle mass	O	name	gastrula stage	gastrula stage	organogenesis stage	own_axiom	wrong	1
+UBERON_0012925	bronchial bud	O	name	gastrula stage	gastrula stage	organogenesis stage	own_axiom	wrong	0
+UBERON_0002546	cranial placode	O	name		blastula stage	organogenesis stage	inherited_gap	wrong	0
+UBERON_0003067	dorsolateral placode	O	name		blastula stage	organogenesis stage	inherited_gap	wrong	0
+UBERON_0005085	ectodermal placode	O	name	blastula stage	blastula stage	organogenesis stage	own_axiom	wrong	0
+UBERON_0005153	epithelial bud	O	name		zygote stage	organogenesis stage	inherited_gap	vacuous	0
+UBERON_0009495	extrahepatic part of biliary bud	O	name	gastrula stage	gastrula stage	organogenesis stage	own_axiom	wrong	0
+UBERON_0011332	extrinsic tongue pre-muscle mass	O	name		blastula stage	organogenesis stage	inherited_gap	wrong	0
+UBERON_3011040	first pancreatic bud	O	name		embryo stage	organogenesis stage	inherited_gap	vacuous	0
+UBERON_4300226	forelimb bud mesenchyme	O	name		blastula stage	organogenesis stage	inherited_gap	wrong	0
+UBERON_4300230	forelimb wing bud	O	name		blastula stage	organogenesis stage	inherited_gap	wrong	0
+UBERON_4300231	forelimb wing bud mesenchyme	O	name		blastula stage	organogenesis stage	inherited_gap	wrong	0
+UBERON_4300227	hindlimb bud mesenchyme	O	name		blastula stage	organogenesis stage	inherited_gap	wrong	0
+UBERON_6016022	insect abdominal histoblast primordium	O	name	blastula stage	blastula stage	organogenesis stage	own_axiom	wrong	0
+UBERON_6001649	insect imaginal disc primordium	O	name	blastula stage	blastula stage	organogenesis stage	own_axiom	wrong	0
+UBERON_6005037	insect tracheal primordium	O	name		blastula stage	organogenesis stage	inherited_gap	wrong	0
+UBERON_0009496	intrahepatic part of biliary bud	O	name	gastrula stage	gastrula stage	organogenesis stage	own_axiom	wrong	0
+UBERON_2000228	lateral line primordium	O	name	blastula stage	blastula stage	organogenesis stage	own_axiom	wrong	0
+UBERON_0010328	limb bud mesenchyme	O	name		blastula stage	organogenesis stage	inherited_gap	wrong	0
+UBERON_0005311	mammary placode	O	name		blastula stage	organogenesis stage	inherited_gap	wrong	0
+UBERON_0035598	maxillomandibular placode	O	name		blastula stage	organogenesis stage	inherited_gap	wrong	0
+UBERON_2005121	middle lateral line placode	O	name		blastula stage	organogenesis stage	inherited_gap	wrong	0
+UBERON_2005118	middle lateral line primordium	O	name		blastula stage	organogenesis stage	inherited_gap	wrong	0
+UBERON_0009955	neurogenic placode	O	name		blastula stage	organogenesis stage	inherited_gap	wrong	0
+UBERON_0011814	non-neurogenic ectodermal placode	O	name		blastula stage	organogenesis stage	inherited_gap	wrong	0
+UBERON_0010329	paired limb/fin bud mesenchyme	O	name		blastula stage	organogenesis stage	inherited_gap	wrong	0
+UBERON_0003921	pancreas primordium	O	name	gastrula stage	gastrula stage	organogenesis stage	own_axiom	wrong	0
+UBERON_4300172	pectoral fin bud	O	name		blastula stage	organogenesis stage	inherited_gap	wrong	0
+UBERON_4300228	pectoral fin bud mesenchyme	O	name		blastula stage	organogenesis stage	inherited_gap	wrong	0
+UBERON_4300173	pelvic fin bud	O	name		blastula stage	organogenesis stage	inherited_gap	wrong	0
+UBERON_4300229	pelvic fin bud mesenchyme	O	name		blastula stage	organogenesis stage	inherited_gap	wrong	0
+UBERON_0002533	post-anal tail bud	O	name		embryo stage	organogenesis stage	inherited_gap	vacuous	0
+UBERON_2005115	primary posterior lateral line primordium	O	name		blastula stage	organogenesis stage	inherited_gap	wrong	0
+UBERON_0036072	respiratory primordium epithelium	O	name		gastrula stage	organogenesis stage	inherited_gap	wrong	0
+UBERON_0036073	respiratory primordium mesenchyme	O	name	gastrula stage	gastrula stage	organogenesis stage	own_axiom	wrong	0
+UBERON_0017651	salivary gland primordium	O	name		embryo stage	organogenesis stage	inherited_gap	vacuous	0
+UBERON_2005116	secondary posterior lateral line primordium	O	name		blastula stage	organogenesis stage	inherited_gap	wrong	0
+UBERON_0012172	stomach primordium	O	name	gastrula stage	gastrula stage	organogenesis stage	own_axiom	wrong	0
+UBERON_0009620	tail bud paraxial mesoderm	O	name	gastrula stage	gastrula stage	organogenesis stage	own_axiom	wrong	0
+UBERON_0006274	tetrapod parietal bone primordium	O	name		embryo stage	organogenesis stage	inherited_gap	vacuous	0
+UBERON_0003070	trigeminal placode complex	O	name		blastula stage	organogenesis stage	inherited_gap	wrong	0

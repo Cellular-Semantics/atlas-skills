@@ -1,0 +1,279 @@
+publication_id	tissue_value	n	stages	source_field	expected_uberon_ids	expected_label	decision	note
+webb_2026_embryo	brain	184	Carnegie stage 16:152; Carnegie stage 17:32	E-MTAB-11504:Characteristics[organism part]; E-MTAB-11504:Factor Value[organism part]; glue:obs_tissue; webb_2026_embryo:Characteristics[organism part]; webb_2026_embryo:Characteristics[organism part] - v2; webb_2026_embryo:Factor Value[organism part]; worktable:raw_tissue	UBERON:0000955	brain	exact	
+webb_2026_embryo	embryo	144	Carnegie stage 16:144	E-MTAB-11520:Characteristics[organism part]; webb_2026_embryo:Characteristics[organism part]; worktable:raw_tissue	UBERON:0000922	embryo	exact	start bound is vacuous
+webb_2026_embryo	lower vertebrae	96	Carnegie stage 16:80; Carnegie stage 17:16	E-MTAB-11504:Characteristics[organism part]; E-MTAB-11504:Factor Value[organism part]; glue:obs_tissue; webb_2026_embryo:Characteristics[organism part]; webb_2026_embryo:Characteristics[organism part] - v2; webb_2026_embryo:Factor Value[organism part]; worktable:raw_tissue	UBERON:0001130	vertebral column	curated	vertebral column; Uberon has no term for this sampling division
+webb_2026_embryo	stroma	95	Carnegie stage 16:79; Carnegie stage 17:16	E-MTAB-11504:Characteristics[organism part]; E-MTAB-11504:Factor Value[organism part]; glue:obs_tissue; webb_2026_embryo:Characteristics[organism part]; webb_2026_embryo:Characteristics[organism part] - v2; webb_2026_embryo:Factor Value[organism part]; worktable:raw_tissue	UBERON:0003891	stroma	exact	start bound is vacuous
+webb_2026_embryo	eye	89	Carnegie stage 16:73; Carnegie stage 17:16	E-MTAB-11504:Characteristics[organism part]; E-MTAB-11504:Factor Value[organism part]; glue:obs_tissue; webb_2026_embryo:Characteristics[organism part]; webb_2026_embryo:Characteristics[organism part] - v2; webb_2026_embryo:Factor Value[organism part]; worktable:raw_tissue	UBERON:0000970	eye	exact	start bound is vacuous
+webb_2026_embryo	heart	89	Carnegie stage 16:73; Carnegie stage 17:16	E-MTAB-11504:Characteristics[organism part]; E-MTAB-11504:Factor Value[organism part]; glue:obs_tissue; webb_2026_embryo:Characteristics[organism part]; webb_2026_embryo:Characteristics[organism part] - v2; webb_2026_embryo:Factor Value[organism part]; worktable:raw_tissue	UBERON:0000948	heart	exact	
+webb_2026_embryo	internal organs	88	Carnegie stage 16:72; Carnegie stage 17:16	E-MTAB-11504:Characteristics[organism part]; E-MTAB-11504:Factor Value[organism part]; glue:obs_tissue; webb_2026_embryo:Characteristics[organism part]; webb_2026_embryo:Characteristics[organism part] - v2; webb_2026_embryo:Factor Value[organism part]; worktable:raw_tissue	UBERON:0002075	viscus	curated	viscus; the collective term for the internal organs
+braun_2023_brain	Midbrain	66	Carnegie stage 15:2; Carnegie stage 16:9; Carnegie stage 18:15; Carnegie stage 19:40	braun_2023_brain:Region; braun_2023_brain:Subregion; braun_2023_brain:dissection	UBERON:0001891	midbrain	exact	
+braun_2023_brain	Medulla	57	Carnegie stage 17:12; Carnegie stage 18:27; Carnegie stage 19:18	braun_2023_brain:Region; braun_2023_brain:Subregion; braun_2023_brain:dissection	UBERON:0000958	medulla of organ	exact	start bound is vacuous
+webb_2026_embryo	mid vertebrae	57	Carnegie stage 16:49; Carnegie stage 17:8	E-MTAB-11504:Characteristics[organism part]; E-MTAB-11504:Factor Value[organism part]; glue:obs_tissue; webb_2026_embryo:Characteristics[organism part]; webb_2026_embryo:Characteristics[organism part] - v2; webb_2026_embryo:Factor Value[organism part]; worktable:raw_tissue	UBERON:0001130	vertebral column	curated	as above
+webb_2026_embryo	mid-low vertebrae	57	Carnegie stage 16:49; Carnegie stage 17:8	E-MTAB-11504:Characteristics[organism part]; E-MTAB-11504:Factor Value[organism part]; glue:obs_tissue; webb_2026_embryo:Characteristics[organism part]; webb_2026_embryo:Characteristics[organism part] - v2; webb_2026_embryo:Factor Value[organism part]; worktable:raw_tissue	UBERON:0001130	vertebral column	curated	as above
+webb_2026_embryo	upper vertebrae	57	Carnegie stage 16:49; Carnegie stage 17:8	E-MTAB-11504:Characteristics[organism part]; E-MTAB-11504:Factor Value[organism part]; glue:obs_tissue; webb_2026_embryo:Characteristics[organism part]; webb_2026_embryo:Characteristics[organism part] - v2; webb_2026_embryo:Factor Value[organism part]; worktable:raw_tissue	UBERON:0001130	vertebral column	curated	as above
+webb_2026_embryo	yolk sac stalk	57	Carnegie stage 16:49; Carnegie stage 17:8	E-MTAB-11504:Characteristics[organism part]; E-MTAB-11504:Factor Value[organism part]; glue:obs_tissue; webb_2026_embryo:Characteristics[organism part]; webb_2026_embryo:Characteristics[organism part] - v2; webb_2026_embryo:Factor Value[organism part]; worktable:raw_tissue	UBERON:0007105	vitelline duct	curated	"vitelline duct; ""yolk sac stalk"" is its common name"
+braun_2023_brain	Cerebellum	51	Carnegie stage 18:12; Carnegie stage 19:39	braun_2023_brain:Region; braun_2023_brain:Subregion; braun_2023_brain:dissection	UBERON:0002037	cerebellum	exact	
+goh_2023_yolksac_liver	yolk sac	49	Carnegie stage 10:1; Carnegie stage 11:1; Carnegie stage 15:15; Carnegie stage 17:11; Carnegie stage 18:21	E-MTAB-10552:Characteristics[organism part]; E-MTAB-11673:Characteristics[sampling site]; E-MTAB-11673:Factor Value[sampling site]; glue:obs_tissue; worktable:raw_tissue	UBERON:0001040	yolk sac	exact	
+webb_2026_embryo	UBERON:0000922 embryo	48	Carnegie stage 16:48	worktable:tissue_term	UBERON:0000922	embryo	pre-mapped	start bound is vacuous
+webb_2026_embryo	missing	48	Carnegie stage 17:48	webb_2026_embryo:Characteristics[organism part]			not-a-tissue	
+bayraktar_2024_heart	heart	46	Carnegie stage 14:6; Carnegie stage 16:8; Carnegie stage 17:4; Carnegie stage 18:8; Carnegie stage 19:8; Carnegie stage 20:4; Carnegie stage 22:8	bayraktar_2024_heart:heart_or_greatvessels; glue:obs_tissue	UBERON:0000948	heart	exact	
+webb_2026_embryo	liver	44	Carnegie stage 16:36; Carnegie stage 17:8	E-MTAB-11504:Characteristics[organism part]; E-MTAB-11504:Factor Value[organism part]; glue:obs_tissue; webb_2026_embryo:Characteristics[organism part]; webb_2026_embryo:Characteristics[organism part] - v2; webb_2026_embryo:Factor Value[organism part]; worktable:raw_tissue	UBERON:0002107	liver	exact	
+gopee_2024_skin	yolk sac	43	Carnegie stage 14:25; Carnegie stage 19:8; Carnegie stage 22:5; Carnegie stage 23:5	E-MTAB-7407:Characteristics[organism part]; E-MTAB-7407:Factor Value[organism part]; glue:obs_tissue; worktable:raw_tissue; worktable:tissue_term	UBERON:0001040	yolk sac	exact	
+braun_2023_brain	Diencephalon	41	Carnegie stage 18:9; Carnegie stage 19:32	braun_2023_brain:Region; braun_2023_brain:Subregion; braun_2023_brain:dissection	UBERON:0001894	diencephalon	exact	
+braun_2023_brain	Brain	39	Carnegie stage 17:39	braun_2023_brain:Region; braun_2023_brain:Subregion; braun_2023_brain:dissection	UBERON:0000955	brain	exact	
+braun_2023_brain	Forebrain	38	Carnegie stage 15:12; Carnegie stage 16:6; Carnegie stage 18:8; Carnegie stage 20:12	braun_2023_brain:Region; braun_2023_brain:Subregion; braun_2023_brain:dissection	UBERON:0001890	forebrain	exact	
+zhang_2023_limb	hindlimb	34	Carnegie stage 15:3; Carnegie stage 16:15; Carnegie stage 17:7; Carnegie stage 18:3; Carnegie stage 19:6	E-MTAB-8813:Characteristics[organism part]; glue:obs_tissue; worktable:raw_tissue	UBERON:0002103	hindlimb	exact	
+braun_2023_brain	Hindbrain	33	Carnegie stage 15:12; Carnegie stage 16:9; Carnegie stage 19:12	braun_2023_brain:Region; braun_2023_brain:Subregion; braun_2023_brain:dissection	UBERON:0002028	hindbrain	exact	
+gopee_2024_skin	liver	31	Carnegie stage 19:8; Carnegie stage 22:12; Carnegie stage 23:11	E-MTAB-7407:Characteristics[organism part]; E-MTAB-7407:Factor Value[organism part]; glue:obs_tissue; worktable:raw_tissue; worktable:tissue_term	UBERON:0002107	liver	exact	
+braun_2023_brain	Pons	29	Carnegie stage 18:8; Carnegie stage 19:21	braun_2023_brain:Region; braun_2023_brain:Subregion; braun_2023_brain:dissection	UBERON:0000988	pons	exact	
+braun_2023_brain	Striatum	28	Carnegie stage 19:28	braun_2023_brain:Subregion; braun_2023_brain:dissection	UBERON:0002435	striatum	exact	
+braun_2023_brain	midbrain	26	Carnegie stage 15:1; Carnegie stage 16:3; Carnegie stage 18:7; Carnegie stage 19:15	glue:obs_tissue	UBERON:0001891	midbrain	exact	
+braun_2023_brain	Telencephalon	25	Carnegie stage 18:3; Carnegie stage 19:22	braun_2023_brain:Region; braun_2023_brain:Subregion; braun_2023_brain:dissection	UBERON:0001893	telencephalon	exact	
+braun_2023_brain	Thalamus	24	Carnegie stage 18:6; Carnegie stage 19:18	braun_2023_brain:Subregion; braun_2023_brain:dissection	UBERON:0010225	thalamic complex	curated	"thalamic complex; Uberon has no bare ""thalamus"" class"
+suo_2022_immune_integration	yolk sac	24	Carnegie stage 19:24	E-MTAB-11343:Characteristics[organism part]; E-MTAB-11343:Factor Value[organism part]; glue:obs_tissue; worktable:raw_tissue	UBERON:0001040	yolk sac	exact	
+to_2024_skeletal_integration	calvaria	24	Carnegie stage 16:12; Carnegie stage 21:12	E-MTAB-14385:Characteristics[organism part]; E-MTAB-14385:Factor Value[organism part]; glue:obs_tissue; to_2024_skeletal_integration:anatomical_site; worktable:raw_tissue	UBERON:0003128	cranium	curated	cranium; Uberon has no calvaria class, only its bone marrow
+bayraktar_2024_heart	mix	23	Carnegie stage 14:3; Carnegie stage 16:4; Carnegie stage 17:2; Carnegie stage 18:4; Carnegie stage 19:4; Carnegie stage 20:2; Carnegie stage 22:4	bayraktar_2024_heart:heart_or_greatvessels			not-a-tissue	
+bayraktar_2024_heart	greatvessels	22	Carnegie stage 14:3; Carnegie stage 16:4; Carnegie stage 17:2; Carnegie stage 18:4; Carnegie stage 19:4; Carnegie stage 20:2; Carnegie stage 22:3	bayraktar_2024_heart:heart_or_greatvessels	UBERON:0013768	great vessel of heart	curated	great vessel of heart
+bayraktar_2024_heart	Heart	20	Carnegie stage 17:4; Carnegie stage 18:4; Carnegie stage 19:4; Carnegie stage 20:4; Carnegie stage 22:4	GSE216019:source_name_ch1; worktable:raw_tissue	UBERON:0000948	heart	exact	
+bayraktar_2024_heart	whole sample	20	Carnegie stage 16:8; Carnegie stage 18:4; Carnegie stage 19:4; Carnegie stage 22:4	bayraktar_2024_heart:region; glue:obs_tissue			not-a-tissue	
+garcia_alonso_2022_gonads	gonad	20	Carnegie stage 17:9; Carnegie stage 18:2; Carnegie stage 19:6; Carnegie stage 20:3	E-MTAB-10551:Characteristics[organism part]; glue:obs_tissue; worktable:raw_tissue	UBERON:0000991	gonad	exact	
+xu_2023_embryo	thoracic spinal cord	20	Carnegie stage 14:4; Carnegie stage 17:8; Carnegie stage 19:8	worktable:raw_tissue; worktable:tissue_term	UBERON:0003038	thoracic spinal cord	exact	
+zhang_2023_limb	forelimb	20	Carnegie stage 16:9; Carnegie stage 17:11	E-MTAB-8813:Characteristics[organism part]; glue:obs_tissue; worktable:raw_tissue	UBERON:0002102	forelimb	exact	
+braun_2023_brain	Mesencephalon	19	Carnegie stage 15:1; Carnegie stage 18:7; Carnegie stage 19:11	braun_2023_brain:dissection	UBERON:0001891	midbrain	curated	midbrain
+braun_2023_brain	medulla oblongata	19	Carnegie stage 17:4; Carnegie stage 18:9; Carnegie stage 19:6	glue:obs_tissue	UBERON:0001896	medulla oblongata	exact	
+lorenzi_2025_reproductive_tract	full reproductive tract	19	Carnegie stage 16:5; Carnegie stage 17:5; Carnegie stage 18:8; Carnegie stage 20:1	E-MTAB-15475:Characteristics[organism part]; E-MTAB-15475:Factor Value[organism part]; worktable:raw_tissue	UBERON:0000990	reproductive system	curated	reproductive system
+goh_2023_yolksac_liver	membrane	18	Carnegie stage 15:10; Carnegie stage 18:8	E-MTAB-10552:Characteristics[sampling site]; E-MTAB-10552:Factor Value[sampling site]			no-term	too vague; no indication which membrane
+braun_2023_brain	cerebellum	17	Carnegie stage 18:4; Carnegie stage 19:13	glue:obs_tissue	UBERON:0002037	cerebellum	exact	
+to_2024_skeletal_integration	hip	17	Carnegie stage 16:11; Carnegie stage 20:3; Carnegie stage 21:3	E-MTAB-14385:Characteristics[organism part]; E-MTAB-14385:Factor Value[organism part]; glue:obs_tissue; to_2024_skeletal_integration:anatomical_site; worktable:raw_tissue	UBERON:0001464	hip	exact	
+webb_2026_embryo	UBERON:0001130 vertebral column	17	Carnegie stage 16:17	worktable:tissue_term	UBERON:0001130	vertebral column	pre-mapped	
+suo_2022_immune_integration	liver	16	Carnegie stage 18:4; Carnegie stage 19:12	E-MTAB-11343:Characteristics[organism part]; E-MTAB-11343:Factor Value[organism part]; glue:obs_tissue; worktable:raw_tissue	UBERON:0002107	liver	exact	
+to_2024_skeletal_integration	knee joint	16	Carnegie stage 16:10; Carnegie stage 21:6	E-MTAB-14385:Characteristics[organism part]; E-MTAB-14385:Factor Value[organism part]; worktable:raw_tissue; worktable:tissue_term	UBERON:0001485	knee joint	exact	
+webb_2026_embryo	section eight	16	Carnegie stage 16:8; Carnegie stage 17:8	E-MTAB-11520:Characteristics[sampling site]; E-MTAB-11520:Factor Value[sampling site]; E-MTAB-11911:Characteristics[sampling site]; E-MTAB-11911:Factor Value[sampling site]			not-a-tissue	
+webb_2026_embryo	section eleven	16	Carnegie stage 16:8; Carnegie stage 17:8	E-MTAB-11520:Characteristics[sampling site]; E-MTAB-11520:Factor Value[sampling site]; E-MTAB-11911:Characteristics[sampling site]; E-MTAB-11911:Factor Value[sampling site]			not-a-tissue	
+webb_2026_embryo	section five	16	Carnegie stage 16:8; Carnegie stage 17:8	E-MTAB-11520:Characteristics[sampling site]; E-MTAB-11520:Factor Value[sampling site]; E-MTAB-11911:Characteristics[sampling site]; E-MTAB-11911:Factor Value[sampling site]			not-a-tissue	
+webb_2026_embryo	section four	16	Carnegie stage 16:8; Carnegie stage 17:8	E-MTAB-11520:Characteristics[sampling site]; E-MTAB-11520:Factor Value[sampling site]; E-MTAB-11911:Characteristics[sampling site]; E-MTAB-11911:Factor Value[sampling site]			not-a-tissue	
+webb_2026_embryo	section nine	16	Carnegie stage 16:8; Carnegie stage 17:8	E-MTAB-11520:Characteristics[sampling site]; E-MTAB-11520:Factor Value[sampling site]; E-MTAB-11911:Characteristics[sampling site]; E-MTAB-11911:Factor Value[sampling site]			not-a-tissue	
+webb_2026_embryo	section one	16	Carnegie stage 16:8; Carnegie stage 17:8	E-MTAB-11520:Characteristics[sampling site]; E-MTAB-11520:Factor Value[sampling site]; E-MTAB-11911:Characteristics[sampling site]; E-MTAB-11911:Factor Value[sampling site]			not-a-tissue	
+webb_2026_embryo	section seven	16	Carnegie stage 16:8; Carnegie stage 17:8	E-MTAB-11520:Characteristics[sampling site]; E-MTAB-11520:Factor Value[sampling site]; E-MTAB-11911:Characteristics[sampling site]; E-MTAB-11911:Factor Value[sampling site]			not-a-tissue	
+webb_2026_embryo	section six	16	Carnegie stage 16:8; Carnegie stage 17:8	E-MTAB-11520:Characteristics[sampling site]; E-MTAB-11520:Factor Value[sampling site]; E-MTAB-11911:Characteristics[sampling site]; E-MTAB-11911:Factor Value[sampling site]			not-a-tissue	
+webb_2026_embryo	section ten	16	Carnegie stage 16:8; Carnegie stage 17:8	E-MTAB-11520:Characteristics[sampling site]; E-MTAB-11520:Factor Value[sampling site]; E-MTAB-11911:Characteristics[sampling site]; E-MTAB-11911:Factor Value[sampling site]			not-a-tissue	
+webb_2026_embryo	section three	16	Carnegie stage 16:8; Carnegie stage 17:8	E-MTAB-11520:Characteristics[sampling site]; E-MTAB-11520:Factor Value[sampling site]; E-MTAB-11911:Characteristics[sampling site]; E-MTAB-11911:Factor Value[sampling site]			not-a-tissue	
+webb_2026_embryo	section twelve	16	Carnegie stage 16:8; Carnegie stage 17:8	E-MTAB-11520:Characteristics[sampling site]; E-MTAB-11520:Factor Value[sampling site]; E-MTAB-11911:Characteristics[sampling site]; E-MTAB-11911:Factor Value[sampling site]			not-a-tissue	
+webb_2026_embryo	section two	16	Carnegie stage 16:8; Carnegie stage 17:8	E-MTAB-11520:Characteristics[sampling site]; E-MTAB-11520:Factor Value[sampling site]; E-MTAB-11911:Characteristics[sampling site]; E-MTAB-11911:Factor Value[sampling site]			not-a-tissue	
+braun_2023_brain	Cortex	15	Carnegie stage 19:15	braun_2023_brain:Subregion; braun_2023_brain:dissection	UBERON:0001851	cortex	exact	
+gopee_2024_skin	skin	15	Carnegie stage 19:15	E-MTAB-13071:Characteristics[organism part]; E-MTAB-7407:Characteristics[organism part]; E-MTAB-7407:Factor Value[organism part]; glue:obs_tissue; worktable:raw_tissue	UBERON:0000014	zone of skin	exact	
+braun_2023_brain	forebrain	14	Carnegie stage 15:4; Carnegie stage 16:2; Carnegie stage 18:4; Carnegie stage 20:4	glue:obs_tissue	UBERON:0001890	forebrain	exact	
+braun_2023_brain	striatum	14	Carnegie stage 19:14	glue:obs_tissue	UBERON:0002435	striatum	exact	
+goh_2023_yolksac_liver	Membrane	14	Carnegie stage 10:1; Carnegie stage 11:1; Carnegie stage 15:5; Carnegie stage 17:3; Carnegie stage 18:4	glue:obs_tissue			no-term	too vague; no indication which membrane
+xu_2023_embryo	spinal cord	14	Carnegie stage 12:4; Carnegie stage 14:2; Carnegie stage 17:4; Carnegie stage 19:4	glue:obs_tissue; worktable:raw_tissue	UBERON:0002240	spinal cord	exact	
+braun_2023_brain	brain	13	Carnegie stage 17:13	glue:obs_tissue	UBERON:0000955	brain	exact	
+garcia_alonso_2022_gonads	Gonad_and_extragonadal	13	Carnegie stage 17:5; Carnegie stage 18:4; Carnegie stage 19:2; Carnegie stage 20:2	garcia_alonso_2022_gonads_female:location; glue:obs_tissue	UBERON:0000991	gonad	curated	gonad; the extragonadal component is unspecified
+to_2024_skeletal_integration	shoulder	13	Carnegie stage 16:5; Carnegie stage 20:5; Carnegie stage 21:3	E-MTAB-14385:Characteristics[organism part]; E-MTAB-14385:Factor Value[organism part]; glue:obs_tissue; to_2024_skeletal_integration:anatomical_site; worktable:raw_tissue	UBERON:0001467	shoulder	exact	start bound is vacuous
+yayon_2024_thymus	thymus	13	Carnegie stage 09:9; Carnegie stage 17:4	E-MTAB-8581:Characteristics[organism part]; glue:obs_tissue; worktable:raw_tissue	UBERON:0002370	thymus	exact	
+bayraktar_2024_heart	apex	12	Carnegie stage 14:2; Carnegie stage 17:2; Carnegie stage 18:2; Carnegie stage 19:2; Carnegie stage 20:2; Carnegie stage 22:2	bayraktar_2024_heart:region; glue:obs_tissue			no-term	a position within the sample, not a tissue
+braun_2023_brain	dorsal plus ventral thalamus	12	Carnegie stage 18:3; Carnegie stage 19:9	glue:obs_tissue	UBERON:0001897	dorsal plus ventral thalamus	exact	
+calvanese_2022_agm_liver	aorta-gonad-mesonephros	12	Carnegie stage 14:3; Carnegie stage 15:3; Carnegie stage 16:3; Carnegie stage 17:3	GSE162950:source_name_ch1; glue:obs_tissue; worktable:raw_tissue	UBERON:8700000	aorta-gonad-mesonephros	exact	start bound is vacuous
+goh_2023_yolksac_liver	UBERON:0001040 yolk sac	12	Carnegie stage 15:5; Carnegie stage 18:7	worktable:tissue_term	UBERON:0001040	yolk sac	pre-mapped	
+lorenzi_2025_reproductive_tract	whole tract	12	Carnegie stage 16:4; Carnegie stage 17:2; Carnegie stage 18:2; Carnegie stage 20:4	glue:obs_tissue; lorenzi_2025_reproductive_tract:location	UBERON:0002075	viscus	curated	as above
+to_2024_skeletal_integration	hip joint	12	Carnegie stage 16:6; Carnegie stage 20:2; Carnegie stage 21:4	E-MTAB-14385:Characteristics[organism part]; E-MTAB-14385:Factor Value[organism part]; worktable:raw_tissue; worktable:tissue_term	UBERON:0001486	hip joint	exact	
+to_2024_skeletal_integration	skull base	12	Carnegie stage 16:6; Carnegie stage 21:6	E-MTAB-14385:Characteristics[organism part]; E-MTAB-14385:Factor Value[organism part]; worktable:raw_tissue	UBERON:0002517	basicranium	curated	basicranium
+xu_2023_embryo	Homo sapiens	12	Carnegie stage 12:2; Carnegie stage 14:2; Carnegie stage 17:4; Carnegie stage 19:4	GSE171892:organism_ch1			not-a-tissue	
+xu_2023_embryo	trunk	12	organogenesis stage:12	glue:obs_tissue; worktable:tissue_term; xu_2023_embryo:dissection_part	UBERON:0002100	trunk	exact	start bound is vacuous
+braun_2023_brain	hindbrain	11	Carnegie stage 15:4; Carnegie stage 16:3; Carnegie stage 19:4	glue:obs_tissue	UBERON:0002028	hindbrain	exact	
+to_2024_skeletal_integration	knee	11	Carnegie stage 16:8; Carnegie stage 21:3	E-MTAB-14385:Characteristics[organism part]; E-MTAB-14385:Factor Value[organism part]; glue:obs_tissue; to_2024_skeletal_integration:anatomical_site; worktable:raw_tissue	UBERON:0001465	knee	exact	
+to_2024_skeletal_integration	na	11	Carnegie stage 16:6; Carnegie stage 20:2; Carnegie stage 21:3	to_2024_skeletal_integration:bone			not-a-tissue	
+zhang_2023_limb	UBERON:0002103 hindlimb	11	Carnegie stage 15:1; Carnegie stage 16:5; Carnegie stage 17:2; Carnegie stage 18:1; Carnegie stage 19:2	worktable:tissue_term	UBERON:0002103	hindlimb	pre-mapped	
+bayraktar_2024_heart	Homo sapiens	10	Carnegie stage 17:2; Carnegie stage 18:2; Carnegie stage 19:2; Carnegie stage 20:2; Carnegie stage 22:2	GSE216019:organism_ch1			not-a-tissue	
+bayraktar_2024_heart	UBERON:0000948 heart	10	Carnegie stage 17:2; Carnegie stage 18:2; Carnegie stage 19:2; Carnegie stage 20:2; Carnegie stage 22:2	worktable:tissue_term	UBERON:0000948	heart	pre-mapped	
+bayraktar_2024_heart	base	10	Carnegie stage 17:2; Carnegie stage 18:2; Carnegie stage 19:2; Carnegie stage 20:2; Carnegie stage 22:2	bayraktar_2024_heart:region; glue:obs_tissue			no-term	a position within the sample, not a tissue
+bayraktar_2024_heart	cell line: Primary Tissue	10	Carnegie stage 17:2; Carnegie stage 18:2; Carnegie stage 19:2; Carnegie stage 20:2; Carnegie stage 22:2	GSE216019:characteristics_ch1			not-a-tissue	
+bayraktar_2024_heart	tissue: Heart	10	Carnegie stage 17:2; Carnegie stage 18:2; Carnegie stage 19:2; Carnegie stage 20:2; Carnegie stage 22:2	GSE216019:characteristics_ch1	UBERON:0000948	heart	exact	
+lorenzi_2025_reproductive_tract	lower reproductive tract	10	Carnegie stage 16:2; Carnegie stage 18:5; Carnegie stage 20:3	E-MTAB-15475:Characteristics[organism part]; E-MTAB-15475:Factor Value[organism part]; worktable:raw_tissue	UBERON:0000990	reproductive system	curated	reproductive system; the qualifier has no Uberon class
+to_2024_skeletal_integration	mixture of hip at 7.3 pcw and knee at 8.6 pcw	10	Carnegie stage 16:5; Carnegie stage 20:3; Carnegie stage 21:2	E-MTAB-14385:Characteristics[organism part]; E-MTAB-14385:Factor Value[organism part]; worktable:raw_tissue	UBERON:0001464|UBERON:0001465	hip	curated	composite -> UBERON:0001464|UBERON:0001465; composite: hip and knee, and two donors
+xu_2023_embryo	UBERON:0002240	10	Carnegie stage 14:2; Carnegie stage 17:4; Carnegie stage 19:4	worktable:tissue_term	UBERON:0002240	spinal cord	pre-mapped	
+xu_2023_embryo	UBERON:0003038 spinal cord	10	Carnegie stage 14:2; Carnegie stage 17:4; Carnegie stage 19:4	worktable:tissue_term	UBERON:0003038	thoracic spinal cord	pre-mapped	
+xu_2023_embryo	brachial spinal cord	10	Carnegie stage 14:2; Carnegie stage 17:4; Carnegie stage 19:4	worktable:raw_tissue	UBERON:0002726	cervical spinal cord	curated	cervical spinal cord; brachial segments C5-T1 fall within it
+xu_2023_embryo	head	10	organogenesis stage:10	glue:obs_tissue; xu_2023_embryo:dissection_part	UBERON:0000033	head	exact	start bound is vacuous
+zhang_2023_limb	Thigh	10	Carnegie stage 16:4; Carnegie stage 18:2; Carnegie stage 19:4	glue:obs_tissue; zhang_2023_limb:region	UBERON:0000376	hindlimb stylopod	exact	
+braun_2023_brain	diencephalon	9	Carnegie stage 18:2; Carnegie stage 19:7	glue:obs_tissue	UBERON:0001894	diencephalon	exact	
+calvanese_2022_agm_liver	Homo sapiens	9	Carnegie stage 14:4; Carnegie stage 15:1; Carnegie stage 16:2; Carnegie stage 17:2	GSE162950:organism_ch1			not-a-tissue	
+lorenzi_2025_reproductive_tract	upper tract	8	Carnegie stage 18:4; Carnegie stage 20:2; Carnegie stage 22:2	glue:obs_tissue; lorenzi_2025_reproductive_tract:location	UBERON:0002075	viscus	curated	ambiguous without the source protocol; viscus is the safe superclass
+suo_2022_immune_integration	skin	8	Carnegie stage 19:8	E-MTAB-11343:Characteristics[organism part]; E-MTAB-11343:Factor Value[organism part]; glue:obs_tissue; worktable:raw_tissue	UBERON:0000014	zone of skin	exact	
+suo_2022_immune_integration	thymus	8	Carnegie stage 19:8	E-MTAB-11343:Characteristics[organism part]; E-MTAB-11343:Factor Value[organism part]; glue:obs_tissue; worktable:raw_tissue	UBERON:0002370	thymus	exact	
+to_2024_skeletal_integration	skullbase	8	Carnegie stage 16:4; Carnegie stage 21:4	glue:obs_tissue; to_2024_skeletal_integration:anatomical_site	UBERON:0002517	basicranium	curated	basicranium
+webb_2026_embryo	UBERON:0002075 viscus	8	Carnegie stage 16:8	worktable:tissue_term	UBERON:0002075	viscus	pre-mapped	
+xu_2023_embryo	limb	8	organogenesis stage:8	glue:obs_tissue; xu_2023_embryo:dissection_part	UBERON:0002101	limb	exact	
+xu_2023_embryo	viscera	8	organogenesis stage:8	glue:obs_tissue; xu_2023_embryo:dissection_part	UBERON:0002075	viscus	curated	plural of viscus
+zhang_2023_limb	Distal	8	Carnegie stage 16:4; Carnegie stage 17:4	glue:obs_tissue; zhang_2023_limb:region			no-term	a position within the sample, not a tissue
+zhang_2023_limb	Middle	8	Carnegie stage 16:4; Carnegie stage 17:4	glue:obs_tissue; zhang_2023_limb:region			no-term	a position within the sample, not a tissue
+zhang_2023_limb	Proximal	8	Carnegie stage 16:4; Carnegie stage 17:4	glue:obs_tissue; zhang_2023_limb:region			no-term	a position within the sample, not a tissue
+braun_2023_brain	Dorsal midbrain	7	Carnegie stage 18:1; Carnegie stage 19:6	braun_2023_brain:dissection	UBERON:0002314	midbrain tectum	curated	midbrain tectum
+braun_2023_brain	Midbrain dorsal	7	Carnegie stage 18:1; Carnegie stage 19:6	braun_2023_brain:Subregion	UBERON:0002314	midbrain tectum	curated	midbrain tectum
+braun_2023_brain	cortex	7	Carnegie stage 19:7	glue:obs_tissue	UBERON:0001851	cortex	exact	
+braun_2023_brain	midbrain tectum	7	Carnegie stage 18:1; Carnegie stage 19:6	glue:obs_tissue	UBERON:0002314	midbrain tectum	exact	
+braun_2023_brain	pons	7	Carnegie stage 19:7	glue:obs_tissue	UBERON:0000988	pons	exact	
+calvanese_2022_agm_liver	Transverse section of a human embryo (5 weeks, CS15). Dorsal aorta, mid/lower liver	7	Carnegie stage 14:2; Carnegie stage 15:1; Carnegie stage 16:2; Carnegie stage 17:2	worktable:raw_tissue	UBERON:0005805|UBERON:0002107	dorsal aorta	curated	composite -> UBERON:0005805|UBERON:0002107; composite section: dorsal aorta and liver
+calvanese_2022_agm_liver	Transverse section of a human embryo (5 weeks, CS15). Dorsal aorta, upper/mid liver	7	Carnegie stage 14:2; Carnegie stage 15:1; Carnegie stage 16:2; Carnegie stage 17:2	worktable:raw_tissue	UBERON:0005805|UBERON:0002107	dorsal aorta	curated	composite -> UBERON:0005805|UBERON:0002107; composite section: dorsal aorta and liver; the stage and plane belong in other columns
+gopee_2024_skin	UBERON:0001040 yolk sac	7	Carnegie stage 14:5; Carnegie stage 22:1; Carnegie stage 23:1	worktable:tissue_term	UBERON:0001040	yolk sac	pre-mapped	
+lawrence_2024_spine	spine	7	Carnegie stage 15:4; Carnegie stage 19:3	glue:obs_tissue	UBERON:0001130	vertebral column	curated	vertebral column
+xu_2023_embryo	embryo limb	7	organogenesis stage:7	worktable:raw_tissue	UBERON:0002101	limb	curated	limb
+xu_2023_embryo	embryo limb and viscera	7	organogenesis stage:7	worktable:raw_tissue	UBERON:0002101|UBERON:0002075	limb	curated	composite -> UBERON:0002101|UBERON:0002075; composite: limb and viscus
+xu_2023_embryo	embryo viscera	7	organogenesis stage:7	worktable:raw_tissue	UBERON:0002075	viscus	curated	embryo is the stage, carried by development_stage, not the tissue
+yayon_2024_thymus	UBERON:0002370 thymus	7	Carnegie stage 09:3; Carnegie stage 17:4	worktable:tissue_term	UBERON:0002370	thymus	pre-mapped	
+yu_2021_endoderm_integration	Stomach	7	Carnegie stage 18:7	glue:obs_tissue; yu_2021_endoderm_integration:Corrected_organ; yu_2021_endoderm_integration:Corrected_organ_group; yu_2021_endoderm_integration:Corrected_tissue; yu_2021_endoderm_integration:Organ; yu_2021_endoderm_integration:Organ_group; yu_2021_endoderm_integration:Tissue	UBERON:0000945	stomach	exact	
+zhang_2023_limb	UBERON:0002102 forelimb	7	Carnegie stage 16:3; Carnegie stage 17:4	worktable:tissue_term	UBERON:0002102	forelimb	pre-mapped	
+bayraktar_2024_heart	Sex: F	6	Carnegie stage 17:2; Carnegie stage 20:2; Carnegie stage 22:2	GSE216019:characteristics_ch1			not-a-tissue	
+calvanese_2022_agm_liver	liver	6	Carnegie stage 14:2; Carnegie stage 16:2; Carnegie stage 17:2	GSE162950:source_name_ch1; worktable:raw_tissue	UBERON:0002107	liver	exact	
+garcia_alonso_2022_gonads	UBERON:0000991 gonad	6	Carnegie stage 17:3; Carnegie stage 19:2; Carnegie stage 20:1	worktable:tissue_term	UBERON:0000991	gonad	pre-mapped	
+goh_2023_yolksac_liver	vitelline blood vessel	6	Carnegie stage 18:6	E-MTAB-10552:Characteristics[sampling site]; E-MTAB-10552:Factor Value[sampling site]	UBERON:0004365	vitelline blood vessel	exact	
+gopee_2024_skin	Liver	6	Carnegie stage 22:3; Carnegie stage 23:3	glue:obs_tissue	UBERON:0002107	liver	exact	
+gopee_2024_skin	UBERON:0002107 liver	6	Carnegie stage 22:3; Carnegie stage 23:3	worktable:tissue_term	UBERON:0002107	liver	pre-mapped	
+lawrence_2024_spine	cervical	6	Carnegie stage 15:4; Carnegie stage 19:2	glue:obs_tissue; lawrence_2024_spine:region	UBERON:0002726	cervical spinal cord	curated	cervical spinal cord; this publication samples cord, not vertebrae
+lorenzi_2025_reproductive_tract	upper reproductive tract	6	Carnegie stage 18:4; Carnegie stage 20:2	E-MTAB-15475:Characteristics[organism part]; E-MTAB-15475:Factor Value[organism part]	UBERON:0000990	reproductive system	curated	reproductive system; the qualifier has no Uberon class
+suo_2022_immune_integration	UBERON:0001040 yolk sac	6	Carnegie stage 19:6	worktable:tissue_term	UBERON:0001040	yolk sac	pre-mapped	
+suo_2022_immune_integration	YS	6	Carnegie stage 19:6	suo_2022_immune_integration:organ	UBERON:0001040	yolk sac	curated	yolk sac; abbreviation used throughout this publication
+xu_2023_embryo	limb-viscera	6	organogenesis stage:6	glue:obs_tissue; xu_2023_embryo:dissection_part	UBERON:0002101|UBERON:0002075	limb	curated	composite -> UBERON:0002101|UBERON:0002075; composite: limb and viscus
+bayraktar_2024_heart	region: Apex	5	Carnegie stage 17:1; Carnegie stage 18:1; Carnegie stage 19:1; Carnegie stage 20:1; Carnegie stage 22:1	GSE216019:characteristics_ch1			no-term	a position within the sample, not a tissue
+bayraktar_2024_heart	region: Base	5	Carnegie stage 17:1; Carnegie stage 18:1; Carnegie stage 19:1; Carnegie stage 20:1; Carnegie stage 22:1	GSE216019:characteristics_ch1			no-term	a position within the sample, not a tissue
+calvanese_2022_agm_liver	yolk sac	5	Carnegie stage 14:5	GSE162950:source_name_ch1; glue:obs_tissue; worktable:raw_tissue	UBERON:0001040	yolk sac	exact	
+goh_2023_yolksac_liver	VA	5	Carnegie stage 17:2; Carnegie stage 18:3	glue:obs_tissue	UBERON:0006002	vitelline artery	curated	vitelline artery; read from the sibling section descriptions
+to_2024_skeletal_integration	UBERON:0001464	5	Carnegie stage 16:3; Carnegie stage 20:1; Carnegie stage 21:1	worktable:tissue_term	UBERON:0001464	hip	pre-mapped	
+to_2024_skeletal_integration	UBERON:0001486 hip	5	Carnegie stage 16:3; Carnegie stage 20:1; Carnegie stage 21:1	worktable:tissue_term	UBERON:0001486	hip joint	pre-mapped	
+to_2026_meninges	meninges	5	Carnegie stage 18:5	glue:obs_tissue	UBERON:0010743	meningeal cluster	exact	
+xu_2023_embryo	UBERON:0002075 viscus	5	Carnegie stage 12:1; organogenesis stage:4	worktable:tissue_term	UBERON:0002075	viscus	pre-mapped	
+xu_2023_embryo	UBERON:0008816 embryonic head	5	organogenesis stage:5	worktable:tissue_term	UBERON:0008816	embryonic head	pre-mapped	start bound is vacuous
+xu_2023_embryo	brachial	5	Carnegie stage 14:1; Carnegie stage 17:2; Carnegie stage 19:2	glue:obs_tissue	UBERON:0002726	cervical spinal cord	curated	as above, same publication
+xu_2023_embryo	embryo head	5	organogenesis stage:5	worktable:raw_tissue	UBERON:0000033	head	curated	head
+xu_2023_embryo	embryo trunk	5	organogenesis stage:5	worktable:raw_tissue	UBERON:0002100	trunk	curated	trunk
+xu_2023_embryo	thoracic	5	Carnegie stage 14:1; Carnegie stage 17:2; Carnegie stage 19:2	glue:obs_tissue	UBERON:0003038	thoracic spinal cord	curated	thoracic spinal cord, by the same reading
+xu_2023_embryo	tissue: brachial spinal cord	5	Carnegie stage 14:1; Carnegie stage 17:2; Carnegie stage 19:2	GSE171892:characteristics_ch1	UBERON:0002726	cervical spinal cord	curated	cervical spinal cord; brachial segments C5-T1 fall within it
+xu_2023_embryo	tissue: thoracic spinal cord	5	Carnegie stage 14:1; Carnegie stage 17:2; Carnegie stage 19:2	GSE171892:characteristics_ch1	UBERON:0003038	thoracic spinal cord	exact	
+yayon_2024_thymus	FACS sorted CD205+CD49F+	5	Carnegie stage 17:5	GSE159745:source_name_ch1; worktable:raw_tissue			not-a-tissue	
+yayon_2024_thymus	FACS sorted CD205+CD49F-	5	Carnegie stage 17:5	GSE159745:source_name_ch1; worktable:raw_tissue			not-a-tissue	
+yayon_2024_thymus	FACS sorted EpCAM+CD49F+	5	Carnegie stage 17:5	GSE159745:source_name_ch1; worktable:raw_tissue			not-a-tissue	
+yayon_2024_thymus	FACS sorted EpCAM+CD49F-	5	Carnegie stage 17:5	GSE159745:source_name_ch1; worktable:raw_tissue			not-a-tissue	
+yu_2021_endoderm_integration	Small-intestine	5	Carnegie stage 18:5	glue:obs_tissue; yu_2021_endoderm_integration:Corrected_tissue; yu_2021_endoderm_integration:Tissue	UBERON:0002108	small intestine	exact	
+bayraktar_2024_heart	Sex: M	4	Carnegie stage 18:2; Carnegie stage 19:2	GSE216019:characteristics_ch1			not-a-tissue	
+bayraktar_2024_heart	outflow tract	4	Carnegie stage 14:4	bayraktar_2024_heart:region; glue:obs_tissue	UBERON:0004145	outflow tract	exact	
+braun_2023_brain	Hypothalamus	4	Carnegie stage 19:4	braun_2023_brain:Subregion; braun_2023_brain:dissection	UBERON:0001898	hypothalamus	exact	
+braun_2023_brain	Pons/Cereb	4	Carnegie stage 18:4	braun_2023_brain:dissection	UBERON:0000988|UBERON:0002037	pons	curated	composite -> UBERON:0000988|UBERON:0002037; composite sample: pons and cerebellum
+braun_2023_brain	Tel/diencephalon	4	Carnegie stage 18:4	braun_2023_brain:dissection	UBERON:0001893|UBERON:0001894	telencephalon	curated	composite -> UBERON:0001893|UBERON:0001894; composite sample: telencephalon and diencephalon
+braun_2023_brain	metencephalon	4	Carnegie stage 18:4	glue:obs_tissue	UBERON:0001895	metencephalon	exact	
+calvanese_2022_agm_liver	Transverse section of a human embryo (5 weeks, CS15). Dorsal aorta and vitelline artery juncture. Umbillical vessels.	4	Carnegie stage 14:1; Carnegie stage 15:1; Carnegie stage 16:1; Carnegie stage 17:1	worktable:raw_tissue	UBERON:0005805|UBERON:0006002	dorsal aorta	curated	composite -> UBERON:0005805|UBERON:0006002; composite section: dorsal aorta and vitelline artery
+calvanese_2022_agm_liver	Transverse section of a human embryo (5 weeks, CS15). Dorsal aorta, between vitelline vessels and umbilical cord.	4	Carnegie stage 14:1; Carnegie stage 15:1; Carnegie stage 16:1; Carnegie stage 17:1	worktable:raw_tissue	UBERON:0005805|UBERON:0002331	dorsal aorta	curated	composite -> UBERON:0005805|UBERON:0002331; composite section: dorsal aorta and umbilical cord
+calvanese_2022_agm_liver	Transverse section of a human embryo (5 weeks, CS15). Dorsal aorta, between vitelline vessels and umbilical cord. Umbillical vessels.	4	Carnegie stage 14:1; Carnegie stage 15:1; Carnegie stage 16:1; Carnegie stage 17:1	worktable:raw_tissue	UBERON:0005805|UBERON:0002331	dorsal aorta	curated	composite -> UBERON:0005805|UBERON:0002331; composite section: dorsal aorta and umbilical cord
+calvanese_2022_agm_liver	UBERON:8700000 aorta-gonad-mesonephros	4	Carnegie stage 14:1; Carnegie stage 15:1; Carnegie stage 16:1; Carnegie stage 17:1	worktable:tissue_term	UBERON:8700000	aorta-gonad-mesonephros	pre-mapped	start bound is vacuous
+calvanese_2022_agm_liver	time: 4wk	4	Carnegie stage 14:4	GSE162950:characteristics_ch1			not-a-tissue	
+dong_2020_adrenal_embryo	fetal adrenal tissue	4	Carnegie stage 13:4	GSE137804:source_name_ch1; worktable:raw_tissue	UBERON:0002369	adrenal gland	curated	adrenal gland
+goh_2023_yolksac_liver	human embryonic cells	4	Carnegie stage 10:2; Carnegie stage 11:2	GSE144024:source_name_ch1; worktable:raw_tissue			no-term	a cell preparation, not an anatomical site
+goh_2023_yolksac_liver	yolk sac stalk	4	Carnegie stage 17:4	E-MTAB-11673:Characteristics[sampling site]; E-MTAB-11673:Factor Value[sampling site]	UBERON:0007105	vitelline duct	curated	"vitelline duct; ""yolk sac stalk"" is its common name"
+gopee_2024_skin	Membrane	4	Carnegie stage 14:3; Carnegie stage 23:1	glue:obs_tissue			no-term	too vague; no indication which membrane
+gopee_2024_skin	UBERON:0001040 kidney	4	Carnegie stage 19:4	worktable:tissue_term	UBERON:0001040	yolk sac	pre-mapped	
+gopee_2024_skin	UBERON:0002097	4	Carnegie stage 19:4	worktable:tissue_term	UBERON:0002097	skin of body	pre-mapped	
+gopee_2024_skin	UBERON:0002107	4	Carnegie stage 19:4	worktable:tissue_term	UBERON:0002107	liver	pre-mapped	
+gopee_2024_skin	UBERON:0002113	4	Carnegie stage 19:4	worktable:tissue_term	UBERON:0002113	kidney	pre-mapped	
+gopee_2024_skin	kidney	4	Carnegie stage 19:4	worktable:raw_tissue	UBERON:0002113	kidney	exact	
+gopee_2024_skin	skin of body	4	Carnegie stage 19:4	worktable:tissue_term	UBERON:0002097	skin of body	exact	
+lawrence_2024_spine	lumbar	4	Carnegie stage 15:2; Carnegie stage 19:2	glue:obs_tissue; lawrence_2024_spine:region	UBERON:0002792	lumbar spinal cord	curated	lumbar spinal cord, by the same reading
+lawrence_2024_spine	thoracic	4	Carnegie stage 15:2; Carnegie stage 19:2	glue:obs_tissue; lawrence_2024_spine:region	UBERON:0003038	thoracic spinal cord	curated	thoracic spinal cord, by the same reading
+lorenzi_2025_reproductive_tract	UBERON:0000079 male reproductive system	4	Carnegie stage 18:3; Carnegie stage 20:1	worktable:tissue_term	UBERON:0000079	male reproductive system	pre-mapped	
+lorenzi_2025_reproductive_tract	lower tract	4	Carnegie stage 18:2; Carnegie stage 22:2	glue:obs_tissue; lorenzi_2025_reproductive_tract:location	UBERON:0002075	viscus	curated	as above
+lu_2024_drg	dorsal root ganglion	4	Carnegie stage 19:4	glue:obs_tissue; worktable:raw_tissue	UBERON:0000044	dorsal root ganglion	exact	
+suo_2022_immune_integration	UBERON:0002107 liver	4	Carnegie stage 18:1; Carnegie stage 19:3	worktable:tissue_term	UBERON:0002107	liver	pre-mapped	
+to_2024_skeletal_integration	UBERON:0002517 vault of skull	4	Carnegie stage 16:2; Carnegie stage 21:2	worktable:tissue_term	UBERON:0002517	basicranium	pre-mapped	
+to_2024_skeletal_integration	UBERON:0004339	4	Carnegie stage 16:2; Carnegie stage 21:2	worktable:tissue_term	UBERON:0004339	vault of skull	pre-mapped	
+to_2024_skeletal_integration	UBERON:0004339 vault of skull	4	Carnegie stage 16:2; Carnegie stage 21:2	worktable:tissue_term	UBERON:0004339	vault of skull	pre-mapped	
+to_2024_skeletal_integration	basicranium	4	Carnegie stage 16:2; Carnegie stage 21:2	worktable:tissue_term	UBERON:0002517	basicranium	exact	
+to_2024_skeletal_integration	frontal	4	Carnegie stage 16:2; Carnegie stage 21:2	glue:obs_tissue; to_2024_skeletal_integration:bone			no-term	a skull region in this dataset; Uberon's frontal bone classes are taxon-specific
+to_2024_skeletal_integration	frontal_temporal_sphenoid	4	Carnegie stage 16:2; Carnegie stage 21:2	glue:obs_tissue; to_2024_skeletal_integration:bone			no-term	three skull regions; the frontal element has no usable human class
+to_2024_skeletal_integration	occipital	4	Carnegie stage 16:2; Carnegie stage 21:2	glue:obs_tissue; to_2024_skeletal_integration:bone	UBERON:0001676	occipital bone	curated	occipital bone
+to_2024_skeletal_integration	parietal_occipital	4	Carnegie stage 16:2; Carnegie stage 21:2	glue:obs_tissue; to_2024_skeletal_integration:bone	UBERON:0001676	occipital bone	curated	occipital bone only; Uberon's parietal bone classes are taxon-specific
+to_2026_meninges	cerebral	4	Carnegie stage 18:4	glue:obs_tissue; to_2026_meninges:region	UBERON:0000956	cerebral cortex	curated	cerebral cortex is the likeliest reading but the source is terse
+to_2026_meninges	skullbase	4	Carnegie stage 18:4	glue:obs_tissue; to_2026_meninges:region	UBERON:0002517	basicranium	curated	basicranium
+webb_2026_embryo	UBERON:0002107 liver	4	Carnegie stage 16:4	worktable:tissue_term	UBERON:0002107	liver	pre-mapped	
+xu_2023_embryo	Human embryonic brachial spinal cord at CS17	4	Carnegie stage 17:4	GSE171892:source_name_ch1	UBERON:0002726	cervical spinal cord	curated	cervical spinal cord; brachial segments C5-T1 fall within it
+xu_2023_embryo	Human embryonic brachial spinal cord at CS19	4	Carnegie stage 19:4	GSE171892:source_name_ch1	UBERON:0002726	cervical spinal cord	curated	cervical spinal cord; brachial segments C5-T1 fall within it
+xu_2023_embryo	UBERON:0002075 limb	4	organogenesis stage:4	worktable:tissue_term	UBERON:0002075	viscus	pre-mapped	
+xu_2023_embryo	UBERON:0002101	4	organogenesis stage:4	worktable:tissue_term	UBERON:0002101	limb	pre-mapped	
+xu_2023_embryo	developmental stage: CS17	4	Carnegie stage 17:4	GSE171892:characteristics_ch1			not-a-tissue	
+xu_2023_embryo	developmental stage: CS19	4	Carnegie stage 19:4	GSE171892:characteristics_ch1			not-a-tissue	
+xu_2023_embryo	viscus	4	organogenesis stage:4	worktable:tissue_term	UBERON:0002075	viscus	exact	
+yayon_2024_thymus	Homo sapiens	4	Carnegie stage 17:4	GSE159745:organism_ch1			not-a-tissue	
+yayon_2024_thymus	Stage: 6months old human thymus	4	Carnegie stage 17:4	GSE159745:characteristics_ch1			not-a-tissue	
+yayon_2024_thymus	condition: Female healthy	4	Carnegie stage 17:4	GSE159745:characteristics_ch1			not-a-tissue	
+yu_2021_endoderm_integration	Pancreas	4	Carnegie stage 18:4	glue:obs_tissue; yu_2021_endoderm_integration:Corrected_organ; yu_2021_endoderm_integration:Corrected_organ_group; yu_2021_endoderm_integration:Corrected_tissue	UBERON:0001264	pancreas	exact	
+zhang_2023_limb	hindlimb stylopod	4	Carnegie stage 15:1; Carnegie stage 18:1; Carnegie stage 19:2	E-MTAB-8813:Characteristics[sampling site]	UBERON:0000376	hindlimb stylopod	exact	
+braun_2023_brain	Head	3	Carnegie stage 15:3	braun_2023_brain:Region; braun_2023_brain:Subregion; braun_2023_brain:dissection	UBERON:0000033	head	exact	start bound is vacuous
+calvanese_2022_agm_liver	Liver	3	Carnegie stage 14:1; Carnegie stage 16:1; Carnegie stage 17:1	glue:obs_tissue	UBERON:0002107	liver	exact	
+calvanese_2022_agm_liver	UBERON:0002107 liver	3	Carnegie stage 14:1; Carnegie stage 16:1; Carnegie stage 17:1	worktable:tissue_term	UBERON:0002107	liver	pre-mapped	
+calvanese_2022_agm_liver	time: 5wk	3	Carnegie stage 15:1; Carnegie stage 16:2	GSE162950:characteristics_ch1			not-a-tissue	
+gopee_2024_skin	Contents	3	Carnegie stage 14:2; Carnegie stage 22:1	glue:obs_tissue			no-term	too vague to map
+lorenzi_2025_reproductive_tract	UBERON:0000474 female reproductive system	3	Carnegie stage 16:1; Carnegie stage 17:1; Carnegie stage 18:1	worktable:tissue_term	UBERON:0000474	female reproductive system	pre-mapped	
+suo_2022_immune_integration	LI	3	Carnegie stage 19:3	suo_2022_immune_integration:organ	UBERON:0000059	large intestine	curated	large intestine
+to_2024_skeletal_integration	UBERON:0001465	3	Carnegie stage 16:2; Carnegie stage 21:1	worktable:tissue_term	UBERON:0001465	knee	pre-mapped	
+to_2024_skeletal_integration	UBERON:0001467 shoulder	3	Carnegie stage 16:1; Carnegie stage 20:1; Carnegie stage 21:1	worktable:tissue_term	UBERON:0001467	shoulder	pre-mapped	start bound is vacuous
+to_2024_skeletal_integration	UBERON:0001485 knee	3	Carnegie stage 16:2; Carnegie stage 21:1	worktable:tissue_term	UBERON:0001485	knee joint	pre-mapped	
+xu_2023_embryo	UBERON:0002100 trunk	3	organogenesis stage:3	worktable:tissue_term	UBERON:0002100	trunk	pre-mapped	start bound is vacuous
+xu_2023_embryo	UBERON:0004347 limb bud	3	organogenesis stage:3	worktable:tissue_term	UBERON:0004347	limb bud	pre-mapped	
+yu_2021_endoderm_integration	Intestine	3	Carnegie stage 18:3	yu_2021_endoderm_integration:Corrected_organ_group; yu_2021_endoderm_integration:Organ_group	UBERON:0000160	intestine	exact	
+yu_2021_endoderm_integration	SI	3	Carnegie stage 18:3	yu_2021_endoderm_integration:Corrected_organ; yu_2021_endoderm_integration:Organ	UBERON:0002108	small intestine	curated	small intestine
+yu_2021_endoderm_integration	stomach	3	Carnegie stage 18:3	E-MTAB-10187:Characteristics[organism part]; worktable:raw_tissue; worktable:tissue_term	UBERON:0000945	stomach	exact	
+bayraktar_2024_heart	developmental stage_(days): 58	2	Carnegie stage 17:2	GSE216019:characteristics_ch1			not-a-tissue	
+bayraktar_2024_heart	developmental stage_(days): 61	2	Carnegie stage 18:2	GSE216019:characteristics_ch1			not-a-tissue	
+bayraktar_2024_heart	developmental stage_(days): 64	2	Carnegie stage 19:2	GSE216019:characteristics_ch1			not-a-tissue	
+bayraktar_2024_heart	developmental stage_(days): 66	2	Carnegie stage 20:2	GSE216019:characteristics_ch1			not-a-tissue	
+bayraktar_2024_heart	developmental stage_(days): 69	2	Carnegie stage 22:2	GSE216019:characteristics_ch1			not-a-tissue	
+braun_2023_brain	hypothalamus	2	Carnegie stage 19:2	glue:obs_tissue	UBERON:0001898	hypothalamus	exact	
+calvanese_2022_agm_liver	UBERON:0001040 yolk sac	2	Carnegie stage 14:2	worktable:tissue_term	UBERON:0001040	yolk sac	pre-mapped	
+calvanese_2022_agm_liver	aorta-gonad-mesonephros 4.5 week	2	Carnegie stage 14:2	calvanese_2022_agm_liver_fig2a:author_sample_id; calvanese_2022_agm_liver_fig3a:author_sample_id	UBERON:8700000	aorta-gonad-mesonephros	exact	start bound is vacuous
+calvanese_2022_agm_liver	aorta-gonad-mesonephros 5 week	2	Carnegie stage 15:2	calvanese_2022_agm_liver_fig2a:author_sample_id; calvanese_2022_agm_liver_fig3a:author_sample_id	UBERON:8700000	aorta-gonad-mesonephros	exact	start bound is vacuous
+calvanese_2022_agm_liver	aorta-gonad-mesonephros 5.5 week	2	Carnegie stage 16:2	calvanese_2022_agm_liver_fig2a:author_sample_id; calvanese_2022_agm_liver_fig3a:author_sample_id	UBERON:8700000	aorta-gonad-mesonephros	exact	start bound is vacuous
+calvanese_2022_agm_liver	time: 6wk	2	Carnegie stage 17:2	GSE162950:characteristics_ch1			not-a-tissue	
+dong_2020_adrenal_embryo	Homo sapiens	2	Carnegie stage 13:2	GSE137804:organism_ch1			not-a-tissue	
+dong_2020_adrenal_embryo	UBERON:0002369 adrenal gland	2	Carnegie stage 13:2	worktable:tissue_term	UBERON:0002369	adrenal gland	pre-mapped	
+dong_2020_adrenal_embryo	age: about 4 PCW	2	Carnegie stage 13:2	GSE137804:characteristics_ch1			not-a-tissue	
+dong_2020_adrenal_embryo	embryo	2	Carnegie stage 13:2	glue:obs_tissue	UBERON:0000922	embryo	exact	start bound is vacuous
+dong_2020_adrenal_embryo	neuroblastoma tissue	2	Carnegie stage 13:2	worktable:raw_tissue			no-term	tumour tissue, not normal anatomy
+goh_2023_yolksac_liver	Homo sapiens	2	Carnegie stage 10:1; Carnegie stage 11:1	GSE144024:organism_ch1			not-a-tissue	
+goh_2023_yolksac_liver	human embryonic stem cells	2	Carnegie stage 10:1; Carnegie stage 11:1	worktable:raw_tissue			no-term	a cell line, not an anatomical site
+goh_2023_yolksac_liver	tissue/cell type: Yolk sac	2	Carnegie stage 10:1; Carnegie stage 11:1	GSE144024:characteristics_ch1	UBERON:0001040	yolk sac	exact	
+lu_2024_drg	UBERON:0000044 dorsal root ganglion	2	Carnegie stage 19:2	worktable:tissue_term	UBERON:0000044	dorsal root ganglion	pre-mapped	
+suo_2022_immune_integration	KI	2	Carnegie stage 19:2	suo_2022_immune_integration:organ			no-term	two readings (kidney, and an unexpanded sample code); not resolvable here
+suo_2022_immune_integration	TH	2	Carnegie stage 19:2	suo_2022_immune_integration:organ			no-term	two readings (thymus, thalamus) and the source does not disambiguate
+suo_2022_immune_integration	UBERON:0002097 skin of body	2	Carnegie stage 19:2	worktable:tissue_term	UBERON:0002097	skin of body	pre-mapped	
+suo_2022_immune_integration	UBERON:0002370 thymus	2	Carnegie stage 19:2	worktable:tissue_term	UBERON:0002370	thymus	pre-mapped	
+suo_2022_immune_integration	kidney	2	Carnegie stage 19:2	glue:obs_tissue	UBERON:0002113	kidney	exact	
+to_2026_meninges	falcine	2	Carnegie stage 18:2	glue:obs_tissue; to_2026_meninges:region			no-term	falx cerebri region, not an anatomical class in this sense
+xu_2023_embryo	Human embryonic brachial spinal cord at CS14	2	Carnegie stage 14:2	GSE171892:source_name_ch1	UBERON:0002726	cervical spinal cord	curated	cervical spinal cord; brachial segments C5-T1 fall within it
+xu_2023_embryo	Human embryonic spinal cord at CS12	2	Carnegie stage 12:2	GSE171892:source_name_ch1	UBERON:0002240	spinal cord	exact	
+xu_2023_embryo	UBERON:0002075	2	organogenesis stage:2	worktable:tissue_term	UBERON:0002075	viscus	pre-mapped	
+xu_2023_embryo	UBERON:0002100 viscus	2	organogenesis stage:2	worktable:tissue_term	UBERON:0002100	trunk	pre-mapped	start bound is vacuous
+xu_2023_embryo	UBERON:0002240 spinal cord	2	Carnegie stage 12:2	worktable:tissue_term	UBERON:0002240	spinal cord	pre-mapped	
+xu_2023_embryo	developmental stage: CS12	2	Carnegie stage 12:2	GSE171892:characteristics_ch1			not-a-tissue	
+xu_2023_embryo	developmental stage: CS14	2	Carnegie stage 14:2	GSE171892:characteristics_ch1			not-a-tissue	
+xu_2023_embryo	head-upperTrunk	2	Carnegie stage 12:2	glue:obs_tissue; xu_2023_embryo:dissection_part	UBERON:0000033|UBERON:0002100	head	curated	composite -> UBERON:0000033|UBERON:0002100; composite: head and trunk
+xu_2023_embryo	spinalcord	2	Carnegie stage 12:2	glue:obs_tissue	UBERON:0002240	spinal cord	curated	spinal cord
+xu_2023_embryo	tissue: spinal cord	2	Carnegie stage 12:2	GSE171892:characteristics_ch1	UBERON:0002240	spinal cord	exact	
+xu_2023_embryo	viscera-lowerTrunk	2	Carnegie stage 12:2	glue:obs_tissue; xu_2023_embryo:dissection_part	UBERON:0002075|UBERON:0002100	viscus	curated	composite -> UBERON:0002075|UBERON:0002100; composite: viscus and trunk
+yu_2021_endoderm_integration	small intestine	2	Carnegie stage 18:2	E-MTAB-9489:Characteristics[organism part]; worktable:raw_tissue	UBERON:0002108	small intestine	exact	
+zhang_2023_limb	WholeLimb	2	Carnegie stage 15:2	glue:obs_tissue; zhang_2023_limb:region	UBERON:0002101	limb	curated	limb
+braun_2023_brain	Cortical hem	1	Carnegie stage 19:1	braun_2023_brain:dissection			no-term	no Uberon term; a transient telencephalic signalling centre
+braun_2023_brain	choroid plexus epithelium	1	Carnegie stage 19:1	glue:obs_tissue	UBERON:0003911	choroid plexus epithelium	exact	
+braun_2023_brain	head	1	Carnegie stage 15:1	glue:obs_tissue	UBERON:0000033	head	exact	start bound is vacuous
+braun_2023_brain	telencephalon	1	Carnegie stage 18:1	glue:obs_tissue	UBERON:0001893	telencephalon	exact	
+calvanese_2022_agm_liver	Membrane	1	Carnegie stage 14:1	glue:obs_tissue			no-term	too vague; no indication which membrane
+calvanese_2022_agm_liver	VA	1	Carnegie stage 14:1	glue:obs_tissue	UBERON:0006002	vitelline artery	curated	vitelline artery; read from the sibling section descriptions
+calvanese_2022_agm_liver	aorta-gonad-mesonephros 6 week	1	Carnegie stage 17:1	calvanese_2022_agm_liver_fig2a:author_sample_id	UBERON:8700000	aorta-gonad-mesonephros	exact	start bound is vacuous
+calvanese_2022_agm_liver	liver 4.5 week	1	Carnegie stage 14:1	calvanese_2022_agm_liver_fig2a:author_sample_id	UBERON:0002107	liver	exact	
+calvanese_2022_agm_liver	liver 5.5 week	1	Carnegie stage 16:1	calvanese_2022_agm_liver_fig2a:author_sample_id	UBERON:0002107	liver	exact	
+calvanese_2022_agm_liver	liver 6 week	1	Carnegie stage 17:1	calvanese_2022_agm_liver_fig2a:author_sample_id	UBERON:0002107	liver	exact	
+calvanese_2022_agm_liver	vitelline artery	1	Carnegie stage 14:1	GSE162950:source_name_ch1	UBERON:0006002	vitelline artery	exact	
+goh_2023_yolksac_liver	development stage: CS 10	1	Carnegie stage 10:1	GSE144024:characteristics_ch1			not-a-tissue	
+goh_2023_yolksac_liver	development stage: CS 11	1	Carnegie stage 11:1	GSE144024:characteristics_ch1			not-a-tissue	
+gopee_2024_skin	UBERON:0002097 skin of body	1	Carnegie stage 19:1	worktable:tissue_term	UBERON:0002097	skin of body	pre-mapped	
+xu_2023_embryo	embryo head and upper trunk	1	Carnegie stage 12:1	worktable:raw_tissue	UBERON:0000033|UBERON:0002100	head	curated	composite -> UBERON:0000033|UBERON:0002100; composite: head and trunk
+xu_2023_embryo	embryo lower trunk and viscera	1	Carnegie stage 12:1	worktable:raw_tissue	UBERON:0002075|UBERON:0002100	viscus	curated	composite -> UBERON:0002075|UBERON:0002100; composite: viscus and trunk
+yu_2021_endoderm_integration	UBERON:0000160	1	Carnegie stage 18:1	worktable:tissue_term	UBERON:0000160	intestine	pre-mapped	
+yu_2021_endoderm_integration	UBERON:0000945 intestine	1	Carnegie stage 18:1	worktable:tissue_term	UBERON:0000945	stomach	pre-mapped	
+yu_2021_endoderm_integration	UBERON:0002108 small intestine	1	Carnegie stage 18:1	worktable:tissue_term	UBERON:0002108	small intestine	pre-mapped	
+yu_2021_endoderm_integration	intestinal organoid	1	Carnegie stage 18:1	worktable:raw_tissue			no-term	not primary tissue

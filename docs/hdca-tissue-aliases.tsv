@@ -1,0 +1,83 @@
+# Hand-curated mappings for HDCA tissue strings that exact label/synonym match
+# cannot reach. One row per source string. `uberon_id` may carry several terms
+# separated by "|" where the string names a composite sample. An empty
+# `uberon_id` with a `reason` means a deliberate decision not to map.
+# An optional fourth column gives confidence: high (default), medium, low.
+# Columns: tissue_value <tab> uberon_id <tab> reason <tab> confidence
+tissue_value	uberon_id	reason
+internal organs	UBERON:0002075	viscus; the collective term for the internal organs
+viscera	UBERON:0002075	plural of viscus
+embryo viscera	UBERON:0002075	"embryo" is the stage, carried by development_stage, not the tissue
+upper tract	UBERON:0002075	ambiguous without the source protocol; viscus is the safe superclass
+lower tract	UBERON:0002075	as above
+whole tract	UBERON:0002075	as above
+Contents		too vague to map
+yolk sac stalk	UBERON:0007105	vitelline duct; "yolk sac stalk" is its common name
+YS	UBERON:0001040	yolk sac; abbreviation used throughout this publication
+VA	UBERON:0006002	vitelline artery; read from the sibling section descriptions
+SI	UBERON:0002108	small intestine
+LI	UBERON:0000059	large intestine
+TH		two readings (thymus, thalamus) and the source does not disambiguate
+KI		two readings (kidney, and an unexpanded sample code); not resolvable here
+Thalamus	UBERON:0010225	thalamic complex; Uberon has no bare "thalamus" class
+Mesencephalon	UBERON:0001891	midbrain
+Midbrain dorsal	UBERON:0002314	midbrain tectum
+Dorsal midbrain	UBERON:0002314	midbrain tectum
+Tel/diencephalon	UBERON:0001893|UBERON:0001894	composite sample: telencephalon and diencephalon
+Pons/Cereb	UBERON:0000988|UBERON:0002037	composite sample: pons and cerebellum
+Cortical hem		no Uberon term; a transient telencephalic signalling centre
+spinalcord	UBERON:0002240	spinal cord
+spine	UBERON:0001130	vertebral column
+greatvessels	UBERON:0013768	great vessel of heart
+brachial spinal cord	UBERON:0002726	cervical spinal cord; brachial segments C5-T1 fall within it
+brachial	UBERON:0002726	as above, same publication
+cervical	UBERON:0002726	cervical spinal cord; this publication samples cord, not vertebrae
+thoracic	UBERON:0003038	thoracic spinal cord, by the same reading
+lumbar	UBERON:0002792	lumbar spinal cord, by the same reading
+lower vertebrae	UBERON:0001130	vertebral column; Uberon has no term for this sampling division
+mid-low vertebrae	UBERON:0001130	as above
+mid vertebrae	UBERON:0001130	as above
+upper vertebrae	UBERON:0001130	as above
+calvaria	UBERON:0003128	cranium; Uberon has no calvaria class, only its bone marrow
+skull base	UBERON:0002517	basicranium
+skullbase	UBERON:0002517	basicranium
+frontal		a skull region in this dataset; Uberon's frontal bone classes are taxon-specific
+occipital	UBERON:0001676	occipital bone
+parietal_occipital	UBERON:0001676	occipital bone only; Uberon's parietal bone classes are taxon-specific
+frontal_temporal_sphenoid		three skull regions; the frontal element has no usable human class
+falcine		falx cerebri region, not an anatomical class in this sense
+full reproductive tract	UBERON:0000990	reproductive system
+upper reproductive tract	UBERON:0000990	reproductive system; the qualifier has no Uberon class
+lower reproductive tract	UBERON:0000990	reproductive system; the qualifier has no Uberon class
+Gonad_and_extragonadal	UBERON:0000991	gonad; the extragonadal component is unspecified
+Membrane		too vague; no indication which membrane
+membrane		too vague; no indication which membrane
+fetal adrenal tissue	UBERON:0002369	adrenal gland
+embryo limb	UBERON:0002101	limb
+WholeLimb	UBERON:0002101	limb
+limb-viscera	UBERON:0002101|UBERON:0002075	composite: limb and viscus
+embryo limb and viscera	UBERON:0002101|UBERON:0002075	composite: limb and viscus
+embryo trunk	UBERON:0002100	trunk
+embryo head	UBERON:0000033	head
+head-upperTrunk	UBERON:0000033|UBERON:0002100	composite: head and trunk
+embryo head and upper trunk	UBERON:0000033|UBERON:0002100	composite: head and trunk
+viscera-lowerTrunk	UBERON:0002075|UBERON:0002100	composite: viscus and trunk
+embryo lower trunk and viscera	UBERON:0002075|UBERON:0002100	composite: viscus and trunk
+mixture of hip at 7.3 pcw and knee at 8.6 pcw	UBERON:0001464|UBERON:0001465	composite: hip and knee, and two donors
+apex		a position within the sample, not a tissue
+base		a position within the sample, not a tissue
+Proximal		a position within the sample, not a tissue
+Middle		a position within the sample, not a tissue
+Distal		a position within the sample, not a tissue
+cerebral	UBERON:0000956	cerebral cortex is the likeliest reading but the source is terse	low
+intestinal organoid		not primary tissue
+neuroblastoma tissue		tumour tissue, not normal anatomy
+human embryonic cells		a cell preparation, not an anatomical site
+human embryonic stem cells		a cell line, not an anatomical site
+Transverse section of a human embryo (5 weeks, CS15). Dorsal aorta, upper/mid liver	UBERON:0005805|UBERON:0002107	composite section: dorsal aorta and liver; the stage and plane belong in other columns
+Transverse section of a human embryo (5 weeks, CS15). Dorsal aorta, mid/lower liver	UBERON:0005805|UBERON:0002107	composite section: dorsal aorta and liver
+Transverse section of a human embryo (5 weeks, CS15). Dorsal aorta, between vitelline vessels and umbilical cord. Umbillical vessels.	UBERON:0005805|UBERON:0002331	composite section: dorsal aorta and umbilical cord
+Transverse section of a human embryo (5 weeks, CS15). Dorsal aorta, between vitelline vessels and umbilical cord.	UBERON:0005805|UBERON:0002331	composite section: dorsal aorta and umbilical cord
+Transverse section of a human embryo (5 weeks, CS15). Dorsal aorta and vitelline artery juncture. Umbillical vessels.	UBERON:0005805|UBERON:0006002	composite section: dorsal aorta and vitelline artery
+Medulla	UBERON:0001896	medulla oblongata; exact match gives "medulla of organ", but braun_2023_brain samples Pons, Thalamus and medulla oblongata alongside it	high
+stroma	UBERON:0003891	generic stroma; the source does not say stroma of what, and this is a whole-embryo section dataset	low

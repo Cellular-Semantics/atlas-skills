@@ -1,0 +1,180 @@
+tissue_value	n	uberon_id	uberon_label	match	confidence	start_inferred	end_inferred	transience	review
+Forebrain	84	UBERON:0001890	forebrain	exact	high	organogenesis stage	post-embryonic stage	persists	
+skin	68	UBERON:0000014	zone of skin	exact	high	organogenesis stage	post-embryonic stage	persists	
+Cortex	66	UBERON:0001851	cortex	exact	high		death stage	persists	
+Telencephalon	54	UBERON:0001893	telencephalon	exact	high	organogenesis stage	post-embryonic stage	persists	
+Cerebellum	48	UBERON:0002037	cerebellum	exact	high	organogenesis stage	post-embryonic stage	persists	
+Gonad_and_extragonadal	41	UBERON:0000991	gonad	curated	high		post-embryonic stage	persists	gonad; the extragonadal component is unspecified
+thymus	41	UBERON:0002370	thymus	exact	high	organogenesis stage	post-embryonic stage	persists	
+Midbrain	38	UBERON:0001891	midbrain	exact	high	organogenesis stage	post-embryonic stage	persists	
+gonad	36	UBERON:0000991	gonad	exact	high		post-embryonic stage	persists	
+liver	34	UBERON:0002107	liver	exact	high	organogenesis stage	post-embryonic stage	persists	
+LI	33	UBERON:0000059	large intestine	curated	high	organogenesis stage	post-embryonic stage	persists	large intestine
+fallopian tube	32	UBERON:0003889	fallopian tube	exact	high	blastula stage	post-embryonic stage	persists	
+Intestine	32	UBERON:0000160	intestine	exact	high	gastrula stage	post-embryonic stage	persists	
+Lung	32	UBERON:0002048	lung	exact	high	organogenesis stage	post-embryonic stage	persists	
+Subcortex	30			unmatched					
+SP	30	UBERON:4300024	spinal plate	exact	high	organogenesis stage	post-embryonic stage	persists	
+spleen	30	UBERON:0002106	spleen	exact	high	organogenesis stage	post-embryonic stage	persists	
+BM	28			unmatched					
+bone marrow	28	UBERON:0002371	bone marrow	exact	high	organogenesis stage	post-embryonic stage	persists	
+thyroid gland	27	UBERON:0002046	thyroid gland	exact	high	organogenesis stage	post-embryonic stage	persists	
+SI	26	UBERON:0002108	small intestine	curated	high	organogenesis stage	post-embryonic stage	persists	small intestine
+Medulla	24	UBERON:0001896	medulla oblongata	curated	high	organogenesis stage	post-embryonic stage	persists	medulla oblongata; exact match gives "medulla of organ", but braun_2023_brain samples Pons, Thalamus and medulla oblongata alongside it
+Pons	23	UBERON:0000988	pons	exact	high	organogenesis stage	post-embryonic stage	persists	
+uterus	23	UBERON:0000995	uterus	exact	high	zygote stage	post-embryonic stage	persists	start bound is vacuous
+Thalamus	20	UBERON:0010225	thalamic complex	curated	high	organogenesis stage	post-embryonic stage	persists	thalamic complex; Uberon has no bare "thalamus" class
+vagina	20	UBERON:0000996	vagina	exact	high	organogenesis stage	post-embryonic stage	persists	
+lung	20	UBERON:0002048	lung	exact	high	organogenesis stage	post-embryonic stage	persists	
+external genitalia	19	UBERON:0004176	external genitalia	exact	high		post-embryonic stage	persists	
+GU	19			unmatched					
+Diencephalon	18	UBERON:0001894	diencephalon	exact	high	organogenesis stage	post-embryonic stage	persists	
+calvaria	18	UBERON:0003128	cranium	curated	high	organogenesis stage	post-embryonic stage	persists	cranium; Uberon has no calvaria class, only its bone marrow
+Duodenum	18	UBERON:0002114	duodenum	exact	high	organogenesis stage	post-embryonic stage	persists	
+Hippocampus	17			unmatched					
+cornea/conjunctiva	17			unmatched					
+skullbase	17	UBERON:0002517	basicranium	curated	high	organogenesis stage	post-embryonic stage	persists	basicranium
+cerebral	17	UBERON:0000956	cerebral cortex	curated	low	organogenesis stage	post-embryonic stage	persists	cerebral cortex is the likeliest reading but the source is terse
+Hypothalamus	16	UBERON:0001898	hypothalamus	exact	high	organogenesis stage	post-embryonic stage	persists	
+epididymis	16	UBERON:0001301	epididymis	exact	high	organogenesis stage	post-embryonic stage	persists	
+thoracic	16	UBERON:0003038	thoracic spinal cord	curated	high	organogenesis stage	post-embryonic stage	persists	thoracic spinal cord, by the same reading
+full reproductive tract	16	UBERON:0000990	reproductive system	curated	high		post-embryonic stage	persists	reproductive system
+Mesencephalon	15	UBERON:0001891	midbrain	curated	high	organogenesis stage	post-embryonic stage	persists	midbrain
+cervix	14			unmatched					
+small intestine	14	UBERON:0002108	small intestine	exact	high	organogenesis stage	post-embryonic stage	persists	
+whole sample	13			not-a-tissue					
+Subcortical forebrain	13			unmatched					
+upper reproductive tract	13	UBERON:0000990	reproductive system	curated	high		post-embryonic stage	persists	reproductive system; the qualifier has no Uberon class
+lumbar	12	UBERON:0002792	lumbar spinal cord	curated	high	organogenesis stage	post-embryonic stage	persists	lumbar spinal cord, by the same reading
+dorsal root ganglion	12	UBERON:0000044	dorsal root ganglion	exact	high	organogenesis stage	post-embryonic stage	persists	
+pancreas	12	UBERON:0001264	pancreas	exact	high	organogenesis stage	death stage	persists	
+Colon	12	UBERON:0001155	colon	exact	high	organogenesis stage	post-embryonic stage	persists	
+Esophagus	12	UBERON:0001043	esophagus	exact	high	organogenesis stage	post-embryonic stage	persists	
+Stomach	12	UBERON:0000945	stomach	exact	high	organogenesis stage	post-embryonic stage	persists	
+whole tract	11	UBERON:0002075	viscus	curated	high	organogenesis stage	death stage	persists	as above
+upper tract	10	UBERON:0002075	viscus	curated	high	organogenesis stage	death stage	persists	ambiguous without the source protocol; viscus is the safe superclass
+sacral	9			unmatched					
+knee	9	UBERON:0001465	knee	exact	high	organogenesis stage	post-embryonic stage	persists	
+duodenum	9	UBERON:0002114	duodenum	exact	high	organogenesis stage	post-embryonic stage	persists	
+1, 4, 5 & 8 (scalp)	8			unmatched					
+KI	8			no-term	high				two readings (kidney, and an unexpanded sample code); not resolvable here
+hip	8	UBERON:0001464	hip	exact	high	blastula stage	death stage	persists	
+cervical	7	UBERON:0002726	cervical spinal cord	curated	high	organogenesis stage	post-embryonic stage	persists	cervical spinal cord; this publication samples cord, not vertebrae
+lower reproductive tract	7	UBERON:0000990	reproductive system	curated	high		post-embryonic stage	persists	reproductive system; the qualifier has no Uberon class
+vas deferens	7	UBERON:0001000	vas deferens	exact	high	zygote stage	post-embryonic stage	persists	start bound is vacuous
+epididymis, vas deferens	7			unmatched					
+uterus, cervix, vagina	7			unmatched					
+frontal	7			no-term	high				a skull region in this dataset; Uberon's frontal bone classes are taxon-specific
+Hindbrain	6	UBERON:0002028	hindbrain	exact	high	organogenesis stage	post-embryonic stage	persists	
+14 (6th rib to liver, right/ gut)	6			unmatched					
+16 (liver to posterior, right)	6			unmatched					
+12 (3rd to 6th rib, right)	6			unmatched					
+13 (3rd to 6th rib, left/ gut)	6			unmatched					
+2 & 3 (brain)	6			unmatched					
+2 & 3 (scalp)	6			unmatched					
+occipital	6	UBERON:0001676	occipital bone	curated	high	organogenesis stage	post-embryonic stage	persists	occipital bone
+shoulder	6	UBERON:0001467	shoulder	exact	high	zygote stage	death stage	persists	start bound is vacuous
+respiratory airway	6	UBERON:0001005	respiratory airway	exact	high	organogenesis stage	post-embryonic stage	persists	
+Lung-distal	6			unmatched					
+Ileum	6	UBERON:0002116	ileum	exact	high	organogenesis stage	post-embryonic stage	persists	
+Liver	6	UBERON:0002107	liver	exact	high	organogenesis stage	post-embryonic stage	persists	
+heart without node	5			unmatched					
+Midbrain ventral	5			unmatched					
+Ventral midbrain	5			unmatched					
+Frontotemporal cortex	5			unmatched					
+Lower cortex	5			unmatched					
+lower tract	5	UBERON:0002075	viscus	curated	high	organogenesis stage	death stage	persists	as above
+retina	5	UBERON:0000966	retina	exact	high	organogenesis stage	post-embryonic stage	persists	
+large intestine	5	UBERON:0000059	large intestine	exact	high	organogenesis stage	post-embryonic stage	persists	
+skull base	5	UBERON:0002517	basicranium	curated	high	organogenesis stage	post-embryonic stage	persists	basicranium
+aorta	4	UBERON:0000947	aorta	exact	high	organogenesis stage	post-embryonic stage	persists	
+Occipital cortex	4	UBERON:0016540	occipital cortex	exact	high	organogenesis stage	post-embryonic stage	persists	
+Striatum	4	UBERON:0002435	striatum	exact	high	organogenesis stage	post-embryonic stage	persists	
+Caudate-Putamen	4	UBERON:0005383	caudate-putamen	exact	high	organogenesis stage	post-embryonic stage	persists	
+Pons/Cereb	4	UBERON:0000988	pons	curated	medium	organogenesis stage	post-embryonic stage	persists	composite -> UBERON:0000988|UBERON:0002037; composite sample: pons and cerebellum
+adrenal gland	4	UBERON:0002369	adrenal gland	exact	high	organogenesis stage	post-embryonic stage	persists	
+Gonad	4	UBERON:0000991	gonad	exact	high		post-embryonic stage	persists	
+1, 4, 5 & 8 (brain)	4			unmatched					
+6 (right eye)	4			unmatched					
+7 (left eye)	4			unmatched					
+15 (6th rib to liver, left/ gut)	4			unmatched					
+10 (neck to 3rd rib, right)	4			unmatched					
+17 (liver to posterior, left)	4			unmatched					
+fallopian tube, uterus	4			unmatched					
+calvaria/skull base	4			unmatched					
+falcine	4			no-term	high				falx cerebri region, not an anatomical class in this sense
+Lung-airway	4			unmatched					
+Lung-tracheal-epi	4			unmatched					
+Stomach-corpus	4			unmatched					
+Thigh	4	UBERON:0000376	hindlimb stylopod	exact	high	organogenesis stage	post-embryonic stage	persists	
+hindlimb	4	UBERON:0002103	hindlimb	exact	high	organogenesis stage	post-embryonic stage	persists	
+node	3			unmatched					
+Pons/Medulla	3			unmatched					
+Enthorinal cortex	3			unmatched					
+Upper cortex	3			unmatched					
+Midbrain dorsal	3	UBERON:0002314	midbrain tectum	curated	high	organogenesis stage	post-embryonic stage	persists	midbrain tectum
+Dorsal midbrain	3	UBERON:0002314	midbrain tectum	curated	high	organogenesis stage	post-embryonic stage	persists	midbrain tectum
+uterus, cervix	3			unmatched					
+cervix, vagina	3			unmatched					
+parietal	3			unmatched					
+middle airway	3			unmatched					
+distal airway	3			unmatched					
+colon	3	UBERON:0001155	colon	exact	high	organogenesis stage	post-embryonic stage	persists	
+ileum	3	UBERON:0002116	ileum	exact	high	organogenesis stage	post-embryonic stage	persists	
+pericardium	2	UBERON:0002407	pericardium	exact	high	organogenesis stage	post-embryonic stage	persists	
+ductus arteriosus	2	UBERON:0005440	ductus arteriosus	exact	high	organogenesis stage	embryo stage	closes-in-embryo	
+pulmonary arches and branches	2			unmatched					
+Forebrain cortex	2			unmatched					
+Extragonadal	2			unmatched					
+18 (shoulder, left	2			unmatched					
+19 (elbow, left)	2			unmatched					
+20 (left hand)	2			unmatched					
+21 (right shoulder)	2			unmatched					
+22 (right elbow)	2			unmatched					
+23 (right had)	2			unmatched					
+28 (right leg)	2			unmatched					
+29 (right foot)	2			unmatched					
+9 (jaw and neck)	2			unmatched					
+11 (neck to 3rd rib, left)	2			unmatched					
+24 (left pelvis)	2			unmatched					
+25 (left knee)	2			unmatched					
+26 (left foot)	2			unmatched					
+27 (right pelvis)	2			unmatched					
+uterus, cervix, vagina, external genitalia	2			unmatched					
+uterus, cervix vagina	2			unmatched					
+prostate	2	UBERON:0002367	prostate gland	exact	high	organogenesis stage	post-embryonic stage	persists	
+central	2			unmatched					
+peripheral	2			unmatched					
+kidney	2	UBERON:0002113	kidney	exact	high	organogenesis stage	post-embryonic stage	persists	
+TH	2			no-term	high				two readings (thymus, thalamus) and the source does not disambiguate
+MLN	2			unmatched					
+mesenteric lymph node	2	UBERON:0002509	mesenteric lymph node	exact	high	organogenesis stage	post-embryonic stage	persists	
+Lung-airway-trachea	2			unmatched					
+epithelium of trachea	2	UBERON:0001901	epithelium of trachea	exact	high	organogenesis stage	post-embryonic stage	persists	
+esophagus	2	UBERON:0001043	esophagus	exact	high	organogenesis stage	post-embryonic stage	persists	
+['SI', 'Stomach']	2			unmatched					
+['Intestine', 'Stomach']	2			unmatched					
+['Duodenum', 'Stomach-antrum']	2			unmatched					
+Stomach-antrum	2			unmatched					
+pyloric antrum	2	UBERON:0001165	pyloric antrum	exact	high	organogenesis stage	post-embryonic stage	persists	
+stomach corpus	2			unmatched					
+Jejunum	2	UBERON:0002115	jejunum	exact	high	organogenesis stage	post-embryonic stage	persists	
+apex	1			no-term	high				a position within the sample, not a tissue
+base	1			no-term	high				a position within the sample, not a tissue
+atrial septum	1	UBERON:0002085	interatrial septum	exact	high	organogenesis stage	post-embryonic stage	persists	
+right ventricle and papillaries	1			unmatched					
+left ventricle	1	UBERON:0002084	heart left ventricle	exact	high	organogenesis stage	post-embryonic stage	persists	
+atria	1	UBERON:0002081	cardiac atrium	exact	high	organogenesis stage	post-embryonic stage	persists	
+right ventricle	1	UBERON:0002080	heart right ventricle	exact	high	organogenesis stage	post-embryonic stage	persists	
+liver 15 week	1	UBERON:0002107	liver	exact	high	organogenesis stage	post-embryonic stage	persists	
+liver 8 week	1	UBERON:0002107	liver	exact	high	organogenesis stage	post-embryonic stage	persists	
+liver 11 week	1	UBERON:0002107	liver	exact	high	organogenesis stage	post-embryonic stage	persists	
+fallopian tube, uterus, cervix, vagina	1			unmatched					
+YS	1	UBERON:0001040	yolk sac	curated	high	blastula stage	embryo stage	closes-in-embryo	yolk sac; abbreviation used throughout this publication
+yolk sac	1	UBERON:0001040	yolk sac	exact	high	blastula stage	embryo stage	closes-in-embryo	
+temporal	1			unmatched					
+sphenoid	1	UBERON:0001677	sphenoid bone	exact	high	organogenesis stage	post-embryonic stage	persists	
+mixture of hip at 7.3 pcw and knee at 8.6 pcw	1	UBERON:0001464	hip	curated	medium	blastula stage	death stage	persists	composite -> UBERON:0001464|UBERON:0001465; composite: hip and knee, and two donors
+full thickness duodenum	1			unmatched					
+jejunum	1	UBERON:0002115	jejunum	exact	high	organogenesis stage	post-embryonic stage	persists	
+full thickness ileum	1			unmatched					
