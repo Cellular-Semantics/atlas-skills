@@ -409,6 +409,8 @@ def cmd_domains(a) -> int:
 
     from cell_positions import scoring
 
+    if a.region and not a.all_types:
+        return _fail("--region selects types with --all-types; it does not restrict a --type call to the region")
     ds = scoring.load_dataset(Path(a.h5ad), _data_root(a.data_root), a.level)
     if a.all_types:
         if a.region:

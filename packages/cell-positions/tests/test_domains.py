@@ -43,7 +43,7 @@ def measure(xy, sec, is_t, mirror="none", ml=None, structure=None, n_null=3, sca
     spacing = domains.cell_spacing(xy, sec)
     prof = domains.DomainProfile("synthetic", "0" * 64, "cluster", spacing, mirror=mirror, n_null=n_null, **over)
     meas = domains.Measurer(domains.Cells(xy, sec, structure, ml), prof)
-    return domains.call_domains(meas, {"T": is_t})[0], prof
+    return domains.call_domains(meas, [("T", is_t)])[0], prof
 
 
 def ml_of(xy, scale=1.0):
@@ -105,6 +105,58 @@ def test_contrast_not_above_null_is_broad():
     assert domains.classify(row, prof) == "discrete"
     assert domains.classify({**row, "null": {"contrast_max": 39.0}}, prof) == "discrete"
     assert domains.classify({**row, "null": {"contrast_max": 40.0}}, prof) == "broad"
+
+
+def test_unbounded_null_makes_broad():
+    prof = domains.DomainProfile("d", "0" * 64, "cluster", 12.5)
+    row = {"contrast": None, "contrast_unbounded": True, "frac_in_domain": 0.9, "domain_tissue_frac": 0.05}
+    assert domains.classify(row, prof) == "discrete"
+    null = {"n": 5, "n_unbounded": 1, "contrast_max": None, "contrast_median": 3.0}
+    assert domains.classify({**row, "null": null}, prof) == "broad"
+    spread_only = {"n": 5, "n_spread": 5, "n_unbounded": 0, "contrast_max": None, "contrast_median": None}
+    assert domains.classify({**row, "null": spread_only}, prof) == "discrete"
+
+
+def test_spread_null_draw_does_not_force_broad():
+    """A random draw whose domain is most of the tissue has nothing beyond it: not a floor."""
+    xy, sec, rng = lattice()
+    d = np.hypot(xy[:, 0] - 1500, xy[:, 1] - 1000)
+    r, _ = measure(xy, sec, paint(rng, 0.02 + 0.4 * np.exp(-0.5 * (d / 250) ** 2)), n_null=10)
+    assert r["null"]["n_spread"] >= 1
+    assert r["kind"] == "graded"
+
+
+def test_null_does_not_depend_on_the_other_types():
+    xy, sec, rng = lattice()
+    a = paint(rng, np.where(disc(xy, 800, 1000, 150), 0.3, 0.02))
+    b = paint(rng, np.full(len(xy), 0.03))
+    spacing = domains.cell_spacing(xy, sec)
+    prof = domains.DomainProfile("synthetic", "0" * 64, "cluster", spacing, n_null=3)
+    meas = domains.Measurer(domains.Cells(xy, sec), prof)
+    alone = domains.call_domains(meas, [("A", a)])[0]
+    second = domains.call_domains(meas, [("B", b), ("A", a)])[1]
+    assert alone["null"] == second["null"]
+
+
+def test_call_domains_takes_a_generator():
+    xy, sec, rng = lattice()
+    masks = {"A": paint(rng, np.where(disc(xy, 800, 1000, 150), 0.8, 0.0)), "B": paint(rng, np.full(len(xy), 0.03))}
+    meas = domains.Measurer(domains.Cells(xy, sec), domains.DomainProfile("s", "0" * 64, "c", 20.0, n_null=0))
+    rows = domains.call_domains(meas, ((t, m) for t, m in masks.items()))
+    assert [r["kind"] for r in rows] == ["discrete", "broad"]
+
+
+def test_section_index_matches_a_scan():
+    _, sec, _ = lattice()
+    idx = domains.section_index(sec)
+    assert sorted(idx) == sorted(set(sec))
+    for s, m in idx.items():
+        assert np.array_equal(np.sort(m), np.flatnonzero(sec == s))
+
+
+def test_layout_min_judged_is_a_profile_field():
+    a = domains.DomainProfile("d", "0" * 64, "cluster", 12.5)
+    assert a.profile_id != a.with_overrides(layout_min_judged=0.6).profile_id
 
 
 # --- scale and density ---------------------------------------------------------------
@@ -215,8 +267,20 @@ def test_cli_domains_output_matches_schema(data_root, write_spec, tmp_path, caps
                  "--n-null", "1", "--data-root", str(data_root), "-o", str(out)])
     summary = json.loads(capsys.readouterr().out)
     assert code == 0, summary
-    doc = json.loads(out.read_text())
+    text = out.read_text()
+    assert "Infinity" not in text and "NaN" not in text
+    doc = json.loads(text)
     assert schemas.errors("domain_profiles", doc) == []
     assert doc["layers"]["atlas"] is True
     assert len(doc["rows"]) == 6
     assert sum(summary["kinds"].values()) == 6
+
+
+def test_cli_refuses_region_without_all_types(capsys):
+    import json
+
+    from cell_positions.cli import main
+
+    code = main(["domains", "missing.h5ad", "--level", "cluster", "--type", "X", "--region", "TH"])
+    out = json.loads(capsys.readouterr().out)
+    assert code == 1 and "--all-types" in out["error"]

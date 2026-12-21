@@ -191,22 +191,23 @@ def run_domains(ds: dsmod.Dataset, types: list[str], mirror: str = "none", overr
     """Domain calls for ``types``. The atlas layer runs when the cells carry a
     parcellation and the CCF term tables are on disk; the symmetry layer when
     ``mirror`` is "atlas" (it then needs CCF coordinates)."""
+    import pandas as pd
+
     from cell_positions import domains
 
-    spacing = domains.cell_spacing(ds.native_um, ds.section)
+    index = domains.section_index(ds.section)
+    spacing = domains.cell_spacing(ds.native_um, index)
     prof = domains.DomainProfile(ds.dataset_id, ds.data_sha256, ds.level, spacing, mirror=mirror).with_overrides(
         **(overrides or {}))
-    structure = None
-    if ds.parcellation_index is not None:
-        try:
-            structure = _terms(ds).names_at(ds.parcellation_index, prof.region_level)
-        except dsmod.DatasetError:
-            structure = None
+    structure = _cell_regions(ds, prof)
     has_ccf = ds.ccf_um is not None and bool(ds.has_ccf.any())
     ml = np.where(ds.has_ccf, ds.ccf_um[:, 2], np.nan) if has_ccf else None
-    meas = domains.Measurer(domains.Cells(ds.native_um, ds.section, structure, ml), prof)
-    labels = ds.types.astype(str)
-    rows = domains.call_domains(meas, {t: labels == t for t in types}, {t: ds.name(t) for t in types}, progress)
+    meas = domains.Measurer(domains.Cells(ds.native_um, ds.section, structure, ml), prof, index)
+    # Integer codes, and one mask at a time: masks for every type would grow with their number.
+    codes, uniques = pd.factorize(ds.types)
+    code_of = {str(u): k for k, u in enumerate(uniques)}
+    pairs = ((t, codes == code_of.get(t, -2)) for t in types)
+    rows = domains.call_domains(meas, pairs, {t: ds.name(t) for t in types}, progress)
     n_both = sum(1 for v in meas.both_sides.values() if v)
     doc = _doc("cell-positions domain profiles", prof, ds, scale=prof.scale(),
                layers={"atlas": structure is not None,

@@ -69,14 +69,21 @@ def load_volume(path: Path | str, resolution_um: float) -> AnnotationVolume:
     return AnnotationVolume(_load(str(path)), resolution_um, str(path))
 
 
+def both_hemispheres(below: float, both_min: float = BOTH_MIN) -> bool:
+    """Whether a set of cells with ``below`` of them below the midline holds both hemispheres.
+
+    A one-hemisphere series still puts ~5% of cells just past the midline
+    (Zhuang-ABCA-1), so "both" needs a real share on each side.
+    """
+    return both_min <= below <= 1 - both_min
+
+
 def hemisphere_coverage(ml_um: np.ndarray) -> dict:
     ml = ml_um[np.isfinite(ml_um)]
     if len(ml) == 0:
         return {"midline_ml_um": None, "fraction_below_midline": None, "hemispheres": None}
     below = float(np.mean(ml < MIDLINE_ML_UM))
-    # A one-hemisphere series still puts ~5% of cells just past the midline
-    # (Zhuang-ABCA-1), so "both" needs a real share on each side.
-    if BOTH_MIN <= below <= 1 - BOTH_MIN:
+    if both_hemispheres(below):
         sides = "both"
     else:
         sides = "below_midline" if below > 0.5 else "above_midline"

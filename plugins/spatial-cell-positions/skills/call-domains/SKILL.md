@@ -68,7 +68,10 @@ later (`cell-positions --version`). Data root as for convert-cell-positions
 cell-positions resources DATA.h5ad --command domains
 ```
 
-About 0.6 GB per million cells plus a little, whatever the number of types.
+About 0.75 GB per million cells plus half a GB (Yao 2023, 3.7M cells:
+2.9 GB). It was measured with every thalamic cluster in one call, and the
+command holds one type's cells at a time, so it does not grow with the
+number of types.
 Act on `status` as score-colocation says: `ok` go ahead; `tight` tell the
 user first; `too_large` (exit 3) do not run.
 
@@ -115,8 +118,11 @@ For each row:
   sheet (a cortical layer is discrete and elongated).
 - `null`: what random cells, as many per section, give. A type whose
   contrast is not above `null.contrast_max` is broad whatever else it
-  shows. For rare types the null is usually 0: random cells do not form a
-  patch big enough to keep. The null separates pattern from scatter. It
+  shows, and so is any type whose null has `n_unbounded` > 0. For rare
+  types the null is usually 0: random cells do not form a patch big enough
+  to keep. For abundant types it is a few (about 3 to 20 in Yao 2023).
+  Draws whose domain spreads over most of the tissue are counted in
+  `n_spread` and set no floor. The null separates pattern from scatter. It
   does not set the line between discrete and graded, which is a hand-set
   threshold.
 

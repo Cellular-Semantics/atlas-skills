@@ -198,32 +198,32 @@
    "dataset": "zhuang-abca-4",
    "n_cells": 162578,
    "command": "domains",
-   "peak_gb": 0.327,
-   "seconds": 1.7,
+   "peak_gb": 0.49,
+   "seconds": 2.1,
    "exit": 0
   },
   {
    "dataset": "zhuang-abca-2",
    "n_cells": 1227408,
    "command": "domains",
-   "peak_gb": 1.051,
-   "seconds": 6.4,
+   "peak_gb": 1.342,
+   "seconds": 19.3,
    "exit": 0
   },
   {
    "dataset": "zhuang-abca-1",
    "n_cells": 2846908,
    "command": "domains",
-   "peak_gb": 2.037,
-   "seconds": 14.6,
+   "peak_gb": 2.473,
+   "seconds": 44.1,
    "exit": 0
   },
   {
    "dataset": "yao2023-wmb-merfish",
    "n_cells": 3739961,
    "command": "domains",
-   "peak_gb": 2.334,
-   "seconds": 17.8,
+   "peak_gb": 2.86,
+   "seconds": 106.4,
    "exit": 0
   }
  ],
@@ -247,9 +247,9 @@
    "n_points": 4
   },
   "domains": {
-   "intercept_gb": 0.299,
-   "gb_per_million_cells": 0.571,
-   "max_residual_gb": 0.113,
+   "intercept_gb": 0.454,
+   "gb_per_million_cells": 0.671,
+   "max_residual_gb": 0.11,
    "n_points": 4
   },
   "neighbour-matrix": {

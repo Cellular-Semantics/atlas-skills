@@ -78,8 +78,9 @@ def main() -> int:
                 "neighbour-matrix": ["neighbour-matrix", str(h5), "--level", "cluster", "--region", "TH",
                                      "-o", f"{tmp}/m.json"],
                 "controls": ["controls", str(h5), "--calibration", cal, "--layer2", "-o", f"{tmp}/k.json"],
-                "domains": ["domains", str(h5), "--level", "supertype", "--type", TYPE, "--mirror", "atlas",
-                            "-o", f"{tmp}/d.json"],
+                # Every thalamic cluster: memory must not grow with the number of types.
+                "domains": ["domains", str(h5), "--level", "cluster", "--all-types", "--region", "TH",
+                            "--mirror", "atlas", "--n-null", "0", "-o", f"{tmp}/d.json"],
             }
             if a.command:
                 commands = {k: v for k, v in commands.items() if k in a.command}

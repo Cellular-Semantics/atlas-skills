@@ -88,12 +88,14 @@
           },
           "null": {
             "type": ["object", "null"],
-            "description": "The same measures for random cells, as many per section as the type has there. A type whose contrast is not above contrast_max is broad. Random cells rarely form a patch big enough to keep, so contrast_max is often 0: the null separates a pattern from scatter, not discrete from graded. Null when profile.n_null is 0.",
-            "required": ["n", "contrast_max", "contrast_median", "frac_in_domain_max", "domain_tissue_frac_median"],
+            "description": "The same measures for random cells, as many per section as the type has there, seeded from the type's accession (so the same type gets the same draws whatever else was asked for). A type whose contrast is not above contrast_max is broad; if any draw is unbounded (n_unbounded > 0), every type is broad. Draws whose domain covers more than profile.broad_min_tissue of the tissue are counted in n_spread and left out of the contrast: little tissue lies beyond such a domain, so its contrast means nothing. Random cells rarely form a patch big enough to keep, so contrast_max is often 0: the null separates a pattern from scatter, not discrete from graded. Null when profile.n_null is 0.",
+            "required": ["n", "n_spread", "n_unbounded", "contrast_max", "contrast_median", "frac_in_domain_max", "domain_tissue_frac_median"],
             "properties": {
               "n": { "type": "integer", "description": "Random draws that could be measured." },
-              "contrast_max": { "type": ["number", "null"], "description": "Largest contrast over the draws; null if a draw's contrast was unbounded." },
-              "contrast_median": { "type": "number" },
+              "n_spread": { "type": "integer", "description": "Draws whose domain covers more than profile.broad_min_tissue of the tissue; not used for the contrast." },
+              "n_unbounded": { "type": "integer", "description": "Other draws with no random cell beyond far_um: their contrast is unbounded." },
+              "contrast_max": { "type": ["number", "null"], "description": "Largest contrast over the draws not in n_spread; null when n_unbounded > 0 (it is then unbounded: JSON has no infinity) or when every draw is in n_spread (then the null sets no floor)." },
+              "contrast_median": { "type": ["number", "null"], "description": "Median contrast over the draws; null when it is unbounded." },
               "frac_in_domain_max": { "type": "number" },
               "domain_tissue_frac_median": { "type": "number" }
             }

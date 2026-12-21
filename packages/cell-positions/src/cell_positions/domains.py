@@ -26,8 +26,13 @@ size of the structures: a domain much larger than the smoothing still has a
 sharp edge, but lobes closer than a few smoothing widths merge.
 
 A null: the same measures for cells drawn at random from the type's own
-sections, as many per section as the type has. A type whose contrast does not
-exceed the null's is broad, whatever the thresholds say.
+sections, as many per section as the type has, seeded from the type's
+accession so a type's null does not depend on which other types were asked
+for. A type whose contrast does not exceed the null's is broad, whatever the
+thresholds say. A draw whose domain covers more than ``broad_min_tissue`` of
+the tissue has no contrast worth comparing (there is little tissue left
+beyond it) and is only counted; a draw with a smaller domain and no cells
+beyond ``far_x`` has unbounded contrast, and then every type is broad.
 
 Atlas layer (cells with CCF coordinates and a parcellation index): the type's
 main structure, the domain's purity (domain cells painted in it) and the
@@ -50,13 +55,14 @@ from __future__ import annotations
 import hashlib
 import json
 from collections import Counter
+from collections.abc import Iterable
 from dataclasses import asdict, dataclass, fields, replace
 
 import numpy as np
 from scipy import ndimage
 from scipy.spatial import cKDTree
 
-from cell_positions.ccf import BOTH_MIN, MIDLINE_ML_UM
+from cell_positions.ccf import BOTH_MIN, MIDLINE_ML_UM, both_hemispheres
 
 KINDS = ("discrete", "graded", "broad", "not_assessable")
 LAYOUTS = ("midline", "bilateral_pair", "unilateral", "multi_patch")
@@ -123,6 +129,8 @@ class DomainProfile:
     both_min: float = BOTH_MIN
     #: A layout is called when this share of the judged sections agree; otherwise mixed.
     layout_agree: float = 0.5
+    #: Layout is judged only when at least this share of the sections with a domain hold both hemispheres.
+    layout_min_judged: float = 0.5
 
     def __post_init__(self):
         if self.mirror not in MIRRORS:
@@ -161,13 +169,24 @@ class DomainProfile:
                 "edges_um": [round(self.um(e), 1) for e in self.edges_x]}
 
 
-def cell_spacing(xy: np.ndarray, section: np.ndarray, max_sections: int = 12) -> float:
-    """Median nearest-neighbour distance within sections (every k-th section, for speed)."""
-    secs = np.unique(section)
+def section_index(section: np.ndarray) -> dict[str, np.ndarray]:
+    """Section id -> the indices of its cells, from one sort."""
+    order = np.argsort(section, kind="stable")
+    secs, starts = np.unique(section[order], return_index=True)
+    return {s: order[a:b] for s, a, b in zip(secs, starts, [*starts[1:], len(order)], strict=True)}
+
+
+def cell_spacing(xy: np.ndarray, sections: np.ndarray | dict[str, np.ndarray], max_sections: int = 12) -> float:
+    """Median nearest-neighbour distance within sections (every k-th section, for speed).
+
+    ``sections``: per-cell section ids, or a ``section_index`` already built.
+    """
+    index = sections if isinstance(sections, dict) else section_index(sections)
+    secs = sorted(index)
     step = max(1, len(secs) // max_sections)
     d = []
     for s in secs[::step]:
-        p = xy[section == s]
+        p = xy[index[s]]
         if len(p) < 2:
             continue
         dd, _ = cKDTree(p).query(p, k=2)
@@ -213,17 +232,17 @@ class Cells:
 class Measurer:
     """Builds every section once, then measures any number of types."""
 
-    def __init__(self, cells: Cells, prof: DomainProfile):
+    def __init__(self, cells: Cells, prof: DomainProfile, sec_index: dict[str, np.ndarray] | None = None):
         self.cells, self.prof = cells, prof
-        self.sec_index = {s: np.flatnonzero(cells.section == s) for s in np.unique(cells.section)}
+        self.sec_index = sec_index if sec_index is not None else section_index(cells.section)
         self.sections = {s: Section(cells.native_um[m], prof) for s, m in self.sec_index.items()}
         self.both_sides = {}
         if prof.mirror == "atlas" and cells.ml_um is not None:
             for s, m in self.sec_index.items():
                 ml = cells.ml_um[m]
                 ml = ml[np.isfinite(ml)]
-                left = float(np.mean(ml < MIDLINE_ML_UM)) if len(ml) else 0.0
-                self.both_sides[s] = len(ml) > 0 and prof.both_min <= left <= 1 - prof.both_min
+                self.both_sides[s] = len(ml) > 0 and both_hemispheres(float(np.mean(ml < MIDLINE_ML_UM)),
+                                                                      prof.both_min)
 
     def patch_min(self, per_section: np.ndarray) -> int:
         p = self.prof
@@ -369,8 +388,10 @@ def classify(r: dict, prof: DomainProfile) -> str:
     """discrete, graded or broad from the measures, the thresholds and the null."""
     contrast = float("inf") if r["contrast_unbounded"] else (r["contrast"] or 0.0)
     null = r.get("null")
-    if null and null.get("contrast_max") is not None and contrast <= null["contrast_max"]:
-        return "broad"
+    if null:
+        null_max = float("inf") if null.get("n_unbounded") else null.get("contrast_max")
+        if null_max is not None and contrast <= null_max:
+            return "broad"
     if (contrast >= prof.discrete_contrast and r["frac_in_domain"] >= prof.discrete_in_domain
             and r["domain_tissue_frac"] <= prof.discrete_max_tissue):
         return "discrete"
@@ -387,7 +408,7 @@ def _null(meas: Measurer, is_t: np.ndarray, rng: np.random.Generator) -> dict | 
         return None
     c = meas.cells
     secs, counts = np.unique(c.section[is_t], return_counts=True)
-    contrasts, fracs, tissues = [], [], []
+    contrasts, fracs, tissues, unbounded, spread = [], [], [], 0, 0
     for _ in range(p.n_null):
         draw = np.zeros(len(is_t), dtype=bool)
         for s, n in zip(secs, counts, strict=True):
@@ -395,14 +416,21 @@ def _null(meas: Measurer, is_t: np.ndarray, rng: np.random.Generator) -> dict | 
         r = meas.measure(draw, with_layers=False)
         if r is None:
             continue
-        contrasts.append(np.inf if r["contrast_unbounded"] else (r["contrast"] or 0.0))
         fracs.append(r["frac_in_domain"])
         tissues.append(r["domain_tissue_frac"])
-    if not contrasts:
+        if r["domain_tissue_frac"] > p.broad_min_tissue:
+            spread += 1
+            continue
+        unbounded += r["contrast_unbounded"]
+        contrasts.append(np.inf if r["contrast_unbounded"] else (r["contrast"] or 0.0))
+    if not fracs:
         return None
-    cmax = float(np.max(contrasts))
-    return {"n": len(contrasts), "contrast_max": None if not np.isfinite(cmax) else round(cmax, 1),
-            "contrast_median": round(float(np.median(contrasts)), 1),
+    cmax = float(np.max(contrasts)) if contrasts else None
+    cmed = float(np.median(contrasts)) if contrasts else None
+    # Unbounded contrasts are counted, not written: JSON has no infinity.
+    return {"n": len(fracs), "n_spread": spread, "n_unbounded": unbounded,
+            "contrast_max": round(cmax, 1) if cmax is not None and np.isfinite(cmax) else None,
+            "contrast_median": round(cmed, 1) if cmed is not None and np.isfinite(cmed) else None,
             "frac_in_domain_max": round(float(np.max(fracs)), 4),
             "domain_tissue_frac_median": round(float(np.median(tissues)), 4)}
 
@@ -450,7 +478,7 @@ def _layout(r: dict, meas: Measurer) -> dict:
         by_sec.setdefault(q["section"], []).append(q)
     judged = {s: qs for s, qs in by_sec.items() if meas.both_sides.get(s) and all("side" in q for q in qs)}
     n_with_domain = len(by_sec)
-    if not judged or len(judged) < 0.5 * n_with_domain:
+    if not judged or len(judged) < p.layout_min_judged * n_with_domain:
         return {"status": "not_assessable",
                 "reason": f"{len(judged)} of the {n_with_domain} sections with a domain hold both hemispheres",
                 "n_sections_judged": len(judged), "n_sections_with_domain": n_with_domain}
@@ -476,19 +504,27 @@ def _layout(r: dict, meas: Measurer) -> dict:
     return out
 
 
-def call_domains(meas: Measurer, types: dict[str, np.ndarray], names: dict[str, str] | None = None,
+def _seed(prof: DomainProfile, accession: str) -> list[int]:
+    return [prof.seed, int.from_bytes(hashlib.sha256(accession.encode()).digest()[:8], "little")]
+
+
+def call_domains(meas: Measurer, types: Iterable[tuple[str, np.ndarray]], names: dict[str, str] | None = None,
                  progress=None) -> list[dict]:
-    """One row per type: ``types`` maps an accession to its cells (boolean mask)."""
+    """One row per type: ``types`` gives (accession, boolean mask of its cells) pairs.
+
+    Pass a generator to hold one mask at a time: a mask is a byte per cell,
+    and thousands of types' masks would outgrow everything else.
+    """
     prof = meas.prof
     rows = []
-    for i, (t, is_t) in enumerate(types.items()):
+    for t, is_t in types:
         label = (names or {}).get(t, t)
         r = meas.measure(is_t)
         if r is None:
             rows.append({"type": t, "label": label, "n_cells": int(is_t.sum()), "kind": "not_assessable",
                          "reason": f"no section holds {prof.min_section_cells} or more of its cells"})
             continue
-        rng = np.random.default_rng([prof.seed, i])
+        rng = np.random.default_rng(_seed(prof, t))
         r["null"] = _null(meas, is_t, rng)
         r["kind"] = classify(r, prof)
         r["atlas"] = _atlas(r)
