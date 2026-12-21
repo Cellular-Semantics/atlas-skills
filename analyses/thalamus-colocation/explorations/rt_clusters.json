@@ -1,0 +1,3130 @@
+{
+ "kind": "cell-positions region profiles",
+ "tool_version": "0.2.0",
+ "dataset_id": "yao2023-wmb-merfish",
+ "data_sha256": "9b977f4fb1dc42d1ce0607d72fb7fa59a92a2db216a15d6ae892ee362364b720",
+ "level": "cluster",
+ "profile": {
+  "dataset_id": "yao2023-wmb-merfish",
+  "data_sha256": "9b977f4fb1dc42d1ce0607d72fb7fa59a92a2db216a15d6ae892ee362364b720",
+  "level": "cluster",
+  "coordinate_space": "ccf",
+  "ladder_um": [
+   50.0,
+   100.0,
+   200.0,
+   400.0
+  ],
+  "territory_fraction": 0.9,
+  "ceiling_splits": 10,
+  "ceiling_min_cells": 40,
+  "reliable_self_bc": 0.5,
+  "diffuse_self_bc": 0.2,
+  "diffuse_territory_share": 0.5,
+  "contain_high": 0.8,
+  "contain_low": 0.3,
+  "ci_alpha": 0.05,
+  "seed": 0,
+  "knn_k": 10,
+  "radius_um": 30.0,
+  "shift_um": 100.0,
+  "n_shifts": 20,
+  "min_pairs": 50,
+  "z_call": 3.0,
+  "clq_effect": 1.2,
+  "region_level": "structure",
+  "bin_edges_um": [
+   -1000,
+   -900,
+   -800,
+   -700,
+   -600,
+   -500,
+   -475,
+   -450,
+   -425,
+   -400,
+   -375,
+   -350,
+   -325,
+   -300,
+   -275,
+   -250,
+   -225,
+   -200,
+   -175,
+   -150,
+   -125,
+   -100,
+   -75,
+   -50,
+   -25,
+   0,
+   25,
+   50,
+   75,
+   100,
+   125,
+   150,
+   175,
+   200,
+   225,
+   250,
+   275,
+   300,
+   325,
+   350,
+   375,
+   400,
+   425,
+   450,
+   475,
+   500,
+   600,
+   700,
+   800,
+   900,
+   1000,
+   1100,
+   1200,
+   1300,
+   1400,
+   1500,
+   1600,
+   1700,
+   1800,
+   1900,
+   2000,
+   2100,
+   2200,
+   2300,
+   2400,
+   2500,
+   2600,
+   2700,
+   2800,
+   2900,
+   3000
+  ],
+  "tail_max_um": 500.0,
+  "background_min_um": 1000.0,
+  "secondary_min_cells": 30,
+  "secondary_fold": 5.0,
+  "region_min_cells": 50,
+  "component_share": 0.05,
+  "region_diffuse_fold": 3.0
+ },
+ "profile_id": "137179363dc2",
+ "rows": [
+  {
+   "type": "CS20230722_CLUS_1600",
+   "label": "1600 RT-ZI Gnb3 Gaba_5",
+   "profile_id": "137179363dc2",
+   "region": "MBA:262",
+   "region_acronym": "RT",
+   "region_how": "painted",
+   "target_was_main_region": false,
+   "n_total": 315,
+   "n_inside": 189,
+   "fraction_inside": 0.6,
+   "n_registration_tail": 121,
+   "n_background": 5,
+   "n_secondary": 0,
+   "tail_decay_um": 28.9,
+   "background_density_per_mm3": 0.0,
+   "inside_enrichment": 166.147,
+   "main_region": "RT",
+   "main_region_enrichment": 174.938,
+   "secondary_regions": [],
+   "verdict": "confined_with_registration_tail",
+   "density_profile": [
+    {
+     "from_um": null,
+     "to_um": -1000.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -1000.0,
+     "to_um": -900.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -900.0,
+     "to_um": -800.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -800.0,
+     "to_um": -700.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -700.0,
+     "to_um": -600.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -600.0,
+     "to_um": -500.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -500.0,
+     "to_um": -475.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -475.0,
+     "to_um": -450.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -450.0,
+     "to_um": -425.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -425.0,
+     "to_um": -400.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -400.0,
+     "to_um": -375.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -375.0,
+     "to_um": -350.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -350.0,
+     "to_um": -325.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -325.0,
+     "to_um": -300.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -300.0,
+     "to_um": -275.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -275.0,
+     "to_um": -250.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -250.0,
+     "to_um": -225.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -225.0,
+     "to_um": -200.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -200.0,
+     "to_um": -175.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -175.0,
+     "to_um": -150.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 25,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": -150.0,
+     "to_um": -125.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 134,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": -125.0,
+     "to_um": -100.0,
+     "n_cells": 2,
+     "n_sampled_voxels": 410,
+     "density_per_mm3": 312.195,
+     "share_of_all_cells": 0.00291
+    },
+    {
+     "from_um": -100.0,
+     "to_um": -75.0,
+     "n_cells": 22,
+     "n_sampled_voxels": 907,
+     "density_per_mm3": 1552.37,
+     "share_of_all_cells": 0.01491
+    },
+    {
+     "from_um": -75.0,
+     "to_um": -50.0,
+     "n_cells": 30,
+     "n_sampled_voxels": 1482,
+     "density_per_mm3": 1295.547,
+     "share_of_all_cells": 0.01209
+    },
+    {
+     "from_um": -50.0,
+     "to_um": -25.0,
+     "n_cells": 70,
+     "n_sampled_voxels": 2838,
+     "density_per_mm3": 1578.576,
+     "share_of_all_cells": 0.01447
+    },
+    {
+     "from_um": -25.0,
+     "to_um": 0.0,
+     "n_cells": 65,
+     "n_sampled_voxels": 2143,
+     "density_per_mm3": 1941.204,
+     "share_of_all_cells": 0.01639
+    },
+    {
+     "from_um": 0.0,
+     "to_um": 25.0,
+     "n_cells": 60,
+     "n_sampled_voxels": 3596,
+     "density_per_mm3": 1067.853,
+     "share_of_all_cells": 0.00865
+    },
+    {
+     "from_um": 25.0,
+     "to_um": 50.0,
+     "n_cells": 18,
+     "n_sampled_voxels": 2957,
+     "density_per_mm3": 389.584,
+     "share_of_all_cells": 0.00336
+    },
+    {
+     "from_um": 50.0,
+     "to_um": 75.0,
+     "n_cells": 4,
+     "n_sampled_voxels": 2567,
+     "density_per_mm3": 99.727,
+     "share_of_all_cells": 0.0009
+    },
+    {
+     "from_um": 75.0,
+     "to_um": 100.0,
+     "n_cells": 13,
+     "n_sampled_voxels": 3319,
+     "density_per_mm3": 250.678,
+     "share_of_all_cells": 0.00223
+    },
+    {
+     "from_um": 100.0,
+     "to_um": 125.0,
+     "n_cells": 6,
+     "n_sampled_voxels": 3171,
+     "density_per_mm3": 121.097,
+     "share_of_all_cells": 0.00115
+    },
+    {
+     "from_um": 125.0,
+     "to_um": 150.0,
+     "n_cells": 1,
+     "n_sampled_voxels": 3441,
+     "density_per_mm3": 18.599,
+     "share_of_all_cells": 0.00018
+    },
+    {
+     "from_um": 150.0,
+     "to_um": 175.0,
+     "n_cells": 2,
+     "n_sampled_voxels": 3312,
+     "density_per_mm3": 38.647,
+     "share_of_all_cells": 0.00037
+    },
+    {
+     "from_um": 175.0,
+     "to_um": 200.0,
+     "n_cells": 2,
+     "n_sampled_voxels": 3439,
+     "density_per_mm3": 37.22,
+     "share_of_all_cells": 0.00036
+    },
+    {
+     "from_um": 200.0,
+     "to_um": 225.0,
+     "n_cells": 3,
+     "n_sampled_voxels": 4154,
+     "density_per_mm3": 46.221,
+     "share_of_all_cells": 0.00045
+    },
+    {
+     "from_um": 225.0,
+     "to_um": 250.0,
+     "n_cells": 1,
+     "n_sampled_voxels": 3601,
+     "density_per_mm3": 17.773,
+     "share_of_all_cells": 0.00017
+    },
+    {
+     "from_um": 250.0,
+     "to_um": 275.0,
+     "n_cells": 3,
+     "n_sampled_voxels": 4065,
+     "density_per_mm3": 47.232,
+     "share_of_all_cells": 0.00045
+    },
+    {
+     "from_um": 275.0,
+     "to_um": 300.0,
+     "n_cells": 5,
+     "n_sampled_voxels": 4210,
+     "density_per_mm3": 76.01,
+     "share_of_all_cells": 0.00073
+    },
+    {
+     "from_um": 300.0,
+     "to_um": 325.0,
+     "n_cells": 2,
+     "n_sampled_voxels": 4615,
+     "density_per_mm3": 27.736,
+     "share_of_all_cells": 0.00027
+    },
+    {
+     "from_um": 325.0,
+     "to_um": 350.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 4525,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 350.0,
+     "to_um": 375.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 4125,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 375.0,
+     "to_um": 400.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 5045,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 400.0,
+     "to_um": 425.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 5103,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 425.0,
+     "to_um": 450.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 5496,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 450.0,
+     "to_um": 475.0,
+     "n_cells": 1,
+     "n_sampled_voxels": 5239,
+     "density_per_mm3": 12.216,
+     "share_of_all_cells": 0.00012
+    },
+    {
+     "from_um": 475.0,
+     "to_um": 500.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 5750,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 500.0,
+     "to_um": 600.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 24854,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 600.0,
+     "to_um": 700.0,
+     "n_cells": 1,
+     "n_sampled_voxels": 29138,
+     "density_per_mm3": 2.196,
+     "share_of_all_cells": 2e-05
+    },
+    {
+     "from_um": 700.0,
+     "to_um": 800.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 31727,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 800.0,
+     "to_um": 900.0,
+     "n_cells": 2,
+     "n_sampled_voxels": 36886,
+     "density_per_mm3": 3.47,
+     "share_of_all_cells": 3e-05
+    },
+    {
+     "from_um": 900.0,
+     "to_um": 1000.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 39958,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 1000.0,
+     "to_um": 1100.0,
+     "n_cells": 1,
+     "n_sampled_voxels": 43972,
+     "density_per_mm3": 1.455,
+     "share_of_all_cells": 1e-05
+    },
+    {
+     "from_um": 1100.0,
+     "to_um": 1200.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 48246,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 1200.0,
+     "to_um": 1300.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 51733,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 1300.0,
+     "to_um": 1400.0,
+     "n_cells": 1,
+     "n_sampled_voxels": 56103,
+     "density_per_mm3": 1.141,
+     "share_of_all_cells": 1e-05
+    },
+    {
+     "from_um": 1400.0,
+     "to_um": 1500.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 60049,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 1500.0,
+     "to_um": 1600.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 60874,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 1600.0,
+     "to_um": 1700.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 59451,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 1700.0,
+     "to_um": 1800.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 63638,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 1800.0,
+     "to_um": 1900.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 67900,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 1900.0,
+     "to_um": 2000.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 73608,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 2000.0,
+     "to_um": 2100.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 74398,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 2100.0,
+     "to_um": 2200.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 73668,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 2200.0,
+     "to_um": 2300.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 74758,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 2300.0,
+     "to_um": 2400.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 74372,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 2400.0,
+     "to_um": 2500.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 74861,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 2500.0,
+     "to_um": 2600.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 71134,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 2600.0,
+     "to_um": 2700.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 68026,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 2700.0,
+     "to_um": 2800.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 62320,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 2800.0,
+     "to_um": 2900.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 58700,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 2900.0,
+     "to_um": 3000.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 52414,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 3000.0,
+     "to_um": null,
+     "n_cells": 0,
+     "n_sampled_voxels": 675948,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    }
+   ],
+   "confidence_inside_median": 0.7284,
+   "confidence_far_median": 0.6868
+  },
+  {
+   "type": "CS20230722_CLUS_1601",
+   "label": "1601 RT-ZI Gnb3 Gaba_5",
+   "profile_id": "137179363dc2",
+   "region": "MBA:262",
+   "region_acronym": "RT",
+   "region_how": "painted",
+   "target_was_main_region": false,
+   "n_total": 755,
+   "n_inside": 488,
+   "fraction_inside": 0.6464,
+   "n_registration_tail": 252,
+   "n_background": 15,
+   "n_secondary": 0,
+   "tail_decay_um": 12.3,
+   "background_density_per_mm3": 0.0,
+   "inside_enrichment": 178.984,
+   "main_region": "RT",
+   "main_region_enrichment": 191.454,
+   "secondary_regions": [],
+   "verdict": "confined_with_registration_tail",
+   "density_profile": [
+    {
+     "from_um": null,
+     "to_um": -1000.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -1000.0,
+     "to_um": -900.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -900.0,
+     "to_um": -800.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -800.0,
+     "to_um": -700.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -700.0,
+     "to_um": -600.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -600.0,
+     "to_um": -500.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -500.0,
+     "to_um": -475.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -475.0,
+     "to_um": -450.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -450.0,
+     "to_um": -425.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -425.0,
+     "to_um": -400.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -400.0,
+     "to_um": -375.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -375.0,
+     "to_um": -350.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -350.0,
+     "to_um": -325.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -325.0,
+     "to_um": -300.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -300.0,
+     "to_um": -275.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -275.0,
+     "to_um": -250.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -250.0,
+     "to_um": -225.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -225.0,
+     "to_um": -200.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -200.0,
+     "to_um": -175.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -175.0,
+     "to_um": -150.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 25,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": -150.0,
+     "to_um": -125.0,
+     "n_cells": 3,
+     "n_sampled_voxels": 134,
+     "density_per_mm3": 1432.836,
+     "share_of_all_cells": 0.01277
+    },
+    {
+     "from_um": -125.0,
+     "to_um": -100.0,
+     "n_cells": 4,
+     "n_sampled_voxels": 410,
+     "density_per_mm3": 624.39,
+     "share_of_all_cells": 0.00581
+    },
+    {
+     "from_um": -100.0,
+     "to_um": -75.0,
+     "n_cells": 21,
+     "n_sampled_voxels": 907,
+     "density_per_mm3": 1481.808,
+     "share_of_all_cells": 0.01423
+    },
+    {
+     "from_um": -75.0,
+     "to_um": -50.0,
+     "n_cells": 46,
+     "n_sampled_voxels": 1482,
+     "density_per_mm3": 1986.505,
+     "share_of_all_cells": 0.01854
+    },
+    {
+     "from_um": -50.0,
+     "to_um": -25.0,
+     "n_cells": 179,
+     "n_sampled_voxels": 2838,
+     "density_per_mm3": 4036.646,
+     "share_of_all_cells": 0.03701
+    },
+    {
+     "from_um": -25.0,
+     "to_um": 0.0,
+     "n_cells": 235,
+     "n_sampled_voxels": 2143,
+     "density_per_mm3": 7018.199,
+     "share_of_all_cells": 0.05925
+    },
+    {
+     "from_um": 0.0,
+     "to_um": 25.0,
+     "n_cells": 156,
+     "n_sampled_voxels": 3596,
+     "density_per_mm3": 2776.418,
+     "share_of_all_cells": 0.02248
+    },
+    {
+     "from_um": 25.0,
+     "to_um": 50.0,
+     "n_cells": 16,
+     "n_sampled_voxels": 2957,
+     "density_per_mm3": 346.297,
+     "share_of_all_cells": 0.00299
+    },
+    {
+     "from_um": 50.0,
+     "to_um": 75.0,
+     "n_cells": 4,
+     "n_sampled_voxels": 2567,
+     "density_per_mm3": 99.727,
+     "share_of_all_cells": 0.0009
+    },
+    {
+     "from_um": 75.0,
+     "to_um": 100.0,
+     "n_cells": 4,
+     "n_sampled_voxels": 3319,
+     "density_per_mm3": 77.132,
+     "share_of_all_cells": 0.00069
+    },
+    {
+     "from_um": 100.0,
+     "to_um": 125.0,
+     "n_cells": 12,
+     "n_sampled_voxels": 3171,
+     "density_per_mm3": 242.195,
+     "share_of_all_cells": 0.0023
+    },
+    {
+     "from_um": 125.0,
+     "to_um": 150.0,
+     "n_cells": 4,
+     "n_sampled_voxels": 3441,
+     "density_per_mm3": 74.397,
+     "share_of_all_cells": 0.00071
+    },
+    {
+     "from_um": 150.0,
+     "to_um": 175.0,
+     "n_cells": 8,
+     "n_sampled_voxels": 3312,
+     "density_per_mm3": 154.589,
+     "share_of_all_cells": 0.00149
+    },
+    {
+     "from_um": 175.0,
+     "to_um": 200.0,
+     "n_cells": 11,
+     "n_sampled_voxels": 3439,
+     "density_per_mm3": 204.711,
+     "share_of_all_cells": 0.00197
+    },
+    {
+     "from_um": 200.0,
+     "to_um": 225.0,
+     "n_cells": 12,
+     "n_sampled_voxels": 4154,
+     "density_per_mm3": 184.882,
+     "share_of_all_cells": 0.00181
+    },
+    {
+     "from_um": 225.0,
+     "to_um": 250.0,
+     "n_cells": 6,
+     "n_sampled_voxels": 3601,
+     "density_per_mm3": 106.637,
+     "share_of_all_cells": 0.00102
+    },
+    {
+     "from_um": 250.0,
+     "to_um": 275.0,
+     "n_cells": 3,
+     "n_sampled_voxels": 4065,
+     "density_per_mm3": 47.232,
+     "share_of_all_cells": 0.00045
+    },
+    {
+     "from_um": 275.0,
+     "to_um": 300.0,
+     "n_cells": 7,
+     "n_sampled_voxels": 4210,
+     "density_per_mm3": 106.413,
+     "share_of_all_cells": 0.00102
+    },
+    {
+     "from_um": 300.0,
+     "to_um": 325.0,
+     "n_cells": 2,
+     "n_sampled_voxels": 4615,
+     "density_per_mm3": 27.736,
+     "share_of_all_cells": 0.00027
+    },
+    {
+     "from_um": 325.0,
+     "to_um": 350.0,
+     "n_cells": 2,
+     "n_sampled_voxels": 4525,
+     "density_per_mm3": 28.287,
+     "share_of_all_cells": 0.00027
+    },
+    {
+     "from_um": 350.0,
+     "to_um": 375.0,
+     "n_cells": 1,
+     "n_sampled_voxels": 4125,
+     "density_per_mm3": 15.515,
+     "share_of_all_cells": 0.00015
+    },
+    {
+     "from_um": 375.0,
+     "to_um": 400.0,
+     "n_cells": 1,
+     "n_sampled_voxels": 5045,
+     "density_per_mm3": 12.686,
+     "share_of_all_cells": 0.00012
+    },
+    {
+     "from_um": 400.0,
+     "to_um": 425.0,
+     "n_cells": 1,
+     "n_sampled_voxels": 5103,
+     "density_per_mm3": 12.542,
+     "share_of_all_cells": 0.00012
+    },
+    {
+     "from_um": 425.0,
+     "to_um": 450.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 5496,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 450.0,
+     "to_um": 475.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 5239,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 475.0,
+     "to_um": 500.0,
+     "n_cells": 2,
+     "n_sampled_voxels": 5750,
+     "density_per_mm3": 22.261,
+     "share_of_all_cells": 0.00021
+    },
+    {
+     "from_um": 500.0,
+     "to_um": 600.0,
+     "n_cells": 4,
+     "n_sampled_voxels": 24854,
+     "density_per_mm3": 10.3,
+     "share_of_all_cells": 0.0001
+    },
+    {
+     "from_um": 600.0,
+     "to_um": 700.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 29138,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 700.0,
+     "to_um": 800.0,
+     "n_cells": 2,
+     "n_sampled_voxels": 31727,
+     "density_per_mm3": 4.034,
+     "share_of_all_cells": 4e-05
+    },
+    {
+     "from_um": 800.0,
+     "to_um": 900.0,
+     "n_cells": 1,
+     "n_sampled_voxels": 36886,
+     "density_per_mm3": 1.735,
+     "share_of_all_cells": 2e-05
+    },
+    {
+     "from_um": 900.0,
+     "to_um": 1000.0,
+     "n_cells": 3,
+     "n_sampled_voxels": 39958,
+     "density_per_mm3": 4.805,
+     "share_of_all_cells": 5e-05
+    },
+    {
+     "from_um": 1000.0,
+     "to_um": 1100.0,
+     "n_cells": 3,
+     "n_sampled_voxels": 43972,
+     "density_per_mm3": 4.366,
+     "share_of_all_cells": 4e-05
+    },
+    {
+     "from_um": 1100.0,
+     "to_um": 1200.0,
+     "n_cells": 1,
+     "n_sampled_voxels": 48246,
+     "density_per_mm3": 1.327,
+     "share_of_all_cells": 1e-05
+    },
+    {
+     "from_um": 1200.0,
+     "to_um": 1300.0,
+     "n_cells": 1,
+     "n_sampled_voxels": 51733,
+     "density_per_mm3": 1.237,
+     "share_of_all_cells": 1e-05
+    },
+    {
+     "from_um": 1300.0,
+     "to_um": 1400.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 56103,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 1400.0,
+     "to_um": 1500.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 60049,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 1500.0,
+     "to_um": 1600.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 60874,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 1600.0,
+     "to_um": 1700.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 59451,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 1700.0,
+     "to_um": 1800.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 63638,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 1800.0,
+     "to_um": 1900.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 67900,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 1900.0,
+     "to_um": 2000.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 73608,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 2000.0,
+     "to_um": 2100.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 74398,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 2100.0,
+     "to_um": 2200.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 73668,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 2200.0,
+     "to_um": 2300.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 74758,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 2300.0,
+     "to_um": 2400.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 74372,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 2400.0,
+     "to_um": 2500.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 74861,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 2500.0,
+     "to_um": 2600.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 71134,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 2600.0,
+     "to_um": 2700.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 68026,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 2700.0,
+     "to_um": 2800.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 62320,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 2800.0,
+     "to_um": 2900.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 58700,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 2900.0,
+     "to_um": 3000.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 52414,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 3000.0,
+     "to_um": null,
+     "n_cells": 0,
+     "n_sampled_voxels": 675948,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    }
+   ],
+   "confidence_inside_median": 0.7177,
+   "confidence_far_median": 0.6584
+  },
+  {
+   "type": "CS20230722_CLUS_1602",
+   "label": "1602 RT-ZI Gnb3 Gaba_5",
+   "profile_id": "137179363dc2",
+   "region": "MBA:262",
+   "region_acronym": "RT",
+   "region_how": "painted",
+   "target_was_main_region": false,
+   "n_total": 319,
+   "n_inside": 192,
+   "fraction_inside": 0.6019,
+   "n_registration_tail": 119,
+   "n_background": 8,
+   "n_secondary": 0,
+   "tail_decay_um": 19.7,
+   "background_density_per_mm3": 0.0,
+   "inside_enrichment": 166.668,
+   "main_region": "RT",
+   "main_region_enrichment": 186.634,
+   "secondary_regions": [],
+   "verdict": "confined_with_registration_tail",
+   "density_profile": [
+    {
+     "from_um": null,
+     "to_um": -1000.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -1000.0,
+     "to_um": -900.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -900.0,
+     "to_um": -800.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -800.0,
+     "to_um": -700.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -700.0,
+     "to_um": -600.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -600.0,
+     "to_um": -500.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -500.0,
+     "to_um": -475.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -475.0,
+     "to_um": -450.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -450.0,
+     "to_um": -425.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -425.0,
+     "to_um": -400.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -400.0,
+     "to_um": -375.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -375.0,
+     "to_um": -350.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -350.0,
+     "to_um": -325.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -325.0,
+     "to_um": -300.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -300.0,
+     "to_um": -275.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -275.0,
+     "to_um": -250.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -250.0,
+     "to_um": -225.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -225.0,
+     "to_um": -200.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -200.0,
+     "to_um": -175.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -175.0,
+     "to_um": -150.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 25,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": -150.0,
+     "to_um": -125.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 134,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": -125.0,
+     "to_um": -100.0,
+     "n_cells": 1,
+     "n_sampled_voxels": 410,
+     "density_per_mm3": 156.098,
+     "share_of_all_cells": 0.00145
+    },
+    {
+     "from_um": -100.0,
+     "to_um": -75.0,
+     "n_cells": 8,
+     "n_sampled_voxels": 907,
+     "density_per_mm3": 564.498,
+     "share_of_all_cells": 0.00542
+    },
+    {
+     "from_um": -75.0,
+     "to_um": -50.0,
+     "n_cells": 33,
+     "n_sampled_voxels": 1482,
+     "density_per_mm3": 1425.101,
+     "share_of_all_cells": 0.0133
+    },
+    {
+     "from_um": -50.0,
+     "to_um": -25.0,
+     "n_cells": 69,
+     "n_sampled_voxels": 2838,
+     "density_per_mm3": 1556.025,
+     "share_of_all_cells": 0.01427
+    },
+    {
+     "from_um": -25.0,
+     "to_um": 0.0,
+     "n_cells": 81,
+     "n_sampled_voxels": 2143,
+     "density_per_mm3": 2419.039,
+     "share_of_all_cells": 0.02042
+    },
+    {
+     "from_um": 0.0,
+     "to_um": 25.0,
+     "n_cells": 59,
+     "n_sampled_voxels": 3596,
+     "density_per_mm3": 1050.056,
+     "share_of_all_cells": 0.0085
+    },
+    {
+     "from_um": 25.0,
+     "to_um": 50.0,
+     "n_cells": 10,
+     "n_sampled_voxels": 2957,
+     "density_per_mm3": 216.436,
+     "share_of_all_cells": 0.00187
+    },
+    {
+     "from_um": 50.0,
+     "to_um": 75.0,
+     "n_cells": 6,
+     "n_sampled_voxels": 2567,
+     "density_per_mm3": 149.591,
+     "share_of_all_cells": 0.00135
+    },
+    {
+     "from_um": 75.0,
+     "to_um": 100.0,
+     "n_cells": 7,
+     "n_sampled_voxels": 3319,
+     "density_per_mm3": 134.98,
+     "share_of_all_cells": 0.0012
+    },
+    {
+     "from_um": 100.0,
+     "to_um": 125.0,
+     "n_cells": 5,
+     "n_sampled_voxels": 3171,
+     "density_per_mm3": 100.915,
+     "share_of_all_cells": 0.00096
+    },
+    {
+     "from_um": 125.0,
+     "to_um": 150.0,
+     "n_cells": 1,
+     "n_sampled_voxels": 3441,
+     "density_per_mm3": 18.599,
+     "share_of_all_cells": 0.00018
+    },
+    {
+     "from_um": 150.0,
+     "to_um": 175.0,
+     "n_cells": 4,
+     "n_sampled_voxels": 3312,
+     "density_per_mm3": 77.295,
+     "share_of_all_cells": 0.00075
+    },
+    {
+     "from_um": 175.0,
+     "to_um": 200.0,
+     "n_cells": 1,
+     "n_sampled_voxels": 3439,
+     "density_per_mm3": 18.61,
+     "share_of_all_cells": 0.00018
+    },
+    {
+     "from_um": 200.0,
+     "to_um": 225.0,
+     "n_cells": 3,
+     "n_sampled_voxels": 4154,
+     "density_per_mm3": 46.221,
+     "share_of_all_cells": 0.00045
+    },
+    {
+     "from_um": 225.0,
+     "to_um": 250.0,
+     "n_cells": 9,
+     "n_sampled_voxels": 3601,
+     "density_per_mm3": 159.956,
+     "share_of_all_cells": 0.00154
+    },
+    {
+     "from_um": 250.0,
+     "to_um": 275.0,
+     "n_cells": 7,
+     "n_sampled_voxels": 4065,
+     "density_per_mm3": 110.209,
+     "share_of_all_cells": 0.00105
+    },
+    {
+     "from_um": 275.0,
+     "to_um": 300.0,
+     "n_cells": 7,
+     "n_sampled_voxels": 4210,
+     "density_per_mm3": 106.413,
+     "share_of_all_cells": 0.00102
+    },
+    {
+     "from_um": 300.0,
+     "to_um": 325.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 4615,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 325.0,
+     "to_um": 350.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 4525,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 350.0,
+     "to_um": 375.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 4125,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 375.0,
+     "to_um": 400.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 5045,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 400.0,
+     "to_um": 425.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 5103,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 425.0,
+     "to_um": 450.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 5496,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 450.0,
+     "to_um": 475.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 5239,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 475.0,
+     "to_um": 500.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 5750,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 500.0,
+     "to_um": 600.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 24854,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 600.0,
+     "to_um": 700.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 29138,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 700.0,
+     "to_um": 800.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 31727,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 800.0,
+     "to_um": 900.0,
+     "n_cells": 3,
+     "n_sampled_voxels": 36886,
+     "density_per_mm3": 5.205,
+     "share_of_all_cells": 5e-05
+    },
+    {
+     "from_um": 900.0,
+     "to_um": 1000.0,
+     "n_cells": 3,
+     "n_sampled_voxels": 39958,
+     "density_per_mm3": 4.805,
+     "share_of_all_cells": 5e-05
+    },
+    {
+     "from_um": 1000.0,
+     "to_um": 1100.0,
+     "n_cells": 1,
+     "n_sampled_voxels": 43972,
+     "density_per_mm3": 1.455,
+     "share_of_all_cells": 1e-05
+    },
+    {
+     "from_um": 1100.0,
+     "to_um": 1200.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 48246,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 1200.0,
+     "to_um": 1300.0,
+     "n_cells": 1,
+     "n_sampled_voxels": 51733,
+     "density_per_mm3": 1.237,
+     "share_of_all_cells": 1e-05
+    },
+    {
+     "from_um": 1300.0,
+     "to_um": 1400.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 56103,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 1400.0,
+     "to_um": 1500.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 60049,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 1500.0,
+     "to_um": 1600.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 60874,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 1600.0,
+     "to_um": 1700.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 59451,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 1700.0,
+     "to_um": 1800.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 63638,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 1800.0,
+     "to_um": 1900.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 67900,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 1900.0,
+     "to_um": 2000.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 73608,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 2000.0,
+     "to_um": 2100.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 74398,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 2100.0,
+     "to_um": 2200.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 73668,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 2200.0,
+     "to_um": 2300.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 74758,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 2300.0,
+     "to_um": 2400.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 74372,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 2400.0,
+     "to_um": 2500.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 74861,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 2500.0,
+     "to_um": 2600.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 71134,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 2600.0,
+     "to_um": 2700.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 68026,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 2700.0,
+     "to_um": 2800.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 62320,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 2800.0,
+     "to_um": 2900.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 58700,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 2900.0,
+     "to_um": 3000.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 52414,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 3000.0,
+     "to_um": null,
+     "n_cells": 0,
+     "n_sampled_voxels": 675948,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    }
+   ],
+   "confidence_inside_median": 0.7294,
+   "confidence_far_median": 0.6556
+  },
+  {
+   "type": "CS20230722_CLUS_1603",
+   "label": "1603 RT-ZI Gnb3 Gaba_5",
+   "profile_id": "137179363dc2",
+   "region": "MBA:262",
+   "region_acronym": "RT",
+   "region_how": "painted",
+   "target_was_main_region": false,
+   "n_total": 497,
+   "n_inside": 399,
+   "fraction_inside": 0.8028,
+   "n_registration_tail": 79,
+   "n_background": 19,
+   "n_secondary": 0,
+   "tail_decay_um": 8.4,
+   "background_density_per_mm3": 0.0,
+   "inside_enrichment": 222.31,
+   "main_region": "RT",
+   "main_region_enrichment": 234.01,
+   "secondary_regions": [],
+   "verdict": "confined_with_registration_tail",
+   "density_profile": [
+    {
+     "from_um": null,
+     "to_um": -1000.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -1000.0,
+     "to_um": -900.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -900.0,
+     "to_um": -800.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -800.0,
+     "to_um": -700.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -700.0,
+     "to_um": -600.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -600.0,
+     "to_um": -500.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -500.0,
+     "to_um": -475.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -475.0,
+     "to_um": -450.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -450.0,
+     "to_um": -425.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -425.0,
+     "to_um": -400.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -400.0,
+     "to_um": -375.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -375.0,
+     "to_um": -350.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -350.0,
+     "to_um": -325.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -325.0,
+     "to_um": -300.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -300.0,
+     "to_um": -275.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -275.0,
+     "to_um": -250.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -250.0,
+     "to_um": -225.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -225.0,
+     "to_um": -200.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -200.0,
+     "to_um": -175.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -175.0,
+     "to_um": -150.0,
+     "n_cells": 2,
+     "n_sampled_voxels": 25,
+     "density_per_mm3": 5120.0,
+     "share_of_all_cells": 0.03774
+    },
+    {
+     "from_um": -150.0,
+     "to_um": -125.0,
+     "n_cells": 13,
+     "n_sampled_voxels": 134,
+     "density_per_mm3": 6208.955,
+     "share_of_all_cells": 0.05532
+    },
+    {
+     "from_um": -125.0,
+     "to_um": -100.0,
+     "n_cells": 37,
+     "n_sampled_voxels": 410,
+     "density_per_mm3": 5775.61,
+     "share_of_all_cells": 0.05378
+    },
+    {
+     "from_um": -100.0,
+     "to_um": -75.0,
+     "n_cells": 74,
+     "n_sampled_voxels": 907,
+     "density_per_mm3": 5221.61,
+     "share_of_all_cells": 0.05014
+    },
+    {
+     "from_um": -75.0,
+     "to_um": -50.0,
+     "n_cells": 63,
+     "n_sampled_voxels": 1482,
+     "density_per_mm3": 2720.648,
+     "share_of_all_cells": 0.02539
+    },
+    {
+     "from_um": -50.0,
+     "to_um": -25.0,
+     "n_cells": 119,
+     "n_sampled_voxels": 2838,
+     "density_per_mm3": 2683.58,
+     "share_of_all_cells": 0.0246
+    },
+    {
+     "from_um": -25.0,
+     "to_um": 0.0,
+     "n_cells": 91,
+     "n_sampled_voxels": 2143,
+     "density_per_mm3": 2717.685,
+     "share_of_all_cells": 0.02295
+    },
+    {
+     "from_um": 0.0,
+     "to_um": 25.0,
+     "n_cells": 71,
+     "n_sampled_voxels": 3596,
+     "density_per_mm3": 1263.626,
+     "share_of_all_cells": 0.01023
+    },
+    {
+     "from_um": 25.0,
+     "to_um": 50.0,
+     "n_cells": 3,
+     "n_sampled_voxels": 2957,
+     "density_per_mm3": 64.931,
+     "share_of_all_cells": 0.00056
+    },
+    {
+     "from_um": 50.0,
+     "to_um": 75.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 2567,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 75.0,
+     "to_um": 100.0,
+     "n_cells": 1,
+     "n_sampled_voxels": 3319,
+     "density_per_mm3": 19.283,
+     "share_of_all_cells": 0.00017
+    },
+    {
+     "from_um": 100.0,
+     "to_um": 125.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 3171,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 125.0,
+     "to_um": 150.0,
+     "n_cells": 1,
+     "n_sampled_voxels": 3441,
+     "density_per_mm3": 18.599,
+     "share_of_all_cells": 0.00018
+    },
+    {
+     "from_um": 150.0,
+     "to_um": 175.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 3312,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 175.0,
+     "to_um": 200.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 3439,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 200.0,
+     "to_um": 225.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 4154,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 225.0,
+     "to_um": 250.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 3601,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 250.0,
+     "to_um": 275.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 4065,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 275.0,
+     "to_um": 300.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 4210,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 300.0,
+     "to_um": 325.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 4615,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 325.0,
+     "to_um": 350.0,
+     "n_cells": 1,
+     "n_sampled_voxels": 4525,
+     "density_per_mm3": 14.144,
+     "share_of_all_cells": 0.00014
+    },
+    {
+     "from_um": 350.0,
+     "to_um": 375.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 4125,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 375.0,
+     "to_um": 400.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 5045,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 400.0,
+     "to_um": 425.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 5103,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 425.0,
+     "to_um": 450.0,
+     "n_cells": 1,
+     "n_sampled_voxels": 5496,
+     "density_per_mm3": 11.645,
+     "share_of_all_cells": 0.00011
+    },
+    {
+     "from_um": 450.0,
+     "to_um": 475.0,
+     "n_cells": 1,
+     "n_sampled_voxels": 5239,
+     "density_per_mm3": 12.216,
+     "share_of_all_cells": 0.00012
+    },
+    {
+     "from_um": 475.0,
+     "to_um": 500.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 5750,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 500.0,
+     "to_um": 600.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 24854,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 600.0,
+     "to_um": 700.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 29138,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 700.0,
+     "to_um": 800.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 31727,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 800.0,
+     "to_um": 900.0,
+     "n_cells": 4,
+     "n_sampled_voxels": 36886,
+     "density_per_mm3": 6.94,
+     "share_of_all_cells": 7e-05
+    },
+    {
+     "from_um": 900.0,
+     "to_um": 1000.0,
+     "n_cells": 6,
+     "n_sampled_voxels": 39958,
+     "density_per_mm3": 9.61,
+     "share_of_all_cells": 9e-05
+    },
+    {
+     "from_um": 1000.0,
+     "to_um": 1100.0,
+     "n_cells": 4,
+     "n_sampled_voxels": 43972,
+     "density_per_mm3": 5.822,
+     "share_of_all_cells": 5e-05
+    },
+    {
+     "from_um": 1100.0,
+     "to_um": 1200.0,
+     "n_cells": 2,
+     "n_sampled_voxels": 48246,
+     "density_per_mm3": 2.653,
+     "share_of_all_cells": 2e-05
+    },
+    {
+     "from_um": 1200.0,
+     "to_um": 1300.0,
+     "n_cells": 1,
+     "n_sampled_voxels": 51733,
+     "density_per_mm3": 1.237,
+     "share_of_all_cells": 1e-05
+    },
+    {
+     "from_um": 1300.0,
+     "to_um": 1400.0,
+     "n_cells": 2,
+     "n_sampled_voxels": 56103,
+     "density_per_mm3": 2.282,
+     "share_of_all_cells": 2e-05
+    },
+    {
+     "from_um": 1400.0,
+     "to_um": 1500.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 60049,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 1500.0,
+     "to_um": 1600.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 60874,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 1600.0,
+     "to_um": 1700.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 59451,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 1700.0,
+     "to_um": 1800.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 63638,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 1800.0,
+     "to_um": 1900.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 67900,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 1900.0,
+     "to_um": 2000.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 73608,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 2000.0,
+     "to_um": 2100.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 74398,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 2100.0,
+     "to_um": 2200.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 73668,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 2200.0,
+     "to_um": 2300.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 74758,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 2300.0,
+     "to_um": 2400.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 74372,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 2400.0,
+     "to_um": 2500.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 74861,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 2500.0,
+     "to_um": 2600.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 71134,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 2600.0,
+     "to_um": 2700.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 68026,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 2700.0,
+     "to_um": 2800.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 62320,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 2800.0,
+     "to_um": 2900.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 58700,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 2900.0,
+     "to_um": 3000.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 52414,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 3000.0,
+     "to_um": null,
+     "n_cells": 0,
+     "n_sampled_voxels": 675948,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    }
+   ],
+   "confidence_inside_median": 0.729,
+   "confidence_far_median": 0.6799
+  },
+  {
+   "type": "CS20230722_CLUS_1604",
+   "label": "1604 RT-ZI Gnb3 Gaba_5",
+   "profile_id": "137179363dc2",
+   "region": "MBA:262",
+   "region_acronym": "RT",
+   "region_how": "painted",
+   "target_was_main_region": false,
+   "n_total": 3604,
+   "n_inside": 3155,
+   "fraction_inside": 0.8754,
+   "n_registration_tail": 438,
+   "n_background": 11,
+   "n_secondary": 0,
+   "tail_decay_um": 11.9,
+   "background_density_per_mm3": 0.0,
+   "inside_enrichment": 242.413,
+   "main_region": "RT",
+   "main_region_enrichment": 245.41,
+   "secondary_regions": [],
+   "verdict": "confined_with_registration_tail",
+   "density_profile": [
+    {
+     "from_um": null,
+     "to_um": -1000.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -1000.0,
+     "to_um": -900.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -900.0,
+     "to_um": -800.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -800.0,
+     "to_um": -700.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -700.0,
+     "to_um": -600.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -600.0,
+     "to_um": -500.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -500.0,
+     "to_um": -475.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -475.0,
+     "to_um": -450.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -450.0,
+     "to_um": -425.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -425.0,
+     "to_um": -400.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -400.0,
+     "to_um": -375.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -375.0,
+     "to_um": -350.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -350.0,
+     "to_um": -325.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -325.0,
+     "to_um": -300.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -300.0,
+     "to_um": -275.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -275.0,
+     "to_um": -250.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -250.0,
+     "to_um": -225.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -225.0,
+     "to_um": -200.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -200.0,
+     "to_um": -175.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 0,
+     "density_per_mm3": null,
+     "share_of_all_cells": null
+    },
+    {
+     "from_um": -175.0,
+     "to_um": -150.0,
+     "n_cells": 6,
+     "n_sampled_voxels": 25,
+     "density_per_mm3": 15360.0,
+     "share_of_all_cells": 0.11321
+    },
+    {
+     "from_um": -150.0,
+     "to_um": -125.0,
+     "n_cells": 35,
+     "n_sampled_voxels": 134,
+     "density_per_mm3": 16716.418,
+     "share_of_all_cells": 0.14894
+    },
+    {
+     "from_um": -125.0,
+     "to_um": -100.0,
+     "n_cells": 132,
+     "n_sampled_voxels": 410,
+     "density_per_mm3": 20604.878,
+     "share_of_all_cells": 0.19186
+    },
+    {
+     "from_um": -100.0,
+     "to_um": -75.0,
+     "n_cells": 373,
+     "n_sampled_voxels": 907,
+     "density_per_mm3": 26319.735,
+     "share_of_all_cells": 0.25271
+    },
+    {
+     "from_um": -75.0,
+     "to_um": -50.0,
+     "n_cells": 721,
+     "n_sampled_voxels": 1482,
+     "density_per_mm3": 31136.302,
+     "share_of_all_cells": 0.29061
+    },
+    {
+     "from_um": -50.0,
+     "to_um": -25.0,
+     "n_cells": 1222,
+     "n_sampled_voxels": 2838,
+     "density_per_mm3": 27557.435,
+     "share_of_all_cells": 0.25264
+    },
+    {
+     "from_um": -25.0,
+     "to_um": 0.0,
+     "n_cells": 666,
+     "n_sampled_voxels": 2143,
+     "density_per_mm3": 19889.874,
+     "share_of_all_cells": 0.16793
+    },
+    {
+     "from_um": 0.0,
+     "to_um": 25.0,
+     "n_cells": 318,
+     "n_sampled_voxels": 3596,
+     "density_per_mm3": 5659.622,
+     "share_of_all_cells": 0.04583
+    },
+    {
+     "from_um": 25.0,
+     "to_um": 50.0,
+     "n_cells": 30,
+     "n_sampled_voxels": 2957,
+     "density_per_mm3": 649.307,
+     "share_of_all_cells": 0.0056
+    },
+    {
+     "from_um": 50.0,
+     "to_um": 75.0,
+     "n_cells": 9,
+     "n_sampled_voxels": 2567,
+     "density_per_mm3": 224.386,
+     "share_of_all_cells": 0.00202
+    },
+    {
+     "from_um": 75.0,
+     "to_um": 100.0,
+     "n_cells": 7,
+     "n_sampled_voxels": 3319,
+     "density_per_mm3": 134.98,
+     "share_of_all_cells": 0.0012
+    },
+    {
+     "from_um": 100.0,
+     "to_um": 125.0,
+     "n_cells": 5,
+     "n_sampled_voxels": 3171,
+     "density_per_mm3": 100.915,
+     "share_of_all_cells": 0.00096
+    },
+    {
+     "from_um": 125.0,
+     "to_um": 150.0,
+     "n_cells": 5,
+     "n_sampled_voxels": 3441,
+     "density_per_mm3": 92.996,
+     "share_of_all_cells": 0.00089
+    },
+    {
+     "from_um": 150.0,
+     "to_um": 175.0,
+     "n_cells": 8,
+     "n_sampled_voxels": 3312,
+     "density_per_mm3": 154.589,
+     "share_of_all_cells": 0.00149
+    },
+    {
+     "from_um": 175.0,
+     "to_um": 200.0,
+     "n_cells": 6,
+     "n_sampled_voxels": 3439,
+     "density_per_mm3": 111.66,
+     "share_of_all_cells": 0.00107
+    },
+    {
+     "from_um": 200.0,
+     "to_um": 225.0,
+     "n_cells": 12,
+     "n_sampled_voxels": 4154,
+     "density_per_mm3": 184.882,
+     "share_of_all_cells": 0.00181
+    },
+    {
+     "from_um": 225.0,
+     "to_um": 250.0,
+     "n_cells": 23,
+     "n_sampled_voxels": 3601,
+     "density_per_mm3": 408.775,
+     "share_of_all_cells": 0.00392
+    },
+    {
+     "from_um": 250.0,
+     "to_um": 275.0,
+     "n_cells": 7,
+     "n_sampled_voxels": 4065,
+     "density_per_mm3": 110.209,
+     "share_of_all_cells": 0.00105
+    },
+    {
+     "from_um": 275.0,
+     "to_um": 300.0,
+     "n_cells": 6,
+     "n_sampled_voxels": 4210,
+     "density_per_mm3": 91.211,
+     "share_of_all_cells": 0.00087
+    },
+    {
+     "from_um": 300.0,
+     "to_um": 325.0,
+     "n_cells": 1,
+     "n_sampled_voxels": 4615,
+     "density_per_mm3": 13.868,
+     "share_of_all_cells": 0.00013
+    },
+    {
+     "from_um": 325.0,
+     "to_um": 350.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 4525,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 350.0,
+     "to_um": 375.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 4125,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 375.0,
+     "to_um": 400.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 5045,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 400.0,
+     "to_um": 425.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 5103,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 425.0,
+     "to_um": 450.0,
+     "n_cells": 1,
+     "n_sampled_voxels": 5496,
+     "density_per_mm3": 11.645,
+     "share_of_all_cells": 0.00011
+    },
+    {
+     "from_um": 450.0,
+     "to_um": 475.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 5239,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 475.0,
+     "to_um": 500.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 5750,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 500.0,
+     "to_um": 600.0,
+     "n_cells": 2,
+     "n_sampled_voxels": 24854,
+     "density_per_mm3": 5.15,
+     "share_of_all_cells": 5e-05
+    },
+    {
+     "from_um": 600.0,
+     "to_um": 700.0,
+     "n_cells": 2,
+     "n_sampled_voxels": 29138,
+     "density_per_mm3": 4.393,
+     "share_of_all_cells": 4e-05
+    },
+    {
+     "from_um": 700.0,
+     "to_um": 800.0,
+     "n_cells": 1,
+     "n_sampled_voxels": 31727,
+     "density_per_mm3": 2.017,
+     "share_of_all_cells": 2e-05
+    },
+    {
+     "from_um": 800.0,
+     "to_um": 900.0,
+     "n_cells": 1,
+     "n_sampled_voxels": 36886,
+     "density_per_mm3": 1.735,
+     "share_of_all_cells": 2e-05
+    },
+    {
+     "from_um": 900.0,
+     "to_um": 1000.0,
+     "n_cells": 4,
+     "n_sampled_voxels": 39958,
+     "density_per_mm3": 6.407,
+     "share_of_all_cells": 6e-05
+    },
+    {
+     "from_um": 1000.0,
+     "to_um": 1100.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 43972,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 1100.0,
+     "to_um": 1200.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 48246,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 1200.0,
+     "to_um": 1300.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 51733,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 1300.0,
+     "to_um": 1400.0,
+     "n_cells": 1,
+     "n_sampled_voxels": 56103,
+     "density_per_mm3": 1.141,
+     "share_of_all_cells": 1e-05
+    },
+    {
+     "from_um": 1400.0,
+     "to_um": 1500.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 60049,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 1500.0,
+     "to_um": 1600.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 60874,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 1600.0,
+     "to_um": 1700.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 59451,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 1700.0,
+     "to_um": 1800.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 63638,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 1800.0,
+     "to_um": 1900.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 67900,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 1900.0,
+     "to_um": 2000.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 73608,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 2000.0,
+     "to_um": 2100.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 74398,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 2100.0,
+     "to_um": 2200.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 73668,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 2200.0,
+     "to_um": 2300.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 74758,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 2300.0,
+     "to_um": 2400.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 74372,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 2400.0,
+     "to_um": 2500.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 74861,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 2500.0,
+     "to_um": 2600.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 71134,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 2600.0,
+     "to_um": 2700.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 68026,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 2700.0,
+     "to_um": 2800.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 62320,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 2800.0,
+     "to_um": 2900.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 58700,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 2900.0,
+     "to_um": 3000.0,
+     "n_cells": 0,
+     "n_sampled_voxels": 52414,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    },
+    {
+     "from_um": 3000.0,
+     "to_um": null,
+     "n_cells": 0,
+     "n_sampled_voxels": 675948,
+     "density_per_mm3": 0.0,
+     "share_of_all_cells": 0.0
+    }
+   ],
+   "confidence_inside_median": 0.7259,
+   "confidence_far_median": 0.7059
+  }
+ ]
+}
